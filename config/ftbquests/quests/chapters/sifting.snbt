@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sifting"
+	group: "ACEB74892D9E55A2"
+	icon: "exnihilosequentia:iron_pieces"
+	id: "2D60A5D7E34DC5BF"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Sift gravel for iron pieces and combine them into ore."]
+			id: "152D448528E262BF"
+			tasks: [{ count: 16L, id: "151D3931AB6A40B1", item: "exnihilosequentia:iron_pieces", type: "item" }]
+			title: "Iron Pieces"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "A59208427B5DFCE2"
+			tasks: [{ count: 16L, id: "A135B534961B2043", item: "exnihilosequentia:copper_pieces", type: "item" }]
+			title: "Copper Pieces"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			id: "E4DF2CB346FB445E"
+			tasks: [{ count: 16L, id: "E5738CE45B22C3AE", item: "exnihilosequentia:tin_pieces", type: "item" }]
+			title: "Tin Pieces"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["152D448528E262BF"]
+			description: ["Iron mesh gives more and rarer drops."]
+			id: "6C18B08476F5D493"
+			tasks: [{ id: "B8B8CCA715D5C6DD", item: "exnihilosequentia:iron_mesh", type: "item" }]
+			title: "Iron Mesh"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A59208427B5DFCE2" "E4DF2CB346FB445E"]
+			description: ["Three copper and one tin make bronze, the metal of the steam age."]
+			id: "CBD03139D2942ABB"
+			tasks: [{ count: 16L, id: "3189338731F4EB09", item: "gtceu:bronze_ingot", type: "item" }]
+			title: "Bronze"
+			x: 2.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["6C18B08476F5D493"]
+			description: ["Placeholder: the GregTech ore unification for sifted metals is not done yet."]
+			id: "DAE22DA4EEAAD4CF"
+			tasks: [{ count: 16L, id: "1EA07744F12A29BB", item: "exnihilosequentia:lead_pieces", type: "item" }]
+			title: "Lead and Nickel"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	title: "2. Sifting for Metal"
+}

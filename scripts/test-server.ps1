@@ -2,10 +2,12 @@
 # reaches "Done" without a crash or KubeJS errors. Exit code 0 means it passed.
 #
 # The server lives in .run/server (ignored by git). Pass -Clean to start from an
-# empty folder, which also creates a fresh skyblock world.
+# empty folder, which also creates a fresh skyblock world. Pass -Commands to run
+# console commands once the server is up; their output lands in logs/latest.log.
 
 param(
     [switch]$Clean,
+    [string[]]$Commands = @(),
     [int]$TimeoutSeconds = 540,
     [int]$MaxMemoryMB = 6144
 )
@@ -78,6 +80,13 @@ while (-not $proc.HasExited -and ((Get-Date) - $started).TotalSeconds -lt $Timeo
 }
 $bootSeconds = [int]((Get-Date) - $started).TotalSeconds
 $exitedEarly = $proc.HasExited -and -not $reachedDone
+
+if ($reachedDone -and -not $proc.HasExited) {
+    foreach ($command in $Commands) {
+        $proc.StandardInput.WriteLine($command)
+        Start-Sleep -Seconds 5
+    }
+}
 
 if (-not $proc.HasExited) {
     $proc.StandardInput.WriteLine('stop')

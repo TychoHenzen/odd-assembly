@@ -1,0 +1,102 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "island"
+	group: "ACEB74892D9E55A2"
+	icon: "exnihilosequentia:oak_sieve"
+	id: "2386DFD97D80AF9F"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["You start on a small island in the void. Everything you need comes from this island, a sieve and a lot of patience." "" "Falling into the void will not kill you: you drop back onto the last block you stood on. If you die anyway, your items wait in a gravestone."]
+			id: "6E2F5E709C5C3DB4"
+			tasks: [{ id: "92482AF4B415999C", type: "checkmark" }]
+			title: "Welcome to Odd Assembly"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E2F5E709C5C3DB4"]
+			description: ["Do not cut down your only tree without a sapling to replant."]
+			id: "C78DC5469F94A757"
+			tasks: [{ count: 8L, id: "AF52E412571B8B0B", item: "minecraft:oak_log", type: "item" }]
+			title: "Timber"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C78DC5469F94A757"]
+			description: ["Breaking leaves with a crook gives more saplings and can drop silkworms."]
+			id: "20D4326910F82EF8"
+			tasks: [{ id: "F7E49ED2A022B44B", item: "exnihilosequentia:wooden_crook", type: "item" }]
+			title: "Crook"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["C78DC5469F94A757"]
+			description: ["Fill a barrel with saplings, leaves and other plant matter to compost it into dirt."]
+			id: "87289247BC1D35B6"
+			tasks: [{ id: "707A111803E14E9B", item: "exnihilosequentia:oak_barrel", type: "item" }]
+			title: "Composting"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C78DC5469F94A757"]
+			description: ["Hammer cobblestone into gravel, gravel into sand and sand into dust."]
+			id: "A9C19571C60D932E"
+			tasks: [{ id: "5A71A2E57144329E", item: "exnihilosequentia:wooden_hammer", type: "item" }]
+			title: "Hammer Time"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["87289247BC1D35B6" "A9C19571C60D932E"]
+			description: ["The sieve is the heart of the island. Put a mesh in, then sift dirt, gravel, sand and dust."]
+			id: "02F4C586554696AA"
+			tasks: [{ id: "5AFA538056AFA730", item: "exnihilosequentia:oak_sieve", type: "item" }]
+			title: "Sieve"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["02F4C586554696AA"]
+			description: ["The first mesh. Sifting dirt gives pebbles and seeds."]
+			id: "204B0FC72B052CA8"
+			tasks: [{ id: "0AE142FC8D94EE59", item: "exnihilosequentia:string_mesh", type: "item" }]
+			title: "String Mesh"
+			x: 8.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["204B0FC72B052CA8"]
+			description: ["Four pebbles make a cobblestone, so you can finally build outward."]
+			id: "82294B5616213114"
+			tasks: [{ count: 16L, id: "FB8ABF2D4AEE73F5", item: "exnihilosequentia:stone_pebble", type: "item" }]
+			title: "Pebbles to Stone"
+			x: 10.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["82294B5616213114"]
+			description: ["Fire a crucible to melt cobblestone into lava. A wooden crucible turns leaves into water."]
+			id: "956BA1F98D74D2F3"
+			tasks: [{ id: "4DD7DC871BEE8C3C", item: "exnihilosequentia:fired_crucible", type: "item" }]
+			title: "Crucible"
+			x: 12.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["204B0FC72B052CA8"]
+			description: ["A better mesh. Sifting gravel with it starts giving ore pieces."]
+			id: "C5B7DBB79C7E801D"
+			tasks: [{ id: "4CC8C7AA82327874", item: "exnihilosequentia:flint_mesh", type: "item" }]
+			title: "Flint Mesh"
+			x: 10.0d
+			y: 1.0d
+		}
+	]
+	title: "1. The Island"
+}

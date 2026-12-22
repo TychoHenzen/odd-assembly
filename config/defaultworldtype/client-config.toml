@@ -1,0 +1,8 @@
+# Default World Type: new singleplayer worlds start as Skyblock Builder islands.
+# Dedicated servers get the same through level-type in server.properties.
+[world-preset]
+	world-preset = "skyblockbuilder:skyblock"
+	flat-settings = "minecraft:bedrock,2*minecraft:dirt,minecraft:grass_block;minecraft:plains"
+	single-biome-biome = "minecraft:plains"
+	disable-button = false
+	allowed-world-types = []

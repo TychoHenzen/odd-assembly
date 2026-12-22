@@ -1,0 +1,124 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "steam"
+	group: "ACEB74892D9E55A2"
+	icon: "gtceu:lp_steam_solid_boiler"
+	id: "EFFCFDA093D47DEB"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["GregTech recipes need tools in the crafting grid: a hammer, a file, a wrench and a mortar."]
+			id: "697D232F3FF618E6"
+			tasks: [{ id: "5624F0D02CACB58C", item: "gtceu:iron_hammer", type: "item" }]
+			title: "GregTech Tools"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["697D232F3FF618E6"]
+			description: ["Wrench machines to rotate them, set their output side or pick them up."]
+			id: "7B8ABA058CF1AABF"
+			tasks: [{ id: "71041DCA7E5294EF", item: "gtceu:bronze_wrench", type: "item" }]
+			title: "Wrench"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["697D232F3FF618E6"]
+			description: ["Your first multiblock. It turns logs into charcoal and coal into coke."]
+			id: "19B1FEC87F8466DC"
+			tasks: [{ id: "1EBB009B6D51D8DE", item: "gtceu:coke_oven", type: "item" }]
+			title: "Coke Oven"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["19B1FEC87F8466DC"]
+			description: ["Iron and coke go in, steel comes out, slowly."]
+			id: "1D6BBF4E789C2DC9"
+			tasks: [{ id: "E3B4232E7ABA03A0", item: "gtceu:primitive_blast_furnace", type: "item" }]
+			title: "Primitive Blast Furnace"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1D6BBF4E789C2DC9"]
+			id: "85FCCF8A0957FDD0"
+			tasks: [{ count: 16L, id: "14C94FB28A591085", item: "gtceu:steel_ingot", type: "item" }]
+			title: "Steel"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["697D232F3FF618E6"]
+			description: ["Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before adding water."]
+			id: "FEBF0F45DD8AC3F1"
+			tasks: [{ id: "20B3697653C81F14", item: "gtceu:lp_steam_solid_boiler", type: "item" }]
+			title: "Steam Power"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["FEBF0F45DD8AC3F1"]
+			description: ["Grinds ore into dust for better yields."]
+			id: "EEE834116B2BD019"
+			tasks: [{ id: "0E22415570E63A98", item: "gtceu:lp_steam_macerator", type: "item" }]
+			title: "Steam Macerator"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["FEBF0F45DD8AC3F1"]
+			id: "ADEC5088A9E3E903"
+			tasks: [{ id: "85C523C19F73A93F", item: "gtceu:lp_steam_alloy_smelter", type: "item" }]
+			title: "Steam Alloy Smelter"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["FEBF0F45DD8AC3F1"]
+			id: "8E587362AC194314"
+			tasks: [{ id: "C172CB5FB290D588", item: "gtceu:lp_steam_forge_hammer", type: "item" }]
+			title: "Steam Forge Hammer"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["FEBF0F45DD8AC3F1"]
+			id: "A40396A5FEBC867D"
+			tasks: [{ id: "25BD28DDC7DD4CB2", item: "gtceu:lp_steam_compressor", type: "item" }]
+			title: "Steam Compressor"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["FEBF0F45DD8AC3F1"]
+			id: "5213A6DA0C1CC557"
+			tasks: [{ id: "F94C81F4B56BA7CB", item: "gtceu:lp_steam_extractor", type: "item" }]
+			title: "Steam Extractor"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5213A6DA0C1CC557"]
+			description: ["Placeholder: where rubber comes from on a skyblock island is not decided yet."]
+			id: "411D97FC69A9C887"
+			tasks: [{ count: 8L, id: "BFBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" }]
+			title: "Rubber"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["FEBF0F45DD8AC3F1" "85FCCF8A0957FDD0"]
+			description: ["Steel boilers make steam twice as fast."]
+			id: "C84D82EC3C5938CB"
+			tasks: [{ id: "164EEB62557AAC3F", item: "gtceu:hp_steam_solid_boiler", type: "item" }]
+			title: "High Pressure Steam"
+			x: 8.0d
+			y: 0.0d
+		}
+	]
+	title: "3. Steam Age"
+}

@@ -1,0 +1,57 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "miniature"
+	group: "ACEB74892D9E55A2"
+	icon: "compactcrafting:field_projector"
+	id: "C7A6C0CECEC6F8F2"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Four field projectors facing each other create a miniaturization field. Blocks placed in the field and a catalyst thrown into it are compressed into something new."]
+			id: "BB941812265610CB"
+			tasks: [{ count: 4L, id: "D28CEFA9FB50B782", item: "compactcrafting:field_projector", type: "item" }]
+			title: "Field Projectors"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["BB941812265610CB"]
+			description: ["Placeholder: the first required miniaturization recipe is not written yet. It must be needed before MV."]
+			id: "6DB9A388B4EFF235"
+			tasks: [{ id: "1BE7F7279450B0D2", type: "checkmark" }]
+			title: "First Miniaturization (coming)"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DB9A388B4EFF235"]
+			description: ["Turtles can place blocks and drop items, which is exactly what a miniaturization field needs."]
+			id: "FCEE3C7926847FDA"
+			tasks: [{ id: "A974001D4C49A236", item: "computercraft:turtle_normal", type: "item" }]
+			title: "Turtle"
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["FCEE3C7926847FDA"]
+			description: ["Equip a turtle with a chunk controller and it keeps its own chunk loaded while it works."]
+			id: "252F0A1CC0101B8D"
+			tasks: [{ id: "E39639F43C82BCC4", item: "advancedperipherals:chunk_controller", type: "item" }]
+			title: "Chunk Controller"
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["FCEE3C7926847FDA"]
+			description: ["Placeholder: program a turtle to run a miniaturization recipe on its own."]
+			id: "9682F88C6E864AEF"
+			tasks: [{ id: "61ABA875C2B5B501", type: "checkmark" }]
+			title: "Automated Miniaturization (coming)"
+			x: 6.0d
+			y: 1.0d
+		}
+	]
+	title: "4. Odd Assembly: Miniaturization"
+}

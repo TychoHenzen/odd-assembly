@@ -1,6 +1,50 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/defaultworldtype/client-config.toml"
+hash = "7b825b5fe50876b594c652968d8a70c13371a4c1efcf593b8dca4470c43f8923"
+
+[[files]]
+file = "config/forgivingvoid-common.toml"
+hash = "97bbfea8c0542f9d49d1808ab222d50ab1a920a2f1275b30c732daf59f43908b"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "0e9ffb7e8cdf9d682500963d69db8959194706fa51951fcb5eb04e37b051acf5"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/island.snbt"
+hash = "9b378f712d13e376cfad63c7f2961d4f59a9130089e36915039ace6a563dabf1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/lv.snbt"
+hash = "e6da09d5b9c0c1d6e78e9d774a5ce87060ee6426bd10c91064bd74014a36cd64"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/miniature.snbt"
+hash = "a99b63485e5980590f7b5df264cdd69aa09320ccb3a7ac478b16488dc20d6d86"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/mv.snbt"
+hash = "46fc8176983495af4d66f78a08ff567e820073c1af8a4cc443e6036d227d329e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/odd2.snbt"
+hash = "769a6e508542d697adb9ad14fd721940943a001cc5d26393d8f35f196638d49f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/sifting.snbt"
+hash = "e4a16878d9b30adf2d7214135f8344a763a0d99343cafafc5e71b1d23450d1fe"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/steam.snbt"
+hash = "b7cae47e143b81f96e2ee208881915b9b296a6f387ae9262bfe6426174c89562"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "822fe69ec1f37da8f5f1ac6ee0f8782cc62361c20333df900dac17090168cbf7"
+
+[[files]]
 file = "mods/advanced-peripherals.pw.toml"
 hash = "cc934c7a88542edae70d6260f9c9e1dc25531f0af58304598d9da7be4e3fd45f"
 metafile = true
@@ -8,6 +52,11 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
+metafile = true
+
+[[files]]
+file = "mods/balm.pw.toml"
+hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
 
 [[files]]
@@ -21,6 +70,11 @@ hash = "d89f07582d793a8261b426150d5e3aa2290c3d9b927ab86f10db1eb8b5f4030f"
 metafile = true
 
 [[files]]
+file = "mods/defaultworldtype.pw.toml"
+hash = "15fde21b460da14a373c6976cb4970c2dfa3098c5b4ec851c66d7d5d39ce72b6"
+metafile = true
+
+[[files]]
 file = "mods/emi.pw.toml"
 hash = "09455e81afb0af9383c906f8b48854c1a037ccd26cf7edcecc9685ebb8233e39"
 metafile = true
@@ -28,6 +82,11 @@ metafile = true
 [[files]]
 file = "mods/exnihilosequentia.pw.toml"
 hash = "9e2575027456eebea7119c5e5400a94d07d0cfff5b3bfafdb9cb242f0d69c43b"
+metafile = true
+
+[[files]]
+file = "mods/forgiving-void.pw.toml"
+hash = "a0c1fc5c3fa42b41be51743e150385d5e4b6c0cb76fae56ab31ecc1938a8d660"
 metafile = true
 
 [[files]]
@@ -48,6 +107,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-teams-forge.pw.toml"
 hash = "efda76423b21f9bfab4ad8d0411f0b06a199ab7e3e12ca16dc0586c1828b8f07"
+metafile = true
+
+[[files]]
+file = "mods/gravestone-mod.pw.toml"
+hash = "b55f3276124e13e8b3899d4d0400e990dea41d228644be34b341e62fe8abed6e"
 metafile = true
 
 [[files]]
