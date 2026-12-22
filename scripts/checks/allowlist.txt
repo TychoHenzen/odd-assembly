@@ -1,0 +1,7 @@
+# Exceptions that scripts/check_pack.py accepts. Each line holds an ID or a recipe
+# type, then "#" and the reason, for example:
+#
+#   gtceu:some_item  # Reachable only through a boss fight that the checker cannot see.
+#
+# An entry silences every problem that names exactly that ID. The checker reports
+# entries that no longer match a problem, so delete those.

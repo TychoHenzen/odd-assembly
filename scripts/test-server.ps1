@@ -42,10 +42,13 @@ if (-not (Test-Path $argsFile)) {
 Copy-ManualMods (Join-Path $serverDir 'mods')
 Invoke-PackwizInstaller -GameDir $serverDir -Side 'server'
 
-# Test-only KubeJS scripts (not part of the pack). zz_dump_items.js writes every
-# registered item ID to kubejs/exported/item_ids.json for recipe and quest checks.
+# Test-only KubeJS scripts (not part of the pack). The zz_dump_*.js scripts write the
+# final recipes, IDs, tags and GregTech machine data to kubejs/exported/ for
+# scripts/check_pack.py and scripts/quests/gen_quests.py. Old exports go first, so a
+# failed boot cannot leave stale ones behind.
 $testScripts = Join-Path $serverDir 'kubejs\server_scripts'
 New-Item -ItemType Directory -Force $testScripts, (Join-Path $serverDir 'kubejs\exported') | Out-Null
+Remove-Item (Join-Path $serverDir 'kubejs\exported\*.json'), (Join-Path $testScripts 'zz_*.js') -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $RepoRoot 'scripts\test-kubejs\*.js') $testScripts -Force
 
 Write-Utf8NoBom (Join-Path $serverDir 'eula.txt') "eula=true`n"

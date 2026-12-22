@@ -1,0 +1,170 @@
+"""Checks the pack against the data that the last test server boot exported.
+
+    python scripts/check_pack.py                     check IDs and quest items
+    python scripts/check_pack.py --why ITEM          print a chain of recipes to an item
+    python scripts/check_pack.py --without ITEM ...  list what a player loses without these
+
+The check fails when a script or quest names an ID that does not exist, or when a
+player cannot reach an item that a quest asks for. scripts/checks/allowlist.txt
+holds the accepted exceptions, scripts/checks/world.py the starting resources, and
+scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
+fluid:minecraft:water. Exit code 0 means no problems.
+"""
+import argparse
+import os
+import sys
+
+from checks import world
+from checks.exports import load_exports
+from checks.reach import Reach, describe, print_chain
+from checks.references import References, quest_problems, quest_tasks, read_quests
+from checks.solver import Solver
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
+
+
+def read_allowlist():
+    allowed = {}
+    with open(ALLOWLIST, encoding="utf-8") as file:
+        for number, line in enumerate(file, 1):
+            entry, _, reason = line.partition("#")
+            if entry.strip():
+                if not reason.strip():
+                    sys.exit(f"FAIL: allowlist.txt line {number} gives no reason")
+                allowed[entry.strip()] = number
+    return allowed
+
+
+def solve(reach, banned=()):
+    return Solver(reach.rules, world.START, banned, unlikely=world.NEVER_FOUND.fullmatch)
+
+
+def find_key(name, exports):
+    if name in exports.items or name.startswith("fluid:") and name[6:] in exports.fluids:
+        return name
+    if name in exports.fluids:
+        return "fluid:" + name
+    sys.exit(f"FAIL: there is no item or fluid {name}")
+
+
+def print_missing(solver, key):
+    nearest, roots = solver.missing_for(key)
+    if nearest:
+        print(f"      nearest missing: {', '.join(map(describe, nearest))}")
+    else:
+        print("      no recipe makes it")
+    if set(roots) - set(nearest) - {key}:
+        print(f"      behind those: {', '.join(map(describe, roots))}")
+
+
+def stale_sources(exports):
+    """Files that changed after the last boot, so the exports may not match them."""
+    for folder in ("kubejs", "mods"):
+        for directory, _, names in os.walk(os.path.join(ROOT, folder)):
+            for name in names:
+                path = os.path.join(directory, name)
+                if os.path.getmtime(path) > exports.saved_at():
+                    yield os.path.relpath(path, ROOT)
+
+
+def check(exports, reach):
+    allowed = read_allowlist()
+    used = set()
+    # Each problem is one line of text and the ID an allowlist entry would name.
+    problems = [(text, None) for text in reach.problems]
+    problems += [(f"the exporter could not write the recipe {name}", name) for name in exports.unwritten_recipes]
+
+    references = References(exports)
+    references.check_scripts(os.path.join(ROOT, "kubejs"))
+    quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
+    problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
+                 for name in references.failed_removals()]
+
+    print(f"IDs: checked the scripts in kubejs/ and {len(quests)} quest files")
+    if references.unchecked:
+        print(f"  {references.unchecked} IDs built from template strings are left to the server boot")
+
+    for kind, count in reach.no_adapter.most_common():
+        print(f"WARNING: no adapter for the recipe type {kind}, so its {count} recipes do not count")
+
+    solver = solve(reach)
+    print(f"Reachable: {sum(key in solver.supply for key in exports.items)} of {len(exports.items)} items")
+    print("Quest items:")
+    for chapter, title, key in quest_tasks(quests):
+        if solver.reaches(key):
+            print(f"  ok  {chapter} / {title}: {key}")
+        elif key in exports.items or key.startswith("fluid:"):
+            print(f"  NO  {chapter} / {title}: {key}")
+            print_missing(solver, key)
+            problems.append((f"the quest {chapter} / {title} needs {key}, which a player cannot reach", key))
+
+    open_problems = []
+    for text, name in problems:
+        words = {name} if name else {word.strip(",") for word in text.split()}
+        matches = words & allowed.keys()
+        used |= matches
+        if not matches:
+            open_problems.append(text)
+    open_problems += [f"allowlist.txt line {allowed[name]}: {name} matches no problem, so delete it"
+                      for name in allowed.keys() - used]
+    if open_problems:
+        print("Problems:")
+        print("\n".join(f"  {text}" for text in open_problems))
+        print(f"FAIL: {len(open_problems)} problems, {len(used)} accepted exceptions")
+        return 1
+    print(f"PASS: no problems, {len(used)} accepted exceptions")
+    return 0
+
+
+def why(reach, key):
+    solver = solve(reach)
+    if solver.reaches(key):
+        print_chain(solver, key)
+        return 0
+    print(f"A player cannot reach {key}.")
+    print_missing(solver, key)
+    return 1
+
+
+def without(exports, reach, keys):
+    before = solve(reach)
+    for key in keys:
+        if not before.reaches(key):
+            print(f"FAIL: a player cannot reach {key} in the first place, so banning it shows nothing")
+            return 1
+    lost = before.supply.keys() - solve(reach, keys).supply.keys() - set(keys)
+    quest_keys = [entry for entry in quest_tasks(read_quests(os.path.join(ROOT, "config", "ftbquests")))
+                  if entry[2] in lost]
+    print(f"Without {', '.join(keys)}, a player loses {len(quest_keys)} quest items:")
+    print("".join(f"  {chapter} / {title}: {key}\n" for chapter, title, key in quest_keys), end="")
+    facts = sorted(describe(key) for key in lost if key.startswith("@") and not key.startswith("@run"))
+    print(f"and {len(facts)} abilities:")
+    print("".join(f"  {fact}\n" for fact in facts), end="")
+    things = sorted(key for key in lost if not key.startswith("@"))
+    print(f"and {len(things)} items and fluids:")
+    print("".join(f"  {key}\n" for key in things), end="")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--why", metavar="ITEM")
+    mode.add_argument("--without", metavar="ITEM", nargs="+")
+    options = parser.parse_args()
+    exports = load_exports(ROOT)
+    exports.load_recipes()
+    for path in stale_sources(exports):
+        print(f"WARNING: {path} is newer than the exports, so run scripts/test-server.ps1 again")
+    reach = Reach(exports)
+    if options.why:
+        return why(reach, find_key(options.why, exports))
+    if options.without:
+        return without(exports, reach, [find_key(name, exports) for name in options.without])
+    return check(exports, reach)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

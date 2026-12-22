@@ -6,3 +6,5 @@
 manual-mods/*.jar
 # Exported pack zips, written by packwiz curseforge export
 *.zip
+# Python bytecode, written when the scripts in scripts/ import each other
+__pycache__/

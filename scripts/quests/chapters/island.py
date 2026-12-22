@@ -1,0 +1,31 @@
+from quest_data import check, item, quest
+
+TITLE = "1. The Island"
+ICON = "exnihilosequentia:oak_sieve"
+GROUP = "milestone1"
+
+QUESTS = [
+    quest("welcome", "Welcome to Odd Assembly", 0, 0, check(),
+          text=["You start on a small island in the void. Everything you need comes from this island, a sieve"
+                " and a lot of patience.",
+                "Falling into the void will not kill you: you drop back onto the last block you stood on. If "
+                "you die anyway, your items wait in a gravestone."]),
+    quest("logs", "Timber", 2, 0, item("minecraft:oak_log", 8), after=["welcome"],
+          text="Do not cut down your only tree without a sapling to replant."),
+    quest("crook", "Crook", 4, -1.5, item("exnihilosequentia:wooden_crook"), after=["logs"],
+          text="Breaking leaves with a crook gives more saplings and can drop silkworms."),
+    quest("barrel", "Composting", 4, 0, item("exnihilosequentia:oak_barrel"), after=["logs"],
+          text="Fill a barrel with saplings, leaves and other plant matter to compost it into dirt."),
+    quest("hammer", "Hammer Time", 4, 1.5, item("exnihilosequentia:wooden_hammer"), after=["logs"],
+          text="Hammer cobblestone into gravel, gravel into sand and sand into dust."),
+    quest("sieve", "Sieve", 6, 0, item("exnihilosequentia:oak_sieve"), after=["barrel", "hammer"],
+          text="The sieve is the heart of the island. Put a mesh in, then sift dirt, gravel, sand and dust."),
+    quest("string_mesh", "String Mesh", 8, -1, item("exnihilosequentia:string_mesh"), after=["sieve"],
+          text="The first mesh. Sifting dirt gives pebbles and seeds."),
+    quest("pebbles", "Pebbles to Stone", 10, -1, item("exnihilosequentia:stone_pebble", 16), after=["string_mesh"],
+          text="Four pebbles make a cobblestone, so you can finally build outward."),
+    quest("crucible", "Crucible", 12, -1, item("exnihilosequentia:fired_crucible"), after=["pebbles"],
+          text="Fire a crucible to melt cobblestone into lava. A wooden crucible turns leaves into water."),
+    quest("flint_mesh", "Flint Mesh", 10, 1, item("exnihilosequentia:flint_mesh"), after=["string_mesh"],
+          text="A better mesh. Sifting gravel with it starts giving ore pieces."),
+]

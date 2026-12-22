@@ -16,11 +16,26 @@ changes the design, update the roadmap in the same commit.
   PASS or FAIL. It reports FAIL when it finds a crash report, a mod loading
   error or any `[ERR` line in the KubeJS server log. Don't treat a roadmap
   phase as done until the script prints PASS.
-- Each boot writes every registered item ID to
-  `.run/server/kubejs/exported/item_ids.json`. Check every item ID in a
-  recipe, quest or doc against that file before committing it.
-- `scripts/quests/gen_quests.py` generates the quest files from Python data
-  and checks their item IDs against the export.
+- Each boot writes the final recipes, the item, block and fluid IDs, the tags and
+  the GregTech machines to `.run/server/kubejs/exported/`. Boot again after a
+  change to `kubejs/` or `mods/`, because the two scripts below read that export.
+- `python scripts/check_pack.py` checks that every ID in `kubejs/` and the quest
+  files exists and that a player can reach every item a quest asks for. It exits
+  with 1 on a problem and prints the nearest missing ingredients. Run it before
+  every commit that touches recipes or quests.
+  - `--why <item>` prints one chain of recipes that leads to an item.
+  - `--without <item>` lists everything a player loses when that item is banned.
+    Use it to prove that a gate item really gates something.
+  - `scripts/checks/recipes.py` holds one adapter per recipe type. Add one for
+    each type that the check says it has no adapter for.
+  - `scripts/checks/world.py` lists the starting resources and what players can do
+    without a recipe, such as farming and mob drops.
+  - `scripts/checks/allowlist.txt` holds accepted exceptions, each with a reason.
+- `python scripts/quests/gen_quests.py .` generates the quest files from the
+  chapter modules in `scripts/quests/chapters/`. `scripts/quests/quest_data.py`
+  documents what a quest can hold. The generator overwrites every quest file, and
+  it writes nothing and exits with 1 when it finds a problem.
+- `python scripts/test_checks.py` tests these tools without a server.
 - `scripts\deploy-prism.ps1` builds the Prism Launcher playtest instance.
 
 ## Gotchas on this machine
@@ -41,6 +56,9 @@ changes the design, update the roadmap in the same commit.
 - List files that only tests use in `.packwizignore` so they stay out of the
   pack. Never list pack content (`config/`, `kubejs/`, `mods/`,
   `defaultconfigs/`) there.
+- GregTech puts back a recycling recipe (such as `gtceu:macerator/macerate_wheat`)
+  that a KubeJS script removes, because it generates those after the scripts run.
+  `check_pack.py` reports each one.
 
 ## Conventions
 
@@ -51,6 +69,9 @@ changes the design, update the roadmap in the same commit.
   notice in a comment at the top of each borrowed file.
 - FTB Quests 2001.4 writes SNBT. An item task looks like
   `{ count: 4L, id: "...", item: "minecraft:x", type: "item" }`, and quest IDs
-  are 16 hex characters.
+  are 16 hex characters that start with 0 to 7. FTB Quests cannot read higher
+  ones, so it swaps them for random IDs and drops the dependencies on them.
+- Keep a quest's key once players have the quest. The key decides its ID, and the
+  ID holds the players' progress.
 - Command rewards in quests must set `elevate_perms: true`, or they fail for
   non-operators on a server.

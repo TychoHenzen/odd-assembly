@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "odd2"
-	group: "ACEB74892D9E55A2"
+	group: "2CEB74892D9E55A2"
 	icon: "minecraft:crafting_table"
 	id: "704564A282285D76"
 	order_index: 5
@@ -18,8 +18,8 @@
 		}
 		{
 			description: ["Placeholder: Lychee recipes made by dropping items on blocks, lightning and more."]
-			id: "D408D9ED68E91279"
-			tasks: [{ id: "EF59CB7732F08861", type: "checkmark" }]
+			id: "5408D9ED68E91279"
+			tasks: [{ id: "6F59CB7732F08861", type: "checkmark" }]
 			title: "Crafting in the World (coming)"
 			x: 0.0d
 			y: 1.5d
@@ -35,14 +35,14 @@
 		{
 			description: ["Placeholder: one part made on the Botania runic altar."]
 			id: "002381514E666F70"
-			tasks: [{ id: "EE88DDDAD943AC11", type: "checkmark" }]
+			tasks: [{ id: "6E88DDDAD943AC11", type: "checkmark" }]
 			title: "Runic Altar (coming)"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			description: ["Placeholder: one part made on the Blood Magic altar."]
-			id: "8E020B699CB69FA4"
+			id: "0E020B699CB69FA4"
 			tasks: [{ id: "300EDB84C196FE15", type: "checkmark" }]
 			title: "Blood Altar (coming)"
 			x: 0.0d
