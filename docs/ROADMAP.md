@@ -17,20 +17,22 @@ the plan builds on them.
 ### 1.1 AllTheOres does not fit a GregTech skyblock pack
 
 AllTheOres adds ores, raw ores, ingots, dusts, plates, gears and rods for about
-twenty metals and gems. GregTech already has almost all of them as its own
-materials, so adding AllTheOres creates duplicates that then have to be
-unified away. Its main feature, ore generation, does nothing in a void world.
-Its last 1.20.1 build is from May 2024, and it spells aluminium as "aluminum",
-which breaks naive tag matching against GregTech's `gtceu:aluminium_ingot`.
+twenty metals and gems. The All the Mods packs (ATM9, ATM10) use it as their
+shared material system, in the role GregTech plays in a GregTech pack. This
+pack already has GregTech in that role, so AllTheOres would only add
+duplicates of GregTech's materials that then have to be unified away.
+AllTheOres' main feature, ore generation, also does nothing in this pack's
+void world. Its last 1.20.1 build is from May 2024, and it spells aluminium as
+"aluminum", which breaks naive tag matching against GregTech's
+`gtceu:aluminium_ingot`.
 
-What ATM really gets from AllTheOres is one consistent set of metals that every
-mod agrees on. This pack gets that from **Almost Unified with `gtceu` as the
-preferred mod**. Almost Unified 0.11.0 has a 1.20.1 build and ships a GregTech
-recipe unifier. It also fixes the open problem from the first milestone, where
-Ex Nihilo makes its own tin, lead and aluminum ingots. ATM9's
-`config/almostunified/unify.json` shows how to map the "aluminum" tags onto
-"aluminium" with `tagOwnerships`, and this pack copies that approach with
-`gtceu` first in `modPriorities`.
+The pack gets one consistent set of metals from **Almost Unified with `gtceu`
+as the preferred mod** instead. Almost Unified 0.11.0 has a 1.20.1 build and
+ships a GregTech recipe unifier. Almost Unified also solves a problem the
+first milestone left open, which is that Ex Nihilo makes its own tin, lead and
+aluminum ingots. The ATM9 pack's `config/almostunified/unify.json` maps the
+"aluminum" tags onto "aluminium" with `tagOwnerships`, and this pack copies
+that approach with `gtceu` first in `modPriorities`.
 
 **AllTheCompressed is a good fit**, with one limit. It adds 1x to 9x compressed
 versions of cobblestone, gravel, sand, dirt, netherrack, end stone and other
@@ -51,16 +53,21 @@ barrel sets into a block of latex":
   Its timed `transition` recipe turns one fluid into another, and its
   `precipitate` recipe needs an item added.
 
-Section 6 lays out a design that builds the chain from KubeJS blocks, and it
-recommends building a prototype first.
+The owner chose the Ex Nihilo route, which section 6 describes: the Tree Tap
+mod fills a latex bucket, and latex in a barrel plus tiny sulfur dust from
+sifting precipitates into a latex block.
 
 ### 1.3 The Create chemistry addon most people mean does not run on Create 6
 
 Destroy, the best-known Create chemistry addon, says on its CurseForge page
-that it is not compatible with Create 6. The working alternative on 1.20.1 is
-Chemica (beta), which requires Create: The Factory Must Grow (TFMG). TFMG
-brings its own steel and oil processing, which competes with GregTech's.
-Section 10 lists this as the one open decision.
+that it is not compatible with Create 6. The owner chose Create 6 with no
+chemistry addon.
+
+The reason for wanting a chemistry addon still stands, though. Packs that use
+Create alongside GregTech, TerraFirmaGreg among them, tend to end up with
+water-wheel farms as an overpowered LV and MV power source, and then every
+Create mechanic is useless by HV. Section 7.4 solves both problems with
+recipe design and a one-way power rule instead of an addon.
 
 ### 1.4 Compact Machines on 1.20.1 already has tunnels
 
@@ -89,7 +96,16 @@ The owner has already decided these:
 - Progression is rebuilt in Star Technology's style, borrowing its
   MIT-licensed scripts with attribution.
 - Rubber comes from tapping jungle trees for latex, in the spirit of
-  TerraFirmaGreg.
+  TerraFirmaGreg. Latex sets into blocks through an Ex Nihilo precipitate
+  recipe with tiny sulfur dust from sifting.
+- Create 6 with no chemistry addon. Create must stay useful at every tier and
+  must never become a cheap power source for GregTech.
+- AllTheOres is out, because GregTech is this pack's material system.
+- Compact Machines' limits (no redstone tunnels, chunk loading, room size and
+  the ceiling bug) are acceptable.
+- ULV and LV get a real storage system: Functional Storage drawers, Tom's
+  Simple Storage terminals, and a stable alternative to Colossal Chests for
+  central storage (section 10).
 
 ## 3. Design rules
 
@@ -110,22 +126,24 @@ change the idea, not the rule.
    phase ends with a dedicated-server boot.
 6. Each tier needs a named source for every material it consumes. Section 5
    holds that list, and a tier is not done until its row is filled in.
+7. Power flows from GregTech into the other systems, never the other way, so
+   no other mod can become a cheap GregTech power source.
 
 ## 4. Tier ladder
 
 The table shows what each GregTech tier adds. Section 7 explains the unusual
 crafting column, and section 5 explains the resource column.
 
-| Tier | Milestone | New resource source | Unusual crafting gates | AE2 stage |
+| Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
-| Steam (ULV) | M1 | Ex Nihilo sieving, latex taps | Create precision mechanism for turtles | none |
-| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts | none |
-| MV | M1 | Compressed sieving, fluid drilling (spike) | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table | First network, 1k and 4k cells, pattern providers on GT input buses |
-| HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting | 16k cells, ExtendedAE basics |
-| EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table | 64k cells, GregTech ME buses and hatches |
-| IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade | 256k cells, Advanced AE |
-| LuV and ZPM | M5 | Void miner tier 3, rare fluid drilling | 7x7x7 miniaturization, Ultimate 9x9 table, Gaia items, ethereal slates | MEGA cells, GregTech pattern buffer |
-| UV and up | M6 | Endgame recipes only | Flux Crafter, singularities | Creative-adjacent cells |
+| Steam (ULV) | M1 | Ex Nihilo sieving, latex taps | Create precision mechanism for turtles | Drawers, Sophisticated chests, Tom's storage terminal |
+| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts | Tom's crafting terminal, storage controllers |
+| MV | M1 | Compressed sieving, fluid drilling (spike) | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism | First network, 1k and 4k cells, pattern providers on GT input buses |
+| HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism | 16k cells, ExtendedAE basics |
+| EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism | 64k cells, GregTech ME buses and hatches |
+| IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism | 256k cells, Advanced AE |
+| LuV and ZPM | M5 | Void miner tier 3, rare fluid drilling | 7x7x7 miniaturization, Ultimate 9x9 table, Gaia items, ethereal slates, Create LuV and ZPM mechanisms | MEGA cells, GregTech pattern buffer |
+| UV and up | M6 | Endgame recipes only | Flux Crafter, singularities, Create UV mechanism | Creative-adjacent cells |
 
 ## 5. Where materials come from
 
@@ -158,44 +176,37 @@ Two resource questions are still open:
 
 ## 6. Latex and rubber
 
-The goal is that a player taps a jungle tree, latex drips into a basin, the
-latex sets into a block, and the block is processed into rubber. This replaces
-GregTech's rubber trees as the early rubber source.
+The goal is that a player taps a jungle tree, collects the latex, lets it set
+into a block in an Ex Nihilo barrel, and processes the block into rubber. This
+replaces GregTech's rubber trees as the early rubber source. The owner chose
+this design:
 
-The recommended design uses two KubeJS blocks with random ticks, and it needs
-a spike:
-
-1. A **tree tap** block attaches to the side of a jungle log. On each random
-   tick it checks that the log belongs to a natural tree, which in practice
-   means jungle leaves within a few blocks above. If so, it adds latex to the
-   block below it.
-2. A **latex basin** block sits under the tap, and its block state counts from
-   empty to full. When it is full, further random ticks set the latex, and the
-   basin then holds a **latex block** that a player or turtle collects by using
-   the basin.
-3. The latex block is processed into GregTech raw rubber
+1. The Tree Tap mod (LobsterJonn, 0.5.0) hangs a tap on a jungle log, and a
+   bucket under the tap slowly fills. The pack redefines its
+   `treetap:tap_extract` recipe so a jungle log fills a bucket of `odd:latex`,
+   a fluid registered in KubeJS.
+2. The player or a turtle empties the latex bucket into an Ex Nihilo barrel.
+3. An Ex Nihilo `precipitate` recipe turns the latex plus one tiny sulfur dust
+   (`gtceu:tiny_sulfur_dust`) into an `odd:latex_block`. Tiny sulfur comes from
+   sifting, so the rubber chain depends on the sieve progression, the same way
+   real rubber is vulcanized with sulfur.
+4. The latex block is processed into GregTech raw rubber
    (`gtceu:raw_rubber_dust`). A furnace gives a low yield by hand, and the
    steam or LV extractor gives a higher one. From HV on, GregTech's
    styrene-butadiene chemistry takes over as the bulk source.
-
-If the spike fails, there are two fallback designs:
-
-- A Lychee `dripstone_dripping` recipe, where a pointed dripstone hanging under
-  a jungle log drips into the basin. This needs no random-tick code, but it
-  cannot tell a natural tree from a placed log.
-- An Ex Nihilo route, where latex in a barrel turns into a "coagulated latex"
-  fluid through a timed `transition` recipe, and a `precipitate` recipe with a
-  pinch of dust makes the block. This uses an existing mod, but the player has
-  to add an item, so the barrel does not set on its own.
 
 Players get jungle saplings by sieving dirt with the string mesh. The pack
 gives no source for GregTech rubber saplings, so latex stays the only early
 route to rubber.
 
-The prototype should show four things: a tap on a natural jungle tree fills a
-basin within a few minutes per block, a tap on a placed log never fills a
-basin, taps and basins work on a dedicated server, and a turtle can collect
-the latex block.
+This design needs a spike, because nobody has confirmed that the Tree Tap
+recipe can fill a bucket of a fluid it does not know. The prototype should
+show four things: a tap on a jungle log fills a latex bucket within a few
+minutes, the barrel turns latex and tiny sulfur into a latex block, both steps
+work on a dedicated server, and a turtle can empty the bucket into the barrel
+and collect the block. If the Tree Tap recipe cannot do it, the fallback is a
+KubeJS tap block that fills the bucket itself on random ticks, which keeps the
+rest of the chain the same.
 
 ## 7. What each unusual system is for
 
@@ -258,15 +269,38 @@ trident.
 
 ### 7.4 Create
 
-- **Steam:** the precision mechanism, made by sequenced assembly, is required
-  for CC: Tweaked turtles and for the LV robot arm (`gtceu:lv_robot_arm`).
-  This ties Create to the turtle theme from the start.
-- **LV and MV:** Create's mechanical press and mixer give a kinetic route to
-  early plates and alloys, next to the steam route.
-- **HV and up:** this depends on decision D1 in section 10.
+Create has two problems in GregTech packs. Once players can turn rotation into
+electricity, water wheels and windmills become a free, overpowered LV and MV
+power source. Then, because GregTech machines do every Create recipe faster,
+Create stops mattering by HV. TerraFirmaGreg shows both problems. The pack
+avoids them with three rules:
 
-Create is automation by nature, so sequenced assembly runs on belt loops with
-deployers.
+1. Power only flows from GregTech into Create. The pack removes every recipe
+   that turns rotation into electricity, including the alternator from Create
+   Crafts & Additions. It keeps Crafts & Additions' electric motor, which turns
+   electricity into rotation. GregTech machines never run on rotation.
+2. Create's own power sources stay small. Water wheels, windmills and steam
+   engines stay in for the steam era, but the pack lowers their stress
+   capacity in Create's server config. A Create factory past LV therefore needs
+   electric motors, which makes it a consumer of GregTech power.
+3. Every tier needs a part that only Create makes. Each tier from MV to UV has
+   a mechanism (`odd:mv_mechanism` up to `odd:uv_mechanism`) that only Create's
+   sequenced assembly makes, with that tier's GregTech plates, springs and
+   small gears as the deployer inputs. Each tier's robot arm and conveyor
+   module needs its mechanism, for example `gtceu:hv_robot_arm`. Higher tiers
+   add assembly steps, so a player's Create line has to grow with every tier
+   instead of going idle.
+
+Create's gates by tier follow from those rules:
+
+- **Steam:** the precision mechanism is required for CC: Tweaked turtles and
+  for the LV robot arm (`gtceu:lv_robot_arm`), which ties Create to the turtle
+  theme from the start. Create's mechanical press and mixer also give a
+  kinetic route to early plates and bronze, next to GregTech's steam machines.
+- **MV to UV:** each tier's mechanism, as described in rule 3.
+
+Sequenced assembly runs on belt loops with deployers, and once AE2 exists,
+players feed the loop from pattern providers.
 
 ### 7.5 Botania
 
@@ -368,37 +402,60 @@ It is not a required gate, because of its room-size and loading limits.
 - The Compact Machines quest warns players not to drop or break items near a
   room's ceiling, because of the open bug.
 
-## 10. Open decisions
+## 10. Storage before AE2
 
-**D1 is which Create chemistry addon to use.** There are three options:
+Players need better storage than chests at ULV and LV, before AE2 arrives at
+MV. Three mods cover it. All three are already in the pack, and the server
+boots with them:
 
-- **Create 6 with no chemistry addon (recommended).** GregTech already has a
-  full chemistry line, and every other Create addon in this plan needs Create
-  6. This keeps Create in its role as the kinetic and assembly system, and a
-  chemistry addon can join later if Chemica leaves beta.
-- **Create 6 with Chemica and TFMG.** This puts chemistry and oil inside
-  Create, but Chemica is beta, and TFMG adds its own steel and oil processing
-  that competes with GregTech's.
-- **Create 0.5.1 with Destroy.** Destroy's chemistry is the most complete, but
-  it pins an old Create, so the current versions of Crafts & Additions,
-  Enchantment Industry, New Age and Numismatics are lost.
+- **Functional Storage 1.2.14** provides drawers. Its compacting drawers suit
+  the many dusts, nuggets and blocks a sieving start produces, and its storage
+  controller links nearby drawers into one inventory.
+- **Tom's Simple Storage 1.7.1** provides terminals. Its inventory connector
+  joins chests, barrels and drawers into one network, and its storage and
+  crafting terminals let players search and craft from all of them at once.
+- **Sophisticated Storage 1.5.32** provides central storage instead of
+  Colossal Chests, which players report causes lag and world corruption.
+  Sophisticated chests and barrels upgrade in place through tiers, take
+  upgrades such as compacting, feeding and void, and its own controller joins
+  them into one block.
 
-**D2 is how the shop works.** The recommendation is Star Technology's design:
-a KubeJS coin item, coins as quest rewards, and repeatable quests that take
-coins and give items. It needs no extra mod and works on servers. Command
-rewards must set `elevate_perms: true`, or non-operators cannot buy them on a
-server. Create Numismatics can join later for player-run shops. The shop sells
-catch-up materials and quality-of-life items, and never a way past a gate.
+The storage tiers follow GregTech's tiers:
 
-## 11. Mods to add, by phase
+- **ULV:** wooden drawers, plain Sophisticated chests and barrels, and Tom's
+  storage terminal with the inventory connector.
+- **Steam:** the drawer and chest tier upgrades use GregTech materials, with
+  bronze and wrought iron for the first tiers and steel for the next.
+- **LV:** Tom's crafting terminal and both storage controllers need an LV
+  circuit.
+- **MV:** AE2 takes over as the main network, because none of the three mods
+  can autocraft. AE2 storage buses read drawers and Sophisticated chests, so
+  players keep their storage and attach it to the network.
+
+## 11. Open decision
+
+The shop is the one design the owner has not settled. The recommendation is
+Star Technology's design: a KubeJS coin item, coins as quest rewards, and
+repeatable quests that take coins and give items. It needs no extra mod and
+works on servers. Command rewards must set `elevate_perms: true`, or
+non-operators cannot buy them on a server. Create Numismatics can join later
+for player-run shops. The shop sells catch-up materials and quality-of-life
+items, and never a way past a gate. Unless the owner picks something else,
+phase 4 builds this design.
+
+## 12. Mods to add, by phase
 
 The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 
 | Phase | Mod | Version | Note |
 |-------|-----|---------|------|
+| done | Functional Storage | 1.2.14 | Drawers, with Titanium 3.8.37 |
+| done | Tom's Simple Storage | 1.7.1 | Terminals |
+| done | Sophisticated Storage | 1.5.32 | Central storage, with Sophisticated Core |
 | 1 | Almost Unified | 0.11.0 (beta) | GregTech first |
 | 1 | AllTheCompressed | 3.0.2 | Vanilla blocks only |
 | 2 | Lychee | 5.2.1 | |
+| 2 | Tree Tap | 0.5.0 | Latex buckets (section 6) |
 | 2 | Create | 6.0.8 | |
 | 2 | Extended Crafting | 6.0.10 | Last build tagged Forge |
 | 2 | Botania | 1.20.1-456 | KubeJS Botania 1.4.0 needs a boot check |
@@ -421,10 +478,11 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | 3 | AE2 Network Analyser | 1.0.6 | Bottleneck tool, old but used by Star Technology |
 | 3 | AE2 Crafting Optimizer | 3.0.3 | Bottleneck tool, needs a boot check |
 | 3 | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns |
-| 4 | Create Crafts & Additions, Create Connected, Slice & Dice | latest | Create 6 addons, if D1 picks Create 6 |
+| 2 | Create Crafts & Additions | 1.3.3 | Electric motor only, alternator removed |
+| 2 | Create Connected, Slice & Dice | 1.2.4, 3.6.0 | Create 6 addons |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
-## 12. Build order
+## 13. Build order
 
 A phase is done when the dedicated-server test passes, FTB Quests loads with no
 missing items, and the client launches through the Prism dev instance. Each
@@ -438,13 +496,15 @@ phase is committed and pushed once those checks pass.
 2. Add AllTheCompressed, the KubeJS compressed blocks and the compressed sieve
    tables. This is done when compressed gravel sieves to multiplied drops.
 3. Add the LV sifter recipes that mirror the sieve tables.
+4. Rewrite the storage mods' recipes to the tiers in section 10.
 
 ### Phase 2: the first unusual gates, which finishes milestone 1
 
-1. Run the latex spike from section 6. If the random-tick design fails its
-   checks, stop and choose a fallback before going on.
+1. Run the latex spike from section 6. If the Tree Tap recipe cannot fill a
+   latex bucket, build the KubeJS tap block fallback before going on.
 2. Add Lychee, Create, Extended Crafting, Botania and Blood Magic, then boot
-   the server to confirm they load together.
+   the server to confirm they load together. Lower Create's generator stress
+   capacities as section 7.4 describes.
 3. Write the MV gates from section 7: the miniaturized frame, the precision
    mechanism for turtles, the 5x5 table recipes, the elemental runes, the blank
    slates and the Lychee crafts.
@@ -453,7 +513,7 @@ phase is committed and pushed once those checks pass.
 
 ### Phase 3: AE2 at MV
 
-1. Add AE2 and the phase 3 mods from section 11, then boot the server.
+1. Add AE2 and the phase 3 mods from section 12, then boot the server.
 2. Adapt Star Technology's AE2 tiering scripts for MV and HV, with MIT
    attribution.
 3. Check the bottleneck tools on a real stall: with one machine unpowered, AE2
@@ -461,7 +521,7 @@ phase is committed and pushed once those checks pass.
 
 ### Phase 4: shop, quests and the milestone 1 release
 
-1. Add the coin item and the shop chapter (D2).
+1. Add the coin item and the shop chapter (section 11).
 2. Replace the "(coming)" quests with real ones, and add coin rewards.
 3. Export the CurseForge zip, import it into the CurseForge app, and play the
    first hour on a fresh world. Then release milestone 1 as an alpha.
@@ -473,13 +533,17 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 1. Fill in that tier's row in section 5 and build its resource source.
 2. Add that tier's gates from section 7 and their automation quests.
 3. Add that tier's AE2 stage.
-4. At HV, add Compact Machines and, if D1 allows, the Create addons.
+4. Add that tier's Create mechanism, and at HV add Compact Machines.
 5. Playtest the tier on a dedicated server before release.
 
-## 13. Risks
+## 14. Risks
 
-- **High:** the latex random-tick design may be slow, laggy or hard to limit
-  to natural trees. The spike settles this before any rubber recipe changes.
+- **Medium:** the Tree Tap recipe may not accept a bucket of a KubeJS fluid
+  as its output. The spike settles this, and the KubeJS tap block is the
+  fallback.
+- **Medium:** Create's stress capacities need tuning so that early water wheels
+  are worth building but cannot carry a factory past LV. The first playtest
+  settles this.
 - **Medium:** Blood Magic slates in every circuit board may be too grindy at
   MV. The first playtest settles this.
 - **Medium:** AE2 Things 1.2.1 and KubeJS Botania 1.4.0 may not load with the
