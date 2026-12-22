@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Stop'
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $ToolsDir = Join-Path $RepoRoot '.tools'
 $BootstrapJar = Join-Path $ToolsDir 'packwiz-installer-bootstrap.jar'
+# Keep the packwiz-installer jar the bootstrap downloads in .tools instead of the game folder.
+$MainJar = Join-Path $ToolsDir 'packwiz-installer.jar'
 $BootstrapUrl = 'https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar'
 
 function Write-Utf8NoBom([string]$Path, [string]$Text) {
@@ -78,7 +80,7 @@ function Invoke-PackwizInstaller([string]$GameDir, [string]$Side) {
     $java = Find-Java17
     Push-Location $GameDir
     try {
-        & $java -jar $BootstrapJar -g -s $Side (Get-PackUri)
+        & $java -jar $BootstrapJar --bootstrap-main-jar $MainJar -g -s $Side --pack-folder $GameDir (Get-PackUri)
         if ($LASTEXITCODE -ne 0) { throw "packwiz-installer failed with exit code $LASTEXITCODE" }
     }
     finally { Pop-Location }

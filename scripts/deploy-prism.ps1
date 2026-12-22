@@ -37,9 +37,13 @@ $mmcPack = [ordered]@{
 }
 Write-Utf8NoBom (Join-Path $instDir 'mmc-pack.json') ($mmcPack | ConvertTo-Json -Depth 5)
 
-# ASSUMPTION: Prism runs the pre-launch command with the instance's minecraft folder
-# as the working directory, which is where packwiz-installer installs files.
-$preLaunch = "`"`$INST_JAVA`" -jar `"$BootstrapJar`" -g -s client `"$(Get-PackUri)`""
+# packwiz-installer installs into the current directory unless told otherwise, so pass
+# the instance's minecraft folder explicitly. Prism expands $INST_JAVA and $INST_MC_DIR.
+$preLaunch = ("`"`$INST_JAVA`" -jar `"$BootstrapJar`" --bootstrap-main-jar `"$MainJar`" -g -s client " +
+    "--pack-folder `"`$INST_MC_DIR`" `"$(Get-PackUri)`"") -replace '\\', '/'
+# instance.cfg is a Qt INI file: a value with quotes inside must itself be quoted, with
+# each inner quote escaped, or Qt strips the quotes and glues the arguments together.
+$preLaunchIni = '"' + ($preLaunch -replace '"', '\"') + '"'
 $cfg = @"
 [General]
 ConfigVersion=1.2
@@ -53,7 +57,7 @@ OverrideMemory=true
 MinMemAlloc=2048
 MaxMemAlloc=$MaxMemoryMB
 OverrideCommands=true
-PreLaunchCommand=$($preLaunch -replace '\\', '/')
+PreLaunchCommand=$preLaunchIni
 LogPrePostOutput=true
 "@
 Write-Utf8NoBom (Join-Path $instDir 'instance.cfg') $cfg
