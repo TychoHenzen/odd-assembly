@@ -165,16 +165,6 @@ hash = "7b2f188e6389e2b2adfe6f0d8929e6fee9f256e6a6d812432e66d8b7a3fb02f6"
 metafile = true
 
 [[files]]
-file = "mods/sophisticated-core.pw.toml"
-hash = "abd530be90a1595d5d741811bc472cf5054f0b1f034be3482c38416b40b1f750"
-metafile = true
-
-[[files]]
-file = "mods/sophisticated-storage.pw.toml"
-hash = "fea3f8e72bebaaa6b13f5293e4be4094db96dbaf34491f6b7dd5e3f53afaeb7d"
-metafile = true
-
-[[files]]
 file = "mods/titanium.pw.toml"
 hash = "b17092dd7614b036e48c461a6876eefe816146d0ac6ada05673ef3476baf15d8"
 metafile = true

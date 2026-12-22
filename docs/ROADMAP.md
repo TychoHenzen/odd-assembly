@@ -104,8 +104,11 @@ The owner has already decided these:
 - Compact Machines' limits (no redstone tunnels, chunk loading, room size and
   the ceiling bug) are acceptable.
 - ULV and LV get a real storage system: Functional Storage drawers, Tom's
-  Simple Storage terminals, and a stable alternative to Colossal Chests for
-  central storage (section 10).
+  Simple Storage terminals, and Create item vaults as the big chest
+  (section 10).
+- The shop uses minted coins that players can also craft, and each item in the
+  shop unlocks only after the quest where the player first makes it
+  (section 11).
 
 ## 3. Design rules
 
@@ -136,8 +139,8 @@ crafting column, and section 5 explains the resource column.
 
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
-| Steam (ULV) | M1 | Ex Nihilo sieving, latex taps | Create precision mechanism for turtles | Drawers, Sophisticated chests, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts | Tom's crafting terminal, storage controllers |
+| Steam (ULV) | M1 | Ex Nihilo sieving, latex taps | Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
+| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts | Tom's crafting terminal, drawer controller |
 | MV | M1 | Compressed sieving, fluid drilling (spike) | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism | 64k cells, GregTech ME buses and hatches |
@@ -272,8 +275,10 @@ trident.
 Create has two problems in GregTech packs. Once players can turn rotation into
 electricity, water wheels and windmills become a free, overpowered LV and MV
 power source. Then, because GregTech machines do every Create recipe faster,
-Create stops mattering by HV. TerraFirmaGreg shows both problems. The pack
-avoids them with three rules:
+Create stops mattering by HV. TerraFirmaGreg shows both problems. A third
+problem is that packs use only sequenced assembly, and mechanical crafters
+rarely make anything beyond Create's own crushing wheels. The pack avoids all
+three with four rules:
 
 1. Power only flows from GregTech into Create. The pack removes every recipe
    that turns rotation into electricity, including the alternator from Create
@@ -283,24 +288,38 @@ avoids them with three rules:
    engines stay in for the steam era, but the pack lowers their stress
    capacity in Create's server config. A Create factory past LV therefore needs
    electric motors, which makes it a consumer of GregTech power.
-3. Every tier needs a part that only Create makes. Each tier from MV to UV has
-   a mechanism (`odd:mv_mechanism` up to `odd:uv_mechanism`) that only Create's
-   sequenced assembly makes, with that tier's GregTech plates, springs and
-   small gears as the deployer inputs. Each tier's robot arm and conveyor
-   module needs its mechanism, for example `gtceu:hv_robot_arm`. Higher tiers
-   add assembly steps, so a player's Create line has to grow with every tier
-   instead of going idle.
+3. Every tier needs parts that only Create makes, and they come from several
+   Create mechanics, not just one. The list below names them.
+4. Each tier's Create recipes get bigger or longer, so a player's Create
+   factory has to grow with every tier instead of going idle.
 
-Create's gates by tier follow from those rules:
+Each Create mechanic has its own job:
 
-- **Steam:** the precision mechanism is required for CC: Tweaked turtles and
-  for the LV robot arm (`gtceu:lv_robot_arm`), which ties Create to the turtle
-  theme from the start. Create's mechanical press and mixer also give a
-  kinetic route to early plates and bronze, next to GregTech's steam machines.
-- **MV to UV:** each tier's mechanism, as described in rule 3.
+- **Sequenced assembly** makes one mechanism per tier, from the precision
+  mechanism at steam up to `odd:uv_mechanism`, with that tier's GregTech
+  plates, springs and small gears as the deployer inputs. Each tier's robot
+  arm and conveyor module needs its mechanism, for example
+  `gtceu:hv_robot_arm`. The precision mechanism is also required for CC:
+  Tweaked turtles, which ties Create to the turtle theme from the start.
+- **Mechanical crafting** makes each voltage tier's machine casing, from
+  `gtceu:lv_machine_casing` up, which every single-block GregTech machine
+  needs. The grid grows with the tier, from 5x5 at LV to 9x9 at IV and beyond,
+  so players need wider crafter arrays fed by belts. This differs from
+  Extended Crafting, whose tables make one-off controllers (section 7.2),
+  because casings are needed in bulk.
+- **Fan processing** gives Create-only intermediate steps. Washing sieved
+  crushed ore gives bonus nuggets from steam on, and haunting makes soul sand
+  and other Nether materials that a void world has no other early source for.
+- **Superheated mixing** in a basin over a blaze burner fed with blaze cake
+  makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
+  picked when that tier is built.
+- **Contraptions** with mechanical saws and harvesters run the jungle and
+  sapling farms that the latex chain and the sieves depend on.
+- **Item vaults** are the pack's large chests (section 10).
 
-Sequenced assembly runs on belt loops with deployers, and once AE2 exists,
-players feed the loop from pattern providers.
+Before LV, Create's mechanical press and mixer also give a kinetic route to
+early plates and bronze, next to GregTech's steam machines. Once AE2 exists,
+players feed Create lines from pattern providers.
 
 ### 7.5 Botania
 
@@ -405,43 +424,83 @@ It is not a required gate, because of its room-size and loading limits.
 ## 10. Storage before AE2
 
 Players need better storage than chests at ULV and LV, before AE2 arrives at
-MV. Three mods cover it. All three are already in the pack, and the server
-boots with them:
+MV. Three things cover it:
 
 - **Functional Storage 1.2.14** provides drawers. Its compacting drawers suit
   the many dusts, nuggets and blocks a sieving start produces, and its storage
   controller links nearby drawers into one inventory.
 - **Tom's Simple Storage 1.7.1** provides terminals. Its inventory connector
-  joins chests, barrels and drawers into one network, and its storage and
+  joins chests, vaults and drawers into one network, and its storage and
   crafting terminals let players search and craft from all of them at once.
-- **Sophisticated Storage 1.5.32** provides central storage instead of
-  Colossal Chests, which players report causes lag and world corruption.
-  Sophisticated chests and barrels upgrade in place through tiers, take
-  upgrades such as compacting, feeding and void, and its own controller joins
-  them into one block.
+- **Create's item vault** is the big chest that a terminal sits on. A vault
+  is a multiblock up to 3 by 3 across and 9 long, with 20 slots per block, so
+  the largest vault holds 1620 stacks in one inventory. It replaces Colossal
+  Chests, which players report causes lag and world corruption. Vaults arrive
+  with Create in phase 2.
+
+Sophisticated Storage was tried and removed, because it overlaps with
+Functional Storage and has no large multiblock chest.
 
 The storage tiers follow GregTech's tiers:
 
-- **ULV:** wooden drawers, plain Sophisticated chests and barrels, and Tom's
-  storage terminal with the inventory connector.
-- **Steam:** the drawer and chest tier upgrades use GregTech materials, with
-  bronze and wrought iron for the first tiers and steel for the next.
-- **LV:** Tom's crafting terminal and both storage controllers need an LV
-  circuit.
-- **MV:** AE2 takes over as the main network, because none of the three mods
-  can autocraft. AE2 storage buses read drawers and Sophisticated chests, so
-  players keep their storage and attach it to the network.
+- **ULV:** wooden drawers and Tom's storage terminal with the inventory
+  connector.
+- **Steam:** item vaults, made with bronze plates, and the drawer tier
+  upgrades, which use bronze and wrought iron for the first tiers and steel
+  for the next.
+- **LV:** Tom's crafting terminal and the drawer storage controller need an
+  LV circuit.
+- **MV:** AE2 takes over as the main network, because neither mod can
+  autocraft. AE2 storage buses read drawers and vaults, so players keep their
+  storage and attach it to the network.
 
-## 11. Open decision
+## 11. Shop and coins
 
-The shop is the one design the owner has not settled. The recommendation is
-Star Technology's design: a KubeJS coin item, coins as quest rewards, and
-repeatable quests that take coins and give items. It needs no extra mod and
-works on servers. Command rewards must set `elevate_perms: true`, or
-non-operators cannot buy them on a server. Create Numismatics can join later
-for player-run shops. The shop sells catch-up materials and quality-of-life
-items, and never a way past a gate. Unless the owner picks something else,
-phase 4 builds this design.
+The shop uses real minted coins, so players can earn coins from quests or
+make them. Lithic Coins, which has the tiered and hard-to-craft coins the owner
+liked, requires TerraFirmaCraft and Firmalife, so the pack builds the same idea
+on Lightman's Currency instead.
+
+**Coins.** Lightman's Currency lets a pack replace its coin list in
+`config/lightmanscurrency/MasterCoinList.json`. The pack defines one coin per
+GregTech tier, each made of that tier's signature material: bronze at steam,
+steel at LV, aluminium at MV, stainless steel at HV, titanium at EV,
+tungstensteel at IV, and so on up the tiers. Lightman's own coin mint is
+turned off with its `canMint` setting. Instead, each coin is pressed in a
+GregTech forming press of its own voltage tier with an `odd:coin_mold`, so
+making a coin takes that tier's power and material processing. The coin chain
+also sets the exchange rate between tiers, which the pack starts at 10 coins
+of one tier to 1 of the next. Lightman's wallets and ATM give change between
+tiers.
+
+**Shop quests.** Each shop item is a repeatable FTB Quests quest that takes
+coins and gives the item. Each buy quest depends on the quest where the
+player first makes that item, so the shop never sells something the player
+has not made. Command rewards must set `elevate_perms: true`, or non-operators
+cannot buy them on a server.
+
+**Balance.** Because coins can be crafted, a coin's value is the material cost
+of minting it, and every price follows from that:
+
+1. A value table gives each shop item and each coin a cost in raw materials.
+2. An item's price is its value times a markup, starting at 1.5. The markup
+   means that buying an item always costs more than making it, so the shop
+   turns a surplus of one material into a bottleneck material at a loss, but
+   it never replaces production.
+3. The markup also prevents loops. Because the shop only sells and never buys,
+   a player cannot buy a coin metal and mint it back into more coins than they
+   paid.
+4. Quest rewards pay coins worth a set share of the quest's own material cost,
+   starting at 25 percent, so quests give a head start without paying for
+   the next tier.
+
+A script must generate the shop quests and prices from the value table, so a
+rebalance is one edit and one run instead of hand-editing many quests.
+
+The 1.20.1 format of `MasterCoinList.json` changed in Lightman's Currency 2.2,
+and nobody has checked it against 2.3.0.6 yet (Medium risk). If custom coins
+do not work there, the fallback is KubeJS coin items with the same tiers,
+which keeps the quests and prices the same but loses the wallets and change.
 
 ## 12. Mods to add, by phase
 
@@ -451,7 +510,6 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 |-------|-----|---------|------|
 | done | Functional Storage | 1.2.14 | Drawers, with Titanium 3.8.37 |
 | done | Tom's Simple Storage | 1.7.1 | Terminals |
-| done | Sophisticated Storage | 1.5.32 | Central storage, with Sophisticated Core |
 | 1 | Almost Unified | 0.11.0 (beta) | GregTech first |
 | 1 | AllTheCompressed | 3.0.2 | Vanilla blocks only |
 | 2 | Lychee | 5.2.1 | |
@@ -480,6 +538,7 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | 3 | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns |
 | 2 | Create Crafts & Additions | 1.3.3 | Electric motor only, alternator removed |
 | 2 | Create Connected, Slice & Dice | 1.2.4, 3.6.0 | Create 6 addons |
+| 4 | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
 ## 13. Build order
@@ -521,7 +580,8 @@ phase is committed and pushed once those checks pass.
 
 ### Phase 4: shop, quests and the milestone 1 release
 
-1. Add the coin item and the shop chapter (section 11).
+1. Add Lightman's Currency, the GregTech coin chain, the coin mold
+   recipes and the shop quest generator (section 11).
 2. Replace the "(coming)" quests with real ones, and add coin rewards.
 3. Export the CurseForge zip, import it into the CurseForge app, and play the
    first hour on a fresh world. Then release milestone 1 as an alpha.
