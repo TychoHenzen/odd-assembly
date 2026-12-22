@@ -1,13 +1,14 @@
 name = "Advanced Peripherals"
-filename = "AdvancedPeripherals-1.20.1-0.7.48r.jar"
+filename = "AdvancedPeripherals-1.20.1-0.7.44r.jar"
 side = "both"
+pin = true
 
 [download]
 hash-format = "sha1"
-hash = "c715e6255f5dd74d5e174cd8d912773b0ac35cd6"
+hash = "7dd9807debcc9eb475bc67a5156bca19a7b46578"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8228409
+file-id = 6623216
 project-id = 431725

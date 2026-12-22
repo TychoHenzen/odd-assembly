@@ -77,6 +77,7 @@ while (-not $proc.HasExited -and ((Get-Date) - $started).TotalSeconds -lt $Timeo
     if ((Test-Path $logPath) -and (Select-String -Path $logPath -Pattern 'Done \(\d' -Quiet)) { $reachedDone = $true; break }
 }
 $bootSeconds = [int]((Get-Date) - $started).TotalSeconds
+$exitedEarly = $proc.HasExited -and -not $reachedDone
 
 if (-not $proc.HasExited) {
     $proc.StandardInput.WriteLine('stop')
@@ -84,10 +85,14 @@ if (-not $proc.HasExited) {
 }
 
 $failures = @()
-if (-not $reachedDone) { $failures += "server did not reach Done within $TimeoutSeconds s" }
+if ($exitedEarly) { $failures += "server exited after $bootSeconds s without reaching Done" }
+elseif (-not $reachedDone) { $failures += "server did not reach Done within $TimeoutSeconds s" }
 if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { $failures += 'a crash report was written' }
-if ((Test-Path $logPath) -and (Select-String -Path $logPath -Pattern 'Mod Loading has failed|Failed to load mod' -Quiet)) {
+if ((Test-Path $logPath) -and (Select-String -Path $logPath -Pattern 'Mod Loading has failed|Failed to load mod|Loading errors encountered' -Quiet)) {
     $failures += 'mod loading failed'
+    # Forge lists each missing or broken dependency on a line starting with a tab and "Mod ".
+    Select-String -Path $logPath -Pattern '^\s+Mod .*requires' | Select-Object -First 15 |
+        ForEach-Object { Write-Host "  $($_.Line.Trim() -replace '\u00a7.', '')" }
 }
 $kubeLog = Join-Path $serverDir 'logs\kubejs\server.log'
 if (Test-Path $kubeLog) {

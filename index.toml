@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
-hash = "fff2acc3c8019523b091308e9a5689f8e11c95576d0fb3a07094aacad9883c54"
+hash = "cc934c7a88542edae70d6260f9c9e1dc25531f0af58304598d9da7be4e3fd45f"
 metafile = true
 
 [[files]]
@@ -12,7 +12,7 @@ metafile = true
 
 [[files]]
 file = "mods/cc-tweaked.pw.toml"
-hash = "b7b5d139282c441057c253e1d01d8333ed22b377a75242edac5c78bb26907ab2"
+hash = "a6ef9ec15b059a87911723bd2635bc6b871d37967c01f5f2217b30930bd98686"
 metafile = true
 
 [[files]]
@@ -78,6 +78,11 @@ metafile = true
 [[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "0cd79c1824d616052f8a5d7d32388e13174ed37ddfa25d084ddcaea6fce1d995"
+metafile = true
+
+[[files]]
+file = "mods/novacore.pw.toml"
+hash = "43cc53b83491bb2f8b5a49727ede9870e7b48ed03ef6bff05381195dc3cf4b90"
 metafile = true
 
 [[files]]
