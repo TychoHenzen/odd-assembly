@@ -1,0 +1,14 @@
+name = "Ex Nihilo: Sequentia"
+filename = "exnihilosequentia-1.20.1-5.0.0-build.9.jar"
+side = "both"
+pin = true
+
+[download]
+hash-format = "sha1"
+hash = "c27b7b5fa82076818dd8b4a1aafcd5b30b91195b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5635727
+project-id = 400012

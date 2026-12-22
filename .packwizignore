@@ -1,0 +1,7 @@
+# Repo tooling that must not be installed into the game folder
+.tools/
+.run/
+scripts/
+manual-mods/
+README.md
+*.zip

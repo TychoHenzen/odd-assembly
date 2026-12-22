@@ -1,0 +1,107 @@
+# Builds a dedicated server from this repo, boots it headless, and checks that it
+# reaches "Done" without a crash or KubeJS errors. Exit code 0 means it passed.
+#
+# The server lives in .run/server (ignored by git). Pass -Clean to start from an
+# empty folder, which also creates a fresh skyblock world.
+
+param(
+    [switch]$Clean,
+    [int]$TimeoutSeconds = 540,
+    [int]$MaxMemoryMB = 6144
+)
+
+. (Join-Path $PSScriptRoot 'common.ps1')
+
+$serverDir = Join-Path $RepoRoot '.run\server'
+if ($Clean -and (Test-Path $serverDir)) { Remove-Item -Recurse -Force $serverDir }
+New-Item -ItemType Directory -Force $serverDir | Out-Null
+
+Update-PackIndex
+$versions = Get-PackVersions
+$java = Find-Java17
+$forgeId = "$($versions.Minecraft)-$($versions.Forge)"
+$argsFile = Join-Path $serverDir "libraries\net\minecraftforge\forge\$forgeId\win_args.txt"
+
+if (-not (Test-Path $argsFile)) {
+    $installer = Join-Path $ToolsDir "forge-$forgeId-installer.jar"
+    if (-not (Test-Path $installer)) {
+        New-Item -ItemType Directory -Force $ToolsDir | Out-Null
+        Invoke-WebRequest -OutFile $installer `
+            -Uri "https://maven.minecraftforge.net/net/minecraftforge/forge/$forgeId/forge-$forgeId-installer.jar"
+    }
+    Push-Location $serverDir
+    try {
+        & $java -Xmx1G -jar $installer --installServer | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Forge server install failed' }
+    }
+    finally { Pop-Location }
+}
+
+Copy-ManualMods (Join-Path $serverDir 'mods')
+Invoke-PackwizInstaller -GameDir $serverDir -Side 'server'
+
+Write-Utf8NoBom (Join-Path $serverDir 'eula.txt') "eula=true`n"
+$propsPath = Join-Path $serverDir 'server.properties'
+if (-not (Test-Path $propsPath)) {
+    # A fresh world must be a skyblock world, as players will get from the pack.
+    Write-Utf8NoBom $propsPath "level-type=skyblockbuilder\:skyblock`nonline-mode=false`nmotd=Odd Assembly test server`n"
+}
+Write-Utf8NoBom (Join-Path $serverDir 'user_jvm_args.txt') "-Xms1G -Xmx$($MaxMemoryMB)M`n"
+
+$logPath = Join-Path $serverDir 'logs\latest.log'
+if (Test-Path $logPath) { Remove-Item $logPath -Force }
+$crashDir = Join-Path $serverDir 'crash-reports'
+$crashesBefore = @(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count
+
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = $java
+$psi.Arguments = "@user_jvm_args.txt @libraries/net/minecraftforge/forge/$forgeId/win_args.txt nogui"
+$psi.WorkingDirectory = $serverDir
+$psi.UseShellExecute = $false
+$psi.RedirectStandardInput = $true
+$psi.RedirectStandardOutput = $true
+$psi.RedirectStandardError = $true
+$proc = New-Object System.Diagnostics.Process
+$proc.StartInfo = $psi
+# Drain output asynchronously so the server never blocks on a full pipe; logs/latest.log has the content.
+$null = Register-ObjectEvent -InputObject $proc -EventName OutputDataReceived -Action {}
+$null = Register-ObjectEvent -InputObject $proc -EventName ErrorDataReceived -Action {}
+$proc.Start() | Out-Null
+$proc.BeginOutputReadLine()
+$proc.BeginErrorReadLine()
+
+$started = Get-Date
+$reachedDone = $false
+while (-not $proc.HasExited -and ((Get-Date) - $started).TotalSeconds -lt $TimeoutSeconds) {
+    Start-Sleep -Seconds 5
+    if ((Test-Path $logPath) -and (Select-String -Path $logPath -Pattern 'Done \(\d' -Quiet)) { $reachedDone = $true; break }
+}
+$bootSeconds = [int]((Get-Date) - $started).TotalSeconds
+
+if (-not $proc.HasExited) {
+    $proc.StandardInput.WriteLine('stop')
+    if (-not $proc.WaitForExit(120000)) { $proc.Kill() }
+}
+
+$failures = @()
+if (-not $reachedDone) { $failures += "server did not reach Done within $TimeoutSeconds s" }
+if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { $failures += 'a crash report was written' }
+if ((Test-Path $logPath) -and (Select-String -Path $logPath -Pattern 'Mod Loading has failed|Failed to load mod' -Quiet)) {
+    $failures += 'mod loading failed'
+}
+$kubeLog = Join-Path $serverDir 'logs\kubejs\server.log'
+if (Test-Path $kubeLog) {
+    $kubeErrors = @(Select-String -Path $kubeLog -Pattern '\[ERR')
+    if ($kubeErrors.Count -gt 0) {
+        $failures += "KubeJS logged $($kubeErrors.Count) errors"
+        $kubeErrors | Select-Object -First 10 | ForEach-Object { Write-Host "  $($_.Line)" }
+    }
+}
+
+if ($failures.Count -gt 0) {
+    Write-Host "FAIL: $($failures -join '; ')"
+    Write-Host "Log: $logPath"
+    exit 1
+}
+Write-Host "PASS: server reached Done in about $bootSeconds s"
+exit 0

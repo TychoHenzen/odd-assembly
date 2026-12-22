@@ -1,0 +1,8 @@
+# Downloaded tooling (packwiz-installer-bootstrap, Forge installer), written by scripts/*.ps1
+.tools/
+# Test server and client installs, written by scripts/test-server.ps1
+.run/
+# Jars from mods that block automatic download; you save these by hand, see manual-mods/README.md
+manual-mods/*.jar
+# Exported pack zips, written by packwiz curseforge export
+*.zip

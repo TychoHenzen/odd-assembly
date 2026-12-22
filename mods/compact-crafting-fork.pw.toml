@@ -1,0 +1,13 @@
+name = "Compact Crafting Fork"
+filename = "compactcrafting-4.0.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "056b2ae95132932c016ac4eb46e68604b40f0712"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8014568
+project-id = 1388983
