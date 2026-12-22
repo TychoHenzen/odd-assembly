@@ -42,6 +42,12 @@ if (-not (Test-Path $argsFile)) {
 Copy-ManualMods (Join-Path $serverDir 'mods')
 Invoke-PackwizInstaller -GameDir $serverDir -Side 'server'
 
+# Test-only KubeJS scripts (not part of the pack). zz_dump_items.js writes every
+# registered item ID to kubejs/exported/item_ids.json for recipe and quest checks.
+$testScripts = Join-Path $serverDir 'kubejs\server_scripts'
+New-Item -ItemType Directory -Force $testScripts, (Join-Path $serverDir 'kubejs\exported') | Out-Null
+Copy-Item (Join-Path $RepoRoot 'scripts\test-kubejs\*.js') $testScripts -Force
+
 Write-Utf8NoBom (Join-Path $serverDir 'eula.txt') "eula=true`n"
 $propsPath = Join-Path $serverDir 'server.properties'
 if (-not (Test-Path $propsPath)) {
