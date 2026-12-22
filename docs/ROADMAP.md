@@ -99,7 +99,8 @@ The owner has already decided these:
   TerraFirmaGreg. Latex sets into blocks through an Ex Nihilo precipitate
   recipe with tiny sulfur dust from sifting.
 - Create 6 with no chemistry addon. Create must stay useful at every tier and
-  must never become a cheap power source for GregTech.
+  must never become a cheap power source for GregTech. Create's gates must use
+  mechanical crafting and its other mechanics, not only sequenced assembly.
 - AllTheOres is out, because GregTech is this pack's material system.
 - Compact Machines' limits (no redstone tunnels, chunk loading, room size and
   the ceiling bug) are acceptable.
@@ -140,13 +141,13 @@ crafting column, and section 5 explains the resource column.
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, latex taps | Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts | Tom's crafting terminal, drawer controller |
-| MV | M1 | Compressed sieving, fluid drilling (spike) | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism | First network, 1k and 4k cells, pattern providers on GT input buses |
-| HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism | 16k cells, ExtendedAE basics |
-| EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism | 64k cells, GregTech ME buses and hatches |
-| IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism | 256k cells, Advanced AE |
-| LuV and ZPM | M5 | Void miner tier 3, rare fluid drilling | 7x7x7 miniaturization, Ultimate 9x9 table, Gaia items, ethereal slates, Create LuV and ZPM mechanisms | MEGA cells, GregTech pattern buffer |
-| UV and up | M6 | Endgame recipes only | Flux Crafter, singularities, Create UV mechanism | Creative-adjacent cells |
+| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts, Create LV casing | Tom's crafting terminal, drawer controller |
+| MV | M1 | Compressed sieving, fluid drilling (spike) | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism and casing | First network, 1k and 4k cells, pattern providers on GT input buses |
+| HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
+| EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
+| IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
+| LuV and ZPM | M5 | Void miner tier 3, rare fluid drilling | 7x7x7 miniaturization, Ultimate 9x9 table, Gaia items, ethereal slates, Create LuV and ZPM mechanisms and casings | MEGA cells, GregTech pattern buffer |
+| UV and up | M6 | Endgame recipes only | Flux Crafter, singularities, Create UV mechanism and casing | Creative-adjacent cells |
 
 ## 5. Where materials come from
 
@@ -515,6 +516,8 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | 2 | Lychee | 5.2.1 | |
 | 2 | Tree Tap | 0.5.0 | Latex buckets (section 6) |
 | 2 | Create | 6.0.8 | |
+| 2 | Create Crafts & Additions | 1.3.3 | Electric motor only, alternator removed |
+| 2 | Create Connected, Slice & Dice | 1.2.4, 3.6.0 | Create 6 addons |
 | 2 | Extended Crafting | 6.0.10 | Last build tagged Forge |
 | 2 | Botania | 1.20.1-456 | KubeJS Botania 1.4.0 needs a boot check |
 | 2 | Blood Magic | 3.3.8-50 | Plus KubeJS Addon - Blood Magic 1.0.3 |
@@ -536,8 +539,6 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | 3 | AE2 Network Analyser | 1.0.6 | Bottleneck tool, old but used by Star Technology |
 | 3 | AE2 Crafting Optimizer | 3.0.3 | Bottleneck tool, needs a boot check |
 | 3 | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns |
-| 2 | Create Crafts & Additions | 1.3.3 | Electric motor only, alternator removed |
-| 2 | Create Connected, Slice & Dice | 1.2.4, 3.6.0 | Create 6 addons |
 | 4 | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
@@ -562,11 +563,13 @@ phase is committed and pushed once those checks pass.
 1. Run the latex spike from section 6. If the Tree Tap recipe cannot fill a
    latex bucket, build the KubeJS tap block fallback before going on.
 2. Add Lychee, Create, Extended Crafting, Botania and Blood Magic, then boot
-   the server to confirm they load together. Lower Create's generator stress
-   capacities as section 7.4 describes.
-3. Write the MV gates from section 7: the miniaturized frame, the precision
-   mechanism for turtles, the 5x5 table recipes, the elemental runes, the blank
-   slates and the Lychee crafts.
+   the server to confirm they load together. Apply the Create power rules
+   from section 7.4: remove the alternator, keep the electric motor, and lower
+   the generator stress capacities.
+3. Write the LV and MV gates from section 7: the miniaturized frame, the
+   precision mechanism for turtles, the MV mechanism, the LV and MV machine
+   casings from mechanical crafters, the bronze item vault recipe, the 5x5
+   table recipes, the elemental runes, the blank slates and the Lychee crafts.
 4. Write a test turtle program that runs the miniaturized frame recipe without
    anyone watching, and keep it in the repo's test folder.
 
@@ -593,7 +596,8 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 1. Fill in that tier's row in section 5 and build its resource source.
 2. Add that tier's gates from section 7 and their automation quests.
 3. Add that tier's AE2 stage.
-4. Add that tier's Create mechanism, and at HV add Compact Machines.
+4. Add that tier's Create mechanism, machine casing and, from HV on, its
+   superheated mixing recipe. At HV, also add Compact Machines.
 5. Playtest the tier on a dedicated server before release.
 
 ## 14. Risks
@@ -604,6 +608,11 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 - **Medium:** Create's stress capacities need tuning so that early water wheels
   are worth building but cannot carry a factory past LV. The first playtest
   settles this.
+- **Medium:** Lightman's Currency 2.3.0.6 may not accept the custom coin
+  chain, because the coin list format changed in 2.2. The phase 4 boot settles
+  this, and KubeJS coin items are the fallback.
+- **Medium:** shop prices and coin rewards need tuning against real crafting
+  costs. The value table and the generator script make each retune one run.
 - **Medium:** Blood Magic slates in every circuit board may be too grindy at
   MV. The first playtest settles this.
 - **Medium:** AE2 Things 1.2.1 and KubeJS Botania 1.4.0 may not load with the
