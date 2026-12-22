@@ -86,5 +86,17 @@ ServerEvents.loaded(event => {
   GTCEuAPI.HEATING_COILS.forEach((coil, block) => {
     coils.push({ id: String(block.get().getId()), temperature: coil.getCoilTemperature() })
   })
-  JsonIO.write('kubejs/exported/gt_machines.json', { machines: machines, recipe_types: types, coils: coils })
+  // What a fluid drilling rig can find under a chunk. GregTech picks one vein by weight
+  // for every 8 by 8 chunks, and a rule such as "deserts only" can raise a weight of 0.
+  const veins = []
+  GTRegistries.BEDROCK_FLUID_DEFINITIONS.values().forEach(vein => {
+    const dimensions = []
+    vein.getDimensionFilter().forEach(key => dimensions.push(String(key.location())))
+    veins.push({
+      fluid: String(ExportRegistries.FLUID.getKey(vein.getStoredFluid().get())),
+      weight: vein.getWeight(),
+      dimensions: dimensions
+    })
+  })
+  JsonIO.write('kubejs/exported/gt_machines.json', { machines: machines, recipe_types: types, coils: coils, fluid_veins: veins })
 })

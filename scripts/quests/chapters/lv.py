@@ -19,7 +19,26 @@ QUESTS = [
     quest("assembler", "LV Assembler", 8, 0, item("gtceu:lv_assembler"), after=["circuit"],
           text="The assembler makes better circuits and most machine parts."),
     quest("ebf", "Electric Blast Furnace", 10, -1.5, item("gtceu:electric_blast_furnace"), after=["assembler"],
-          text="Needs heat coils. It unlocks aluminium and the path to MV."),
+          text="The electric blast furnace needs heating coils. It smelts aluminium, which every MV machine is made of."),
     quest("coils", "Cupronickel Coils", 12, -1.5, item("gtceu:cupronickel_coil_block", 16), after=["ebf"]),
     quest("chem", "LV Chemical Reactor", 10, 1.5, item("gtceu:lv_chemical_reactor"), after=["assembler"]),
+    quest("sifter", "LV Sifter", 6, 3, item("gtceu:lv_sifter"), after=["motor", "circuit"],
+          text=["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed "
+                "blocks too.",
+                "Put a mesh in the second input slot. The sifter does not use the mesh up, but a better mesh "
+                "gives better drops, just as it does in a sieve."]),
+    quest("crafting_terminal", "Crafting Terminal", 8, 3, item("toms_storage:ts.crafting_terminal"), after=["circuit"],
+          text="This terminal has a crafting grid that takes its ingredients straight from your storage."),
+    quest("controller", "Storage Controller", 8, 1.5, item("functionalstorage:storage_controller"), after=["circuit"],
+          text="Link drawers to the controller with the linking tool. The controller sorts whatever you put "
+               "into it, so one pipe can fill all of your drawers."),
+    quest("aluminium_ore", "Aluminium Ore", 12, 0, item("gtceu:raw_aluminium", 16), after=["ebf"],
+          text="Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one "
+               "raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more "
+               "metal that way."),
+    quest("diode_ores", "Gallium and Arsenic", 10, 0, [item("gtceu:raw_realgar", 4), item("gtceu:raw_sphalerite", 4)],
+          after=["assembler"],
+          text="The diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives "
+               "arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in "
+               "an electrolyzer. Refined bauxite gives gallium too."),
 ]

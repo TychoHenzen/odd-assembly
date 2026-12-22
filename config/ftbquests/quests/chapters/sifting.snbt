@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["Sift gravel for iron pieces and combine them into ore."]
+			description: ["Sift gravel with a flint mesh for iron pieces. Four pieces make one raw iron, which you can smelt."]
 			id: "152D448528E262BF"
 			tasks: [{ count: 16L, id: "151D3931AB6A40B1", item: "exnihilosequentia:iron_pieces", type: "item" }]
 			title: "Iron Pieces"
@@ -17,6 +17,7 @@
 			y: 0.0d
 		}
 		{
+			description: ["Copper pieces come from gravel. Crushed granite gives raw tetrahedrite, which is a copper ore too."]
 			id: "259208427B5DFCE2"
 			tasks: [{ count: 16L, id: "2135B534961B2043", item: "exnihilosequentia:copper_pieces", type: "item" }]
 			title: "Copper Pieces"
@@ -24,6 +25,7 @@
 			y: 1.5d
 		}
 		{
+			description: ["Tin pieces come from gravel. Crushed granite gives raw cassiterite, which is a tin ore."]
 			id: "64DF2CB346FB445E"
 			tasks: [{ count: 16L, id: "65738CE45B22C3AE", item: "exnihilosequentia:tin_pieces", type: "item" }]
 			title: "Tin Pieces"
@@ -32,7 +34,7 @@
 		}
 		{
 			dependencies: ["152D448528E262BF"]
-			description: ["Iron mesh gives more and rarer drops."]
+			description: ["An iron mesh gives more metal and new drops, such as quartz and diamonds. It is also the first mesh that can hold compressed blocks."]
 			id: "6C18B08476F5D493"
 			tasks: [{ id: "38B8CCA715D5C6DD", item: "exnihilosequentia:iron_mesh", type: "item" }]
 			title: "Iron Mesh"
@@ -50,11 +52,91 @@
 		}
 		{
 			dependencies: ["6C18B08476F5D493"]
-			description: ["Placeholder: the GregTech ore unification for sifted metals is not done yet."]
+			description: ["Lead pieces come from gravel and nickel pieces come from dust. You need lead for solder, and nickel for the coils of your first blast furnace."]
 			id: "5AE22DA4EEAAD4CF"
-			tasks: [{ count: 16L, id: "1EA07744F12A29BB", item: "exnihilosequentia:lead_pieces", type: "item" }]
+			tasks: [{ count: 16L, id: "1EA07744F12A29BB", item: "exnihilosequentia:lead_pieces", type: "item" } { count: 16L, id: "365AE25EE01B632B", item: "exnihilosequentia:nickel_pieces", type: "item" }]
 			title: "Lead and Nickel"
 			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64DF2CB346FB445E"]
+			description: ["Four pieces of a metal make one raw ore. You can smelt raw ore at once, or run it through GregTech machines later for more metal and useful byproducts." "" "Zinc pieces make raw sphalerite and uranium pieces make raw uraninite, because GregTech has no raw ore of the pure metal."]
+			id: "34D3304C9FE42BFC"
+			tasks: [{ count: 4L, id: "1CED2B213C30BBB4", item: "gtceu:raw_tin", type: "item" }]
+			title: "Raw Ore"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			description: ["Sieving fills chests quickly. A drawer needs only wood and holds a large amount of one item. Any kind of wood works."]
+			id: "360D6108353546B3"
+			tasks: [{ id: "5B09FD7C6D6ED630", item: "functionalstorage:oak_1", type: "item" }]
+			title: "Drawers"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["360D6108353546B3" "152D448528E262BF"]
+			description: ["Place the inventory connector against your chests and drawers, and the terminal on the connector. The terminal shows everything they hold in one list. Cables reach storage that is further away."]
+			id: "5BDDA830E972FF55"
+			tasks: [{ id: "6AD4A4BB09CA488F", item: "toms_storage:ts.storage_terminal", type: "item" } { id: "77AD3B90A19191F8", item: "toms_storage:ts.inventory_connector", type: "item" }]
+			title: "Storage Terminal"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6C18B08476F5D493"]
+			description: ["Nine gravel make one compressed gravel. A sieve with an iron mesh or better gives about eight times the drops from it, in a single sift. You lose a little material and save a lot of time."]
+			id: "6276BDDE85D1C53B"
+			tasks: [{ count: 4L, id: "1F806F0E14AFAE8C", item: "allthecompressed:gravel_1x", type: "item" }]
+			title: "Compressed Gravel"
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6276BDDE85D1C53B"]
+			description: ["Sand, dust, crushed andesite, crushed diorite, crushed granite, crushed netherrack and crushed end stone can be compressed and sifted in the same way."]
+			id: "380AE4EF417A48CD"
+			tasks: [{ id: "05C416A598D739A6", item: "allthecompressed:sand_1x", type: "item" } { id: "64E65EB11973C3F9", item: "odd:compressed_dust", type: "item" } { id: "3871DAB9327D7BFE", item: "odd:compressed_crushed_granite", type: "item" }]
+			title: "Compress Everything"
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6C18B08476F5D493"]
+			description: ["Hammer sand into dust and sift the dust. It gives redstone, sulfur, lapis and nickel. An iron mesh adds glowstone and blaze powder."]
+			id: "26CBE480BBF08692"
+			tasks: [{ count: 16L, id: "3B3762FE6F18639D", item: "minecraft:redstone", type: "item" } { count: 4L, id: "38C2CA3F1C414BC7", item: "gtceu:raw_sulfur", type: "item" }]
+			title: "Redstone and Sulfur"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6C18B08476F5D493"]
+			description: ["Sand gives gold, silver, salt and saltpeter with a flint mesh. An iron mesh adds nether quartz and apatite."]
+			id: "18C0521307082B6B"
+			tasks: [{ count: 4L, id: "5839C4588D16521A", item: "exnihilosequentia:gold_pieces", type: "item" } { count: 4L, id: "1425E0232BBDAA56", item: "exnihilosequentia:silver_pieces", type: "item" }]
+			title: "Precious Sand"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["18C0521307082B6B"]
+			description: ["Hammer andesite, diorite and granite to crush them. Andesite holds aluminium, diorite holds certus quartz and cobalt, and granite holds tin, copper and uranium." "" "Pebbles are a slow way to get these rocks. Two cobblestone and two nether quartz make two diorite, and one diorite and one cobblestone make two andesite."]
+			id: "27B19F2890AF9F74"
+			tasks: [{ id: "02F64B28B159E7A4", item: "exnihilosequentia:crushed_andesite", type: "item" } { id: "05B9C74D789FD5CB", item: "exnihilosequentia:crushed_diorite", type: "item" } { id: "651680D913A59221", item: "exnihilosequentia:crushed_granite", type: "item" }]
+			title: "Three Rocks"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6C18B08476F5D493"]
+			description: ["A diamond mesh nearly doubles most metals. It is also the only way to sift platinum, which comes from crushed diorite."]
+			id: "7B7C08CB8F181D94"
+			tasks: [{ id: "2082FBED6EB6EA0A", item: "exnihilosequentia:diamond_mesh", type: "item" }]
+			title: "Diamond Mesh"
+			x: 6.0d
 			y: 0.0d
 		}
 	]

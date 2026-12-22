@@ -172,6 +172,7 @@ ADAPTERS = {
 # These types have their logic in code instead of JSON. Most only change the color,
 # contents or trim of an item. world.py has rules for the ones that make a new item.
 IGNORED = {
+    "almostunified:client_recipe_tracker",  # Tells recipe viewers which recipes were converted.
     "minecraft:smithing_trim", "minecraft:crafting_decorated_pot",
     *("minecraft:crafting_special_" + name for name in (
         "armordye", "bannerduplicate", "bookcloning", "firework_rocket", "firework_star", "firework_star_fade",

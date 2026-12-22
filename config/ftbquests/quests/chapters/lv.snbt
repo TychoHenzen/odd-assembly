@@ -85,7 +85,7 @@
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
-			description: ["Needs heat coils. It unlocks aluminium and the path to MV."]
+			description: ["The electric blast furnace needs heating coils. It smelts aluminium, which every MV machine is made of."]
 			id: "06869B6A9C5A685E"
 			tasks: [{ id: "2C08F1C71CC94BE3", item: "gtceu:electric_blast_furnace", type: "item" }]
 			title: "Electric Blast Furnace"
@@ -107,6 +107,51 @@
 			title: "LV Chemical Reactor"
 			x: 10.0d
 			y: 1.5d
+		}
+		{
+			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
+			description: ["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed blocks too." "" "Put a mesh in the second input slot. The sifter does not use the mesh up, but a better mesh gives better drops, just as it does in a sieve."]
+			id: "3AC68D892CBCAA69"
+			tasks: [{ id: "649C26FEF8AE4D51", item: "gtceu:lv_sifter", type: "item" }]
+			title: "LV Sifter"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["68DB62E81BBE6685"]
+			description: ["This terminal has a crafting grid that takes its ingredients straight from your storage."]
+			id: "45383EFE04B63EB0"
+			tasks: [{ id: "7EFB626DE7CA9DDD", item: "toms_storage:ts.crafting_terminal", type: "item" }]
+			title: "Crafting Terminal"
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["68DB62E81BBE6685"]
+			description: ["Link drawers to the controller with the linking tool. The controller sorts whatever you put into it, so one pipe can fill all of your drawers."]
+			id: "33D68094B87D322D"
+			tasks: [{ id: "38F485AA54086299", item: "functionalstorage:storage_controller", type: "item" }]
+			title: "Storage Controller"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["06869B6A9C5A685E"]
+			description: ["Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more metal that way."]
+			id: "4DAC9EF4570A7ED4"
+			tasks: [{ count: 16L, id: "14953D6955BC58DE", item: "gtceu:raw_aluminium", type: "item" }]
+			title: "Aluminium Ore"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D04E53CBEF0EF61"]
+			description: ["The diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in an electrolyzer. Refined bauxite gives gallium too."]
+			id: "1E11603893D736DF"
+			tasks: [{ count: 4L, id: "386E9E6787A1F6EE", item: "gtceu:raw_realgar", type: "item" } { count: 4L, id: "0346D150AD398719", item: "gtceu:raw_sphalerite", type: "item" }]
+			title: "Gallium and Arsenic"
+			x: 10.0d
+			y: 0.0d
 		}
 	]
 	title: "5. Low Voltage"

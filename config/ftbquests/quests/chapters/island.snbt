@@ -63,7 +63,7 @@
 		}
 		{
 			dependencies: ["02F4C586554696AA"]
-			description: ["The first mesh. Sifting dirt gives pebbles and seeds."]
+			description: ["The first mesh. Sifting dirt gives pebbles and seeds, sand gives cactus and sugar cane, and dust gives bone meal."]
 			id: "204B0FC72B052CA8"
 			tasks: [{ id: "0AE142FC8D94EE59", item: "exnihilosequentia:string_mesh", type: "item" }]
 			title: "String Mesh"
@@ -72,7 +72,7 @@
 		}
 		{
 			dependencies: ["204B0FC72B052CA8"]
-			description: ["Four pebbles make a cobblestone, so you can finally build outward."]
+			description: ["Four stone pebbles make a cobblestone, so you can finally build outward. Dirt also gives andesite, diorite and granite pebbles. Keep them, because these rocks hold ores of their own."]
 			id: "02294B5616213114"
 			tasks: [{ count: 16L, id: "7B8ABF2D4AEE73F5", item: "exnihilosequentia:stone_pebble", type: "item" }]
 			title: "Pebbles to Stone"
@@ -81,7 +81,7 @@
 		}
 		{
 			dependencies: ["02294B5616213114"]
-			description: ["Fire a crucible to melt cobblestone into lava. A wooden crucible turns leaves into water."]
+			description: ["Put a heat source such as a torch under a fired crucible to melt cobblestone into lava. A wooden crucible turns leaves into water."]
 			id: "156BA1F98D74D2F3"
 			tasks: [{ id: "4DD7DC871BEE8C3C", item: "exnihilosequentia:fired_crucible", type: "item" }]
 			title: "Crucible"
@@ -90,7 +90,7 @@
 		}
 		{
 			dependencies: ["204B0FC72B052CA8"]
-			description: ["A better mesh. Sifting gravel with it starts giving ore pieces."]
+			description: ["You craft each mesh from the one before it. A better mesh keeps every drop of the weaker meshes and adds more. The flint mesh gives the first ore pieces from gravel."]
 			id: "45B7DBB79C7E801D"
 			tasks: [{ id: "4CC8C7AA82327874", item: "exnihilosequentia:flint_mesh", type: "item" }]
 			title: "Flint Mesh"

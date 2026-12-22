@@ -16,6 +16,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
 import gen_quests  # noqa: E402
 import snbt  # noqa: E402
+from checks.gregtech import GregTech  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
 from checks.rules import Rule, Slot, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
@@ -58,6 +59,29 @@ class SolverTest(unittest.TestCase):
                  Rule("split", [Slot(("ingot",), 1, True)], [("nugget", 9)]),
                  Rule("smelt", [Slot(("ore",), 1, True)], [("ingot", 1)])]
         self.assertEqual(Solver(rules, {}).missing_for("ingot"), (["ore"], ["ore"]))
+
+
+class DrillingRigTest(unittest.TestCase):
+    def reachable(self, start):
+        rig, casing, hatch = "gtceu:mv_fluid_drilling_rig", "gtceu:casing", "gtceu:ulv_energy_input_hatch"
+        machine = {"id": rig, "tier": 2, "multiblock": True, "recipe_types": ["gtceu:dummy"], "output_limits": {},
+                   "structures": [[rig, casing, hatch]]}
+        veins = [{"fluid": "a:oil", "weight": 20, "dimensions": ["minecraft:overworld"]},
+                 {"fluid": "a:gas", "weight": 20, "dimensions": ["minecraft:the_nether"]},
+                 {"fluid": "a:brine", "weight": 0, "dimensions": ["minecraft:overworld"]}]
+        exports = types.SimpleNamespace(
+            items={rig, casing, hatch, "gtceu:mv_energy_input_hatch"},
+            gregtech={"machines": [machine], "coils": [], "fluid_veins": veins,
+                      "recipe_types": [{"id": "gtceu:dummy", "group": "dummy", "proxies": []}]})
+        solver = Solver(GregTech(exports, None).setup, dict.fromkeys([rig, casing, *start], 1))
+        return {key for key in solver.supply if key.startswith("fluid:")}
+
+    def test_pumps_the_veins_of_dimensions_a_player_can_reach(self):
+        self.assertEqual(self.reachable(["gtceu:mv_energy_input_hatch", "@power:2"]), {"fluid:a:oil"})
+
+    def test_needs_power_and_a_hatch_of_its_own_tier(self):
+        self.assertEqual(self.reachable(["gtceu:mv_energy_input_hatch", "@power:1"]), set())
+        self.assertEqual(self.reachable(["gtceu:ulv_energy_input_hatch", "@power:2"]), set())
 
 
 class ReferenceTest(unittest.TestCase):

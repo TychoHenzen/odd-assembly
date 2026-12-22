@@ -28,17 +28,16 @@ void world. Its last 1.20.1 build is from May 2024, and it spells aluminium as
 
 The pack gets one consistent set of metals from **Almost Unified with `gtceu`
 as the preferred mod** instead. Almost Unified 0.11.0 has a 1.20.1 build and
-ships a GregTech recipe unifier. Almost Unified also solves a problem the
-first milestone left open, which is that Ex Nihilo makes its own tin, lead and
-aluminum ingots. The ATM9 pack's `config/almostunified/unify.json` maps the
-"aluminum" tags onto "aluminium" with `tagOwnerships`, and this pack copies
-that approach with `gtceu` first in `modPriorities`.
+ships a GregTech recipe unifier. It also deals with the tin, lead and aluminum
+ingots that Ex Nihilo makes itself. The pack's `config/almostunified/unify.json`
+puts `gtceu` first in `modPriorities` and gives the "aluminium" tags ownership
+of the "aluminum" tags with `tagOwnerships`, as the ATM9 pack does.
 
 **AllTheCompressed is a good fit**, with one limit. It adds 1x to 9x compressed
 versions of cobblestone, gravel, sand, dirt, netherrack, end stone and other
 vanilla blocks, which suits a sieving start. It has no config or KubeJS hook
-for new blocks, so compressed Ex Nihilo dust and crushed blocks must be
-registered with a KubeJS startup script.
+for new blocks, so a KubeJS startup script registers compressed Ex Nihilo dust
+and crushed blocks.
 
 ### 1.2 The latex chain has to be built, not installed
 
@@ -140,9 +139,9 @@ crafting column, and section 5 explains the resource column.
 
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
-| Steam (ULV) | M1 | Ex Nihilo sieving, latex taps | Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
+| Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps | Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
 | LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts, Create LV casing | Tom's crafting terminal, drawer controller |
-| MV | M1 | Compressed sieving, fluid drilling (spike) | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism and casing | First network, 1k and 4k cells, pattern providers on GT input buses |
+| MV | M1 | Diamond mesh, fluid drilling | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism and casing | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
 | IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
@@ -153,25 +152,49 @@ crafting column, and section 5 explains the resource column.
 
 A void world has no ores, and GregTech's large miner needs ores in the world,
 so the pack has to provide a source for every material. The table names the
-source for each tier's key materials. Rows marked "spike" need a prototype.
+source for each tier's key materials.
 
 | Tier | Key materials | Source |
 |------|---------------|--------|
 | Steam | Iron, copper, tin, gold, lead, nickel, zinc, silver, coal, redstone | Ex Nihilo sieve drops, unified to GregTech raw ore |
 | Steam | Rubber | Latex taps on jungle trees (section 6) |
 | LV | Aluminium, sulfur, saltpeter, gems (ruby, sapphire, apatite, lapis) | Custom sieve tables by mesh tier, run in the GregTech LV sifter for bulk |
-| MV | Silicon, chrome (from ruby), platinum, oil | Silicon from sand chemistry, platinum from sieving with a diamond mesh, oil from the fluid drilling rig (spike) |
+| MV | Silicon, chrome (from ruby), platinum, oil | Silicon from sand chemistry, platinum from sieving with a diamond mesh, oil from the fluid drilling rig |
 | HV | Titanium (rutile, ilmenite), tungsten precursors, certus quartz | An ore factory multiblock that turns compressed crushed stone into GregTech ores, adapted from Star Technology |
 | EV | Tungsten, iridium, osmium, platinum group | Void miner tier 1 (a KubeJS GregTech multiblock) and platinum group sludge chemistry |
 | IV | Naquadah, europium, rare earths | Void miner tier 2 |
 | LuV and up | Trinium, neutronium precursors, rare fluids | Void miner tier 3 and fluid drilling in other dimensions |
 
-Two resource questions are still open:
+The sieve tables are in `kubejs/server_scripts/sifting.js`. Each mesh keeps the
+drops of the weaker meshes and adds its own:
 
-- **Fluid drilling (needs a spike, Medium risk).** GregTech stores fluid veins
-  per chunk, so they probably exist in a void world. Nobody has confirmed that
-  the rig works without real bedrock under it. If it does not, oil will come
-  from a KubeJS recipe instead.
+| Block | String mesh | Flint mesh adds | Iron mesh adds | Diamond mesh adds |
+|-------|-------------|-----------------|----------------|-------------------|
+| Gravel | Flint | Coal, iron, copper, tin, zinc and lead pieces | Diamond, raw emerald | More metal and gems |
+| Sand | Cactus, sugar cane, cocoa | Gold and silver pieces, raw salt, raw saltpeter | Raw nether quartz, raw apatite | More metal, quartz and apatite |
+| Dust | Bone meal, gunpowder, tiny sulfur dust | Redstone, raw sulfur, raw lapis, nickel pieces | Glowstone, blaze powder | More redstone and nickel |
+| Crushed andesite | - | Raw stibnite (antimony), raw pyrolusite (manganese) | Aluminium pieces, raw bauxite (gallium), raw realgar (arsenic), raw graphite | More of the iron mesh's drops |
+| Crushed diorite | Amethyst | More amethyst | Raw certus quartz, raw sapphire, raw cobaltite, raw vanadium magnetite | Platinum pieces |
+| Crushed granite | - | Raw cassiterite (tin), raw tetrahedrite (copper), raw ruby | Uranium pieces | More uranium and ruby |
+
+Crushed netherrack and crushed end stone keep Ex Nihilo's own drops, and so do
+dirt, leaves, soul sand and every block that is sifted in water.
+
+Dirt gives pebbles of andesite, diorite and granite. In bulk, players make
+these rocks from cobblestone and nether quartz, and a GregTech rock breaker
+makes them from MV on.
+
+**Fluid drilling works over the void.** GregTech picks a fluid vein for every 8
+by 8 chunks from the world seed and the biome, and it never looks at the blocks
+below. A survey of 1024 veins on the test server found a fluid in every one:
+84% held a kind of oil and 16% held natural gas. An MV fluid drilling rig that
+stood over the void at height 100 formed and pumped light oil into its output
+hatch. The rig is therefore the MV oil source, and `check_pack.py` knows it. A
+client test must still confirm that a player can build and run the rig by hand.
+Prospectors show fluid veins only from HV on, so at MV players try a spot.
+
+One resource question is still open:
+
 - **Nether and End access (Medium risk).** Skyblock Builder can generate void
   Nether and End dimensions. Netherrack and end stone come from Ex Nihilo
   barrel recipes, and blazes and endermen come from Ex Nihilo dolls. The plan
@@ -392,18 +415,29 @@ providers on GregTech input buses, and that ME hatches arrive at EV.
 
 ## 8. Ores, unification and compression
 
-1. Add Almost Unified with `gtceu` first in `modPriorities`, and map the
-   "aluminum" tags to "aluminium" with `tagOwnerships`, following ATM9.
-2. Remove Ex Nihilo's own ingots and nuggets from recipes and from the recipe
-   viewer.
-3. Rewrite Ex Nihilo's piece recipes so four pieces craft into GregTech raw
-   ore, which then gives GregTech's usual processing byproducts.
-4. Add AllTheCompressed for vanilla blocks, and register compressed dust and
-   compressed crushed blocks in KubeJS.
-5. Add sieve recipes for compressed gravel and sand that give about eight times
-   the drops. Gate them behind the iron mesh, so compression pays off from MV.
-6. Add GregTech sifter recipes that mirror the sieve tables, so the LV sifter
-   becomes the bulk sieving machine.
+Every metal exists once. Vanilla keeps iron, copper and gold, and GregTech owns
+all the others.
+
+- Almost Unified converts recipes to the preferred item (section 1.1).
+- `kubejs/server_scripts/materials.js` removes the recipes for Ex Nihilo's own
+  ingots and nuggets, and hides these items and its raw ores with the
+  `c:hidden_from_recipe_viewers` tag, which JEI and EMI both follow.
+- Four Ex Nihilo pieces craft into one raw ore, which then gives GregTech's
+  usual byproducts. Zinc pieces make raw sphalerite and uranium pieces make raw
+  uraninite, because GregTech has no raw ore of those metals.
+- Aluminium pieces make raw aluminium and not raw bauxite. Splitting bauxite
+  needs an MV electrolyzer, and MV machines need aluminium. Bauxite is a sieve
+  drop of its own, as a source of gallium.
+- AllTheCompressed covers gravel and sand. The pack adds `odd:compressed_dust`
+  and compressed versions of crushed andesite, diorite, granite, netherrack and
+  end stone. Only the first level exists, because no recipe uses a higher one.
+- A compressed block takes nine blocks, needs at least an iron mesh and gives
+  eight times the drops in one sift. Ex Nihilo ignores the item count of a sieve
+  result, so the script writes several rolls for each drop instead.
+- The GregTech sifter runs the same tables at LV, from the same data. The mesh is
+  an input that is not used up, so a sifter needs a better mesh for better
+  drops, just as a sieve does. A startup script gives the sifter two inputs and
+  nine outputs, so a block can have at most nine drops.
 
 ## 9. Compact Machines
 
@@ -446,11 +480,14 @@ The storage tiers follow GregTech's tiers:
 
 - **ULV:** wooden drawers and Tom's storage terminal with the inventory
   connector.
-- **Steam:** item vaults, made with bronze plates, and the drawer tier
-  upgrades, which use bronze and wrought iron for the first tiers and steel
-  for the next.
-- **LV:** Tom's crafting terminal and the drawer storage controller need an
-  LV circuit.
+- **Steam:** item vaults, made with bronze plates, and the first three drawer
+  upgrades. They keep the mod's names, but the copper upgrade uses bronze, the
+  gold upgrade uses wrought iron and the diamond upgrade uses steel.
+- **LV:** Tom's crafting terminal, Tom's wireless terminal and the drawer
+  controllers need LV circuits.
+- **MV:** the netherite drawer upgrade and Tom's advanced wireless terminal need
+  aluminium and MV circuits. The mods ask for a smithing template there, which
+  no void world contains.
 - **MV:** AE2 takes over as the main network, because neither mod can
   autocraft. AE2 storage buses read drawers and vaults, so players keep their
   storage and attach it to the network.
@@ -511,8 +548,8 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 |-------|-----|---------|------|
 | done | Functional Storage | 1.2.14 | Drawers, with Titanium 3.8.37 |
 | done | Tom's Simple Storage | 1.7.1 | Terminals |
-| 1 | Almost Unified | 0.11.0 (beta) | GregTech first |
-| 1 | AllTheCompressed | 3.0.2 | Vanilla blocks only |
+| done | Almost Unified | 0.11.0 (beta) | GregTech first |
+| done | AllTheCompressed | 3.0.2 | Vanilla blocks only |
 | 2 | Lychee | 5.2.1 | |
 | 2 | Tree Tap | 0.5.0 | Latex buckets (section 6) |
 | 2 | Create | 6.0.8 | |

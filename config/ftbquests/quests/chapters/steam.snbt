@@ -62,7 +62,7 @@
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1"]
-			description: ["Grinds ore into dust for better yields."]
+			description: ["Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."]
 			id: "6EE834116B2BD019"
 			tasks: [{ id: "0E22415570E63A98", item: "gtceu:lp_steam_macerator", type: "item" }]
 			title: "Steam Macerator"
@@ -118,6 +118,24 @@
 			title: "High Pressure Steam"
 			x: 8.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["7B8ABA058CF1AABF"]
+			description: ["Upgrades let a drawer hold more. The copper upgrade is made of bronze plates here, and the gold upgrade is made of wrought iron plates."]
+			id: "7E0E624A0673A35B"
+			tasks: [{ id: "179731559256C519", item: "functionalstorage:copper_upgrade", type: "item" } { id: "2D2D76439BE14059", item: "functionalstorage:gold_upgrade", type: "item" }]
+			title: "Bigger Drawers"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["05FCCF8A0957FDD0" "7E0E624A0673A35B"]
+			description: ["The diamond upgrade is made of steel plates here, and it needs a gold upgrade."]
+			id: "629D418B0CB05AB5"
+			tasks: [{ id: "42734A7E5EC8BC4D", item: "functionalstorage:diamond_upgrade", type: "item" }]
+			title: "Steel Drawers"
+			x: 8.0d
+			y: -1.5d
 		}
 	]
 	title: "3. Steam Age"

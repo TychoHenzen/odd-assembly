@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/almostunified/unify.json"
+hash = "c30ef80054e3af9738fa20a333c05718e819f72a59d264fe7bb5aa6b0c8e8cac"
+
+[[files]]
 file = "config/defaultworldtype/client-config.toml"
 hash = "7b825b5fe50876b594c652968d8a70c13371a4c1efcf593b8dca4470c43f8923"
 
@@ -14,11 +18,11 @@ hash = "095c103726e7e1b3128f380469834bdefaccfc445fc72a86f451656ef6d7a3b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
-hash = "e9495f3bf4fbe7913a0fcfebf07227c56414809b3df0e355a9acbec140c89d8b"
+hash = "f238ed8c2fc4feb79c4cd7f865d25cb264f1592e7838c5519496012e5c088898"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "c5858cf5aeb7b9f444f68fd0d6a22adda1c9003b25745b87a694e23a40314136"
+hash = "c7090942b42a8891fa080decfa5051b89352a9a640ad24423120c6e4be86ade5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
@@ -26,7 +30,7 @@ hash = "0195de908a732c41fa25f2fe4195e400b0b8917a610baa60fd61be1e3196e544"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "857b99d50cecb4641c455a6e901848bd2b299c552f3eaffc706bc46f82537020"
+hash = "a19a96784c36b755265776da2214569fa1f71c02aeca8c9cc6a37af4fd4d8217"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -34,19 +38,73 @@ hash = "227db991bb1941f6912d79158b6c3a666f9b429f5e9784a630119bece773e437"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
-hash = "9d1440e7f238bb3e43114620e1d6d5ae958b4545cf90a33b72a07710ba9d9393"
+hash = "2bc5e196875cad87a3da6b886c80d6b080d86f646bccee8f29d1fef39d73a5fb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "69d7146491b52dc9ba9b07e2dd936abf77f86649995579e57424f634d5c32055"
+hash = "24b2caaf2722071ae585ce9370bc98d57a05360ca4d3b9253d6a1bc693ded384"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "822fe69ec1f37da8f5f1ac6ee0f8782cc62361c20333df900dac17090168cbf7"
 
 [[files]]
+file = "kubejs/assets/odd/models/block/compressed/crushed_andesite.json"
+hash = "66b90aeb3447c0b56c302fc6c5e4e8531c3eddfef9da21e6ce846cf63606e3ab"
+
+[[files]]
+file = "kubejs/assets/odd/models/block/compressed/crushed_diorite.json"
+hash = "fb0855bbf6c3aa7fad05f311ae924b5fcccda2bc3e46ded51e7f69f8e4cb4c5a"
+
+[[files]]
+file = "kubejs/assets/odd/models/block/compressed/crushed_end_stone.json"
+hash = "d63cd8fbb102d0bc4846cc16f69a468caf153b1966c97882e3afa3d3cd8252c8"
+
+[[files]]
+file = "kubejs/assets/odd/models/block/compressed/crushed_granite.json"
+hash = "28448e84fc8e95a9bb4c0aa97c9a383dfdf7ebbe821e5f8da11cb14546120094"
+
+[[files]]
+file = "kubejs/assets/odd/models/block/compressed/crushed_netherrack.json"
+hash = "8f0abc3ff5d8853cb66a3c0670c186ab5f954912d2d2ab0e662a932ef9e6dd9f"
+
+[[files]]
+file = "kubejs/assets/odd/models/block/compressed/dust.json"
+hash = "4b3302095f017d882c651023eb80b64cd2db8d094b71fc663c53322fb34ed37d"
+
+[[files]]
+file = "kubejs/server_scripts/materials.js"
+hash = "bd440e7c30b9527967769c32e551916d9ce0587029fab8a263efde3753f0b63b"
+
+[[files]]
+file = "kubejs/server_scripts/sifting.js"
+hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
+
+[[files]]
+file = "kubejs/server_scripts/storage.js"
+hash = "154f7a63799df59fe8b39961432e5ea893310db8ba215619352504039a649dd8"
+
+[[files]]
+file = "kubejs/startup_scripts/compressed_blocks.js"
+hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
+
+[[files]]
+file = "kubejs/startup_scripts/machine_slots.js"
+hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
+
+[[files]]
 file = "mods/advanced-peripherals.pw.toml"
 hash = "cc934c7a88542edae70d6260f9c9e1dc25531f0af58304598d9da7be4e3fd45f"
+metafile = true
+
+[[files]]
+file = "mods/allthecompressed.pw.toml"
+hash = "023dbd597a018bc8914544c9d781fdffc3dc78a3b2fab5f5b6771c119bb81653"
+metafile = true
+
+[[files]]
+file = "mods/almostunified.pw.toml"
+hash = "8e9376087852491eb52037279506fefc45e174303530630e8b8afa571b1bd697"
 metafile = true
 
 [[files]]

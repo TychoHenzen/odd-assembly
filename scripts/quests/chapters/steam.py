@@ -18,7 +18,7 @@ QUESTS = [
           text="Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before "
                "adding water."),
     quest("macerator", "Steam Macerator", 4, 0, item("gtceu:lp_steam_macerator"), after=["boiler"],
-          text="Grinds ore into dust for better yields."),
+          text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
     quest("alloy", "Steam Alloy Smelter", 4, 1.5, item("gtceu:lp_steam_alloy_smelter"), after=["boiler"]),
     quest("forge_hammer", "Steam Forge Hammer", 4, 3, item("gtceu:lp_steam_forge_hammer"), after=["boiler"]),
     quest("compressor", "Steam Compressor", 6, 1.5, item("gtceu:lp_steam_compressor"), after=["boiler"]),
@@ -27,4 +27,11 @@ QUESTS = [
           text="Placeholder: where rubber comes from on a skyblock island is not decided yet."),
     quest("hp_boiler", "High Pressure Steam", 8, 0, item("gtceu:hp_steam_solid_boiler"), after=["boiler", "steel"],
           text="Steel boilers make steam twice as fast."),
+    quest("drawer_upgrades", "Bigger Drawers", 2, 3,
+          [item("functionalstorage:copper_upgrade"), item("functionalstorage:gold_upgrade")], after=["wrench"],
+          text="Upgrades let a drawer hold more. The copper upgrade is made of bronze plates here, and the "
+               "gold upgrade is made of wrought iron plates."),
+    quest("steel_drawers", "Steel Drawers", 8, -1.5, item("functionalstorage:diamond_upgrade"),
+          after=["steel", "drawer_upgrades"],
+          text="The diamond upgrade is made of steel plates here, and it needs a gold upgrade."),
 ]

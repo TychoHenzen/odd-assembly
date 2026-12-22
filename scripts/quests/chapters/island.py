@@ -21,11 +21,14 @@ QUESTS = [
     quest("sieve", "Sieve", 6, 0, item("exnihilosequentia:oak_sieve"), after=["barrel", "hammer"],
           text="The sieve is the heart of the island. Put a mesh in, then sift dirt, gravel, sand and dust."),
     quest("string_mesh", "String Mesh", 8, -1, item("exnihilosequentia:string_mesh"), after=["sieve"],
-          text="The first mesh. Sifting dirt gives pebbles and seeds."),
+          text="The first mesh. Sifting dirt gives pebbles and seeds, sand gives cactus and sugar cane, and dust gives bone meal."),
     quest("pebbles", "Pebbles to Stone", 10, -1, item("exnihilosequentia:stone_pebble", 16), after=["string_mesh"],
-          text="Four pebbles make a cobblestone, so you can finally build outward."),
+          text="Four stone pebbles make a cobblestone, so you can finally build outward. Dirt also gives "
+               "andesite, diorite and granite pebbles. Keep them, because these rocks hold ores of their own."),
     quest("crucible", "Crucible", 12, -1, item("exnihilosequentia:fired_crucible"), after=["pebbles"],
-          text="Fire a crucible to melt cobblestone into lava. A wooden crucible turns leaves into water."),
+          text="Put a heat source such as a torch under a fired crucible to melt cobblestone into lava. A wooden "
+               "crucible turns leaves into water."),
     quest("flint_mesh", "Flint Mesh", 10, 1, item("exnihilosequentia:flint_mesh"), after=["string_mesh"],
-          text="A better mesh. Sifting gravel with it starts giving ore pieces."),
+          text="You craft each mesh from the one before it. A better mesh keeps every drop of the weaker "
+               "meshes and adds more. The flint mesh gives the first ore pieces from gravel."),
 ]

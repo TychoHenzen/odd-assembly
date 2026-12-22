@@ -38,6 +38,7 @@ class GregTech:
         self.machines = exports.gregtech["machines"]
         self.coils = {coil["id"]: coil["temperature"] for coil in exports.gregtech["coils"]}
         self.types = {entry["id"]: entry for entry in exports.gregtech["recipe_types"]}
+        self.veins = exports.gregtech["fluid_veins"]
         self.items = exports.items
         # Recipe type -> list of (tier, output limit, key). Tier None means steam.
         self.runs = {}
@@ -107,6 +108,9 @@ class GregTech:
             yield Rule("multiblock", merge(slots), [(built, 1)])
         if machine["id"] in MULTIBLOCK_GENERATORS:
             return
+        if machine["id"].endswith("_fluid_drilling_rig"):
+            yield from self._drilling_rig(machine, built)
+            return
         for kind in machine["recipe_types"]:
             if self.types[kind]["group"] in ("generator", "dummy") or kind == "gtceu:large_boiler":
                 continue
@@ -125,6 +129,15 @@ class GregTech:
                     for count in (1, 2):
                         yield self._run(machine, kind, tier + count - 1, [
                             need(built), need(f"@power:{tier}"), need(hatch, amount=count)], "powered multiblock")
+
+    def _drilling_rig(self, machine, built):
+        """A rig has no recipes. It pumps the fluid vein below its chunk, and each vein
+        with a weight turns up somewhere in its dimension, also in a void world."""
+        tier = machine["tier"]
+        slots = [need(built), need(f"@power:{tier}"), need(f"gtceu:{TIERS[tier]}_energy_input_hatch")]
+        for vein in self.veins:
+            if vein["weight"] > 0 and DIMENSIONS.intersection(vein["dimensions"]):
+                yield Rule("fluid drilling", slots, [("fluid:" + vein["fluid"], 1000)])
 
     def _any_tier(self, part):
         return [item for item in (f"gtceu:{tier}_{part}" for tier in TIERS) if item in self.items]

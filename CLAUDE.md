@@ -16,6 +16,8 @@ changes the design, update the roadmap in the same commit.
   PASS or FAIL. It reports FAIL when it finds a crash report, a mod loading
   error or any `[ERR` line in the KubeJS server log. Don't treat a roadmap
   phase as done until the script prints PASS.
+  - To run server commands, call the script with `powershell -Command "& scripts\test-server.ps1
+    -Commands @('list','seed')"`. With `-File`, a list arrives as one single command.
 - Each boot writes the final recipes, the item, block and fluid IDs, the tags and
   the GregTech machines to `.run/server/kubejs/exported/`. Boot again after a
   change to `kubejs/` or `mods/`, because the two scripts below read that export.
@@ -62,6 +64,10 @@ changes the design, update the roadmap in the same commit.
 
 ## Conventions
 
+- Change sieve drops only in `SIEVE_TABLES` in `kubejs/server_scripts/sifting.js`. The
+  recipes for sieves, compressed blocks and the GregTech sifter all come from it. A block
+  can have at most nine drops.
+- To hide an item from JEI and EMI, add it to the `c:hidden_from_recipe_viewers` tag.
 - KubeJS items, blocks and fluids that the pack adds use the `odd:` namespace.
 - Recipes go in `kubejs/server_scripts/`, one file per system, such as
   `create.js`, `botania.js` or `shop.js`.
