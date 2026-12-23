@@ -1,4 +1,4 @@
-from quest_data import item, quest
+from quest_data import check, item, quest
 
 TITLE = "3. Steam Age"
 ICON = "gtceu:lp_steam_solid_boiler"
@@ -23,8 +23,62 @@ QUESTS = [
     quest("forge_hammer", "Steam Forge Hammer", 4, 3, item("gtceu:lp_steam_forge_hammer"), after=["boiler"]),
     quest("compressor", "Steam Compressor", 6, 1.5, item("gtceu:lp_steam_compressor"), after=["boiler"]),
     quest("extractor", "Steam Extractor", 6, 3, item("gtceu:lp_steam_extractor"), after=["boiler"]),
-    quest("rubber", "Rubber", 8, 3, item("gtceu:sticky_resin", 8), after=["extractor"],
-          text="Placeholder: where rubber comes from on a skyblock island is not decided yet."),
+    quest("tap", "Tree Tap", 2, 4.5, item("treetap:tap"), after=["tools"],
+          text=["Rubber starts as latex from jungle trees. Sifting dirt with a string mesh gives jungle saplings.",
+                "Put a tap on the side of a jungle log and click the tap with an empty bucket to hang the bucket "
+                "under it. One log can hold four taps."]),
+    quest("latex", "Latex", 4, 4.5, item("odd:latex_bucket"), after=["tap"],
+          text="The bucket fills in two minutes. Click it with an empty bucket to take the latex. The hanging bucket "
+               "stays there and fills again."),
+    quest("latex_block", "Setting the Latex", 6, 4.5, item("odd:latex_block"), after=["latex"],
+          text="Pour the latex into an Ex Nihilo barrel and add one tiny pile of sulfur dust, which you get by "
+               "sifting dust. The latex sets into a block at once."),
+    quest("rubber", "Rubber", 8, 3, [item("gtceu:sticky_resin", 8), item("gtceu:rubber_plate", 2)],
+          after=["extractor", "latex_block"],
+          text=["A latex block crafts into four sticky resin, which you need for resistors and circuit boards.",
+                "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an "
+                "extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a "
+                "plate mold it presses two ingots into a plate. Every cable needs a rubber plate."]),
+    quest("latex_turtle", "Automate the Latex", 8, 4.5, check(), after=["latex_block"],
+          text=["A turtle can run this whole chain without fuel. Put it on the ground with the hanging bucket in front "
+                "of it and a barrel on its left, and give it empty buckets and tiny piles of sulfur dust.",
+                "With an empty bucket selected, turtle.place() takes the latex from the hanging bucket. It does nothing "
+                "until that bucket is full, so the turtle can try again every few seconds. Then the turtle turns left, "
+                "and turtle.place() with the latex bucket selected pours it into the barrel. turtle.drop(1) adds the "
+                "sulfur, and turtle.suck() takes the finished block.",
+                "Tick this quest when your turtle works."]),
+    quest("andesite_alloy", "Andesite Alloy", 0, 6.5, item("create:andesite_alloy", 16), after=["tools"],
+          text="Create builds its machines from andesite alloy, which takes andesite and iron or zinc nuggets. "
+               "Create runs on rotation, not on steam or electricity."),
+    quest("water_wheel", "Water Wheel", 2, 6.5, item("create:water_wheel"), after=["andesite_alloy"],
+          text=["Water that flows past the wheel turns it. Carry the rotation to your machines with shafts and "
+                "cogwheels.",
+                "Water wheels, windmills and steam engines are weaker in this pack than you may know them. One "
+                "water wheel runs one mixer, once cogwheels have brought it up to 32 RPM."]),
+    quest("mechanical_press", "Press and Mixer", 4, 6.5,
+          [item("create:mechanical_press"), item("create:mechanical_mixer"), item("create:basin")],
+          after=["water_wheel"],
+          text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."),
+    quest("fan", "Encased Fan", 4, 8, item("create:encased_fan"), after=["water_wheel"],
+          text="Air that blows through water washes crushed ore into nuggets. Air that blows through soul fire turns "
+               "sand into soul sand. Leave the items on a depot or a belt in front of the fan."),
+    quest("vault", "Item Vault", 0, 8, item("create:item_vault", 4), after=["andesite_alloy"],
+          text=["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each "
+                "other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks "
+                "long.",
+                "Connect Tom's inventory connector to a vault, and your storage terminal shows what it holds."]),
+    quest("blaze_burner", "Catch a Blaze", 6, 8, item("create:blaze_burner"), after=["mechanical_press"],
+          text=["Mixing brass needs heat. Craft an empty blaze burner, let a blaze doll make a blaze in a barrel of "
+                "lava, and click the blaze with the empty burner.",
+                "The caught blaze heats a basin above it while you feed it coal or charcoal."]),
+    quest("crafters", "Mechanical Crafters", 8, 6.5,
+          [item("create:brass_casing"), item("create:mechanical_crafter", 3)], after=["mechanical_press"],
+          text="Mechanical crafters join into a crafting grid that can be larger than 3x3. Use a wrench to point them "
+               "all along one path, and give them rotation."),
+    quest("saw_deployer", "Saw and Deployer", 8, 8, [item("create:mechanical_saw"), item("create:deployer")],
+          after=["mechanical_press"],
+          text="A saw cuts whole trees when it moves on a contraption, and it cuts wood when it stands still. A "
+               "deployer uses an item just as a player does."),
     quest("hp_boiler", "High Pressure Steam", 8, 0, item("gtceu:hp_steam_solid_boiler"), after=["boiler", "steel"],
           text="Steel boilers make steam twice as fast."),
     quest("drawer_upgrades", "Bigger Drawers", 2, 3,

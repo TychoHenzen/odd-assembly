@@ -15,6 +15,9 @@ Slot = namedtuple("Slot", "options amount consumed")
 # it is never the way to get the first one.
 Rule = namedtuple("Rule", "name slots outputs recycling", defaults=(False,))
 
+# Weakest first. Every recipe that asks for an orb also takes a better one.
+BLOOD_ORBS = tuple(f"bloodmagic:{name}bloodorb" for name in ("weak", "apprentice", "magician", "master", "archmage"))
+
 _WORLD_TERM = re.compile(r"(!?)(?:(\d+) )?(#|fluid:#|fluid:)?(\S+)")
 
 
@@ -51,6 +54,17 @@ class Reader:
             return "fluid:" + block_id
         return block_id
 
+    def block_state(self, data):
+        """Every key that can stand for a block in the world, however the recipe names it."""
+        if isinstance(data, str):
+            data = {"tag": data[1:]} if data.startswith("#") else {"block": data}
+        if "tag" in data:
+            return tuple(self.block(block) for block in self.exports.block_tags.get(data["tag"], ()))
+        blocks = data.get("blocks") or [data.get("block") or data.get("name")]
+        if blocks == [None]:
+            raise UnknownIngredient(f"cannot read the block {str(data)[:120]}")
+        return tuple(self.block(block) for block in blocks)
+
     def slot(self, data, consumed=True):
         options, amount = self._options(data)
         return Slot(tuple(dict.fromkeys(options)), max(int(amount), 1), consumed)
@@ -64,6 +78,8 @@ class Reader:
         amount = data.get("amount", data.get("count", data.get("Count", 1)))
         if data.get("type") == "gtceu:circuit":
             return ("gtceu:programmed_circuit",), 1
+        if data.get("type") == "bloodmagic:bloodorb":
+            return BLOOD_ORBS[data["orb_tier"] - 1:], 1
         if "ingredient" in data:
             return self._options(data["ingredient"])[0], amount
         if "tag" in data:

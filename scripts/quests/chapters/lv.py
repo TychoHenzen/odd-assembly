@@ -32,6 +32,13 @@ QUESTS = [
     quest("controller", "Storage Controller", 8, 1.5, item("functionalstorage:storage_controller"), after=["circuit"],
           text="Link drawers to the controller with the linking tool. The controller sorts whatever you put "
                "into it, so one pipe can fill all of your drawers."),
+    quest("create_motor", "Rotation from Electricity", 6, 4.5, item("createaddition:electric_motor"),
+          after=["motor", "circuit"],
+          text=["This motor turns LV power into rotation for Create. Connect a GregTech cable to it and set the speed "
+                "on its side. Mechanical crafters make it.",
+                "Power only flows this way in this pack. Nothing turns rotation back into electricity. One motor on "
+                "one amp of LV power is worth about 23 large water wheels, so build your Create factory on motors "
+                "from here on."]),
     quest("aluminium_ore", "Aluminium Ore", 12, 0, item("gtceu:raw_aluminium", 16), after=["ebf"],
           text="Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one "
                "raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more "

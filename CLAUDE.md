@@ -28,8 +28,10 @@ changes the design, update the roadmap in the same commit.
   - `--why <item>` prints one chain of recipes that leads to an item.
   - `--without <item>` lists everything a player loses when that item is banned.
     Use it to prove that a gate item really gates something.
-  - `scripts/checks/recipes.py` holds one adapter per recipe type. Add one for
-    each type that the check says it has no adapter for.
+  - `scripts/checks/recipes.py` holds one adapter per recipe type. Create, Botania,
+    Blood Magic and Lychee have a module of their own next to it, which also lists
+    what players do with the mod without a recipe. Add an adapter for each type that
+    the check says it has no adapter for, and a test in `scripts/test_checks.py`.
   - `scripts/checks/world.py` lists the starting resources and what players can do
     without a recipe, such as farming and mob drops.
   - `scripts/checks/allowlist.txt` holds accepted exceptions, each with a reason.
@@ -62,8 +64,13 @@ changes the design, update the roadmap in the same commit.
   that a KubeJS script removes, because it generates those after the scripts run.
   `check_pack.py` reports each one.
 
+- CC: Tweaked comes from Modrinth and is pinned, because CurseForge's newest 1.20.1
+  file crashes with Create 6.
+
 ## Conventions
 
+- Server configs that every new world must start with go in `defaultconfigs/`. A
+  world that already exists keeps its own copy in `serverconfig/`.
 - Change sieve drops only in `SIEVE_TABLES` in `kubejs/server_scripts/sifting.js`. The
   recipes for sieves, compressed blocks and the GregTech sifter all come from it. A block
   can have at most nine drops.

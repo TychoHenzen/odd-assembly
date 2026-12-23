@@ -1,0 +1,6 @@
+# The mod fills in the options that this file leaves out. Singularities belong to UV, so
+# they stay off until the pack gets there (docs/ROADMAP.md, section 7.2).
+[Singularities]
+	enabled = false
+	defaultRecipes = false
+	ultimateSingularityRecipe = false

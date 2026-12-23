@@ -18,6 +18,21 @@ const RAW_ORE_FROM_PIECES = {
   uranium: 'gtceu:raw_uraninite'
 }
 
+// Almost Unified turns these into GregTech's own items in every recipe, so nothing makes
+// them. create:sturdy_sheet is an obsidian plate. Create's raw zinc only comes from ore.
+const UNIFIED = {
+  create: [
+    'zinc_ingot', 'brass_ingot', 'zinc_nugget', 'brass_nugget', 'copper_nugget', 'copper_sheet', 'brass_sheet',
+    'iron_sheet', 'golden_sheet', 'sturdy_sheet', 'powdered_obsidian', 'zinc_block', 'brass_block', 'raw_zinc',
+    'raw_zinc_block'
+  ],
+  createaddition: [
+    'electrum_ingot', 'electrum_nugget', 'electrum_sheet', 'electrum_block', 'zinc_sheet', 'copper_rod',
+    'iron_rod', 'gold_rod', 'brass_rod', 'electrum_rod', 'diamond_grit'
+  ],
+  bloodmagic: ['coalsand', 'coppersand', 'goldsand', 'ironsand', 'saltpeter', 'sulfur']
+}
+
 // AllTheCompressed adds these for mods that are not in the pack, so nothing crafts them.
 const ABSENT_COMPRESSED = [
   'allthemodium_block', 'aluminum_block', 'ancient_log_0', 'ancient_stone', 'atm_star_block',
@@ -66,6 +81,7 @@ ServerEvents.tags('item', event => {
     ])
   })
   event.add(hidden, 'exnihilosequentia:copper_nugget')
+  Object.keys(UNIFIED).forEach(mod => event.add(hidden, UNIFIED[mod].map(item => `${mod}:${item}`)))
 
   ABSENT_COMPRESSED.forEach(block => {
     for (let level = 1; level <= 9; level++) event.add(hidden, `allthecompressed:${block}_${level}x`)

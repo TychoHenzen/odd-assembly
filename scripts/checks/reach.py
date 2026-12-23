@@ -2,9 +2,14 @@
 from collections import Counter
 
 from . import world
+from .adapter import Context
 from .gregtech import TIERS, GregTech
-from .recipes import ADAPTERS, BARREL, IGNORED, Context
+from .recipes import ADAPTERS, BARREL, IGNORED, MODULES
 from .rules import Reader, Rule, UnknownIngredient, merge
+
+
+# What players do without a recipe, from world.py and the module of each mod.
+ACTIONS = world.ACTIONS + [action for module in MODULES for action in getattr(module, "ACTIONS", ())]
 
 
 class Reach:
@@ -12,12 +17,12 @@ class Reach:
         self.read = Reader(exports)
         exports.item_tags["check_pack:barrels"] = self.read.items_like(BARREL)
         gregtech = GregTech(exports, self.read)
-        context = Context(self.read, gregtech.stations())
+        context = Context(self.read, gregtech.stations(), ADAPTERS)
         self.rules = list(gregtech.setup)
         self.no_adapter = Counter()
         self.problems = []
         self._bad_world_ids(exports)
-        for name, inputs, outputs in [*world.ACTIONS, *world.fluid_container_actions(exports.buckets)]:
+        for name, inputs, outputs in [*ACTIONS, *world.fluid_container_actions(exports.buckets)]:
             self.rules.append(self.read.world_rule(name, inputs, outputs))
         for recipe in exports.recipes:
             self._add_recipe(recipe, gregtech, context)
@@ -35,15 +40,15 @@ class Reach:
             self.problems.append(f"recipe {name} ({kind}): the adapter cannot read it: {error!r}")
 
     def _bad_world_ids(self, exports):
-        """A typo in world.py would silently hide a source, so check its IDs too."""
-        terms = [term for _, inputs, outputs in world.ACTIONS for term in inputs + outputs] + list(world.START)
+        """A typo in an action would silently hide a source, so check these IDs too."""
+        terms = [term for _, inputs, outputs in ACTIONS for term in inputs + outputs] + list(world.START)
         for term in terms:
             name = term.lstrip("!").split(" ")[-1]
             known = (name.startswith("@") or name in exports.items
                      or name.startswith("#") and name[1:] in exports.item_tags
                      or name.startswith("fluid:") and name[6:] in exports.fluids)
             if not known:
-                self.problems.append(f"scripts/checks/world.py: unknown ID {name}")
+                self.problems.append(f"scripts/checks: an action names the unknown ID {name}")
 
 
 def describe(key):
@@ -57,7 +62,8 @@ def describe(key):
         machine, tier, _ = rest.rsplit(":", 2)
         return f"a working {machine}" + (" on steam" if tier == "steam" else f" at {TIERS[int(tier)].upper()}")
     return {"built": f"the {rest} multiblock", "coil": f"{rest} K coils", "heat": "a heat source",
-            "research": f"the research {rest}"}.get(kind, f"{kind} {rest}".strip())
+            "research": f"the research {rest}", "altar": f"a blood altar for level {rest} recipes",
+            "will": "demon will"}.get(kind, f"{kind} {rest}".strip())
 
 
 def print_chain(solver, key):

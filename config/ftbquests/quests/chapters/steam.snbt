@@ -102,13 +102,121 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["5213A6DA0C1CC557"]
-			description: ["Placeholder: where rubber comes from on a skyblock island is not decided yet."]
+			dependencies: ["697D232F3FF618E6"]
+			description: ["Rubber starts as latex from jungle trees. Sifting dirt with a string mesh gives jungle saplings." "" "Put a tap on the side of a jungle log and click the tap with an empty bucket to hang the bucket under it. One log can hold four taps."]
+			id: "303CE45D9E91E17F"
+			tasks: [{ id: "797827F9451BC92F", item: "treetap:tap", type: "item" }]
+			title: "Tree Tap"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["303CE45D9E91E17F"]
+			description: ["The bucket fills in two minutes. Click it with an empty bucket to take the latex. The hanging bucket stays there and fills again."]
+			id: "19372318AE35A161"
+			tasks: [{ id: "645EBD105722EE0F", item: "odd:latex_bucket", type: "item" }]
+			title: "Latex"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["19372318AE35A161"]
+			description: ["Pour the latex into an Ex Nihilo barrel and add one tiny pile of sulfur dust, which you get by sifting dust. The latex sets into a block at once."]
+			id: "6DEFC3380299BBEE"
+			tasks: [{ id: "72F9464CC61D12CB", item: "odd:latex_block", type: "item" }]
+			title: "Setting the Latex"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["5213A6DA0C1CC557" "6DEFC3380299BBEE"]
+			description: ["A latex block crafts into four sticky resin, which you need for resistors and circuit boards." "" "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a plate mold it presses two ingots into a plate. Every cable needs a rubber plate."]
 			id: "411D97FC69A9C887"
-			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" }]
+			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" } { count: 2L, id: "6F039247CD2641CF", item: "gtceu:rubber_plate", type: "item" }]
 			title: "Rubber"
 			x: 8.0d
 			y: 3.0d
+		}
+		{
+			dependencies: ["6DEFC3380299BBEE"]
+			description: ["A turtle can run this whole chain without fuel. Put it on the ground with the hanging bucket in front of it and a barrel on its left, and give it empty buckets and tiny piles of sulfur dust." "" "With an empty bucket selected, turtle.place() takes the latex from the hanging bucket. It does nothing until that bucket is full, so the turtle can try again every few seconds. Then the turtle turns left, and turtle.place() with the latex bucket selected pours it into the barrel. turtle.drop(1) adds the sulfur, and turtle.suck() takes the finished block." "" "Tick this quest when your turtle works."]
+			id: "605FF8D8BF982DE4"
+			tasks: [{ id: "598350E3C011CC28", type: "checkmark" }]
+			title: "Automate the Latex"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["697D232F3FF618E6"]
+			description: ["Create builds its machines from andesite alloy, which takes andesite and iron or zinc nuggets. Create runs on rotation, not on steam or electricity."]
+			id: "285A323A450307BC"
+			tasks: [{ count: 16L, id: "48B429E1E743A836", item: "create:andesite_alloy", type: "item" }]
+			title: "Andesite Alloy"
+			x: 0.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["285A323A450307BC"]
+			description: ["Water that flows past the wheel turns it. Carry the rotation to your machines with shafts and cogwheels." "" "Water wheels, windmills and steam engines are weaker in this pack than you may know them. One water wheel runs one mixer, once cogwheels have brought it up to 32 RPM."]
+			id: "062B6EADDBCF3508"
+			tasks: [{ id: "34C2E24B15CB07DF", item: "create:water_wheel", type: "item" }]
+			title: "Water Wheel"
+			x: 2.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["062B6EADDBCF3508"]
+			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."]
+			id: "2BD2E154F53FAA1B"
+			tasks: [{ id: "4F7D4A082DF7AEA3", item: "create:mechanical_press", type: "item" } { id: "259551DF2A8D2004", item: "create:mechanical_mixer", type: "item" } { id: "4F940E31D9B1C171", item: "create:basin", type: "item" }]
+			title: "Press and Mixer"
+			x: 4.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["062B6EADDBCF3508"]
+			description: ["Air that blows through water washes crushed ore into nuggets. Air that blows through soul fire turns sand into soul sand. Leave the items on a depot or a belt in front of the fan."]
+			id: "3D0EDC49A85EE8B4"
+			tasks: [{ id: "73B39545654B7067", item: "create:encased_fan", type: "item" }]
+			title: "Encased Fan"
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["285A323A450307BC"]
+			description: ["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks long." "" "Connect Tom's inventory connector to a vault, and your storage terminal shows what it holds."]
+			id: "0E3178C15A0FE95F"
+			tasks: [{ count: 4L, id: "2A14BF83613BD58E", item: "create:item_vault", type: "item" }]
+			title: "Item Vault"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2BD2E154F53FAA1B"]
+			description: ["Mixing brass needs heat. Craft an empty blaze burner, let a blaze doll make a blaze in a barrel of lava, and click the blaze with the empty burner." "" "The caught blaze heats a basin above it while you feed it coal or charcoal."]
+			id: "4C2591E6F904E16D"
+			tasks: [{ id: "2C7335DB04C1F819", item: "create:blaze_burner", type: "item" }]
+			title: "Catch a Blaze"
+			x: 6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["2BD2E154F53FAA1B"]
+			description: ["Mechanical crafters join into a crafting grid that can be larger than 3x3. Use a wrench to point them all along one path, and give them rotation."]
+			id: "21C950BFB3BE1AF5"
+			tasks: [{ id: "2653784523F4553E", item: "create:brass_casing", type: "item" } { count: 3L, id: "297853960D2A10F2", item: "create:mechanical_crafter", type: "item" }]
+			title: "Mechanical Crafters"
+			x: 8.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["2BD2E154F53FAA1B"]
+			description: ["A saw cuts whole trees when it moves on a contraption, and it cuts wood when it stands still. A deployer uses an item just as a player does."]
+			id: "01B7796DA39E541F"
+			tasks: [{ id: "47DE14217BF0EB24", item: "create:mechanical_saw", type: "item" } { id: "7693F535D99986E1", item: "create:deployer", type: "item" }]
+			title: "Saw and Deployer"
+			x: 8.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1" "05FCCF8A0957FDD0"]

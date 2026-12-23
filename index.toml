@@ -2,11 +2,15 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/almostunified/unify.json"
-hash = "c30ef80054e3af9738fa20a333c05718e819f72a59d264fe7bb5aa6b0c8e8cac"
+hash = "aecd4dbb9c860b5390ce74a80886399be359dd159d9c005fc1d5d9eedd8b4ba9"
 
 [[files]]
 file = "config/defaultworldtype/client-config.toml"
 hash = "7b825b5fe50876b594c652968d8a70c13371a4c1efcf593b8dca4470c43f8923"
+
+[[files]]
+file = "config/extendedcrafting-common.toml"
+hash = "fff7e4ac3530139d4138e7826d6a5cf4370f969fa0e04737abe04b1061566d17"
 
 [[files]]
 file = "config/forgivingvoid-common.toml"
@@ -17,12 +21,20 @@ file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "095c103726e7e1b3128f380469834bdefaccfc445fc72a86f451656ef6d7a3b7"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/blood.snbt"
+hash = "d71721f630ea5f8fbe5ae7735b3fb5beb39450ab419277b4adab806a90ac099e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/botania.snbt"
+hash = "7c7cd4b560eb08f163ce4662c761e58c43bfff187210250e53f84f46cc86af63"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
 hash = "f238ed8c2fc4feb79c4cd7f865d25cb264f1592e7838c5519496012e5c088898"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "c7090942b42a8891fa080decfa5051b89352a9a640ad24423120c6e4be86ade5"
+hash = "a31e7e1b84b3f1acf8127915eb802bfd62b5bfe88d71917ad4e25593c52885ad"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
@@ -30,11 +42,11 @@ hash = "0195de908a732c41fa25f2fe4195e400b0b8917a610baa60fd61be1e3196e544"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "a19a96784c36b755265776da2214569fa1f71c02aeca8c9cc6a37af4fd4d8217"
+hash = "a287f77a4d78dec7e6b93a0e12da47a27307ef519d3308a04323dc326b2d7f54"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "227db991bb1941f6912d79158b6c3a666f9b429f5e9784a630119bece773e437"
+hash = "4d0a32455ba78df45c6c4f0f7b5c31d44cc00f613689b938460d770b38bda3d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
@@ -42,11 +54,15 @@ hash = "2bc5e196875cad87a3da6b886c80d6b080d86f646bccee8f29d1fef39d73a5fb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "24b2caaf2722071ae585ce9370bc98d57a05360ca4d3b9253d6a1bc693ded384"
+hash = "8ad9a06cff3bdc1d13c0a2187dc913882b850bca32119a091ab0b368f06772dc"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "822fe69ec1f37da8f5f1ac6ee0f8782cc62361c20333df900dac17090168cbf7"
+
+[[files]]
+file = "defaultconfigs/create-server.toml"
+hash = "901207aebd7f7e2248f762a9a4c87287eee37ef26e7ae5893071f261b3bc215a"
 
 [[files]]
 file = "kubejs/assets/odd/models/block/compressed/crushed_andesite.json"
@@ -73,8 +89,28 @@ file = "kubejs/assets/odd/models/block/compressed/dust.json"
 hash = "4b3302095f017d882c651023eb80b64cd2db8d094b71fc663c53322fb34ed37d"
 
 [[files]]
+file = "kubejs/server_scripts/blood_magic.js"
+hash = "9addba2ac68f8e7471cc4df2119d9663265ed52d469b1c1863aed7a33783d8ce"
+
+[[files]]
+file = "kubejs/server_scripts/botania.js"
+hash = "b1a8790611f734f9a8c2c98f5d73479b03c46f755fed01bb0db8211546ce51f2"
+
+[[files]]
+file = "kubejs/server_scripts/create.js"
+hash = "30c4222e8025de00b3a2c858d6d775004bfb999ef2658d1c86ee6ae02f4340fb"
+
+[[files]]
+file = "kubejs/server_scripts/extended_crafting.js"
+hash = "7a6e57c5b34af3f1691626125842b12e7abee1dbe93287b604ceaac46844e73e"
+
+[[files]]
+file = "kubejs/server_scripts/latex.js"
+hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
+
+[[files]]
 file = "kubejs/server_scripts/materials.js"
-hash = "bd440e7c30b9527967769c32e551916d9ce0587029fab8a263efde3753f0b63b"
+hash = "7f1c4d6df5870e32e65e9b30f4bcb962f3d66f778519ee1a8861bf46a5b6bd88"
 
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
@@ -87,6 +123,10 @@ hash = "154f7a63799df59fe8b39961432e5ea893310db8ba215619352504039a649dd8"
 [[files]]
 file = "kubejs/startup_scripts/compressed_blocks.js"
 hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
+
+[[files]]
+file = "kubejs/startup_scripts/latex.js"
+hash = "343e62551c22d279518e920022a6f5e08f16f4005e3959cefdf1cbe42201d1bb"
 
 [[files]]
 file = "kubejs/startup_scripts/machine_slots.js"
@@ -118,13 +158,48 @@ hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
 
 [[files]]
+file = "mods/blood-magic.pw.toml"
+hash = "b9db465dc932e15bc8b652bb6b675f4b53abc12367eac2a451fc380008474663"
+metafile = true
+
+[[files]]
+file = "mods/botania.pw.toml"
+hash = "d90321c5b93cac899c833140d215b98dcd30504e4807e56b05a9f677fd1c3fff"
+metafile = true
+
+[[files]]
 file = "mods/cc-tweaked.pw.toml"
-hash = "a6ef9ec15b059a87911723bd2635bc6b871d37967c01f5f2217b30930bd98686"
+hash = "29ccefead4b56f72c5ebdc26ee20431e35687b5b140845a8031d3f8f9f177c6c"
 metafile = true
 
 [[files]]
 file = "mods/compact-crafting-fork.pw.toml"
 hash = "d89f07582d793a8261b426150d5e3aa2290c3d9b927ab86f10db1eb8b5f4030f"
+metafile = true
+
+[[files]]
+file = "mods/create-connected.pw.toml"
+hash = "ed8156aef4f951f3a2a44c76501d7d6e19b8cdef7575b47c27af3e87c044719d"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "9d7971a7af2ff4a96a0e5aede76f9cf8dc978da601e2754f79d6ec8631125bb9"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "8a5f33277995fccd2be6793c4fba1b5d657983be32f0b47e4afab4eac70b8ab8"
+metafile = true
+
+[[files]]
+file = "mods/cucumber.pw.toml"
+hash = "31b3ecd1317f2d2b9802592def351b5567196d726283530f72e33f5c827e5807"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "55d77d596c2d805f28b47ea53725ccaa220d2857177cad3909e48d8c12b2a2cb"
 metafile = true
 
 [[files]]
@@ -140,6 +215,11 @@ metafile = true
 [[files]]
 file = "mods/exnihilosequentia.pw.toml"
 hash = "9e2575027456eebea7119c5e5400a94d07d0cfff5b3bfafdb9cb242f0d69c43b"
+metafile = true
+
+[[files]]
+file = "mods/extended-crafting.pw.toml"
+hash = "8fe5f4760379d967b02b397b30a61ca27357d896ad4a1aac1f3c8fcee203bf11"
 metafile = true
 
 [[files]]
@@ -193,6 +273,21 @@ hash = "bc4fd5133b5fe416def40e66fcaf4fceaf97ebb2182481b4997689233f82d9c7"
 metafile = true
 
 [[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "9f9711d67d906fd15153085849669ea6f4ccac382eaece652a8a5f12cbcb1c6c"
+metafile = true
+
+[[files]]
+file = "mods/kubejs-addon-blood-magic.pw.toml"
+hash = "2df4577f07b3ba7115cd8371a7839af573c43c04ba7d2ebdd085f018fbf9f83c"
+metafile = true
+
+[[files]]
+file = "mods/kubejs-create.pw.toml"
+hash = "7e9ef26310359f482e595815664b3d08381b30c6517c32a58078b0999e1d953a"
+metafile = true
+
+[[files]]
 file = "mods/kubejs.pw.toml"
 hash = "ed086cdfde6ba4bb175468a76f3df3b9517aea3fe95b09bed0f1fa70f7caeb6a"
 metafile = true
@@ -200,6 +295,16 @@ metafile = true
 [[files]]
 file = "mods/libx.pw.toml"
 hash = "2c255a6aff5c016d8769777fd9e23f4bbc256d103fb45eef12b1d6af77249ba1"
+metafile = true
+
+[[files]]
+file = "mods/lychee.pw.toml"
+hash = "0e9e09c788f57f6ebfc60bc9ed1374ddcf261be8a148ed7c5232b5a70658976a"
+metafile = true
+
+[[files]]
+file = "mods/lycheejs.pw.toml"
+hash = "40a3d945490e66ce86511d6921b708faeed9c6c48cc2651320280ed870631180"
 metafile = true
 
 [[files]]
@@ -213,6 +318,11 @@ hash = "43cc53b83491bb2f8b5a49727ede9870e7b48ed03ef6bff05381195dc3cf4b90"
 metafile = true
 
 [[files]]
+file = "mods/patchouli.pw.toml"
+hash = "b2cb681aaf3e6085148392a06d40899239dc299aaf5ce0adf168fc225d922c97"
+metafile = true
+
+[[files]]
 file = "mods/rhino.pw.toml"
 hash = "ca4411ac6d8a9a892948bb63cd0ba52ae5523ca5e257632d6ae8c933b660c5ee"
 metafile = true
@@ -223,6 +333,11 @@ hash = "7b2f188e6389e2b2adfe6f0d8929e6fee9f256e6a6d812432e66d8b7a3fb02f6"
 metafile = true
 
 [[files]]
+file = "mods/slice-and-dice.pw.toml"
+hash = "9b59e9b08c1281a521777e9924dab6c258e42c5d1c06852b9ebe9304021aec42"
+metafile = true
+
+[[files]]
 file = "mods/titanium.pw.toml"
 hash = "b17092dd7614b036e48c461a6876eefe816146d0ac6ada05673ef3476baf15d8"
 metafile = true
@@ -230,4 +345,9 @@ metafile = true
 [[files]]
 file = "mods/toms-storage.pw.toml"
 hash = "edfafd11282b46cca84cce70807e85f8b11e918ead6a1ef7aa7d9e216d98ece3"
+metafile = true
+
+[[files]]
+file = "mods/treetap.pw.toml"
+hash = "204da7195a0c5b9498615086cd40bcd128c03227083ba5343b62f306a74131f1"
 metafile = true

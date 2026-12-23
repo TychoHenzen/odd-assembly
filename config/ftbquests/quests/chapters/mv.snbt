@@ -5,7 +5,7 @@
 	group: "2CEB74892D9E55A2"
 	icon: "gtceu:mv_machine_hull"
 	id: "50EAC838D897E63A"
-	order_index: 6
+	order_index: 8
 	quest_links: [ ]
 	quests: [
 		{
@@ -126,5 +126,5 @@
 			y: -1.5d
 		}
 	]
-	title: "7. Medium Voltage"
+	title: "9. Medium Voltage"
 }

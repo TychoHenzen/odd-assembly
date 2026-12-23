@@ -32,22 +32,6 @@
 			x: 0.0d
 			y: 3.0d
 		}
-		{
-			description: ["Placeholder: one part made on the Botania runic altar."]
-			id: "002381514E666F70"
-			tasks: [{ id: "6E88DDDAD943AC11", type: "checkmark" }]
-			title: "Runic Altar (coming)"
-			x: 0.0d
-			y: 4.5d
-		}
-		{
-			description: ["Placeholder: one part made on the Blood Magic altar."]
-			id: "0E020B699CB69FA4"
-			tasks: [{ id: "300EDB84C196FE15", type: "checkmark" }]
-			title: "Blood Altar (coming)"
-			x: 0.0d
-			y: 6.0d
-		}
 	]
 	title: "6. Odd Assembly: Stranger Crafting"
 }

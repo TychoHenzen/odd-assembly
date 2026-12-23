@@ -1,0 +1,13 @@
+name = "LycheeJS"
+filename = "lycheejs-0.2.1-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "abce49c0cc65082b20653b033f8f9e392c62abf4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8031347
+project-id = 1458225

@@ -16,6 +16,8 @@ CHAPTERS = [
     "miniature",
     "lv",
     "odd2",
+    "botania",
+    "blood",
     "mv",
 ]
 

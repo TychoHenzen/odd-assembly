@@ -203,37 +203,48 @@ One resource question is still open:
 
 ## 6. Latex and rubber
 
-The goal is that a player taps a jungle tree, collects the latex, lets it set
-into a block in an Ex Nihilo barrel, and processes the block into rubber. This
-replaces GregTech's rubber trees as the early rubber source. The owner chose
-this design:
+Players tap jungle trees for latex, let the latex set into a block in an Ex
+Nihilo barrel, and process the block into rubber. This replaces GregTech's
+rubber trees, and the pack gives no source for GregTech rubber saplings or logs.
+`kubejs/startup_scripts/latex.js` registers the fluid and the block, and
+`kubejs/server_scripts/latex.js` holds the recipes:
 
-1. The Tree Tap mod (LobsterJonn, 0.5.0) hangs a tap on a jungle log, and a
-   bucket under the tap slowly fills. The pack redefines its
-   `treetap:tap_extract` recipe so a jungle log fills a bucket of `odd:latex`,
-   a fluid registered in KubeJS.
-2. The player or a turtle empties the latex bucket into an Ex Nihilo barrel.
-3. An Ex Nihilo `precipitate` recipe turns the latex plus one tiny sulfur dust
-   (`gtceu:tiny_sulfur_dust`) into an `odd:latex_block`. Tiny sulfur comes from
-   sifting, so the rubber chain depends on the sieve progression, the same way
-   real rubber is vulcanized with sulfur.
-4. The latex block is processed into GregTech raw rubber
-   (`gtceu:raw_rubber_dust`). A furnace gives a low yield by hand, and the
-   steam or LV extractor gives a higher one. From HV on, GregTech's
-   styrene-butadiene chemistry takes over as the bulk source.
+1. A player gets jungle saplings by sieving dirt with the string mesh.
+2. A tap from the Tree Tap mod hangs on a jungle log with a bucket under it. The
+   bucket fills with `odd:latex` in two minutes, and a click with an empty bucket
+   takes the latex.
+3. The player or a turtle pours the bucket into an Ex Nihilo barrel. One
+   `gtceu:tiny_sulfur_dust` sets the latex into an `odd:latex_block`. Tiny sulfur
+   comes from sifting dust.
+4. The latex block becomes GregTech raw rubber (`gtceu:raw_rubber_dust`) or
+   sticky resin (`gtceu:sticky_resin`):
 
-Players get jungle saplings by sieving dirt with the string mesh. The pack
-gives no source for GregTech rubber saplings, so latex stays the only early
-route to rubber.
+| Recipe | Result for one latex block |
+|--------|----------------------------|
+| Furnace | 3 raw rubber |
+| Steam or LV extractor | 8 raw rubber |
+| Crafting | 4 sticky resin |
 
-This design needs a spike, because nobody has confirmed that the Tree Tap
-recipe can fill a bucket of a fluid it does not know. The prototype should
-show four things: a tap on a jungle log fills a latex bucket within a few
-minutes, the barrel turns latex and tiny sulfur into a latex block, both steps
-work on a dedicated server, and a turtle can empty the bucket into the barrel
-and collect the block. If the Tree Tap recipe cannot do it, the fallback is a
-KubeJS tap block that fills the bucket itself on random ticks, which keeps the
-rest of the chain the same.
+One sticky resin gives 2 raw rubber in an extractor, so both ways through the
+extractor give the same amount. The pack removes GregTech's recipes that make raw
+rubber or resin from slime balls, because Create makes slime balls from flour and
+dye. From HV on, GregTech's styrene-butadiene chemistry takes over as the bulk
+source.
+
+**The spike succeeded, so the pack needs no tap block of its own.** On the
+dedicated server a tap on a jungle log filled a latex bucket. A turtle then took
+the full bucket, poured it into a barrel, dropped in the sulfur and picked up the
+latex block, three times in a row. The turtle gets its empty buckets back and
+needs no fuel. The spike also found two problems:
+
+- Tree Tap throws the full bucket into the world. A script puts it into the
+  inventory of whoever clicked instead, so a turtle keeps it.
+- A turtle may only use blocks in the `computercraft:turtle_can_use` tag, so the
+  pack adds the Ex Nihilo barrels to it.
+
+A client test must still confirm how the tap, the hanging bucket, the fluid and
+the block look, that a player's click puts the latex bucket in their hand or
+inventory, and that JEI and EMI show the tap and barrel recipes.
 
 ## 7. What each unusual system is for
 
@@ -274,6 +285,11 @@ drops as an item, and a hopper or the turtle picks it up.
   (`gtceu:luv_fusion_reactor`).
 - **UV:** the Flux Crafter and singularities make endgame items.
 
+The mod puts nether stars into every auto table, and nobody fights the Wither at
+MV. The basic auto table takes LV circuits instead, and the advanced one takes MV
+circuits. Singularities are switched off in `config/extendedcrafting-common.toml`
+until UV.
+
 Players automate tables with an Auto Table, which pulls from a chest directly
 above it, or with Applied Extended Crafting 1.2.0, which adds an AE2
 assembler for every table tier driven by processing patterns.
@@ -305,17 +321,35 @@ rarely make anything beyond Create's own crushing wheels. The pack avoids all
 three with four rules:
 
 1. Power only flows from GregTech into Create. The pack removes every recipe
-   that turns rotation into electricity, including the alternator from Create
-   Crafts & Additions. It keeps Crafts & Additions' electric motor, which turns
-   electricity into rotation. GregTech machines never run on rotation.
+   that turns rotation into electricity. The alternator from Create Crafts &
+   Additions is the only such device in the pack, and it is hidden from JEI and
+   EMI. Crafts & Additions' electric motor stays. GregTech machines never run on
+   rotation.
 2. Create's own power sources stay small. Water wheels, windmills and steam
    engines stay in for the steam era, but the pack lowers their stress
-   capacity in Create's server config. A Create factory past LV therefore needs
-   electric motors, which makes it a consumer of GregTech power.
+   capacity in `defaultconfigs/create-server.toml`, as the table below shows. A
+   Create factory past LV therefore needs electric motors, which makes it a
+   consumer of GregTech power.
 3. Every tier needs parts that only Create makes, and they come from several
    Create mechanics, not just one. The list below names them.
 4. Each tier's Create recipes get bigger or longer, so a player's Create
    factory has to grow with every tier instead of going idle.
+
+Forge copies that file into each new world, in single player and on a server. A
+world that already exists keeps its old values. A clean boot of the test server
+loaded these values:
+
+| Source | Create's value | Pack's value | Stress units it gives |
+|--------|----------------|--------------|-----------------------|
+| Water wheel | 32 | 16 | 128 |
+| Large water wheel | 128 | 48 | 192 |
+| Windmill | 512 | 64 | At most 1024, with 128 sails |
+| Steam engine | 1024 | 64 | About 1024 at full heat |
+| Electric motor | 64 | 64 | About 4350 on one amp of LV, at most 16384 |
+
+One water wheel runs exactly one mixer at its lowest working speed of 32 RPM, so
+an early wheel is worth building. Replacing one LV motor takes 34 water wheels or
+23 large ones. The first playtest must still confirm that this feels right.
 
 Each Create mechanic has its own job:
 
@@ -346,6 +380,10 @@ early plates and bronze, next to GregTech's steam machines. Once AE2 exists,
 players feed Create lines from pattern providers.
 
 ### 7.5 Botania
+
+Floral fertilizer grows the mystical flowers on a void world, and it only needs
+bone meal and dyes. Endoflames that burn coal make the first mana. The pack
+removes the mana fluxfield, because it turns mana into Forge Energy.
 
 - **MV:** the four elemental runes from the runic altar go into MV emitters and
   sensors (`gtceu:mv_emitter`, `gtceu:mv_sensor`).
@@ -380,6 +418,10 @@ board tier, so every circuit costs blood:
 The blood altar takes items and fluids through pipes and hoppers, so it
 automates easily. Life essence comes from a Well of Suffering next to a mob
 farm, and the BloodMagic AE2 Addition mod connects the altar to AE2.
+
+The Well of Suffering needs dusk runes. The mod makes the dusk tool in a tier 4
+altar, which needs bloodstone from dungeons, so the pack makes it in a tier 3
+altar like the other inscription tools.
 
 Slates in every board from MV on may be too much early (Medium risk). The
 first playtest should check how much blood MV circuits need, and if it is too
@@ -422,6 +464,9 @@ all the others.
 - `kubejs/server_scripts/materials.js` removes the recipes for Ex Nihilo's own
   ingots and nuggets, and hides these items and its raw ores with the
   `c:hidden_from_recipe_viewers` tag, which JEI and EMI both follow.
+- The same script hides the metals, sheets and rods of Create, Crafts & Additions
+  and Blood Magic that Almost Unified turns into GregTech's. Create's sturdy sheet
+  is GregTech's obsidian plate.
 - Four Ex Nihilo pieces craft into one raw ore, which then gives GregTech's
   usual byproducts. Zinc pieces make raw sphalerite and uranium pieces make raw
   uraninite, because GregTech has no raw ore of those metals.
@@ -470,8 +515,8 @@ MV. Three things cover it:
 - **Create's item vault** is the big chest that a terminal sits on. A vault
   is a multiblock up to 3 by 3 across and 9 long, with 20 slots per block, so
   the largest vault holds 1620 stacks in one inventory. It replaces Colossal
-  Chests, which players report causes lag and world corruption. Vaults arrive
-  with Create in phase 2.
+  Chests, which players report causes lag and world corruption. The item silo
+  from Create Connected is an upright vault with the same price.
 
 Sophisticated Storage was tried and removed, because it overlaps with
 Functional Storage and has no large multiblock chest.
@@ -550,14 +595,14 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | done | Tom's Simple Storage | 1.7.1 | Terminals |
 | done | Almost Unified | 0.11.0 (beta) | GregTech first |
 | done | AllTheCompressed | 3.0.2 | Vanilla blocks only |
-| 2 | Lychee | 5.2.1 | |
-| 2 | Tree Tap | 0.5.0 | Latex buckets (section 6) |
-| 2 | Create | 6.0.8 | |
-| 2 | Create Crafts & Additions | 1.3.3 | Electric motor only, alternator removed |
-| 2 | Create Connected, Slice & Dice | 1.2.4, 3.6.0 | Create 6 addons |
-| 2 | Extended Crafting | 6.0.10 | Last build tagged Forge |
-| 2 | Botania | 1.20.1-456 | KubeJS Botania 1.4.0 needs a boot check |
-| 2 | Blood Magic | 3.3.8-50 | Plus KubeJS Addon - Blood Magic 1.0.3 |
+| done | Lychee | 5.2.1 | With LycheeJS 0.2.1 |
+| done | Tree Tap | 0.5.0 | Latex buckets (section 6) |
+| done | Create | 6.0.8 | With KubeJS Create 2001.3.0-build.8. It needs CC: Tweaked 1.115.1 |
+| done | Create Crafts & Additions | 1.3.3 | Electric motor only, alternator removed |
+| done | Create Connected, Slice & Dice | 1.2.4, 3.6.0 | Create 6 addons, with Kotlin for Forge 4.13.0 |
+| done | Extended Crafting | 6.0.10 | Last build tagged Forge, with Cucumber 7.0.16 |
+| done | Botania | 1.20.1-456 | With Patchouli 85 and Curios 5.14.1 |
+| done | Blood Magic | 3.3.8-50 | With KubeJS Addon - Blood Magic 1.0.3 |
 | 3 | AE2 | 15.4.12 | Official, not UELM |
 | 3 | ExtendedAE | 1.4.22 | |
 | 3 | MEGA Cells | 2.4.6 | |
@@ -579,6 +624,11 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | 4 | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
+CC: Tweaked comes from Modrinth, because CurseForge has no 1.20.1 file newer than
+1.113.1, and that version crashes with Create 6. KubeJS Botania 1.4.0 is not in
+the pack, because it fails to read Botania's brew recipes. Scripts write Botania
+recipes as plain JSON instead.
+
 ## 13. Build order
 
 A phase is done when the dedicated-server test passes, FTB Quests loads with no
@@ -597,16 +647,14 @@ phase is committed and pushed once those checks pass.
 
 ### Phase 2: the first unusual gates, which finishes milestone 1
 
-1. Run the latex spike from section 6. If the Tree Tap recipe cannot fill a
-   latex bucket, build the KubeJS tap block fallback before going on.
-2. Add Lychee, Create, Extended Crafting, Botania and Blood Magic, then boot
-   the server to confirm they load together. Apply the Create power rules
-   from section 7.4: remove the alternator, keep the electric motor, and lower
-   the generator stress capacities.
+1. Build the latex chain from section 6. This is done, except for the client
+   test.
+2. Add Lychee, Create, Extended Crafting, Botania and Blood Magic, and apply the
+   Create power rules from section 7.4. This is done, and so is the bronze item
+   vault recipe.
 3. Write the LV and MV gates from section 7: the miniaturized frame, the
    precision mechanism for turtles, the MV mechanism, the LV and MV machine
-   casings from mechanical crafters, the bronze item vault recipe, the 5x5
-   table recipes, the elemental runes, the blank slates and the Lychee crafts.
+   casings from mechanical crafters, the 5x5 table recipes, the elemental runes, the blank slates and the Lychee crafts.
 4. Write a test turtle program that runs the miniaturized frame recipe without
    anyone watching, and keep it in the repo's test folder.
 
@@ -639,9 +687,6 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 
 ## 14. Risks
 
-- **Medium:** the Tree Tap recipe may not accept a bucket of a KubeJS fluid
-  as its output. The spike settles this, and the KubeJS tap block is the
-  fallback.
 - **Medium:** Create's stress capacities need tuning so that early water wheels
   are worth building but cannot carry a factory past LV. The first playtest
   settles this.
@@ -652,9 +697,10 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
   costs. The value table and the generator script make each retune one run.
 - **Medium:** Blood Magic slates in every circuit board may be too grindy at
   MV. The first playtest settles this.
-- **Medium:** AE2 Things 1.2.1 and KubeJS Botania 1.4.0 may not load with the
-  current AE2 and Botania. The phase boots settle this, and either can be
-  dropped without changing the design.
+- **Medium:** AE2 Things 1.2.1 may not load with the current AE2. The phase 3 boot
+  settles this, and the pack can drop it without changing the design.
+- **Medium:** CurseForge may object to the CC: Tweaked jar from Modrinth, which the
+  export bundles with the pack. The first upload settles this.
 - **Medium:** Extended Crafting 6.0.10 is the last Forge-tagged build, because
   6.0.11 is tagged NeoForge only, so the pack stays on 6.0.10.
 - **Medium:** GregTech 7.5.3 is tagged beta on CurseForge, so every GregTech

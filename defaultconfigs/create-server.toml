@@ -1,0 +1,15 @@
+# Forge copies this file into every new world, in single player and on a server, and
+# fills in the options it leaves out. The numbers are stress units for each RPM.
+# docs/ROADMAP.md, section 7.4, explains them.
+[kinetics]
+	[kinetics.stressValues]
+		[kinetics.stressValues.v2]
+			[kinetics.stressValues.v2.capacity]
+				#Create's own value is 32. A wheel turns at 8 RPM.
+				water_wheel = 16.0
+				#Create's own value is 128. A large wheel turns at 4 RPM.
+				large_water_wheel = 48.0
+				#Create's own value is 512. A windmill turns at 1 to 16 RPM.
+				windmill_bearing = 64.0
+				#Create's own value is 1024.
+				steam_engine = 64.0

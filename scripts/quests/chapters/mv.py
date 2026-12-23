@@ -1,6 +1,6 @@
 from quest_data import check, item, quest
 
-TITLE = "7. Medium Voltage"
+TITLE = "9. Medium Voltage"
 ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
 

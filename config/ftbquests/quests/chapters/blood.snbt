@@ -1,0 +1,119 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "blood"
+	group: "2CEB74892D9E55A2"
+	icon: "bloodmagic:altar"
+	id: "095838CBDCD86C11"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Stand next to the altar and use the knife. Each cut costs you health and puts life essence into the altar. Let your health grow back before you cut yourself again."]
+			id: "653EA47C0524C208"
+			tasks: [{ id: "17AD8D5C0901B4F3", item: "bloodmagic:altar", type: "item" } { id: "23239E16F878A3CD", item: "bloodmagic:sacrificialdagger", type: "item" }]
+			title: "Blood Altar"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["653EA47C0524C208"]
+			description: ["Put stone into an altar that holds enough life essence and wait. Hoppers and pipes can fill and empty the altar, so slates are easy to automate once you have a source of life essence."]
+			id: "29E2387F2DD13C30"
+			tasks: [{ count: 8L, id: "23C8F9D864FC7A1F", item: "bloodmagic:blankslate", type: "item" }]
+			title: "Blank Slate"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["653EA47C0524C208"]
+			description: ["A diamond in the altar becomes an orb. The orb links you to your soul network, which stores life essence. Leave the orb in a filled altar to fill the network."]
+			id: "4D9D7B1574914D11"
+			tasks: [{ id: "0158F7D4742710AD", item: "bloodmagic:weakbloodorb", type: "item" }]
+			title: "Weak Blood Orb"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["653EA47C0524C208"]
+			description: ["String in the altar becomes a soul snare. Throw snares at a mob and then kill it, and it drops demon will."]
+			id: "06392DBEA389D2AA"
+			tasks: [{ count: 4L, id: "77AA8801892FBB2A", item: "bloodmagic:soulsnare", type: "item" } { id: "739DA7B348AFD83E", item: "bloodmagic:basemonstersoul", type: "item" }]
+			title: "Demon Will"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["29E2387F2DD13C30" "06392DBEA389D2AA"]
+			description: ["The forge crafts with demon will. Make a petty tartaric gem first, because it holds the will that you collect."]
+			id: "5727A6A958C79A3C"
+			tasks: [{ id: "3053E5CF5D987AC7", item: "bloodmagic:soulforge", type: "item" } { id: "50DD5795325B9BCB", item: "bloodmagic:soulgempetty", type: "item" }]
+			title: "Hellfire Forge"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["29E2387F2DD13C30" "4D9D7B1574914D11"]
+			description: ["Put eight blood runes in a ring around the altar, one block lower. The altar is now tier 2 and makes reinforced slates and the apprentice blood orb."]
+			id: "2F86E15872470748"
+			tasks: [{ count: 8L, id: "4E337A1314B5E7F5", item: "bloodmagic:blankrune", type: "item" }]
+			title: "A Better Altar"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2F86E15872470748"]
+			id: "4DF03256270DF3B1"
+			tasks: [{ id: "02188922782698E1", item: "bloodmagic:apprenticebloodorb", type: "item" } { count: 4L, id: "3163F8E82F1572AB", item: "bloodmagic:reinforcedslate", type: "item" }]
+			title: "Apprentice Blood Orb"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4DF03256270DF3B1"]
+			description: ["Twenty more runes and four pillars with glowstone on top make a tier 3 altar. The Sanguine Scientiem, the mod's guide book, shows where each block goes."]
+			id: "62144FA904A77786"
+			tasks: [{ count: 20L, id: "093AF734DDA5F8F0", item: "bloodmagic:blankrune", type: "item" } { count: 4L, id: "108C49605FB3AD04", item: "minecraft:glowstone", type: "item" }]
+			title: "Tier Three"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62144FA904A77786"]
+			description: ["A ritual is a pattern of ritual stones around one master ritual stone."]
+			id: "2D38B53B1AB0153C"
+			tasks: [{ id: "3532E7F46E74B9EE", item: "bloodmagic:magicianbloodorb", type: "item" } { id: "4662CCE39047C22F", item: "bloodmagic:masterritualstone", type: "item" } { count: 36L, id: "4ACE3CF0182981B2", item: "bloodmagic:ritualstone", type: "item" }]
+			title: "Ritual Stones"
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62144FA904A77786"]
+			description: ["Click a ritual stone with one of these tools to draw a rune on it. The tier 3 altar makes all five, and the dusk tool comes from a block of coal here. Ghast tears for the air tool come from soul sand in a sieve with a diamond mesh."]
+			id: "06F60782D3B567BA"
+			tasks: [{ id: "507BFAB324A35322", item: "bloodmagic:waterscribetool", type: "item" } { id: "30B48BFDCF68D723", item: "bloodmagic:firescribetool", type: "item" } { id: "367778ACCE766D79", item: "bloodmagic:earthscribetool", type: "item" } { id: "147A91718C397489", item: "bloodmagic:airscribetool", type: "item" } { id: "27DB1A66A6A6DDDE", item: "bloodmagic:duskscribetool", type: "item" }]
+			title: "Inscription Tools"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["62144FA904A77786"]
+			description: ["Craft a lava crystal and put it into the tier 3 altar. The crystal starts a ritual."]
+			id: "2F4BC60C40CE978B"
+			tasks: [{ id: "6994FB49B8F19FA0", item: "bloodmagic:activationcrystalweak", type: "item" }]
+			title: "Activation Crystal"
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2D38B53B1AB0153C" "06F60782D3B567BA" "2F4BC60C40CE978B"]
+			description: ["This ritual hurts every mob near it and puts their life essence into a blood altar. Build it under a dark platform where mobs spawn, with the altar close by. The guide book shows the pattern, which needs 36 ritual stones with runes on them." "" "Starting it costs 40000 life essence from your network, so fill a magician's orb first. After that your slates no longer cost your own blood. Tick this quest when it runs."]
+			id: "4AB09AF0704A9802"
+			tasks: [{ id: "5CFF116F239EE6FD", type: "checkmark" }]
+			title: "Well of Suffering"
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+	title: "8. Blood Magic"
+}

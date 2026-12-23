@@ -136,6 +136,15 @@
 			y: 1.5d
 		}
 		{
+			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
+			description: ["This motor turns LV power into rotation for Create. Connect a GregTech cable to it and set the speed on its side. Mechanical crafters make it." "" "Power only flows this way in this pack. Nothing turns rotation back into electricity. One motor on one amp of LV power is worth about 23 large water wheels, so build your Create factory on motors from here on."]
+			id: "44A67932B8CF3DFD"
+			tasks: [{ id: "45CD54BAE7077D1F", item: "createaddition:electric_motor", type: "item" }]
+			title: "Rotation from Electricity"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
 			dependencies: ["06869B6A9C5A685E"]
 			description: ["Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more metal that way."]
 			id: "4DAC9EF4570A7ED4"

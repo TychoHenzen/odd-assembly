@@ -7,55 +7,13 @@ fit `machine`, for example:
 
     "create:mixing": machine("create:mechanical_mixer", "ingredients", "results"),
 """
-from collections import namedtuple
-
+from . import blood_magic, botania, create, lychee
+from .adapter import crafting, grid, machine
 from .rules import need
 
-# read is the Reader. stations maps a crafting station to every key that can stand in
-# for it, such as a GregTech electric furnace for the vanilla furnace.
-Context = namedtuple("Context", "read stations")
-
-
-def machine(station, inputs, outputs):
-    """An adapter for a recipe that turns the JSON field `inputs` into the field
-    `outputs` at a block or item called `station`. Use None when it needs none. Both
-    fields can hold one entry or a list, and several field names are given as a tuple."""
-    def adapt(recipe, context):
-        slots = [need(*context.stations.get(station, (station,)))] if station else []
-        for field in _names(inputs):
-            slots += [context.read.slot(entry) for entry in _entries(recipe.get(field))]
-        made = [context.read.output(entry) for field in _names(outputs) for entry in _entries(recipe.get(field))]
-        yield slots, made
-    return adapt
-
-
-def _names(fields):
-    return (fields,) if isinstance(fields, str) else fields
-
-
-def _entries(value):
-    if value is None:
-        return []
-    return value if isinstance(value, list) else [value]
-
-
-def crafting(recipe, context):
-    read = context.read
-    if "pattern" in recipe:
-        cells = [recipe["key"][mark] for row in recipe["pattern"] for mark in row if mark in recipe["key"]]
-        fits_inventory = len(recipe["pattern"]) <= 2 and max(map(len, recipe["pattern"])) <= 2
-    else:
-        cells = recipe["ingredients"]
-        fits_inventory = len(cells) <= 4
-    slots = [read.slot(cell, consumed=not _is_tool(cell)) for cell in cells]
-    if not fits_inventory:
-        slots.append(need("minecraft:crafting_table"))
-    yield slots, [read.output(recipe["result"])]
-
-
-def _is_tool(cell):
-    # A tool loses durability in the grid but stays.
-    return isinstance(cell, dict) and str(cell.get("tag")).startswith("forge:tools/")
+# Mods with several recipe types have a module each. It holds their ADAPTERS, the types
+# they IGNORE, and the ACTIONS that need no recipe.
+MODULES = (create, botania, blood_magic, lychee)
 
 
 def stonecutting(recipe, context):
@@ -136,6 +94,43 @@ def compacting(recipe, context):
         yield [drawer, context.read.slot(recipe[source])], [context.read.output(recipe[target])]
 
 
+def tapping(recipe, context):
+    """A Tree Tap on a log. One bucket stays under the tap, and the log stays too."""
+    read = context.read
+    slots = [need("treetap:tap"), need("minecraft:bucket"), read.slot(recipe["log"], consumed=False)]
+    if "harvest_item" in recipe:
+        slots.append(read.slot(recipe["harvest_item"]))
+    yield slots, [read.output(recipe["result"])]
+
+
+# The table and the auto table for each grid size of Extended Crafting.
+TABLES = {size: (f"extendedcrafting:{name}_table", f"extendedcrafting:{name}_auto_table")
+          for size, name in ((3, "basic"), (5, "advanced"), (7, "elite"), (9, "ultimate"))}
+
+
+def extended_table(recipe, context):
+    if "pattern" in recipe:
+        cells = grid(recipe)
+        size = max(len(recipe["pattern"]), *map(len, recipe["pattern"]))
+    else:
+        cells = recipe["ingredients"]
+        size = next(size for size in TABLES if size * size >= len(cells))
+    # A recipe may name its tier, from 1 to 4. Only that table then makes it.
+    tier = recipe.get("tier", 0)
+    sizes = [list(TABLES)[tier - 1]] if tier else [table for table in TABLES if table >= size]
+    slots = [need(*(table for size in sizes for table in TABLES[size]))]
+    yield slots + [context.read.slot(cell) for cell in cells], [context.read.output(recipe["result"])]
+
+
+def with_alternators(*stations):
+    """An Extended Crafting recipe in a 3x3 grid that needs other blocks around it."""
+    def adapt(recipe, context):
+        cells = grid(recipe) if "pattern" in recipe else recipe["ingredients"]
+        slots = [need(station) for station in stations]
+        yield slots + [context.read.slot(cell) for cell in cells], [context.read.output(recipe["result"])]
+    return adapt
+
+
 ADAPTERS = {
     "minecraft:crafting_shaped": crafting,
     "minecraft:crafting_shapeless": crafting,
@@ -167,6 +162,13 @@ ADAPTERS = {
     "exnihilosequentia:transition": barrel("fluidInTank", "catalyst"),
     "compactcrafting:miniaturization": miniaturization,
     "functionalstorage:custom_compacting": compacting,
+    "treetap:tap_extract": tapping,
+    "extendedcrafting:shaped_table": extended_table,
+    "extendedcrafting:shapeless_table": extended_table,
+    "extendedcrafting:shaped_ender_crafter": with_alternators(
+        "extendedcrafting:ender_crafter", "extendedcrafting:ender_alternator"),
+    "extendedcrafting:shaped_flux_crafter": with_alternators(
+        "extendedcrafting:flux_crafter", "extendedcrafting:flux_alternator", "@power:1"),
 }
 
 # These types have their logic in code instead of JSON. Most only change the color,
@@ -181,4 +183,9 @@ IGNORED = {
     *("computercraft:" + name for name in (
         "clear_colour", "colour", "disk", "printout", "pocket_computer_upgrade", "turtle_upgrade")),
     "functionalstorage:framed_recipe", "gtceu:crafting_facade_cover", "gtceu:crafting_tool_head_replace",
+    # Made of every singularity, and the pack has none before UV.
+    "extendedcrafting:ultimate_singularity",
 }
+for module in MODULES:
+    ADAPTERS.update(module.ADAPTERS)
+    IGNORED |= module.IGNORED

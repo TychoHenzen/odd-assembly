@@ -11,8 +11,4 @@ QUESTS = [
           text="Placeholder: Lychee recipes made by dropping items on blocks, lightning and more."),
     quest("create", "Contraptions (coming)", 0, 3, check(),
           text="Placeholder: one part made by Create sequenced assembly or mechanical crafters."),
-    quest("botania", "Runic Altar (coming)", 0, 4.5, check(),
-          text="Placeholder: one part made on the Botania runic altar."),
-    quest("blood", "Blood Altar (coming)", 0, 6, check(),
-          text="Placeholder: one part made on the Blood Magic altar."),
 ]
