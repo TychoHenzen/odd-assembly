@@ -31,6 +31,32 @@ ServerEvents.recipes(event => {
     W: 'botania:rune_water',
     E: 'botania:rune_earth'
   }).id('odd:botania/mv_sensor')
+
+  // The orechid grows ore in stone for mana, 17500 for each block. On stone it now gives
+  // GregTech ores that the sieve hides behind a low chance. On deepslate it keeps vanilla's.
+  // The mod asks for pixie dust, which only the elves of a later tier sell.
+  event.remove({ type: 'botania:orechid', id: /botania:orechid\/(?!deepslate_).*/ })
+  const ORECHID = {
+    bauxite: 20, galena: 12, sphalerite: 12, garnierite: 12, stibnite: 10, vanadium_magnetite: 10,
+    certus_quartz: 10, chromite: 8, cobaltite: 8, molybdenite: 6, cinnabar: 5, uraninite: 4, cooperite: 3
+  }
+  Object.keys(ORECHID).forEach(ore => event.custom({
+    type: 'botania:orechid',
+    input: { type: 'block', block: 'minecraft:stone' },
+    output: { type: 'block', block: `gtceu:${ore}_ore` },
+    weight: ORECHID[ore]
+  }).id(`odd:botania/orechid_${ore}`))
+  event.remove({ id: 'botania:petal_apothecary/orechid' })
+  event.custom({
+    type: 'botania:petal_apothecary',
+    ingredients: [
+      { tag: 'botania:petals/gray' }, { tag: 'botania:petals/gray' }, { tag: 'botania:petals/yellow' },
+      { tag: 'botania:petals/yellow' }, { tag: 'botania:petals/green' }, { tag: 'botania:petals/red' },
+      { item: 'botania:rune_earth' }, { item: 'botania:rune_mana' }, { item: 'botania:redstone_root' }
+    ],
+    output: { item: 'botania:orechid' },
+    reagent: { tag: 'botania:seed_apothecary_reagent' }
+  }).id('odd:botania/orechid')
 })
 
 ServerEvents.tags('item', event => {

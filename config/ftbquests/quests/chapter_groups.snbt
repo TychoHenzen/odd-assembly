@@ -1,6 +1,8 @@
 {
 	chapter_groups: [
-		{ id: "2CEB74892D9E55A2", title: "Milestone 1: Island to MV" }
+		{ id: "2CEB74892D9E55A2", title: "The Main Line: Island to MV" }
+		{ id: "4F538B3A4BB81F37", title: "Odd Crafting" }
+		{ id: "31DCC8E2D9C456C5", title: "Magic for Engineers" }
 		{ id: "163DE572F1755FB3", title: "Shop" }
 	]
 }

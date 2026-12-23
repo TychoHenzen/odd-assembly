@@ -19,7 +19,7 @@ RAW_ORES = {
 RAW = {
     # The island
     "minecraft:cobblestone": 0.05, "minecraft:dirt": 0.1, "minecraft:grass_block": 0.2, "minecraft:gravel": 0.1,
-    "minecraft:sand": 0.15, "exnihilosequentia:dust": 0.2, "minecraft:clay_ball": 0.2, "minecraft:obsidian": 1,
+    "minecraft:sand": 0.15, "exnihilosequentia:dust": 0.2, "minecraft:clay_ball": 0.2, "minecraft:clay": 0.8, "minecraft:obsidian": 1,
     "exnihilosequentia:crushed_andesite": 0.2, "exnihilosequentia:crushed_diorite": 0.2,
     "exnihilosequentia:crushed_granite": 0.2, "minecraft:ice": 1, "minecraft:snowball": 0.1,
     "exnihilosequentia:andesite_pebble": 0.05, "exnihilosequentia:diorite_pebble": 0.05,
@@ -40,7 +40,10 @@ RAW = {
     "gtceu:raw_pyrolusite": 2, "gtceu:raw_bauxite": 3, "gtceu:raw_realgar": 3, "gtceu:raw_graphite": 3,
     "gtceu:raw_certus_quartz": 2, "gtceu:raw_sapphire": 3, "gtceu:raw_cobaltite": 3,
     "gtceu:raw_vanadium_magnetite": 3, "gtceu:raw_cassiterite": 1.4, "gtceu:raw_tetrahedrite": 1.2,
-    "gtceu:raw_ruby": 2,
+    "gtceu:raw_ruby": 2, "minecraft:pointed_dripstone": 0.3,
+    # Ores that the orechid grows and no sieve gives
+    "gtceu:raw_galena": 3, "gtceu:raw_garnierite": 3, "gtceu:raw_chromite": 4, "gtceu:raw_molybdenite": 4,
+    "gtceu:raw_cinnabar": 3, "gtceu:raw_cooperite": 16,
     # Mobs
     "minecraft:string": 0.4, "minecraft:bone": 0.6, "minecraft:rotten_flesh": 0.2, "minecraft:ender_pearl": 4,
     "minecraft:slime_ball": 1, "minecraft:leather": 1, "minecraft:feather": 0.4, "minecraft:spider_eye": 0.5,

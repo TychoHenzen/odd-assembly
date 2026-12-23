@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:bronze_coin"
 	id: "237C2C55C3DE6E3E"
-	order_index: 10
+	order_index: 12
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [
@@ -187,7 +187,7 @@
 			icon: "gtceu:bronze_ingot"
 			id: "1F78142DA54EAE7A"
 			rewards: [{ count: 16, id: "4A8720E8C3271B92", item: "gtceu:bronze_ingot", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "5906DFF32BA15545", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "320AD49E7611C887", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "5906DFF32BA15545", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 8L, id: "320AD49E7611C887", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Bronze Ingots"
 			x: 1.5d
 			y: 3.0d
@@ -372,7 +372,7 @@
 			icon: "create:item_vault"
 			id: "3FCBEA5B1A87795A"
 			rewards: [{ count: 4, id: "0C7C5974DC06E589", item: "create:item_vault", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "72E822A1E48CF3E2", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 3L, id: "745C9DE4D38BB2FA", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "72E822A1E48CF3E2", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "745C9DE4D38BB2FA", item: "odd:bronze_coin", type: "item" }]
 			title: "4 Item Vaults"
 			x: 1.5d
 			y: 6.0d

@@ -1,0 +1,212 @@
+"""Builds the sites for one group of test-turtles.ps1 and says what to expect there.
+
+    python scripts/test-turtles/sites.py <basic|fields|world> <functions folder of the datapack>
+
+It writes the function "build" and prints JSON: the turtles with their jobs, and what each
+chest must hold at the end. The sites of "basic" are in basic.mcfunction. The others come
+from the tables below, so that a new field gets its test for free.
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from gen_fields import FIELDS  # noqa: E402
+
+CHUNKY = 'LeftUpgrade:"advancedperipherals:chunky_turtle"'
+PICKAXE = 'RightUpgrade:"minecraft:diamond_pickaxe"'
+PROXY = 'compactcrafting:match_proxy{{field:{{center:{{X:{x},Y:101,Z:{z}}}}}}}'
+# The rooms differ only in their middle block, so one of them is enough.
+ROOMS = "execute in compactmachines:compact_world run "
+SKIPPED_FIELDS = ("miniaturized_frame", "machine_small", "machine_normal", "machine_large", "machine_giant",
+                  "machine_maximum")
+
+
+class Sites:
+    def __init__(self):
+        self.commands, self.turtles, self.chests, self.next_id = [], [], [], 910
+        self.inside = ""  # what goes before each command, to build in another dimension
+
+    def add(self, *lines):
+        self.commands += [self.inside + line for line in lines]
+
+    def chest(self, x, y, z, items):
+        self.add(f"setblock {x} {y} {z} minecraft:chest")
+        slot = 0
+        for item, count in items:
+            while count > 0:
+                self.add(f"item replace block {x} {y} {z} container.{slot} with {item} {min(count, 64)}")
+                count, slot = count - 64, slot + 1
+
+    def turtle(self, x, y, z, jobs, advanced=False, pickaxe=False):
+        kind = "advanced" if advanced else "normal"
+        tools = CHUNKY + ("," + PICKAXE if pickaxe else "")
+        self.add(f"setblock {x} {y} {z} computercraft:turtle_{kind}[facing=south]{{ComputerId:{self.next_id},On:1b,{tools}}}")
+        self.turtles.append({"id": self.next_id, "jobs": jobs, "done": f"end {jobs[-1]}"})
+        self.next_id += 1
+
+    def expect(self, x, y, z, *wants):
+        self.chests.append({"inside": self.inside, "at": f"{x} {y} {z}", "wants": [{"item": item, "count": count} for item, count in wants]})
+
+
+def field_site(sites, x, z, name):
+    """One field with its middle at x 101 z."""
+    field = FIELDS[name]
+    sites.add(f"setblock {x} 101 {z - 4} compactcrafting:field_projector[facing=south,field=inactive]",
+              f"setblock {x} 101 {z + 4} compactcrafting:field_projector[facing=north,field=inactive]",
+              f"setblock {x - 4} 101 {z} compactcrafting:field_projector[facing=east,field=inactive]",
+              f"setblock {x + 4} 101 {z} compactcrafting:field_projector[facing=west,field=small]")
+    marks = "".join(row for layer in field["layers"] for row in layer)
+    supplies = [("minecraft:coal", 16), (field["catalyst"], 4)]
+    supplies += [(block, marks.count(mark)) for mark, block in field["blocks"].items()]
+    sites.chest(x, 104, z + 1, supplies)
+    sites.chest(x, 104, z - 1, [])
+    sites.turtle(x, 104, z, [f"field {name} 1"])
+    sites.add(f"item replace block {x} 104 {z} container.15 with {PROXY.format(x=x, z=z)} 1")
+    sites.expect(x, 104, z - 1, field["output"])
+
+
+def row_site(sites, x, z, kind, raw, products, under=None, over=()):
+    """A row of four blocks that the program "tend" looks after."""
+    sites.chest(x, 102, z, [("minecraft:coal", 8), (raw, 16)])
+    sites.chest(x, 100, z, [])
+    if under:
+        sites.add(f"fill {x} 100 {z + 1} {x} 100 {z + 4} {under}")
+        height = 101
+    else:
+        height = 101
+        sites.add(f"fill {x} 100 {z + 1} {x} 100 {z + 4} minecraft:stone")
+    for block, up in over:
+        sites.add(f"fill {x} {height + up} {z + 1} {x} {height + up} {z + 4} {block}")
+    # The turtle stands one block higher than the row, so its chests move up with it.
+    sites.add(f"clone {x} 102 {z} {x} 102 {z} {x} 103 {z}", f"clone {x} 100 {z} {x} 100 {z} {x} 101 {z}")
+    sites.turtle(x, 102, z, [f"tend {kind} 4 6"], pickaxe=True)
+    sites.expect(x, 101, z, *products)
+
+
+def dip_site(sites, x, y, z, kind, item, pool, product):
+    sites.add(f"fill {x - 1} {y - 1} {z} {x + 1} {y + 1} {z + 2} minecraft:stone",
+              f"setblock {x} {y} {z + 1} minecraft:air")
+    sites.chest(x, y + 1, z, [(item, 16)] + [(pool + "_bucket", 1)] * 14)
+    sites.chest(x, y - 1, z, [])
+    sites.turtle(x, y, z, [f"dip {kind} 16"])
+    sites.expect(x, y - 1, z, (product, 16))
+
+
+def fields(sites):
+    sites.add("fill 4032 98 4000 4143 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
+              "fill 4032 99 4000 4143 99 4015 minecraft:stone")
+    for index, name in enumerate(name for name in FIELDS if name not in SKIPPED_FIELDS):
+        field_site(sites, 4040 + 16 * index, 4008, name)
+
+
+def world(sites):
+    sites.add("fill 4032 98 4000 4095 112 4015 minecraft:air", "kill @e[type=minecraft:item]",
+              "fill 4032 99 4000 4095 99 4015 minecraft:stone", "gamerule randomTickSpeed 200",
+              "gamerule doDaylightCycle false", "time set midnight", "weather clear")
+    fire = "minecraft:campfire[lit=true]"
+    row_site(sites, 4034, 4002, "coke", "odd:unfired_coke_bricks", [("gtceu:coke_oven_bricks", 4)], under=fire)
+    row_site(sites, 4037, 4002, "fire", "odd:unfired_firebricks", [("gtceu:firebricks", 4)], under=fire)
+    row_site(sites, 4040, 4002, "clay", "minecraft:mud", [("minecraft:clay_ball", 16)], under=fire)
+    row_site(sites, 4043, 4002, "crystals", "odd:crystal_bed", [("odd:silicon_seed", 4)], over=(
+        ("minecraft:stone", 4), ("minecraft:pointed_dripstone[vertical_direction=down,thickness=tip]", 3)))
+    # The water above the stone, inside a glass rim.
+    sites.add("fill 4042 106 4002 4044 106 4007 minecraft:glass", "fill 4043 106 4003 4043 106 4006 minecraft:water")
+    for index, job in enumerate((
+            ("boards", "gtceu:wood_plate", "odd:latex", "gtceu:resin_circuit_board"),
+            ("tin", "gtceu:tin_single_wire", "odd:latex", "gtceu:tin_single_cable"),
+            ("wood", "minecraft:oak_planks", "gtceu:creosote", "gtceu:treated_wood_planks"),
+            ("wafers", "gtceu:silicon_wafer", "odd:photoresist", "odd:resist_wafer"))):
+        dip_site(sites, 4049 + 4 * index, 101, 4002, *job)
+
+    # The blast needs an advanced turtle.
+    sites.add("fill 4065 100 4003 4067 102 4004 minecraft:obsidian", "setblock 4066 101 4003 minecraft:air")
+    sites.chest(4066, 101, 4001, [("gtceu:aluminium_block", 4), ("gtceu:steel_block", 4), ("gtceu:powderbarrel", 1),
+                                  ("minecraft:flint_and_steel", 1)])
+    sites.turtle(4066, 101, 4002, ["blast clad 1"], advanced=True)
+    sites.expect(4066, 101, 4001, ("odd:clad_steel", 12))
+
+    # Wafers develop at midnight over a glowstone floor. The glass keeps the products from popping out.
+    sites.add("fill 4071 100 4002 4073 101 4004 minecraft:glowstone", "setblock 4072 101 4003 minecraft:water", "setblock 4072 102 4003 minecraft:glass",
+              'summon minecraft:item 4072.5 101.5 4003.5 {Item:{id:"odd:resist_wafer",Count:8b},NoGravity:1b}')
+    # Dark water must not develop anything.
+    sites.add("fill 4075 100 4002 4077 102 4004 minecraft:stone", "setblock 4076 101 4003 minecraft:water",
+              'summon minecraft:item 4076.5 101.5 4003.5 {Item:{id:"odd:resist_wafer",Count:8b},NoGravity:1b}')
+    # A hot ingot cools in water.
+    sites.add("fill 4079 100 4002 4081 101 4004 minecraft:stone", "setblock 4080 101 4003 minecraft:water", "setblock 4080 102 4003 minecraft:glass",
+              'summon minecraft:item 4080.5 101.5 4003.5 {Item:{id:"gtceu:hot_kanthal_ingot",Count:2b},NoGravity:1b}')
+    # Anvils flatten a block and crack another.
+    for x, block in ((4084, "gtceu:steel_block"), (4088, "odd:compressed_crushed_diorite")):
+        sites.add(f"setblock {x} 100 4003 {block}",
+                  f'summon minecraft:falling_block {x}.5 104 4003.5 {{BlockState:{{Name:"minecraft:anvil"}},Time:1}}')
+    # Lightning magnetizes steel.
+    sites.add("fill 4085 100 4009 4087 100 4010 minecraft:stone", "fill 4085 101 4007 4087 101 4010 minecraft:glass",
+              "fill 4086 101 4008 4086 101 4009 minecraft:air", "setblock 4086 100 4009 minecraft:lightning_rod")
+    sites.chest(4086, 100, 4007, [("gtceu:steel_rod", 16), ("minecraft:coal", 1)])
+    sites.turtle(4086, 100, 4008, ["strike steel 1"])
+    sites.expect(4086, 100, 4007, ("gtceu:magnetic_steel_rod", 16))
+    sites.add("schedule function odd_test:storm 22s")
+    room(sites)
+
+
+def room(sites):
+    """The chunk controller has to keep a Compact Machines room running too, because a room is
+    never larger than its chunk. The command odd_test_room made this one. It is empty from
+    4 1 -1020 to 12 9 -1012."""
+    sites.inside = ROOMS
+    sites.add("fill 4 1 -1020 12 9 -1012 minecraft:air")
+    dip_site(sites, 8, 2, -1017, "tin", "gtceu:tin_single_wire", "odd:latex", "gtceu:tin_single_cable")
+    sites.inside = ""
+
+
+def basic(sites):
+    with open(os.path.join(HERE, "datapack", "data", "odd_test", "functions", "basic.mcfunction")) as file:
+        sites.add(file.read())
+    # frames never ends by itself, because the test also restarts it halfway.
+    sites.turtles = [
+        {"id": 901, "jobs": ["frames"], "done": "Field 2 gave"}, {"id": 902, "jobs": ["diamonds 2"], "done": "end diamonds"},
+        {"id": 903, "jobs": ["runes fire 1", "runes air 1", "runes water 1", "runes earth 1"], "done": "end runes earth"},
+        {"id": 904, "jobs": ["latex 3"], "done": "end latex"}, {"id": 905, "jobs": ["certus 3"], "done": "end certus"}]
+    sites.expect(4008, 104, 4007, ("odd:miniaturized_frame", 8))
+    sites.expect(4018, 101, 4001, ("minecraft:diamond", 8))
+    sites.expect(4026, 100, 4003, *((f"botania:rune_{kind}", 2) for kind in ("fire", "air", "water", "earth")))
+    sites.expect(4026, 100, 4011, ("odd:latex_block", 3))
+    sites.expect(4014, 100, 4011, ("ae2:charged_certus_quartz_crystal", 48))
+
+
+# What the test must find lying on the ground: (item, x, z).
+GROUND = {
+    "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
+    "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4080 101 4003"],
+              ["gtceu:steel_plate", "4084 100 4003"], ["gtceu:crushed_\\w+_ore", "4088 100 4003"],
+              ["odd:resist_wafer", "4076 101 4003"]],
+}
+GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000 4143 4015"),
+          "world": (world, "4032 4000 4095 4015")}
+
+
+def main(group, folder):
+    build, area = GROUPS[group]
+    sites = Sites()
+    build(sites)
+    x0, z0, x1, z1 = area.split()
+    loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
+    written = {
+        "build": "\n".join(sites.commands),
+        "load": f"forceload add {area}\n{ROOMS}forceload add 0 -1024\nfunction odd_test:wait",
+        # A new world has to generate the chunks first, and a block cannot be placed before that.
+        "wait": "scoreboard objectives add odd_test dummy\nscoreboard players set ready odd_test 0\n"
+                f"execute {loaded} in compactmachines:compact_world if loaded 0 2 -1024 run scoreboard players set ready odd_test 1\n"
+                "execute if score ready odd_test matches 1 run function odd_test:build\n"
+                "execute if score ready odd_test matches 0 run schedule function odd_test:wait 1s",
+    }
+    for name, text in written.items():
+        with open(os.path.join(folder, name + ".mcfunction"), "w", newline="\n") as file:
+            file.write(text + "\n")
+    print(json.dumps({"turtles": sites.turtles, "chests": sites.chests,
+                      "ground": [{"item": item, "at": at} for item, at in GROUND[group]]}))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

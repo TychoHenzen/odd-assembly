@@ -5,22 +5,23 @@
 	group: "2CEB74892D9E55A2"
 	icon: "gtceu:lv_machine_hull"
 	id: "42B4518B84CF0441"
-	order_index: 4
+	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["4D8DEA072823E281"]
-			description: ["A steam turbine turns steam from your boilers into LV electricity."]
-			id: "63AAA4E5929974CF"
-			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "151F2F70A3A1D0D3", item: "gtceu:lv_steam_turbine", type: "item" }]
-			title: "LV Power"
+			description: ["Every LV machine starts with a hull, and every hull takes a casing from your mechanical crafters. You will build dozens, so let the wall of crafters run while you do the rest."]
+			id: "72ADA77FDE9B23A8"
+			rewards: [{ id: "67CDD58637F3C67A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1F40AB1BC6652CCC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			tasks: [{ id: "50E05B7225AED4FC", item: "gtceu:lv_machine_hull", type: "item" }]
+			title: "LV Machine Hull"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["63AAA4E5929974CF"]
-			description: ["Tin cable carries LV power. Uninsulated wire hurts to touch."]
+			dependencies: ["72ADA77FDE9B23A8" "5F57267CE0B0C5A7"]
+			description: ["Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so keep the generators close to the machines."]
 			id: "3206B628780B582C"
 			rewards: [{ id: "118126F0343D9AD1", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3E3C3ACC71EDE403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "65A782861E417090", item: "gtceu:tin_single_cable", type: "item" }]
@@ -29,54 +30,72 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["63AAA4E5929974CF"]
-			description: ["Every LV machine starts with a hull, and every hull takes a casing from your mechanical crafters."]
-			id: "72ADA77FDE9B23A8"
-			rewards: [{ id: "67CDD58637F3C67A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1F40AB1BC6652CCC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "50E05B7225AED4FC", item: "gtceu:lv_machine_hull", type: "item" }]
-			title: "LV Machine Hull"
-			x: 2.0d
-			y: 0.0d
-		}
-		{
 			dependencies: ["72ADA77FDE9B23A8"]
+			description: ["A magnetic iron rod in a coil of copper wire. Rub an iron rod with redstone for the first few, and let a polarizer do it later." "" "Pistons, pumps, conveyors and robot arms all contain motors. When something takes surprisingly many of your cables, this is where they went."]
 			id: "105C91D7A815046F"
 			rewards: [{ count: 9, id: "6A30344D86CC60B3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "166EF38B6764EC74", item: "gtceu:lv_electric_motor", type: "item" }]
 			title: "Electric Motor"
-			x: 4.0d
-			y: -1.5d
+			x: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["72ADA77FDE9B23A8"]
-			description: ["Vacuum tubes and resistors on a resin board. Every machine from here on needs circuits."]
+			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "6DEFC3380299BBEE"]
+			description: ["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every machine from here on needs circuits." "" "This is where the odd crafts of the steam age come together. If the tubes or the boards still need your hands, fix that before you build the fifth machine."]
 			id: "68DB62E81BBE6685"
 			rewards: [{ id: "53ADF594BFFBF0C9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ count: 2L, id: "6CDF11A80E3BA394", item: "gtceu:basic_electronic_circuit", type: "item" }]
 			title: "Basic Circuit"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68DB62E81BBE6685" "105C91D7A815046F" "3206B628780B582C"]
+			description: ["A steam turbine turns steam from your boilers into LV electricity. It is the first machine to build, because the others do nothing without it." "" "One amp of LV is 32 EU per tick. Small machines use a few of them, and the blast furnace at the end of this tier wants four times that. Plan a place where more turbines fit."]
+			id: "63AAA4E5929974CF"
+			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "151F2F70A3A1D0D3", item: "gtceu:lv_steam_turbine", type: "item" }]
+			title: "LV Power"
 			x: 4.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
+			dependencies: ["63AAA4E5929974CF"]
+			description: ["It works faster than steam and also takes machines apart: a machine that you no longer need becomes dust of all its metals. Nothing you build by mistake is lost."]
 			id: "18729FD68EF30A29"
-			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "79ED7001B7D45707", item: "gtceu:lv_macerator", type: "item" }]
 			title: "LV Macerator"
 			x: 6.0d
-			y: -1.5d
+			y: -3.0d
 		}
 		{
-			dependencies: ["68DB62E81BBE6685"]
+			dependencies: ["18729FD68EF30A29"]
+			description: ["An ore becomes crushed ore, purified ore, purified dust and pure dust. Each step adds a byproduct, and some metals come from nowhere else." "" "There are several ways to start: raw ore in a macerator, stones under an anvil, or a sifter. There are two ways to wash: a washer keeps up with anything, and an encased fan adds nuggets." "" "Problem: a single jammed byproduct stops the whole line. Give every machine an output that can never fill up, such as a drawer with a void upgrade."]
+			id: "4233330A2A8227C3"
+			optional: true
+			rewards: [{ count: 8, id: "7EACC28E9A9F2BB9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "78E14DAED1F529B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "6980F40C198B8BB9", item: "gtceu:lv_ore_washer", type: "item" } { id: "5D84995A82E250F0", item: "gtceu:lv_centrifuge", type: "item" }]
+			title: "Twice the Metal"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["63AAA4E5929974CF"]
+			description: ["A furnace that needs no coal. It smelts everything a vanilla furnace does, but not the bricks from your kiln."]
 			id: "5700B20E29C3BB0F"
 			rewards: [{ count: 3, id: "5B2FED1491D09FC2", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2B247CFB1B3FBD86", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1682EE688B7B2FB6", item: "gtceu:lv_electric_furnace", type: "item" }]
 			title: "LV Electric Furnace"
 			x: 6.0d
-			y: 0.0d
+			y: -1.5d
 		}
 		{
-			dependencies: ["68DB62E81BBE6685"]
+			dependencies: ["63AAA4E5929974CF"]
+			description: ["By hand, one ingot makes one wire. The wiremill makes two, and it is the only good source of the fine wire that resistors and motors want."]
 			id: "5F74C76CE6970F25"
 			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "714F2403B8F74BD3", item: "gtceu:lv_wiremill", type: "item" }]
@@ -85,36 +104,53 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685" "4D5D35534587B254"]
-			description: ["The assembler makes better circuits and most machine parts. Its two robot arms and two conveyor modules take one LV mechanism each."]
+			dependencies: ["63AAA4E5929974CF"]
+			description: ["One ingot, one plate, no loss. An anvil is faster and loses every ninth ingot. The bender is also the way to foils, and boards and windings are covered in foil."]
+			id: "79B47D9E517F7BBE"
+			optional: true
+			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "60DD5B57183A5BD5", item: "gtceu:lv_bender", type: "item" }]
+			title: "LV Bender"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["63AAA4E5929974CF" "4D5D35534587B254"]
+			description: ["The assembler makes better circuits and most machine parts. Its two robot arms and two conveyor modules take one LV mechanism each." "" "It is the first machine that a pattern or a pipe can feed with six things at once. Give it a programmed circuit when two recipes share their ingredients."]
 			id: "4D04E53CBEF0EF61"
 			rewards: [{ id: "52F4E38C5352476E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "065E4D98549543CA", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ id: "79823B233399C2FB", item: "gtceu:lv_assembler", type: "item" }]
 			title: "LV Assembler"
 			x: 8.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["4D04E53CBEF0EF61"]
-			description: ["The electric blast furnace needs heating coils. It smelts aluminium, which every MV machine is made of."]
+			dependencies: ["662B0D0CEC994868"]
+			description: ["The electric blast furnace takes sixteen coils, and they only come from a miniaturization field. Three fields give eighteen." "" "That is 36 windings of cupronickel wire and bronze foil, 24 frame boxes and nine blocks of firebricks. The two spare coils go into your first thermal cores."]
+			id: "6F51146EC0C33085"
+			rewards: [{ count: 3, id: "2763F2DEA055C996", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "6CF74A9B3B78A8DD", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 16L, id: "6A21321C38226EDF", item: "gtceu:cupronickel_coil_block", type: "item" }]
+			title: "Cupronickel Coils"
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["4D04E53CBEF0EF61" "6F51146EC0C33085"]
+			description: ["It smelts aluminium, which every MV machine is made of. The controller sits on eleven or more heatproof casings with two rings of coils above them." "" "Aluminium needs 120 EU per tick, so give the furnace two LV energy hatches with two amps each. A muffler and a maintenance hatch belong to it as well."]
 			id: "06869B6A9C5A685E"
-			rewards: [{ count: 3, id: "4B44F58C41577452", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "289CB8CFA689C757", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "4B44F58C41577452", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "289CB8CFA689C757", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "449488CD1EE16C44", table_data: { loot_size: 1, rewards: [{ count: 4, item: "gtceu:heatproof_machine_casing", type: "item" } { count: 12, item: "odd:cupronickel_winding", type: "item" } { count: 16, item: "odd:unfired_firebricks", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ id: "2C08F1C71CC94BE3", item: "gtceu:electric_blast_furnace", type: "item" }]
 			title: "Electric Blast Furnace"
 			x: 10.0d
 			y: -1.5d
 		}
 		{
-			dependencies: ["06869B6A9C5A685E"]
-			id: "6F51146EC0C33085"
-			rewards: [{ count: 2, id: "2763F2DEA055C996", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "6CF74A9B3B78A8DD", item: "odd:steel_coin", team_reward: true, type: "item" }]
-			tasks: [{ count: 16L, id: "6A21321C38226EDF", item: "gtceu:cupronickel_coil_block", type: "item" }]
-			title: "Cupronickel Coils"
-			x: 12.0d
-			y: -1.5d
-		}
-		{
 			dependencies: ["4D04E53CBEF0EF61"]
+			description: ["Plastics, acids and etchants start here. The reactor makes the boards of good circuits from one blank slate for two, where your hands need a whole slate for each." "" "Build two. One of them will be busy with polyethylene for the rest of the tier."]
 			id: "5A8165C499D82609"
 			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "533FA96956E743C0", item: "gtceu:lv_chemical_reactor", type: "item" }]
@@ -123,58 +159,73 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
+			dependencies: ["63AAA4E5929974CF"]
 			description: ["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed blocks too." "" "Put a mesh in the second input slot. The sifter does not use the mesh up, but a better mesh gives better drops, just as it does in a sieve."]
 			id: "3AC68D892CBCAA69"
-			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "649C26FEF8AE4D51", item: "gtceu:lv_sifter", type: "item" }]
 			title: "LV Sifter"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
-			dependencies: ["68DB62E81BBE6685"]
+			dependencies: ["3AC68D892CBCAA69" "45383EFE04B63EB0"]
+			description: ["Join the first links of the chain: a cobblestone generator, forge hammers that crush it into gravel, sand and dust, a packer or crafters that compress it, and sifters at the end." "" "Problem: one stream has to feed four sifters with different blocks. Take each block out where it appears, and let only the rest go on to the next hammer." "" "Failure: a full drawer of flint stops the sifter that also finds your iron. Decide for every drop whether it is stored, used or destroyed. Tick this quest when raw iron rises while you do nothing."]
+			icon: "allthecompressed:gravel_1x"
+			id: "2AB33D8F7C3AC5F6"
+			optional: true
+			rewards: [{ id: "1682C47BE9803EBE", table_data: { loot_size: 1, rewards: [{ count: 2, item: "functionalstorage:gold_upgrade", type: "item" } { count: 1, item: "exnihilosequentia:diamond_mesh", type: "item" } { count: 6, item: "create:item_vault", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "hexagon"
+			tasks: [{ id: "4B16CAD80711011F", type: "checkmark" }]
+			title: "An Island That Feeds Itself"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3AC68D892CBCAA69"]
 			description: ["This terminal has a crafting grid that takes its ingredients straight from your storage."]
 			id: "45383EFE04B63EB0"
+			optional: true
 			rewards: [{ id: "17EB28F6477CEC41", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4D84A1FF89F36738", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7EFB626DE7CA9DDD", item: "toms_storage:ts.crafting_terminal", type: "item" }]
 			title: "Crafting Terminal"
-			x: 8.0d
-			y: 3.0d
+			x: 6.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["68DB62E81BBE6685"]
+			dependencies: ["3AC68D892CBCAA69"]
 			description: ["Link drawers to the controller with the linking tool. The controller sorts whatever you put into it, so one pipe can fill all of your drawers."]
 			id: "33D68094B87D322D"
+			optional: true
 			rewards: [{ count: 2, id: "78107F0111AEB3C6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "38F485AA54086299", item: "functionalstorage:storage_controller", type: "item" }]
 			title: "Storage Controller"
 			x: 8.0d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
-			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
+			dependencies: ["63AAA4E5929974CF"]
 			description: ["This motor turns LV power into rotation for Create. Connect a GregTech cable to it and set the speed on its side. Mechanical crafters make it." "" "Power only flows this way in this pack. Nothing turns rotation back into electricity. One motor on one amp of LV power is worth about 23 large water wheels, so build your Create factory on motors from here on."]
 			id: "44A67932B8CF3DFD"
 			rewards: [{ id: "76483A7974C339A4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4784F95EF1237613", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "45CD54BAE7077D1F", item: "createaddition:electric_motor", type: "item" }]
 			title: "Rotation from Electricity"
-			x: 6.0d
-			y: 4.5d
+			x: 4.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["06869B6A9C5A685E"]
-			description: ["Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more metal that way."]
+			description: ["Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more metal that way. An anvil on compressed andesite gives bauxite, which holds aluminium as well."]
 			id: "4DAC9EF4570A7ED4"
 			rewards: [{ id: "13F961BCDBF3B105", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "581CF2225B80C706", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "14953D6955BC58DE", item: "gtceu:raw_aluminium", type: "item" }]
 			title: "Aluminium Ore"
 			x: 12.0d
-			y: 0.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
-			description: ["The diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in an electrolyzer. Refined bauxite gives gallium too."]
+			description: ["The diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in an electrolyzer. Refined bauxite gives gallium too." "" "The dust alone is no diode yet. It has to learn which way is forward, and a pool of mana teaches it."]
 			id: "1E11603893D736DF"
 			rewards: [{ count: 3, id: "0F576CB9FCDDADB0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "5EABC20B31548DDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "386E9E6787A1F6EE", item: "gtceu:raw_realgar", type: "item" } { count: 4L, id: "0346D150AD398719", item: "gtceu:raw_sphalerite", type: "item" }]
@@ -186,6 +237,7 @@
 			dependencies: ["4D04E53CBEF0EF61"]
 			description: ["Shape an empty mold with a file to get a coin mold. A forming press with this mold turns bronze plates into bronze coins and steel plates into steel coins. The mold is not used up." "" "Each tier has its own coin, made of its own metal in a forming press of its own voltage. All coins cost about the same for their worth, so mint the metal that you have too much of."]
 			id: "5AB39FABA381B295"
+			optional: true
 			rewards: [{ count: 8, id: "215B7201F694F49C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "76AD82D63468B228", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B3C9E202F7CDE19", item: "gtceu:lv_forming_press", type: "item" } { id: "032813E037F06DC1", item: "odd:coin_mold", type: "item" } { count: 8L, id: "306DE5A84CDE65D6", item: "odd:steel_coin", type: "item" }]
 			title: "Mint Your Own Coins"
@@ -193,5 +245,5 @@
 			y: 4.5d
 		}
 	]
-	title: "5. Low Voltage"
+	title: "4. Low Voltage"
 }

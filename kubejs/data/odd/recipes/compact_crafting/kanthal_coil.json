@@ -1,0 +1,90 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 200,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "B",
+          "W",
+          "B"
+        ],
+        [
+          "W",
+          "F",
+          "W"
+        ],
+        [
+          "B",
+          "W",
+          "B"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "W",
+          "-",
+          "W"
+        ],
+        [
+          "-",
+          "F",
+          "-"
+        ],
+        [
+          "W",
+          "-",
+          "W"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "B",
+          "W",
+          "B"
+        ],
+        [
+          "W",
+          "F",
+          "W"
+        ],
+        [
+          "B",
+          "W",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "W": {
+      "type": "compactcrafting:block",
+      "block": "odd:kanthal_winding"
+    },
+    "B": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:aluminium_frame"
+    },
+    "F": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:firebricks"
+    }
+  },
+  "catalyst": {
+    "id": "minecraft:copper_ingot"
+  },
+  "outputs": [
+    {
+      "id": "gtceu:kanthal_coil_block",
+      "Count": 6
+    }
+  ]
+}

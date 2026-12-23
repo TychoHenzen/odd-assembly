@@ -18,13 +18,18 @@ MINT_SPREAD = 1.15
 TOO_LATE = ["@power:3"]
 
 
+def cheapest(exports, reach):
+    """Returns ({item: cost of one}, {item: name of its cheapest recipe}, the priced recipes)
+    for all that milestone 1 can make."""
+    solver = Solver(reach.rules, world.START, TOO_LATE, unlikely=world.NEVER_FOUND.fullmatch)
+    priced = list(costs.priced_rules(reach.rules, exports.recipes, reach.read, solver.reaches))
+    return (*costs.costs(values.RAW, priced), priced)
+
+
 def item_costs(exports):
     """Returns {item: cost of one in raw materials} for all that milestone 1 can make."""
     exports.load_recipes()
-    reach = Reach(exports)
-    solver = Solver(reach.rules, world.START, TOO_LATE, unlikely=world.NEVER_FOUND.fullmatch)
-    priced = costs.priced_rules(reach.rules, exports.recipes, reach.read, solver.reaches)
-    return costs.costs(values.RAW, priced)[0]
+    return cheapest(exports, Reach(exports))[0]
 
 
 def coin_chain(root):

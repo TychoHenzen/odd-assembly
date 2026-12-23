@@ -3,6 +3,8 @@
     python scripts/check_pack.py                     check IDs and quest items
     python scripts/check_pack.py --why ITEM          print a chain of recipes to an item
     python scripts/check_pack.py --without ITEM ...  list what a player loses without these
+    python scripts/check_pack.py --gates             list what uses each part of the pack, and ways around it
+    python scripts/check_pack.py --factory           count the odd crafts behind an MV factory
 
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for. scripts/checks/allowlist.txt
@@ -14,11 +16,15 @@ import argparse
 import os
 import sys
 
-from checks import world
-from checks.exports import load_exports
-from checks.reach import Reach, describe, print_chain
-from checks.references import References, quest_problems, quest_tasks, read_quests
-from checks.solver import Solver
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
+import prices  # noqa: E402
+from checks import world  # noqa: E402
+from checks.exports import load_exports  # noqa: E402
+from checks.factory import print_factory  # noqa: E402
+from checks.gates import print_gates  # noqa: E402
+from checks.reach import Reach, describe, print_chain  # noqa: E402
+from checks.references import References, quest_problems, quest_tasks, read_quests  # noqa: E402
+from checks.solver import Solver  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
@@ -153,6 +159,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--why", metavar="ITEM")
     mode.add_argument("--without", metavar="ITEM", nargs="+")
+    mode.add_argument("--gates", action="store_true")
+    mode.add_argument("--factory", action="store_true")
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
@@ -163,6 +171,11 @@ def main():
         return why(reach, find_key(options.why, exports))
     if options.without:
         return without(exports, reach, [find_key(name, exports) for name in options.without])
+    if options.gates:
+        return 1 if print_gates(reach.rules, solve(reach), exports.items) else 0
+    if options.factory:
+        print_factory(*prices.cheapest(exports, reach))
+        return 0
     return check(exports, reach)
 
 

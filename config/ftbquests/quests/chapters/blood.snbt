@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "blood"
-	group: "2CEB74892D9E55A2"
+	group: "31DCC8E2D9C456C5"
 	icon: "bloodmagic:altar"
 	id: "095838CBDCD86C11"
-	order_index: 7
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
@@ -26,6 +26,16 @@
 			title: "Blank Slate"
 			x: 2.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["653EA47C0524C208" "411D97FC69A9C887"]
+			description: ["Lay a rubber ring in the altar and it begins to beat. Each valve takes 500 life essence, and every MV pump has two of them." "" "Slates and valves want the same altar. It only holds one item at a time, so a pipe that brings stone and rings in turn needs an answer to the question what comes out next. A second altar is the lazy answer, and a good one."]
+			id: "0E67B987D39A1C7C"
+			rewards: [{ id: "47A70299D1C2E55D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "52AE0977F7E18307", item: "odd:heart_valve", type: "item" }]
+			title: "Heart Valve"
+			x: 0.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["29E2387F2DD13C30"]
@@ -78,6 +88,7 @@
 		}
 		{
 			dependencies: ["2F86E15872470748"]
+			description: ["Reinforced slates come from blank ones in a tier 2 altar. The apprentice orb holds five times as much life essence as the weak one."]
 			id: "4DF03256270DF3B1"
 			rewards: [{ count: 2, id: "19927FD797AED7D0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "1F7BDE98A3D9B865", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02188922782698E1", item: "bloodmagic:apprenticebloodorb", type: "item" } { count: 4L, id: "3163F8E82F1572AB", item: "bloodmagic:reinforcedslate", type: "item" }]
@@ -145,5 +156,5 @@
 			y: 0.0d
 		}
 	]
-	title: "8. Blood Magic"
+	title: "Blood Magic"
 }

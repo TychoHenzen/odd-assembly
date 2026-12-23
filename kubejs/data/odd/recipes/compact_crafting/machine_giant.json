@@ -1,0 +1,86 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 600,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "W",
+          "W",
+          "W"
+        ],
+        [
+          "W",
+          "W",
+          "W"
+        ],
+        [
+          "W",
+          "W",
+          "W"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "W",
+          "W",
+          "W"
+        ],
+        [
+          "W",
+          "X",
+          "W"
+        ],
+        [
+          "W",
+          "W",
+          "W"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "W",
+          "W",
+          "W"
+        ],
+        [
+          "W",
+          "W",
+          "W"
+        ],
+        [
+          "W",
+          "W",
+          "W"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "W": {
+      "type": "compactcrafting:block",
+      "block": "compactmachines:wall"
+    },
+    "X": {
+      "type": "compactcrafting:block",
+      "block": "minecraft:diamond_block"
+    }
+  },
+  "catalyst": {
+    "id": "odd:pocket_anchor"
+  },
+  "outputs": [
+    {
+      "id": "compactmachines:machine_giant",
+      "Count": 1
+    }
+  ]
+}

@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "botania"
-	group: "2CEB74892D9E55A2"
+	group: "31DCC8E2D9C456C5"
 	icon: "botania:pure_daisy"
 	id: "4F5660F36BEBD8DF"
-	order_index: 6
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{
@@ -116,6 +116,31 @@
 			x: 16.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["086B9B6785323501"]
+			description: ["The orechid turns stone around it into ore, for 17500 mana each. In this pack it grows thirteen ores of GregTech on plain stone: bauxite, galena, garnierite, chromite, molybdenite, cinnabar, cooperite and more. On deepslate it grows the ores you know." "" "Garnierite holds nickel for your coils, chromite is the best source of chromium, and cooperite has platinum in it. No sieve gives any of these three."]
+			id: "0396EC8DC606F009"
+			optional: true
+			rewards: [{ count: 5, id: "52A43C7CA22CA1B4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "1AB65C7102638073", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ id: "62E83277C8766A47", item: "botania:orechid", type: "item" } { count: 4L, id: "176575EECD80B3DC", item: "gtceu:raw_garnierite", type: "item" }]
+			title: "Ore from Mana"
+			x: 16.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0396EC8DC606F009" "7CEE3C7926847FDA"]
+			description: ["Problem: the flower fills the stone around it with ore and then has nothing left to do. Something has to mine the ore and leave the stone." "" "A cobblestone generator with a smelter behind it gives the stone. A turtle can look at a block before it digs, so it is good at telling ore from stone. A Create drill takes both and is good enough if stone costs you nothing." "" "The mana is the real price. Sixty ores empty a full mana pool, so more flowers of the burning kind come first."]
+			icon: "botania:orechid"
+			id: "6AAC25865FD50C4F"
+			optional: true
+			rewards: [{ count: 5, id: "051AC734B748895B", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1EE469157622611A", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "4704A18ABA267A29", table_data: { loot_size: 1, rewards: [{ count: 4, item: "botania:endoflame", type: "item" } { count: 2, item: "botania:mana_spreader", type: "item" } { count: 4, item: "gtceu:raw_cooperite", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "hexagon"
+			tasks: [{ id: "33C933F127F65B8C", type: "checkmark" } { count: 8L, id: "75B078078A56DD6E", item: "gtceu:raw_chromite", type: "item" }]
+			title: "A Quarry of One Flower"
+			x: 18.0d
+			y: -1.5d
+		}
 	]
-	title: "7. Botania"
+	title: "Botania"
 }

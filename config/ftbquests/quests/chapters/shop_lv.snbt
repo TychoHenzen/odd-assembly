@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:steel_coin"
 	id: "0BCFF6669C65FB52"
-	order_index: 11
+	order_index: 13
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [
@@ -62,7 +62,7 @@
 		}
 		{
 			can_repeat: true
-			dependencies: ["3206B628780B582C"]
+			dependencies: ["6400F76CA79325BD"]
 			icon: "gtceu:tin_single_cable"
 			id: "1C5A70347844C8CB"
 			rewards: [{ count: 16, id: "510379644C5FB39D", item: "gtceu:tin_single_cable", team_reward: true, type: "item" }]
@@ -95,24 +95,13 @@
 		}
 		{
 			can_repeat: true
-			dependencies: ["6F51146EC0C33085"]
-			icon: "gtceu:cupronickel_coil_block"
-			id: "3BCD64C3653340C6"
-			rewards: [{ count: 4, id: "1A8808DB36F56B35", item: "gtceu:cupronickel_coil_block", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "0AB03BAD30FE6090", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "30952C8EB41FDF30", item: "odd:steel_coin", type: "item" }]
-			title: "4 Cupronickel Coils"
-			x: 4.5d
-			y: 2.0d
-		}
-		{
-			can_repeat: true
 			dependencies: ["66A17F27DEF397F7"]
 			icon: "gtceu:powderbarrel"
 			id: "403391AC07380916"
 			rewards: [{ count: 4, id: "1C19F387ED10D677", item: "gtceu:powderbarrel", team_reward: true, type: "item" }]
 			tasks: [{ consume_items: true, count: 2L, id: "367807898BF473DB", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "7604EEE9FD6F871E", item: "odd:steel_coin", type: "item" }]
 			title: "4 Powderbarrels"
-			x: 5.5d
+			x: 4.5d
 			y: 2.0d
 		}
 		{

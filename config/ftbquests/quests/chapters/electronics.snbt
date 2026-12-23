@@ -1,0 +1,203 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "electronics"
+	group: "4F538B3A4BB81F37"
+	icon: "odd:developed_wafer"
+	id: "5286385ADC10419F"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["01B7796DA39E541F" "05FCCF8A0957FDD0"]
+			description: ["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them." "" "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press closes the tube. Each glass tube gives two vacuum tubes." "" "You can do it with one deployer and your own hands on a depot. A single LV machine takes about four tubes, though, and there are many of them ahead."]
+			id: "6F0DFA5E2D54B552"
+			rewards: [{ count: 5, id: "626F019850EF2144", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "The first line you cannot skip"
+			tasks: [{ count: 8L, id: "76FC5937AE4B61FA", item: "gtceu:vacuum_tube", type: "item" }]
+			title: "Vacuum Tubes"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F0DFA5E2D54B552"]
+			description: ["Problem: three deployers and a press share one belt, and a part must never pass a deployer whose hand is empty." "" "Lay out: glass tube, bolt, wire, wire, press. Feed each deployer from its own drawer with a chute or a funnel. The belt stops on its own while a deployer waits, so an empty drawer pauses the line and spoils nothing." "" "The mechanisms of robot arms use the same line with other parts. Put filters on the deployers and a switch before the belt, and one line can do both jobs in turns."]
+			icon: "create:deployer"
+			id: "18F00CE6E53ABC73"
+			optional: true
+			rewards: [{ count: 4, id: "10813EE533D0DE8C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "60BE1802BD13DD6D", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "760B69FDEDE0B50D", table_data: { loot_size: 1, rewards: [{ count: 2, item: "create:deployer", type: "item" } { count: 4, item: "create:brass_funnel", type: "item" } { count: 16, item: "gtceu:vacuum_tube", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "hexagon"
+			tasks: [{ id: "549EB1D98DBA2358", type: "checkmark" } { count: 64L, id: "741B96006B2263D9", item: "gtceu:vacuum_tube", type: "item" }]
+			title: "Tubes by the Hundred"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D61973EBE95925A"]
+			description: ["Chips are cut from silicon boules, and a boule grows on a seed crystal. The seeds come from a crystal bed: clay with silicon and quartzite dust pressed into it." "" "Put the bed below a stalactite: a block of water, a stone block under it, pointed dripstone under that, and the bed at least two blocks below the tip. Then wait."]
+			id: "754850A8A2898560"
+			rewards: [{ count: 3, id: "62486F11EBBFEFE2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "0596B195F286DA36", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "687AE7ACA669CC6A", item: "odd:crystal_bed", type: "item" }]
+			title: "Something to Grow On"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["754850A8A2898560"]
+			description: ["Now and then a drop falls and the bed grows a cluster of crystals. Mine the cluster for two silicon seeds. The bed drops as well, so you can put it down again." "" "It takes minutes for each drop, and no machine makes it faster. Only a longer row of stalactites gives more seeds. A boule takes eight seeds and makes sixteen wafers, so start with a dozen beds."]
+			id: "40443E589CE90B5E"
+			rewards: [{ count: 3, id: "6231192E6E74725E", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3AD234850AC6B61E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			subtitle: "Drip. Drip."
+			tasks: [{ count: 8L, id: "7CB777838823DBD4", item: "odd:silicon_seed", type: "item" }]
+			title: "Silicon Seeds"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["40443E589CE90B5E" "252F0A1CC0101B8D"]
+			description: ["Problem: the clusters finish at random, and a cluster that nobody mines catches no more drops." "" "With a turtle: a row of beds is the same job as a row of bricks. Leave two free blocks between the beds and the tips, because the turtle walks through one of them. Give it a pickaxe and type tend crystals 8." "" "With Create: a drill or a deployer with a pickaxe on a slow contraption mines the row, and deployers put the beds back." "" "Failure: drops only fall while the chunk is loaded. The chunk controller is worth more here than anywhere else, because this farm earns while you sleep."]
+			icon: "minecraft:pointed_dripstone"
+			id: "6BA1FBF87169CC49"
+			optional: true
+			rewards: [{ count: 6, id: "60B6DC2A9547D4FC", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "06C09BFA9B221DFA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "5B7878B63504E48F", type: "checkmark" } { count: 16L, id: "55AC573F6C1C6A2F", item: "odd:silicon_seed", type: "item" }]
+			title: "The Crystal Cave"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E"]
+			description: ["The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."]
+			id: "3E8496B43588A048"
+			rewards: [{ count: 2, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "3FFB0216490D88E1", item: "gtceu:silicon_boule", type: "item" } { count: 16L, id: "21BCDB60D364ABC7", item: "gtceu:silicon_wafer", type: "item" }]
+			title: "The Boule"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["19372318AE35A161" "6D61973EBE95925A"]
+			description: ["Latex with silver dust in it reacts to light. Mix it in a GregTech mixer, or in a basin under a Create mixer. One bucket coats eight wafers." "" "Your latex now goes into boards, cables, rubber and chips. If the tree taps cannot keep up, plant more jungle trees before you go on."]
+			id: "43F213C9E5C68FA5"
+			rewards: [{ count: 7, id: "25183A8E090142E2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "01E7AF50B96FF46C", item: "odd:photoresist_bucket", type: "item" }]
+			title: "Photoresist"
+			x: 0.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
+			description: ["A pool of photoresist coats a wafer in three seconds. The pool from your circuit boards does it with another bucket: type dip wafers. It is quick to build, and the pool still empties by chance."]
+			id: "5BCC5BAF55E8EB7D"
+			optional: true
+			rewards: [{ count: 5, id: "4DA5CE1A265E294F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "20CF77E4CB1E2639", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ count: 8L, id: "3AE293919C117E20", item: "odd:resist_wafer", type: "item" }]
+			title: "Dip Them"
+			x: 2.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
+			description: ["A spout over a belt coats a wafer with exactly an eighth of a bucket and never wastes a drop. It needs pipes, a pump and rotation, and it fits into a line that already runs on belts."]
+			id: "5F6A5BF7E9DF8E91"
+			optional: true
+			rewards: [{ count: 5, id: "5D7ACCCFC97063B9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "288F267629D60122", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ id: "4AC635971F558D68", item: "create:spout", type: "item" } { count: 8L, id: "19E3708E7A6ECE6C", item: "odd:resist_wafer", type: "item" }]
+			title: "Pour It On"
+			x: 2.0d
+			y: 7.75d
+		}
+		{
+			dependencies: ["5BCC5BAF55E8EB7D" "5F6A5BF7E9DF8E91"]
+			dependency_requirement: "one_completed"
+			description: ["Throw coated wafers into clear water under strong light. Five seconds later the picture is there. The light level in the water has to be 12 or more." "" "The sun does it for free, and stops in the evening. Glowstone or lamps around the pool work at all hours. In the dark a wafer just lies there. It does not spoil, and it does not tell you what is wrong either." "" "A laser engraver takes nothing but developed wafers for its MV chips."]
+			id: "38C380486D2C79A1"
+			rewards: [{ count: 5, id: "4C6C3A01CB78740B", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "33B31EFF1FD7FEEA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "Let there be light"
+			tasks: [{ count: 8L, id: "2763A0DAB00BC056", item: "odd:developed_wafer", type: "item" }]
+			title: "Developed Wafers"
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["38C380486D2C79A1"]
+			description: ["Problem: coating and developing both happen in a pool, one wafer at a time, and wet and dry wafers look the same to a hopper." "" "Let a stream help you. Wafers that drift through lit water for five seconds arrive finished. Water flows eight blocks, so a bend or a second stream gives them the time. Only the end needs a hopper, and a filter there sends the slow ones around again." "" "Or give each step its own pool: a turtle dips, drops into the second pool, waits and collects. This is a program of a few lines, and dip.lua shows how to start." "" "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey wafers. Build a filter that can sound an alarm."]
+			icon: "minecraft:glowstone"
+			id: "7D6CC6AA4B84784F"
+			optional: true
+			rewards: [{ count: 2, id: "3A3748A59B7C35CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "76AE82CAF9AF749E", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "53C55033D1140F47", table_data: { loot_size: 1, rewards: [{ count: 16, item: "minecraft:glowstone", type: "item" } { count: 1, item: "create:spout", type: "item" } { count: 2, item: "odd:photoresist_bucket", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "hexagon"
+			tasks: [{ id: "5AB00D53F801B0FE", type: "checkmark" } { count: 32L, id: "16800D56B633D7C7", item: "odd:developed_wafer", type: "item" }]
+			title: "Lithography"
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "029E2A0CE0A24B69" "008042C53A23E80F"]
+			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
+			id: "2B4259BC6FA98434"
+			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "233C0E56E442793C", item: "gtceu:mv_laser_engraver", type: "item" }]
+			title: "Laser Engraver"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2B4259BC6FA98434"]
+			description: ["The red lens makes integrated logic circuits, and the green one makes memory. Cut the engraved wafer in a cutter for the chips." "" "Follow one of them back: silicon, a drip in a cave, a furnace, tree sap with silver, sunlight in water and a laser with two runes in it. This is the most expensive square centimetre on your island."]
+			id: "73AF8118DCB8E5A4"
+			rewards: [{ id: "747C4812C3D15CA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "7FAA690FE964783D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 8L, id: "591CEC5078CF67AA", item: "gtceu:ilc_chip", type: "item" } { count: 4L, id: "731BA0894AAF7F3B", item: "gtceu:ram_chip", type: "item" }]
+			title: "Your First Chips"
+			x: 8.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1E11603893D736DF" "62A2532A310B1993"]
+			description: ["A diode is a crystal that lets current through one way, and mana is very good at telling a crystal what to do. Throw a small pile of gallium arsenide dust into a mana pool. It takes 1000 mana." "" "Each MV circuit takes diodes, so every one of them now has a little mana in it."]
+			id: "43A2258819332165"
+			rewards: [{ count: 7, id: "21ECA5ACE53CB1B2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "6996EA7FBA9E5CCF", item: "odd:doped_junction", type: "item" }]
+			title: "Doped Junctions"
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["43A2258819332165"]
+			description: ["One junction makes one diode with copper wire and glass, two if either the wire is annealed copper or the glass is polyethylene, and four if both are." "" "The assembler takes all of these. The better recipe costs you a chemical reactor and saves three quarters of the gallium, which is the rarest thing in here."]
+			id: "17716B4C4DF926BC"
+			rewards: [{ count: 8, id: "43385AB42F67CECB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 8L, id: "63D0139BCB000B73", item: "gtceu:diode", type: "item" }]
+			title: "Diodes"
+			x: 2.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["17716B4C4DF926BC" "094BF50B397569E0"]
+			description: ["Problem: a pool hands out mana to anything that falls in, and takes in only what your flowers make." "" "A dropper over the pool and a hopper below it are enough for the items, because the pool changes them at once. Hold the dropper with a comparator, which reads how full the pool is." "" "Work out the flow. Thirty-two junctions take 32000 mana, and a rune takes 5200 for each craft. One pair of endoflames is no longer enough for both."]
+			icon: "botania:mana_pool"
+			id: "71FB950807C86580"
+			optional: true
+			rewards: [{ count: 6, id: "5E6E2FF1B065C021", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2C0F9AC8204008B4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "3258331F5C98D51D", type: "checkmark" } { count: 32L, id: "12FE1351D6BA41C3", item: "odd:doped_junction", type: "item" }]
+			title: "Mana on Tap"
+			x: 4.0d
+			y: 10.5d
+		}
+	]
+	title: "Crystals, Light and Chips"
+}

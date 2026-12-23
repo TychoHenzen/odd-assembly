@@ -24,6 +24,7 @@ import chapters as book  # noqa: E402
 import prices  # noqa: E402
 import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
+from quest_data import SHAPES  # noqa: E402
 
 
 def qid(*parts):
@@ -83,6 +84,15 @@ def reward_snbt(chapter, quest, index):
     return fields_snbt(fields)
 
 
+def choice_snbt(chapter, quest):
+    """One reward that lets the player pick from a list. Its table lives inside the quest."""
+    entries = " ".join(fields_snbt({"item": text_snbt(given["item"]), "count": str(given["count"]), "type": '"item"'})
+                       for given in quest["choice"])
+    table = fields_snbt({"loot_size": "1", "rewards": f"[{entries}]", "title": text_snbt("Pick one")})
+    return fields_snbt({"id": text_snbt(part_id(chapter, quest, "choice", 0)), "type": '"choice"',
+                        "table_id": "-1L", "table_data": table})
+
+
 def quest_snbt(chapter, quest):
     fields = {
         "id": text_snbt(qid(chapter, quest["key"])),
@@ -96,14 +106,29 @@ def quest_snbt(chapter, quest):
         fields["dependencies"] = "[" + " ".join(ids) + "]"
     if quest["text"]:
         fields["description"] = "[" + ' "" '.join(text_snbt(line) for line in quest["text"]) + "]"
-    if quest["rewards"]:
-        fields["rewards"] = "[" + " ".join(reward_snbt(chapter, quest, i) for i in range(len(quest["rewards"]))) + "]"
+    rewards = [reward_snbt(chapter, quest, i) for i in range(len(quest["rewards"]))]
+    if quest["choice"]:
+        rewards.append(choice_snbt(chapter, quest))
+    if rewards:
+        fields["rewards"] = "[" + " ".join(rewards) + "]"
     if quest["icon"]:
         fields["icon"] = text_snbt(quest["icon"])
     if quest["repeat"]:
         fields["can_repeat"] = "true"
     if quest["cooldown"]:
         fields["repeat_cooldown"] = str(quest["cooldown"])
+    if quest["any_of"]:
+        fields["dependency_requirement"] = text_snbt("one_completed")
+    if quest["subtitle"]:
+        fields["subtitle"] = text_snbt(quest["subtitle"])
+    if quest["shape"]:
+        fields["shape"] = text_snbt(quest["shape"])
+    if quest["size"]:
+        fields["size"] = f"{float(quest['size'])}d"
+    if quest["hide_lines"]:
+        fields["hide_dependency_lines"] = "true"
+    if quest["optional"]:
+        fields["optional"] = "true"
     if quest["hidden"]:
         fields["hide_until_deps_complete"] = "true"
     return ["\t\t{"] + [f"\t\t\t{name}: {value}" for name, value in sorted(fields.items())] + ["\t\t}"]
@@ -161,7 +186,15 @@ def quest_problems(where, quest, exports):
         yield f"{where}: has a cooldown but is not a repeat quest"
     if quest["hidden"] and not quest["after"]:
         yield f"{where}: is hidden but depends on nothing"
-    items = [entry["item"] for entry in quest["tasks"] + quest["rewards"] if entry["type"] == "item"]
+    if quest["any_of"] and len(quest["after"]) < 2:
+        yield f"{where}: offers a choice of routes but depends on fewer than two quests"
+    if quest["shape"] and quest["shape"] not in SHAPES:
+        yield f"{where}: unknown shape {quest['shape']}"
+    if len(quest["choice"]) == 1:
+        yield f"{where}: offers a choice of one reward"
+    if not quest["text"] and not quest["repeat"]:
+        yield f"{where}: has no text, so it teaches nothing"
+    items = [entry["item"] for entry in quest["tasks"] + quest["rewards"] + quest["choice"] if entry["type"] == "item"]
     for item in items + ([quest["icon"]] if quest["icon"] else []):
         if item not in exports.items:
             yield f"{where}: unknown item {item}"
@@ -171,6 +204,17 @@ def quest_problems(where, quest, exports):
     for entry in quest["tasks"] + quest["rewards"]:
         if entry.get("count", 1) < 1 or entry.get("amount", 1) < 1:
             yield f"{where}: has a count or amount below 1"
+
+
+def overlap_problems(modules):
+    """Two quests on one spot hide each other in the book."""
+    for key, module in modules.items():
+        spots = {}
+        for quest in module.QUESTS:
+            near = [name for (x, y), name in spots.items() if abs(x - quest["x"]) < 1 and abs(y - quest["y"]) < 1]
+            if near:
+                yield f"{key}/{quest['key']}: covers {near[0]}"
+            spots[quest["x"], quest["y"]] = quest["key"]
 
 
 def find_problems(modules, exports):
@@ -196,6 +240,7 @@ def find_problems(modules, exports):
         graph[chapter, name] = [dependency(chapter, other) for other in quest["after"]]
         problems += [f"{chapter}/{name}: unknown dependency {'/'.join(other)}"
                      for other in graph[chapter, name] if other not in quests]
+    problems += overlap_problems(modules)
     looping = find_cycle(graph)
     if looping:
         problems.append(f"{'/'.join(looping)}: depends on itself")

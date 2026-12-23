@@ -1,0 +1,98 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 400,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "C",
+          "L",
+          "C"
+        ],
+        [
+          "L",
+          "L",
+          "L"
+        ],
+        [
+          "C",
+          "L",
+          "C"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "P",
+          "H",
+          "P"
+        ],
+        [
+          "H",
+          "X",
+          "H"
+        ],
+        [
+          "P",
+          "H",
+          "P"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "C",
+          "L",
+          "C"
+        ],
+        [
+          "L",
+          "L",
+          "L"
+        ],
+        [
+          "C",
+          "L",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "H": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:mv_machine_hull"
+    },
+    "X": {
+      "type": "compactcrafting:block",
+      "block": "odd:wiring_harness"
+    },
+    "L": {
+      "type": "compactcrafting:block",
+      "block": "minecraft:redstone_block"
+    },
+    "C": {
+      "type": "compactcrafting:block",
+      "block": "ae2:quartz_glass"
+    },
+    "P": {
+      "type": "compactcrafting:block",
+      "block": "computercraft:computer_normal"
+    }
+  },
+  "catalyst": {
+    "id": "ae2:charged_certus_quartz_crystal"
+  },
+  "outputs": [
+    {
+      "id": "odd:logic_core",
+      "Count": 4
+    }
+  ]
+}

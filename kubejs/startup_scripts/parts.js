@@ -26,4 +26,63 @@ StartupEvents.registry('item', event => {
   }
   mechanism('lv', 0xA0A0A8)
   mechanism('mv', 0x8CC8FF)
+  // check_pack: ignore
+  event.create('odd:incomplete_vacuum_tube', 'create:sequenced_assembly')
+    .displayName('Incomplete Vacuum Tube')
+    .texture('gtceu:item/glass_tube')
+  // check_pack: end
+
+  // Small parts of the MV electronics and pumps (docs/ROADMAP.md, section 7.8).
+  const part = (name, displayName) => event.create(`odd:${name}`)
+    .displayName(displayName)
+    // check_pack: ignore
+    .texture(`odd:item/${name}`)
+    // check_pack: end
+  part('silicon_seed', 'Silicon Seed Crystal')
+  part('resist_wafer', 'Resist-Coated Wafer')
+  part('developed_wafer', 'Developed Wafer')
+  part('doped_junction', 'Mana-Doped Junction')
+  part('heart_valve', 'Heart Valve')
+  part('pocket_anchor', 'Pocket Anchor')
+})
+
+StartupEvents.registry('fluid', event => {
+  event.create('odd:photoresist')
+    .displayName('Photoresist')
+    .thickTexture(0x96483C)
+    .bucketColor(0x96483C)
+})
+
+// Blocks, because a kiln, a blast, a dripstone or a field works on them in the world. The
+// textures come from scripts/art/make_textures.py.
+StartupEvents.registry('block', event => {
+  // check_pack: ignore
+  const face = name => `odd:block/${name}`
+  // check_pack: end
+  const block = (name, displayName, sound, tool, hardness) => event.create(`odd:${name}`)
+    .displayName(displayName)
+    .soundType(sound)
+    .hardness(hardness)
+    .resistance(hardness)
+    // check_pack: tags
+    .tagBlock(`minecraft:mineable/${tool}`)
+  // check_pack: end
+
+  block('unfired_coke_bricks', 'Unfired Coke Oven Bricks', 'gravel', 'shovel', 0.8).textureAll(face('unfired_coke_bricks'))
+  block('unfired_firebricks', 'Unfired Firebricks', 'gravel', 'shovel', 0.8).textureAll(face('unfired_firebricks'))
+  block('clad_steel', 'Explosion-Clad Steel', 'metal', 'pickaxe', 4).textureAll(face('clad_steel'))
+  block('wiring_harness', 'Wiring Harness', 'metal', 'pickaxe', 1.5).textureAll(face('wiring_harness'))
+  block('crystal_bed', 'Crystal Bed', 'stone', 'pickaxe', 1.5).textureAll(face('crystal_bed'))
+  block('crystal_cluster', 'Grown Crystal Bed', 'glass', 'pickaxe', 1.5).textureAll(face('crystal_cluster'))
+  ;['cupronickel', 'kanthal'].forEach(metal => {
+    const name = `${metal}_winding`
+    block(name, `${metal.charAt(0).toUpperCase()}${metal.slice(1)} Winding`, 'metal', 'pickaxe', 2)
+      .textureAll(face(name))
+      .textureSide('up', face(`${name}_top`))
+      .textureSide('down', face(`${name}_top`))
+  })
+  ;['forge', 'thermal', 'reaction', 'logic'].forEach(kind => {
+    block(`${kind}_core`, `${kind.charAt(0).toUpperCase()}${kind.slice(1)} Core`, 'metal', 'pickaxe', 4)
+      .textureAll(face(`${kind}_core`))
+  })
 })

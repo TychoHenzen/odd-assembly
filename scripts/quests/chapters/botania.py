@@ -1,8 +1,8 @@
-from quest_data import check, item, quest
+from quest_data import challenge, check, item, quest, reward
 
-TITLE = "7. Botania"
+TITLE = "Botania"
 ICON = "botania:pure_daisy"
-GROUP = "milestone1"
+GROUP = "magic"
 
 QUESTS = [
     quest("fertilizer", "Floral Fertilizer", 0, 0, item("botania:fertilizer", 4),
@@ -51,4 +51,21 @@ QUESTS = [
                 "supply chest, and leave one slot free. Open the turtle and type runes fire, runes air, runes water or "
                 "runes earth. Add a number to stop after that many crafts, for example runes fire 10.",
                 "One craft uses 5200 mana, so give the altar a full mana pool. Tick this quest when it runs."]),
+    quest("orechid", "Ore from Mana", 16, -1.5, [item("botania:orechid"), item("gtceu:raw_garnierite", 4)],
+          after=["elemental_runes"], shape="diamond", optional=True,
+          text=["The orechid turns stone around it into ore, for 17500 mana each. In this pack it grows thirteen ores of "
+                "GregTech on plain stone: bauxite, galena, garnierite, chromite, molybdenite, cinnabar, cooperite and more. "
+                "On deepslate it grows the ores you know.",
+                "Garnierite holds nickel for your coils, chromite is the best source of chromium, and cooperite has platinum "
+                "in it. No sieve gives any of these three."]),
+    challenge("orechid_mine", "A Quarry of One Flower", 18, -1.5, [check(), item("gtceu:raw_chromite", 8)],
+              after=["orechid", "miniature/turtle"], icon="botania:orechid",
+              text=["Problem: the flower fills the stone around it with ore and then has nothing left to do. Something has to "
+                    "mine the ore and leave the stone.",
+                    "A cobblestone generator with a smelter behind it gives the stone. A turtle can look at a block before it "
+                    "digs, so it is good at telling ore from stone. A Create drill takes both and is good enough if stone "
+                    "costs you nothing.",
+                    "The mana is the real price. Sixty ores empty a full mana pool, so more flowers of the burning kind come "
+                    "first."],
+              choice=[reward("botania:endoflame", 4), reward("botania:mana_spreader", 2), reward("gtceu:raw_cooperite", 4)]),
 ]

@@ -1,0 +1,98 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 400,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "C",
+          "L",
+          "C"
+        ],
+        [
+          "L",
+          "L",
+          "L"
+        ],
+        [
+          "C",
+          "L",
+          "C"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "P",
+          "H",
+          "P"
+        ],
+        [
+          "H",
+          "X",
+          "H"
+        ],
+        [
+          "P",
+          "H",
+          "P"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "C",
+          "L",
+          "C"
+        ],
+        [
+          "L",
+          "L",
+          "L"
+        ],
+        [
+          "C",
+          "L",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "H": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:mv_machine_hull"
+    },
+    "X": {
+      "type": "compactcrafting:block",
+      "block": "odd:wiring_harness"
+    },
+    "L": {
+      "type": "compactcrafting:block",
+      "block": "create:fluid_tank"
+    },
+    "C": {
+      "type": "compactcrafting:block",
+      "block": "botania:mana_glass"
+    },
+    "P": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:solid_machine_casing"
+    }
+  },
+  "catalyst": {
+    "id": "bloodmagic:blankslate"
+  },
+  "outputs": [
+    {
+      "id": "odd:reaction_core",
+      "Count": 4
+    }
+  ]
+}

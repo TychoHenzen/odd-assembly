@@ -24,6 +24,7 @@ class Reach:
         self._bad_world_ids(exports)
         for name, inputs, outputs in [*ACTIONS, *world.fluid_container_actions(exports.buckets)]:
             self.rules.append(self.read.world_rule(name, inputs, outputs))
+        self.rules += world.ore_rules(self.read)
         for recipe in exports.recipes:
             self._add_recipe(recipe, gregtech, context)
 

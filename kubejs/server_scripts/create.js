@@ -60,6 +60,26 @@ ServerEvents.recipes(event => {
   mechanism('lv', 'steel', 'tin', 1)
   mechanism('mv', 'aluminium', 'copper', 2)
 
+  // Vacuum tubes only come from a line of deployers, so a player builds the first one at the
+  // end of the steam age. Each LV circuit takes two tubes. One pass makes two, which is what
+  // GregTech's assembler gave.
+  event.remove({ output: 'gtceu:vacuum_tube', mod: 'gtceu' })
+  const tube = { item: 'odd:incomplete_vacuum_tube' }
+  const tubeStep = held => ({ type: 'create:deploying', ingredients: [tube, held], results: [tube] })
+  event.custom({
+    type: 'create:sequenced_assembly',
+    ingredient: { item: 'gtceu:glass_tube' },
+    transitionalItem: tube,
+    sequence: [
+      tubeStep({ tag: 'forge:bolts/steel' }),
+      tubeStep({ item: 'gtceu:copper_single_wire' }),
+      tubeStep({ item: 'gtceu:copper_single_wire' }),
+      { type: 'create:pressing', ingredients: [tube], results: [tube] }
+    ],
+    results: [{ item: 'gtceu:vacuum_tube', count: 2 }],
+    loops: 1
+  }).id('odd:create/vacuum_tube')
+
   // Robot arms and conveyor modules. The mechanism takes the place of one cable. It holds
   // at least one cable itself, so GregTech's recycling never returns more than went in.
   const RUBBERS = ['rubber', 'silicone_rubber', 'styrene_butadiene_rubber']
