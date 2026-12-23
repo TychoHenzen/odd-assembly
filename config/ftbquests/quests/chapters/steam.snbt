@@ -28,8 +28,8 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["697D232F3FF618E6"]
-			description: ["Your first multiblock. It turns logs into charcoal and coal into coke."]
+			dependencies: ["697D232F3FF618E6" "38C32FC95160558F"]
+			description: ["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its bricks bake over campfires, not in a furnace." "" "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]
 			id: "19B1FEC87F8466DC"
 			rewards: [{ id: "529843B80C87295F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "547D313298BE3C4D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1EBB009B6D51D8DE", item: "gtceu:coke_oven", type: "item" }]
@@ -38,8 +38,8 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["19B1FEC87F8466DC"]
-			description: ["Iron and coke go in, steel comes out, slowly."]
+			dependencies: ["19B1FEC87F8466DC" "6EDE6E1AF8E53AD8"]
+			description: ["Iron and coke go in, steel comes out, slowly. Build a second one next to it as soon as you can. They may share a wall, and firebricks are cheap once the kiln runs."]
 			id: "1D6BBF4E789C2DC9"
 			rewards: [{ count: 4, id: "01DDB78F10AAFA1E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "63B4232E7ABA03A0", item: "gtceu:primitive_blast_furnace", type: "item" }]
@@ -49,8 +49,11 @@
 		}
 		{
 			dependencies: ["1D6BBF4E789C2DC9"]
+			description: ["Steel is the way out of the steam age. Machine casings, mechanisms, frame boxes and vacuum tubes all take it." "" "Your first LV machines need more than a stack of it. Wrought iron from a furnace goes through the blast furnace faster than plain iron, so smelt your iron ingots into nuggets of wrought iron first."]
 			id: "05FCCF8A0957FDD0"
-			rewards: [{ count: 2, id: "69C7661F59E683A3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "63D5AA3905150029", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "69C7661F59E683A3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "63D5AA3905150029", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "5564AD67DC8D087A", table_data: { loot_size: 1, rewards: [{ count: 8, item: "gtceu:firebricks", type: "item" } { count: 16, item: "gtceu:coke_gem", type: "item" } { count: 8, item: "minecraft:campfire", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ count: 16L, id: "14C94FB28A591085", item: "gtceu:steel_ingot", type: "item" }]
 			title: "Steel"
 			x: 6.0d
@@ -78,6 +81,7 @@
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1"]
+			description: ["Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."]
 			id: "2DEC5088A9E3E903"
 			rewards: [{ id: "621EA44CDCA60324", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "08A68391BF76AD15", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "05C523C19F73A93F", item: "gtceu:lp_steam_alloy_smelter", type: "item" }]
@@ -87,6 +91,7 @@
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1"]
+			description: ["It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."]
 			id: "0E587362AC194314"
 			rewards: [{ count: 4, id: "7AE03CC018AED37A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "42E9D8F64346AD7E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4172CB5FB290D588", item: "gtceu:lp_steam_forge_hammer", type: "item" }]
@@ -96,6 +101,7 @@
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1"]
+			description: ["It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."]
 			id: "240396A5FEBC867D"
 			rewards: [{ id: "3D7DD7BC110B0E11", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6328B22E2DD07403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "25BD28DDC7DD4CB2", item: "gtceu:lp_steam_compressor", type: "item" }]
@@ -105,6 +111,7 @@
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1"]
+			description: ["It squeezes nearly three times as much rubber out of latex as a furnace does. Every cable that does not come from a pool profits from it."]
 			id: "5213A6DA0C1CC557"
 			rewards: [{ id: "50FB2F6C54433E21", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "554831DD935663BB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "794C81F4B56BA7CB", item: "gtceu:lp_steam_extractor", type: "item" }]
@@ -144,7 +151,7 @@
 		}
 		{
 			dependencies: ["5213A6DA0C1CC557" "6DEFC3380299BBEE"]
-			description: ["A latex block crafts into four sticky resin, which you need for resistors and circuit boards." "" "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a plate mold it presses two ingots into a plate. Every cable needs a rubber plate."]
+			description: ["A latex block crafts into four sticky resin, which you need for resistors." "" "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a plate mold it presses two ingots into a plate. Conveyors, thick cables and wiring harnesses need the plates. Thin cables can also take their coat straight from a pool of latex."]
 			id: "411D97FC69A9C887"
 			rewards: [{ count: 5, id: "7DB0A3E41B1F2E4C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" } { count: 2L, id: "6F039247CD2641CF", item: "gtceu:rubber_plate", type: "item" }]
@@ -154,7 +161,7 @@
 		}
 		{
 			dependencies: ["6DEFC3380299BBEE" "7CEE3C7926847FDA"]
-			description: ["Every cable, pump and conveyor needs rubber, so tap many trees and let a turtle do the rounds. A turtle needs a precision mechanism, which comes later in this chapter." "" "Put the turtle on the ground with the hanging bucket in front of it and a barrel on its left. Put a chest with empty buckets and tiny piles of sulfur dust on top of it, and a chest for the latex blocks below it." "" "Open the turtle and type latex. It needs no fuel, and it waits until the bucket is full. To start the program again after a restart, type edit startup and write shell.run(\"latex\") into the file." "" "Tick this quest when your turtle works."]
+			description: ["Circuit boards, cables, rubber and later the chips all start with latex, so tap many trees and let a turtle do the rounds. A turtle needs a precision mechanism, which comes later in this chapter." "" "Put the turtle on the ground with the hanging bucket in front of it and a barrel on its left. Put a chest with empty buckets and tiny piles of sulfur dust on top of it, and a chest for the latex blocks below it." "" "Open the turtle and type latex. It needs no fuel, and it waits until the bucket is full. To start the program again after a restart, type edit startup and write shell.run(\"latex\") into the file." "" "Tick this quest when your turtle works."]
 			id: "605FF8D8BF982DE4"
 			tasks: [{ id: "598350E3C011CC28", type: "checkmark" }]
 			title: "Automate the Latex"
@@ -246,6 +253,8 @@
 			description: ["Every LV machine has a casing inside, and in this pack only mechanical crafters make casings. One craft gives two of them for sixteen steel plates, so each costs eight plates." "" "Build a wall of five by five crafters, and point them all along one path that ends at a chest. The recipe leaves four cells empty. Put a crafter slot cover on each of those." "" "The wall needs 50 stress units for each RPM. Four water wheels run it at 8 RPM, and it also works more slowly on one." "" "To automate it, let belts with funnels or hoppers feed the crafters from behind. A crafter with a filled slot takes nothing more, so the wall starts by itself when every cell is full."]
 			id: "4D8DEA072823E281"
 			rewards: [{ count: 2, id: "5653F40A8390BC67", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "2E25AF955F6E63F6", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ count: 2L, id: "45A68FAEC3AFF3C6", item: "gtceu:lv_machine_casing", type: "item" }]
 			title: "LV Machine Casing"
 			x: 10.0d

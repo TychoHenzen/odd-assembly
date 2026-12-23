@@ -40,7 +40,10 @@ RAW = {
     "gtceu:raw_pyrolusite": 2, "gtceu:raw_bauxite": 3, "gtceu:raw_realgar": 3, "gtceu:raw_graphite": 3,
     "gtceu:raw_certus_quartz": 2, "gtceu:raw_sapphire": 3, "gtceu:raw_cobaltite": 3,
     "gtceu:raw_vanadium_magnetite": 3, "gtceu:raw_cassiterite": 1.4, "gtceu:raw_tetrahedrite": 1.2,
-    "gtceu:raw_ruby": 2,
+    "gtceu:raw_ruby": 2, "minecraft:pointed_dripstone": 0.3,
+    # Ores that the orechid grows and no sieve gives
+    "gtceu:raw_galena": 3, "gtceu:raw_garnierite": 3, "gtceu:raw_chromite": 4, "gtceu:raw_molybdenite": 4,
+    "gtceu:raw_cinnabar": 3, "gtceu:raw_cooperite": 16,
     # Mobs
     "minecraft:string": 0.4, "minecraft:bone": 0.6, "minecraft:rotten_flesh": 0.2, "minecraft:ender_pearl": 4,
     "minecraft:slime_ball": 1, "minecraft:leather": 1, "minecraft:feather": 0.4, "minecraft:spider_eye": 0.5,

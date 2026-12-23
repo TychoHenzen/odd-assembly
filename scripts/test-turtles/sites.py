@@ -125,7 +125,7 @@ def world(sites):
     sites.chest(4066, 101, 4001, [("gtceu:aluminium_block", 4), ("gtceu:steel_block", 4), ("gtceu:powderbarrel", 1),
                                   ("minecraft:flint_and_steel", 1)])
     sites.turtle(4066, 101, 4002, ["blast clad 1"], advanced=True)
-    sites.expect(4066, 101, 4001, ("odd:clad_steel", 8))
+    sites.expect(4066, 101, 4001, ("odd:clad_steel", 12))
 
     # Wafers develop at midnight over a glowstone floor. The glass keeps the products from popping out.
     sites.add("fill 4071 100 4002 4073 101 4004 minecraft:glowstone", "setblock 4072 101 4003 minecraft:water", "setblock 4072 102 4003 minecraft:glass",

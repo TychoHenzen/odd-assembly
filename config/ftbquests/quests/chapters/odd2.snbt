@@ -2,12 +2,292 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "odd2"
-	group: "2CEB74892D9E55A2"
-	icon: "minecraft:crafting_table"
+	group: "4F538B3A4BB81F37"
+	icon: "minecraft:campfire"
 	id: "704564A282285D76"
-	order_index: 5
+	order_index: 6
 	quest_links: [ ]
 	quests: [
+		{
+			description: ["Many parts of this pack are not made in any machine. Something falls, burns, soaks, drips or explodes, and the block or item that was there becomes another one. This chapter collects these crafts." "" "Each of them is easy to do once by hand and awkward to do a thousand times. A pattern in a storage network cannot do them for you, so every one asks for a small machine of your own design." "" "Look up an item in the recipe viewer to see which of these crafts makes it."]
+			id: "5408D9ED68E91279"
+			rewards: [{ id: "5C78EF3EFBB4A2CE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			subtitle: "No table, no machine"
+			tasks: [{ id: "6F59CB7732F08861", item: "allthecompressed:gravel_1x", type: "item" }]
+			title: "Crafting in the World"
+			x: -4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["5408D9ED68E91279"]
+			description: ["Put down a block of compressed gravel and let an anvil fall on it. The gravel breaks into one or two pieces of crushed ore: iron, copper, tin, sphalerite or lead." "" "Compressed crushed andesite, diorite and granite break into other ores. Granite is the best one for bronze, because it gives cassiterite and tetrahedrite." "" "A sieve finds about as much metal in the same block and also gives coal, flint and gems. The anvil needs no mesh, and the ore is already crushed. It can go straight into the wash of an encased fan."]
+			id: "671EB110CF0DC168"
+			rewards: [{ count: 3, id: "2926246C7A552939", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "7E31D528F5BD33A1", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			subtitle: "Gravity is free"
+			tasks: [{ id: "21E98819938411C8", item: "minecraft:anvil", type: "item" } { count: 4L, id: "5BA1D4B0E4199776", item: "gtceu:crushed_iron_ore", type: "item" }]
+			title: "Cracking Stones"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["671EB110CF0DC168"]
+			description: ["An anvil that lands on a block of metal flattens it into eight plates, and one ingot of the nine is lost. A hammer in your hand wastes half of the metal." "" "It works for iron, wrought iron, copper, tin, bronze, steel, lead, silver, gold, invar and aluminium. Your first bronze and steel machines need plates by the stack, long before you own a bender."]
+			id: "55CCC34ED781E6A4"
+			rewards: [{ count: 2, id: "5CB82375B4AE27AA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "0F0063F893359F2A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "12D1199E092DFC37", item: "gtceu:bronze_block", type: "item" } { count: 16L, id: "2C0F3DE47E8E046D", item: "gtceu:bronze_plate", type: "item" }]
+			title: "Eight Plates at a Blow"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["55CCC34ED781E6A4" "2BD2E154F53FAA1B"]
+			description: ["Problem: the anvil has to go up again after every blow, and a new block has to slide in under it." "" "With pistons: push the anvil sideways over an open shaft, let it fall, and lift it back with a second piston under the landing place. With a turtle: it digs the anvil with a pickaxe, places it higher up and lets it drop. With Create: a deployer places the block, and a funnel collects the plates." "" "An anvil that falls gets damaged now and then and breaks in the end. Keep a chest of spares in the loop, or the line stops one night without telling you. Tick this quest when 64 plates came out by themselves."]
+			icon: "create:sticky_mechanical_piston"
+			id: "4893F3E660AE22DA"
+			optional: true
+			rewards: [{ id: "067563771D05DD58", table_data: { loot_size: 1, rewards: [{ count: 2, item: "minecraft:anvil", type: "item" } { count: 4, item: "create:brass_funnel", type: "item" } { count: 8, item: "minecraft:sticky_piston", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "hexagon"
+			tasks: [{ id: "684678E517AE930A", type: "checkmark" }]
+			title: "A Drop Hammer"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5408D9ED68E91279"]
+			description: ["No furnace bakes the bricks of a coke oven. Craft unfired coke bricks from compressed coke clay, put them down as blocks and light a campfire under them. The smoke bakes each block after a while, often about a minute." "" "Smoke passes through two layers of bricks and no more. A kiln therefore grows wide and never high: a row of ten campfires with twenty bricks above it works as well as it looks."]
+			id: "0F192517B4FD370E"
+			rewards: [{ count: 3, id: "79302CC59A6F1818", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			subtitle: "Smoke, not fire"
+			tasks: [{ count: 4L, id: "6DF6C5441A27D5AE", item: "minecraft:campfire", type: "item" } { count: 4L, id: "3B187424842C0DD5", item: "odd:unfired_coke_bricks", type: "item" }]
+			title: "The Clamp Kiln"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0F192517B4FD370E"]
+			description: ["A coke oven takes 25 blocks of bricks, and its controller takes four more. This is your first real batch, so lay it out as a wide floor of campfires and bake it in one go." "" "Rain puts no campfire out, but water does. Do not stand on them either."]
+			id: "38C32FC95160558F"
+			rewards: [{ id: "1060ED222E008169", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 26L, id: "2B7F093AE9EA06A9", item: "gtceu:coke_oven_bricks", type: "item" }]
+			title: "Coke Oven Bricks"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0F192517B4FD370E" "240396A5FEBC867D"]
+			description: ["Fireclay is brick dust and clay dust. A compressor presses it, four pieces make an unfired block, and the kiln bakes it." "" "You need them for the primitive blast furnace now, and for much longer than that. Every batch of heating coils takes three blocks, and every batch of thermal machine cores takes more. Do not tear the kiln down."]
+			id: "6EDE6E1AF8E53AD8"
+			rewards: [{ count: 6, id: "19821E3060C78734", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "69E614C36F0320C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 32L, id: "319C3930176C5E24", item: "gtceu:firebricks", type: "item" }]
+			title: "Firebricks"
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6EDE6E1AF8E53AD8" "7CEE3C7926847FDA"]
+			description: ["Problem: each brick is ready at its own time. Somebody has to look, take out the baked ones, leave the raw ones and fill the gaps." "" "With a turtle: give it a pickaxe, put it at the end of the row, one block above the bricks, with supplies on top of it and a chest below it. Type tend fire 8 for a row of eight, or tend coke 8." "" "With Create: a row of deployers places the bricks, and drills on a slow gantry take them away. Drills cannot tell raw from baked, so let the gantry run only every few minutes. A block that breaks too early drops as an unfired one, and a filter sends it back to the start." "" "Long rows beat fast ones. The baking time never changes, so only more campfires give more bricks."]
+			icon: "odd:unfired_firebricks"
+			id: "2FE036C5DF6B3166"
+			optional: true
+			rewards: [{ id: "69D4FC5748C3914C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3A9CBF7E7BDB4D01", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "797AEB65578DC2DC", type: "checkmark" } { count: 64L, id: "6D1F2F753E53CF9F", item: "gtceu:firebricks", type: "item" }]
+			title: "A Kiln That Runs Itself"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0F192517B4FD370E"]
+			description: ["Smoke also dries mud into clay. Dirt in a barrel of water becomes mud, and a dry block of clay breaks into four balls." "" "The sieve gives clay too, but not at the rate that a firebrick line eats it. A second row of campfires with the program tend clay solves this for good."]
+			id: "063CDEC138B988A2"
+			optional: true
+			rewards: [{ id: "146BA9801A624823", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "5F834F126FBC2F95", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 8L, id: "5D5971E971656C84", item: "minecraft:mud", type: "item" } { count: 32L, id: "58912D3CEABB641F", item: "minecraft:clay_ball", type: "item" }]
+			title: "Clay from Dirt"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["5408D9ED68E91279" "19372318AE35A161"]
+			description: ["Pour a bucket of latex into a hole and throw wood plates in. Each plate soaks for two seconds and comes out as a resin circuit board. Every electronic circuit of LV starts here, and nothing else makes the board." "" "The plates soak one after the other. Now and then one of them takes the last of the latex with it, and the pool is empty. A bucket lasts for about eight boards." "" "Dig the hole one block deep, with a solid floor. Items sink, and they do not come back from a deep one."]
+			id: "4C48A9006289BA2F"
+			rewards: [{ id: "2C168C83B5BE7210", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "Everything starts by getting wet"
+			tasks: [{ count: 4L, id: "48E343CDE65B309E", item: "gtceu:resin_circuit_board", type: "item" }]
+			title: "Pools"
+			x: 0.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["4C48A9006289BA2F"]
+			description: ["Bare tin, copper and red alloy wire comes out of latex as finished cable. A bucket covers about three wires." "" "It needs no sulfur, no press and no power. The price is latex, because the same bucket makes more rubber if you process it."]
+			id: "6400F76CA79325BD"
+			optional: true
+			rewards: [{ id: "0FFB13D5D277ADD8", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "72232BE7E9075EB3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ count: 16L, id: "02EC0945FBFC59B2", item: "gtceu:tin_single_cable", type: "item" }]
+			title: "Dipped Cables"
+			x: 2.0d
+			y: 6.25d
+		}
+		{
+			dependencies: ["411D97FC69A9C887"]
+			description: ["The usual way: a wire and a rubber plate make a cable. An extractor and an alloy smelter get more rubber out of the same latex." "" "It takes three machines and sulfur. This is the better way for thick cables, which no pool can make."]
+			id: "638E20EBD364205A"
+			optional: true
+			rewards: [{ id: "277CD56D5F781B42", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "7B46113BB41A2F82", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ count: 16L, id: "0B7E732CB9083180", item: "gtceu:rubber_plate", type: "item" } { count: 16L, id: "42685F792A096E2D", item: "gtceu:tin_single_cable", type: "item" }]
+			title: "Pressed Cables"
+			x: 2.0d
+			y: 7.75d
+		}
+		{
+			dependencies: ["6400F76CA79325BD" "638E20EBD364205A"]
+			dependency_requirement: "one_completed"
+			description: ["Either way works, and most factories end up with both: a pool for the thin cables and rubber for everything else. Red alloy cable goes into the computers of your machines."]
+			id: "5F57267CE0B0C5A7"
+			rewards: [{ count: 2, id: "38F7BB6A88C0CA68", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "0C53D30B5991B70C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 8L, id: "14D345D7F8A66D4D", item: "gtceu:red_alloy_single_cable", type: "item" }]
+			title: "Wired Up"
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["4C48A9006289BA2F" "7CEE3C7926847FDA"]
+			description: ["Problem: nobody knows which board empties the pool. A line that pours on a timer wastes latex or runs dry." "" "With a turtle: put it in front of the hole, with supplies and full buckets above it and a chest below it. Type dip boards, dip tin, dip copper, dip red_alloy, dip wood or dip wafers. It looks at the pool before each dip." "" "With Create: a pump that ends in an open pipe pours a new pool as soon as the hole is empty. Drop the plates in slowly, and collect them with something that has a filter, because a plain hopper swallows dry plates as well as wet ones." "" "Build it with room to grow. The same pool design comes back for creosote, for hot metal and for the photoresist of your first chips."]
+			icon: "odd:latex_bucket"
+			id: "2E75A03CB17F27D4"
+			optional: true
+			rewards: [{ id: "7EB06A89AC5C8872", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "5F23773AB2D6C394", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "3492CBDDD44A88A3", table_data: { loot_size: 1, rewards: [{ count: 4, item: "odd:latex_bucket", type: "item" } { count: 2, item: "create:mechanical_pump", type: "item" } { count: 8, item: "minecraft:hopper", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			shape: "hexagon"
+			tasks: [{ id: "17A11EFCD69A8332", type: "checkmark" } { count: 32L, id: "34DA7A4DECCD2337", item: "gtceu:resin_circuit_board", type: "item" }]
+			title: "Keep the Pool Full"
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["4C48A9006289BA2F" "19B1FEC87F8466DC"]
+			description: ["A pool of creosote turns any planks into treated wood. The coke oven makes more creosote than you will ever burn, so this is a good use for it."]
+			id: "3B6B2029DD99D49A"
+			optional: true
+			rewards: [{ count: 6, id: "4B1CD997DDE3DE38", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 16L, id: "742AEB2F92F51AF8", item: "gtceu:treated_wood_planks", type: "item" }]
+			title: "Pickled Planks"
+			x: 4.0d
+			y: 8.5d
+		}
+		{
+			dependencies: ["5408D9ED68E91279"]
+			description: ["An explosion turns coal blocks into diamonds. Two coal blocks give one diamond, and one blast gives at most four." "" "Dig a hole of one block and put obsidian on its other five sides. Put a powderbarrel into the hole, click it with a flint and steel, throw eight coal blocks in and run. TNT works as well."]
+			id: "66A17F27DEF397F7"
+			rewards: [{ count: 8, id: "7D81ED3D0604A52A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "2472011E1469EDBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			subtitle: "Stand back"
+			tasks: [{ count: 4L, id: "5A921E2D43607AB1", item: "minecraft:diamond", type: "item" } { id: "73D94737B1F2EDA0", item: "gtceu:powderbarrel", type: "item" }]
+			title: "Industrial Diamonds"
+			x: 0.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["66A17F27DEF397F7" "6D61973EBE95925A"]
+			description: ["No furnace joins aluminium and steel, but a blast welds them. One block of each gives three blocks of clad steel, and one blast welds at most four pairs." "" "Every field that builds forge cores or thermal cores takes ten blocks for its lid and its floor. So a blast of twelve is just enough for four benders, lathes or furnaces." "" "Throw in exactly four blocks of each metal. The blast destroys everything above that."]
+			id: "3F631616230EA548"
+			rewards: [{ count: 2, id: "09D4D0F33CAF0972", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "538B6806DDD412FE", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 12L, id: "727B70601B817AAA", item: "odd:clad_steel", type: "item" }]
+			title: "Explosion-Clad Steel"
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["66A17F27DEF397F7" "7CEE3C7926847FDA"]
+			description: ["Use an advanced turtle, because a blast destroys a normal one. Put it in front of the open side of the hole, facing it, and put one chest behind the turtle. Leave the other sides of the turtle free, because the blast reaches a little around it." "" "Put a flint and steel, coal blocks and powderbarrels into the chest. Open the turtle and type blast diamonds, or blast diamonds 10 to stop after ten blasts. The diamonds go into the same chest."]
+			id: "30D715116DC4C3D3"
+			rewards: [{ count: 4, id: "0B6D58F200772BD3", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3030295C42826E40", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "7BDDF206D6DA72CA", item: "computercraft:turtle_advanced", type: "item" }]
+			title: "Automate the Diamonds"
+			x: 2.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["3F631616230EA548" "30D715116DC4C3D3"]
+			description: ["Problem: the blast wants exact numbers. Too few blocks waste the powder, and too many waste the metal." "" "With a turtle: the diamond blaster does this too. Fill its chest with aluminium blocks, steel blocks and powderbarrels and type blast clad." "" "Without one: a dropper that holds four and four, a deployer with the flint and steel, and a water curtain that carries the blocks out after the smoke is gone." "" "The powder is the slow part. Gunpowder comes from the mob farm, so link the two before you order twenty machines."]
+			icon: "gtceu:powderbarrel"
+			id: "309CB17051C8F7F3"
+			optional: true
+			rewards: [{ count: 7, id: "071F61668D2DBA03", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "7E4D13B9D4D11C97", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "1A5AF704AB439F19", type: "checkmark" } { count: 32L, id: "657BC4E4E7334953", item: "odd:clad_steel", type: "item" }]
+			title: "Blasting on Schedule"
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["5408D9ED68E91279" "105C91D7A815046F"]
+			description: ["Every MV motor takes a magnetic steel rod, and steel is too hard for a small polarizer. Only an HV polarizer can do it. Before that you need a much stronger field, and there are two places to get one."]
+			id: "4579AB2E12C9ABB5"
+			rewards: [{ count: 3, id: "408E3F6192A208B5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			subtitle: "Two ways to a magnet"
+			tasks: [{ id: "3A47B41298F6F34C", item: "minecraft:lightning_rod", type: "item" }]
+			title: "Steel That Points North"
+			x: 0.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["4579AB2E12C9ABB5"]
+			description: ["Lightning in a lightning rod magnetizes steel rods that lie next to it, sixteen for each strike. It destroys everything else that lies there." "" "The site is the same one that charges certus quartz, and the turtle program is strike steel. It is free, and it depends on the weather. One storm can fill a chest, and then nothing happens for days."]
+			id: "51BCA23914951914"
+			optional: true
+			rewards: [{ id: "4058AC70744052CB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "5E98283AD6C38D7A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ count: 16L, id: "61FCA5EC75BF6195", item: "gtceu:magnetic_steel_rod", type: "item" }]
+			title: "Wait for the Storm"
+			x: 2.0d
+			y: 14.25d
+		}
+		{
+			dependencies: ["4579AB2E12C9ABB5" "21C950BFB3BE1AF5"]
+			description: ["A Tesla coil over a belt or a depot does the same for 8000 FE each, which is 2000 EU. Connect it to a GregTech cable." "" "It works in any weather and as fast as you can feed it, but it takes a lot of LV power. Start with one coil and count your turbines before you build the second."]
+			id: "55468A6C4BC4DB3E"
+			optional: true
+			rewards: [{ count: 3, id: "0644F2928C1833E7", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "2B7F159D0EA1F437", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ id: "439A90591B2D5460", item: "createaddition:tesla_coil", type: "item" } { count: 4L, id: "0D54CD821178F77D", item: "gtceu:magnetic_steel_rod", type: "item" }]
+			title: "Bring Your Own Lightning"
+			x: 2.0d
+			y: 15.75d
+		}
+		{
+			dependencies: ["51BCA23914951914" "55468A6C4BC4DB3E"]
+			dependency_requirement: "one_completed"
+			description: ["Most MV machines have a motor or two, and pistons, pumps, arms and conveyors hide more of them. Set the supply up now, so that motors never hold you up."]
+			id: "445AA35D082E50A5"
+			rewards: [{ count: 2, id: "55C5DDE267EF26A3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "307234F3A883EF83", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 32L, id: "6EB0E47E818B2681", item: "gtceu:magnetic_steel_rod", type: "item" }]
+			title: "A Supply of Magnets"
+			x: 4.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["51BCA23914951914" "67991DCD4EBCEEE2"]
+			description: ["Storms are rare and short, so the number of rods decides what you get out of one. Build a row of sites, each with its own turtle, some for steel and some for certus quartz." "" "Failure: the items lie in the open while they wait. The turtle picks them up every twenty seconds and lays them out again, but only while its chunk is loaded. Give each of them a chunk controller." "" "Tick this quest when a storm passed over your farm and you were not there."]
+			icon: "minecraft:lightning_rod"
+			id: "2216B51EB321870A"
+			optional: true
+			shape: "hexagon"
+			tasks: [{ id: "6C0836FEF0ED4DF0", type: "checkmark" }]
+			title: "Harvest a Thunderstorm"
+			x: 4.0d
+			y: 13.5d
+		}
 		{
 			description: ["Extended Crafting has tables for recipes that do not fit a normal crafting table. The basic table is a 3x3 grid, and every bigger table is built from the one before it."]
 			id: "5DC4FBA39A858FBB"
@@ -15,7 +295,7 @@
 			tasks: [{ id: "696B6A5D17AE932B", item: "extendedcrafting:basic_table", type: "item" }]
 			title: "Bigger Crafting Tables"
 			x: 0.0d
-			y: 0.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["5DC4FBA39A858FBB" "68DB62E81BBE6685"]
@@ -25,7 +305,7 @@
 			tasks: [{ id: "69C8A5CF7A037211", item: "extendedcrafting:basic_auto_table", type: "item" }]
 			title: "Basic Auto Table"
 			x: 2.0d
-			y: 0.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["5DC4FBA39A858FBB" "6D61973EBE95925A"]
@@ -35,7 +315,7 @@
 			tasks: [{ id: "562F3AD3FAD3B6D7", item: "extendedcrafting:advanced_table", type: "item" }]
 			title: "Advanced Crafting Table"
 			x: 4.0d
-			y: 0.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["62E8EA65021B70F1" "6CED13200B9D3FDB"]
@@ -45,47 +325,43 @@
 			tasks: [{ id: "5C3121D1CBABDB1B", item: "extendedcrafting:advanced_auto_table", type: "item" }]
 			title: "Advanced Auto Table"
 			x: 6.0d
-			y: 0.0d
+			y: -5.5d
 		}
 		{
-			description: ["Some recipes happen in the world. Put down a block of compressed gravel and let an anvil fall on it. The gravel breaks into one or two pieces of crushed iron, copper, tin, sphalerite or lead ore." "" "The crushed ore can go straight into the wash of an encased fan."]
-			id: "5408D9ED68E91279"
-			rewards: [{ id: "5C78EF3EFBB4A2CE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "6F59CB7732F08861", item: "allthecompressed:gravel_1x", type: "item" }]
-			title: "Crafting in the World"
-			x: 0.0d
-			y: 1.5d
+			dependencies: ["62E8EA65021B70F1" "2AC4DDDCB5524931"]
+			description: ["The middle of every machine core is a wiring harness: copper cables, rubber plates, small springs, four LV circuits and one MV mechanism, all in one recipe of 25 cells." "" "One harness makes four cores and so four machines. That does not sound like much until you see that it pulls on five of your lines at once. If one of them is weak, you find out here."]
+			id: "45CD048570B7E035"
+			rewards: [{ id: "445F04EC6095934E", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "7F5CD4B3D3CECF01", item: "odd:wiring_harness", type: "item" }]
+			title: "Wiring Harness"
+			x: 8.0d
+			y: -4.0d
 		}
 		{
-			dependencies: ["5408D9ED68E91279"]
-			description: ["An explosion turns coal blocks into diamonds. Two coal blocks give one diamond, and one blast gives at most four." "" "Dig a hole of one block and put obsidian on its other five sides. Put a powderbarrel into the hole, click it with a flint and steel, throw eight coal blocks in and run. TNT works as well."]
-			id: "66A17F27DEF397F7"
-			rewards: [{ count: 8, id: "7D81ED3D0604A52A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "2472011E1469EDBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ count: 4L, id: "5A921E2D43607AB1", item: "minecraft:diamond", type: "item" } { id: "73D94737B1F2EDA0", item: "gtceu:powderbarrel", type: "item" }]
-			title: "Industrial Diamonds"
-			x: 2.0d
-			y: 1.5d
-		}
-		{
-			dependencies: ["66A17F27DEF397F7" "7CEE3C7926847FDA"]
-			description: ["Use an advanced turtle, because a blast destroys a normal one. Put it in front of the open side of the hole, facing it, and put one chest behind the turtle. Leave the other sides of the turtle free, because the blast reaches a little around it." "" "Put a flint and steel, coal blocks and powderbarrels into the chest. Open the turtle and type diamonds, or diamonds 10 to stop after ten blasts. The diamonds go into the same chest."]
-			id: "30D715116DC4C3D3"
-			rewards: [{ count: 4, id: "0B6D58F200772BD3", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3030295C42826E40", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "7BDDF206D6DA72CA", item: "computercraft:turtle_advanced", type: "item" }]
-			title: "Automate the Diamonds"
-			x: 4.0d
-			y: 1.5d
+			dependencies: ["45CD048570B7E035" "03E24B4F2DB96491"]
+			description: ["Problem: a pattern of nine kinds of things fits a pattern provider, and a grid of 25 cells does not fit a molecular assembler." "" "Save the recipe in the auto table. Then a filtered pipe for each ingredient keeps it fed, and the table sorts the items into the right cells itself." "" "Failure: one ingredient that comes too fast fills every free cell and blocks the others. Limit each pipe to the amount of one craft, or use a separate buffer chest that releases a whole set at a time."]
+			icon: "extendedcrafting:advanced_auto_table"
+			id: "7627A5ECC854A162"
+			optional: true
+			rewards: [{ count: 4, id: "7FB39F82752FF90B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "0F6DD033421C1992", type: "checkmark" } { count: 8L, id: "5BE3469F9A78DFB5", item: "odd:wiring_harness", type: "item" }]
+			title: "Feed Twenty-Five Cells"
+			x: 10.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["4D5D35534587B254" "6D61973EBE95925A"]
-			description: ["Every MV robot arm and every MV conveyor module takes one MV mechanism." "" "Start with an aluminium plate. Deployers add a small aluminium gear, a small aluminium spring and a copper cable, and then a press closes it. The part goes through all of this twice." "" "To automate it, use the line of three deployers and a press from the LV mechanism. Let the belt bring the part back to the first deployer, and let a funnel with a filter take the finished mechanisms off."]
+			description: ["Every MV robot arm, every MV conveyor module and every wiring harness takes one MV mechanism." "" "Start with an aluminium plate. Deployers add a small aluminium gear, a small aluminium spring and a copper cable, and then a press closes it. The part goes through all of this twice." "" "To automate it, use the line of three deployers and a press from the LV mechanism. Let the belt bring the part back to the first deployer, and let a funnel with a filter take the finished mechanisms off."]
 			id: "2AC4DDDCB5524931"
 			rewards: [{ count: 9, id: "18CF21D748012CB7", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "19C2F2F8280FEE09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6193EAA368FA9C6E", item: "odd:mv_mechanism", type: "item" }]
 			title: "MV Mechanism"
-			x: 0.0d
-			y: 3.0d
+			x: 2.0d
+			y: -2.0d
 		}
 	]
-	title: "6. Odd Assembly: Stranger Crafting"
+	title: "Crafting in the World"
 }

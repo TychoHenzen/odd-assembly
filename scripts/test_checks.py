@@ -14,18 +14,19 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
+import gen_fields  # noqa: E402
 import gen_quests  # noqa: E402
 import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
+from checks import gates, lychee  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
-from checks.rules import Reader, Rule, Slot, need  # noqa: E402
+from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
-from quest_data import check, item, quest  # noqa: E402
 from quest_data import check, command, fluid, item, quest, reward  # noqa: E402
 
 
@@ -116,6 +117,42 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(self.kept(slots), {
             "create:mechanical_mixer": 1, "create:basin": 1, "@rotation": 1, "@superheated": 1})
         self.assertEqual(made, [("a:stone", 2)])
+
+    def test_a_field_takes_every_block_of_its_pattern(self):
+        slots, made = self.adapt({
+            "type": "compactcrafting:miniaturization", "recipeSize": 3, "catalyst": {"id": "a:pearl"},
+            "layers": [{"type": "compactcrafting:filled", "component": "W"},
+                       {"type": "compactcrafting:hollow", "wall": "W"},
+                       {"type": "compactcrafting:mixed", "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
+            "components": {"W": {"type": "compactcrafting:block", "block": "a:wall"},
+                           "X": {"type": "compactcrafting:block", "block": "a:core"}},
+            "outputs": [{"id": "a:box", "Count": 2}]})
+        used = self.used(slots)
+        self.assertEqual((used["a:wall"], used["a:core"], used["a:pearl"]), (9 + 8 + 4, 1, 1))
+        self.assertEqual(made, [("a:box", 2)])
+
+    DIP = {"type": "lychee:item_inside", "item_in": {"item": "a:dirt"}, "block_in": {"blocks": ["a:mud"]}, "post": [
+        {"type": "drop_item", "item": "a:brick"},
+        {"type": "place", "block": "minecraft:air", "contextual": {"type": "chance", "chance": 0.125}}]}
+
+    def test_a_pool_lasts_for_several_items(self):
+        slots, made = self.adapt(self.DIP)
+        self.assertEqual(self.used(slots), {"a:dirt": 8, "a:mud": 1})
+        self.assertEqual(made, [("a:brick", 8)])
+
+    def test_random_drops_count_by_their_odds(self):
+        recipe = {"type": "lychee:block_crushing", "post": {
+            "type": "random", "rolls": {"min": 1, "max": 2}, "entries": [
+                {"type": "drop_item", "item": "a:iron", "weight": 3}, {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
+        exports = types.SimpleNamespace(items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
+        lost = lychee.missed(recipe, Reader(exports))
+        self.assertAlmostEqual(lost["a:iron"], 1 - 1.5 * 0.75)
+        self.assertAlmostEqual(lost["a:tin"], 1 - 1.5 * 0.25)
+
+    def test_an_empty_block_predicate_is_an_error(self):
+        # LycheeJS writes this when a script gives it a plain string.
+        with self.assertRaises(UnknownIngredient):
+            self.adapt({**self.DIP, "block_in": {}})
 
     def test_haunting_needs_soul_fire(self):
         slots, _ = self.adapt({"type": "create:haunting", "ingredients": [{"item": "a:dirt"}],
@@ -317,9 +354,14 @@ class GeneratorTest(unittest.TestCase):
         self.modules = {
             "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
                 quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
-                      rewards=[reward("a:stone", 2), command("/say hi {p}")], repeat=True, cooldown=60)]),
+                      rewards=[reward("a:stone", 2), command("/say hi {p}")], repeat=True, cooldown=60,
+                      choice=[reward("a:stone", 3), reward("a:dirt")]),
+                quest("other", "Other", 2, 0, check(), text="T")]),
             "two": types.SimpleNamespace(TITLE="Two", ICON="a:dirt", GROUP="second", QUESTS=[
-                quest("next", 'The "next" one', 1, 0.5, check(), after=["one/start"], icon="a:hammer", hidden=True)]),
+                quest("next", 'The "next" one', 1, 0.5, check(), after=["one/start"], icon="a:hammer", hidden=True,
+                      text="T"),
+                quest("either", "Either", 3, 0, check(), text="T", after=["one/start", "one/other"], any_of=True,
+                      subtitle="Sub", shape="gear", size=2, optional=True)]),
         }
         gen_quests.book = types.SimpleNamespace(
             GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")], CHAPTERS=["one", "two"], BOOK_ICON="a:dirt", BOOK="{ }\n")
@@ -369,6 +411,16 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual((stall["progression_mode"], buy["dependencies"]), ("linear", [first["id"]]))
         self.assertEqual((buy["rewards"][0]["team_reward"], buy["tasks"][0]["consume_items"]), (True, True))
 
+    def test_writes_routes_and_choices(self):
+        self.assertEqual(self.run_generator()[0], 0)
+        either = self.read("chapters/two.snbt")["quests"][1]
+        self.assertEqual([either[name] for name in ("dependency_requirement", "subtitle", "shape", "size", "optional")],
+                         ["one_completed", "Sub", "gear", 2, True])
+        picked = self.read("chapters/one.snbt")["quests"][0]["rewards"][-1]
+        self.assertEqual((picked["type"], [given["count"] for given in picked["table_data"]["rewards"]]), ("choice", [3, 1]))
+        # The reward keeps its ID when the coins before it change.
+        self.assertEqual(picked["id"], gen_quests.qid("one", "start", "choice", "0"))
+
     def test_writes_nothing_when_something_is_wrong(self):
         quests = self.modules["one"].QUESTS
         for bad, text in ((quest("x", "X", 0, 0, item("a:no")), "unknown item"),
@@ -376,7 +428,12 @@ class GeneratorTest(unittest.TestCase):
                           (quest("x", "X", 0, 0, check(), after=["two/no"]), "unknown dependency"),
                           (quest("x", "X", 0, 0, check(), after=["x"]), "depends on itself"),
                           (quest("start", "X", 0, 0, check()), "used twice"),
-                          (quest("x", "X\u2014", 0, 0, check()), "non-ASCII")):
+                          (quest("x", "X", 9, 9, check()), "teaches nothing"),
+                          (quest("x", "X", 0, 0.5, check()), "covers start"),
+                          (quest("x", "X", 9, 9, check(), after=["start"], any_of=True), "choice of routes"),
+                          (quest("x", "X", 9, 9, check(), shape="blob"), "unknown shape"),
+                          (quest("x", "X", 9, 9, check(), choice=[reward("a:dirt")]), "choice of one"),
+                          (quest("x", "X\u2014", 9, 9, check(), text="T"), "non-ASCII")):
             with self.subTest(text):
                 self.modules["one"].QUESTS = quests + [bad]
                 code, output = self.run_generator()
@@ -426,6 +483,29 @@ class PriceTest(unittest.TestCase):
         cheap = Prices({"a:small": 1, "a:middle": 9, "a:gem": 60}, COINS)
         paid = sum(dict(COINS)[coin] * count for coin, count in cheap.price("a:gem", 1))
         self.assertGreaterEqual(paid / 10 * 9, 60 * 1.5)
+
+
+class GateTest(unittest.TestCase):
+    def test_finds_the_recipe_that_goes_around_a_gate(self):
+        def rule(name, wants, makes):
+            return Rule(name, [need(want) for want in wants], [(makes, 1)])
+        rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
+                 rule("bypass", ["a:dirt"], "a:machine"), rule("idle", ["a:dirt"], "odd:idle")]
+        found = {gate: (len(makers), len(users), around)
+                 for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
+        self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
+
+
+class FieldTest(unittest.TestCase):
+    def test_the_generated_files_are_up_to_date(self):
+        for path, text in gen_fields.files().items():
+            with self.subTest(path), open(os.path.join(gen_fields.ROOT, path), newline="") as file:
+                self.assertEqual(file.read(), text, "run scripts/gen_fields.py")
+
+    def test_every_mark_has_a_block(self):
+        for name, field in gen_fields.FIELDS.items():
+            marks = set("".join(row for layer in field["layers"] for row in layer)) - {"-"}
+            self.assertEqual(marks, set(field["blocks"]), name)
 
 
 class ShopTest(unittest.TestCase):

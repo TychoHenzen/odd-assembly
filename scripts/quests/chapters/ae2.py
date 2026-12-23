@@ -1,6 +1,6 @@
-from quest_data import item, quest
+from quest_data import check, item, quest
 
-TITLE = "10. ME Network"
+TITLE = "6. ME Network"
 ICON = "ae2:controller"
 GROUP = "milestone1"
 
@@ -17,14 +17,15 @@ QUESTS = [
                 "throw 16 gems on the ground right next to the rod.",
                 "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks "
                 "away, because lightning hurts and starts fires. Build the place out of stone.",
-                "At HV a polarizer does this without a storm."]),
+                "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. At HV a "
+                "polarizer does this without one."]),
     quest("charged_turtle", "Automate the Lightning", 2, -1.5, [item("minecraft:lightning_rod"), item("computercraft:turtle_normal")],
           after=["charged", "miniature/turtle"],
           text=["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three "
                 "sides. Put a chest behind the turtle.",
                 "One block higher, the space above the rod and the turtle stays open to the sky. Put glass all around "
                 "these two spaces, also on top of the chest, so that no crystal rolls away.",
-                "Put certus quartz gems and some coal into the chest, open the turtle and type certus. It lays out 16 gems, picks them "
+                "Put certus quartz gems and some coal into the chest, open the turtle and type strike certus. It lays out 16 gems, picks them "
                 "up again after 20 seconds, and puts the charged ones into the same chest. It works through every storm "
                 "as long as its chunk is loaded, so give it a chunk controller."]),
     quest("fluix", "Fluix Crystals", 4, 0, item("ae2:fluix_crystal", 16),
@@ -88,7 +89,9 @@ QUESTS = [
                 "circuits and presses out of a processing pattern, because they stay in the machine."]),
     quest("assembler", "Molecular Assembler", 14, -1.5, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
           after=["patterns", "cpu"],
-          text="A molecular assembler next to a pattern provider makes everything that a crafting table can make."),
+          text=["A molecular assembler next to a pattern provider makes everything that a crafting table can make.",
+                "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. "
+                "Let an exporting bus stock their supply chests and a storage bus watch what comes out."]),
     quest("autocraft", "Autocraft with GregTech", 14, 0, item("ae2:pattern_provider", 4),
           after=["patterns", "cpu"],
           text=["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes "
@@ -102,6 +105,17 @@ QUESTS = [
           after=["autocraft", "odd2/advanced_auto_table"],
           text="This provider contains an advanced auto table. Give it a processing pattern for the 5x5 recipe, and the "
                "network makes controllers and drives by itself."),
+    quest("odd_stock", "Teach the Network Patience", 14, 1.5, [check(), item("ae2:level_emitter", 2)],
+          after=["autocraft", "miniature/automate"], shape="hexagon", optional=True,
+          text=["Problem: a field, a kiln or an altar answers no pattern. It makes things when it wants to, and an order that "
+                "waits for it blocks a crafting CPU.",
+                "One way is a stock. A level emitter switches the turtle on when frames run low, and orders only ever take "
+                "from the shelf.",
+                "The other way is a processing pattern that lies a little: the provider pushes the 27 blocks into the "
+                "turtle's chest, and the cores come back through an interface. This works if one order never mixes with "
+                "the next. Turn blocking mode on.",
+                "Failure: a pool that eats an unknown amount of latex fits in no pattern. Keep its fluid outside of the "
+                "order."]),
     quest("requester", "ME Requester", 16, -1.5, item("merequester:requester"),
           after=["autocraft"],
           text="The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders "

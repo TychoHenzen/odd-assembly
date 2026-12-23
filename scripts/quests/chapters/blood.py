@@ -1,8 +1,8 @@
 from quest_data import check, item, quest
 
-TITLE = "8. Blood Magic"
+TITLE = "Blood Magic"
 ICON = "bloodmagic:altar"
-GROUP = "milestone1"
+GROUP = "magic"
 
 QUESTS = [
     quest("altar", "Blood Altar", 0, 0, [item("bloodmagic:altar"), item("bloodmagic:sacrificialdagger")],
@@ -11,6 +11,12 @@ QUESTS = [
     quest("slate", "Blank Slate", 2, 0, item("bloodmagic:blankslate", 8), after=["altar"],
           text="Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every "
                "circuit board from MV on takes a slate."),
+    quest("heart_valve", "Heart Valve", 0, -1.5, item("odd:heart_valve", 2), after=["altar", "steam/rubber"],
+          text=["Lay a rubber ring in the altar and it begins to beat. Each valve takes 500 life essence, and every MV pump "
+                "has two of them.",
+                "Slates and valves want the same altar. It only holds one item at a time, so a pipe that brings stone and "
+                "rings in turn needs an answer to the question what comes out next. A second altar is the lazy answer, "
+                "and a good one."]),
     quest("slate_line", "Automate the Slates", 0, 1.5, check(), after=["slate"],
           text=["Phenolic circuit boards need blank slates. A slate makes one board by hand and two boards in a "
                 "chemical reactor. An MV electronic circuit therefore costs 1000 or 500 life essence, and an MV "
@@ -35,7 +41,9 @@ QUESTS = [
           text="Put eight blood runes in a ring around the altar, one block lower. The altar is now tier 2 and makes "
                "reinforced slates and the apprentice blood orb."),
     quest("apprentice_orb", "Apprentice Blood Orb", 6, 0,
-          [item("bloodmagic:apprenticebloodorb"), item("bloodmagic:reinforcedslate", 4)], after=["second_tier"]),
+          [item("bloodmagic:apprenticebloodorb"), item("bloodmagic:reinforcedslate", 4)], after=["second_tier"],
+          text="Reinforced slates come from blank ones in a tier 2 altar. The apprentice orb holds five times as much life "
+               "essence as the weak one."),
     quest("third_tier", "Tier Three", 8, 0, [item("bloodmagic:blankrune", 20), item("minecraft:glowstone", 4)],
           after=["apprentice_orb"],
           text="Twenty more runes and four pillars with glowstone on top make a tier 3 altar. The Sanguine Scientiem, "

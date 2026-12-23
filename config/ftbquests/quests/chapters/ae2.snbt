@@ -5,7 +5,7 @@
 	group: "2CEB74892D9E55A2"
 	icon: "ae2:controller"
 	id: "47A3CBA1C94AA859"
-	order_index: 9
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
@@ -20,7 +20,7 @@
 		}
 		{
 			dependencies: ["0C6D97BDC072028A"]
-			description: ["Lightning charges certus quartz. Put a lightning rod under the open sky, wait for a thunderstorm and throw 16 gems on the ground right next to the rod." "" "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks away, because lightning hurts and starts fires. Build the place out of stone." "" "At HV a polarizer does this without a storm."]
+			description: ["Lightning charges certus quartz. Put a lightning rod under the open sky, wait for a thunderstorm and throw 16 gems on the ground right next to the rod." "" "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks away, because lightning hurts and starts fires. Build the place out of stone." "" "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. At HV a polarizer does this without one."]
 			id: "58C98B926297F2C6"
 			rewards: [{ id: "67C241BD46AD30CD", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "3DFA72B25DFFE9AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "1660BED780E76113", item: "ae2:charged_certus_quartz_crystal", type: "item" }]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["58C98B926297F2C6" "7CEE3C7926847FDA"]
-			description: ["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three sides. Put a chest behind the turtle." "" "One block higher, the space above the rod and the turtle stays open to the sky. Put glass all around these two spaces, also on top of the chest, so that no crystal rolls away." "" "Put certus quartz gems and some coal into the chest, open the turtle and type certus. It lays out 16 gems, picks them up again after 20 seconds, and puts the charged ones into the same chest. It works through every storm as long as its chunk is loaded, so give it a chunk controller."]
+			description: ["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three sides. Put a chest behind the turtle." "" "One block higher, the space above the rod and the turtle stays open to the sky. Put glass all around these two spaces, also on top of the chest, so that no crystal rolls away." "" "Put certus quartz gems and some coal into the chest, open the turtle and type strike certus. It lays out 16 gems, picks them up again after 20 seconds, and puts the charged ones into the same chest. It works through every storm as long as its chunk is loaded, so give it a chunk controller."]
 			id: "67991DCD4EBCEEE2"
 			rewards: [{ id: "0B268CAF89F1DDA8", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "4C9FC8DAA66E03B7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "67D2F285A800C377", item: "minecraft:lightning_rod", type: "item" } { id: "13A3202C246007A9", item: "computercraft:turtle_normal", type: "item" }]
@@ -62,7 +62,7 @@
 			dependencies: ["0C6D97BDC072028A" "6CED13200B9D3FDB"]
 			description: ["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A press is four steel plates and one plate of silicon, gold, diamond or certus quartz." "" "The same machine then prints with them. The press stays in its slot, so one forming press for each kind of print can run forever."]
 			id: "37D7A6C9639EC6FC"
-			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "61F6C72F20C093A4", item: "gtceu:mv_forming_press", type: "item" } { id: "26A0EA3F4BA91EC9", item: "ae2:silicon_press", type: "item" } { id: "5DB44A3ED3436735", item: "ae2:logic_processor_press", type: "item" } { id: "492D982A0D274A1B", item: "ae2:engineering_processor_press", type: "item" } { id: "6EFF8807DD428B6C", item: "ae2:calculation_processor_press", type: "item" }]
 			title: "Processor Presses"
 			x: 4.0d
@@ -160,7 +160,7 @@
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09"]
-			description: ["A molecular assembler next to a pattern provider makes everything that a crafting table can make."]
+			description: ["A molecular assembler next to a pattern provider makes everything that a crafting table can make." "" "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. Let an exporting bus stock their supply chests and a storage bus watch what comes out."]
 			id: "27160E01BD1F4846"
 			rewards: [{ count: 4, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
@@ -189,6 +189,18 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["496AA7496B4B78C6" "1682F88C6E864AEF"]
+			description: ["Problem: a field, a kiln or an altar answers no pattern. It makes things when it wants to, and an order that waits for it blocks a crafting CPU." "" "One way is a stock. A level emitter switches the turtle on when frames run low, and orders only ever take from the shelf." "" "The other way is a processing pattern that lies a little: the provider pushes the 27 blocks into the turtle's chest, and the cores come back through an interface. This works if one order never mixes with the next. Turn blocking mode on." "" "Failure: a pool that eats an unknown amount of latex fits in no pattern. Keep its fluid outside of the order."]
+			id: "5876CFA7E000232D"
+			optional: true
+			rewards: [{ count: 2, id: "6672310EE15DFC74", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "6E471A1612CDAE6A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "hexagon"
+			tasks: [{ id: "3E71D92F7D48121C", type: "checkmark" } { count: 2L, id: "40A1A59468A7B610", item: "ae2:level_emitter", type: "item" }]
+			title: "Teach the Network Patience"
+			x: 14.0d
+			y: 1.5d
+		}
+		{
 			dependencies: ["496AA7496B4B78C6"]
 			description: ["The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders more whenever the network runs low."]
 			id: "6F7F6B916B300FE6"
@@ -209,5 +221,5 @@
 			y: 1.5d
 		}
 	]
-	title: "10. ME Network"
+	title: "6. ME Network"
 }

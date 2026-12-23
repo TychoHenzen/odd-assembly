@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:aluminium_coin"
 	id: "3710ADBADD206BCE"
-	order_index: 12
+	order_index: 14
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [
@@ -143,7 +143,7 @@
 			icon: "ae2:engineering_processor"
 			id: "3A69F97E9AC859E7"
 			rewards: [{ count: 4, id: "7BF94353E31A37BB", item: "ae2:engineering_processor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "39A6A81F803D82FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "0961FA5D608D3670", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "39A6A81F803D82FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "0961FA5D608D3670", item: "odd:steel_coin", type: "item" }]
 			title: "4 Engineering Processors"
 			x: 6.5d
 			y: 2.0d
@@ -196,7 +196,7 @@
 			icon: "extendedcrafting:advanced_auto_table"
 			id: "4AE26C3D8281C4DD"
 			rewards: [{ id: "25398CB247D7C28B", item: "extendedcrafting:advanced_auto_table", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 23L, id: "39EFD4535831D985", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 23L, id: "39EFD4535831D985", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "79F026B9FB09E5B4", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Auto Table"
 			x: 3.5d
 			y: 4.0d

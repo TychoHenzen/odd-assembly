@@ -7,7 +7,7 @@
 --
 -- The chest needs a flint and steel, either powderbarrels or TNT, and the blocks:
 --   diamonds   8 coal blocks for each blast, which give 4 diamonds
---   clad       4 aluminium and 4 steel blocks, which give 8 blocks of explosion-clad steel
+--   clad       4 aluminium and 4 steel blocks, which give 12 blocks of explosion-clad steel
 local odd = require("odd")
 
 local RECIPES = {

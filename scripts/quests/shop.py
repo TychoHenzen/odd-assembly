@@ -6,7 +6,7 @@ made before. To sell something new, some quest must ask for it.
 
 What an unusual craft makes is not for sale: machine casings and hulls, frames,
 mechanisms, runes, slates, blank runes, manasteel, livingrock, livingwood, latex, Lychee's
-diamonds and charged certus. Their materials are cheap, so the shop would be easier than
+diamonds, clad steel, charged certus, coils, machine cores, wafers and junctions. Their materials are cheap, so the shop would be easier than
 automating them (docs/ROADMAP.md, section 3, rule 2). An item that only contains one of
 them, such as a circuit, may be sold.
 """
@@ -68,7 +68,6 @@ SHOP = [
             ("gtceu:tin_single_cable", 16, "Tin Cables"),
             ("gtceu:basic_electronic_circuit", 4, "Basic Electronic Circuits"),
             ("gtceu:lv_electric_motor", 2, "LV Electric Motors"),
-            ("gtceu:cupronickel_coil_block", 4, "Cupronickel Coils"),
             ("gtceu:powderbarrel", 4, "Powderbarrels"),
         ],
         "Quality of Life": [

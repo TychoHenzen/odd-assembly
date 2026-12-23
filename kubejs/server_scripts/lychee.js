@@ -119,12 +119,12 @@ ServerEvents.recipes(event => {
     post: lycheeDrop('minecraft:diamond'),
     max_repeats: { min: 4, max: 4 }
   }).id('odd:lychee/diamond_from_coal')
-  // A blast also welds two metals that no furnace joins. The clad blocks go into the cores of
-  // forge and thermal machines.
+  // A blast also welds two metals that no furnace joins. Each field of forge
+  // or thermal cores takes ten clad blocks, and a blast makes twelve.
   event.custom({
     type: 'lychee:item_exploding',
     item_in: [{ tag: 'forge:storage_blocks/aluminium' }, { tag: 'forge:storage_blocks/steel' }],
-    post: lycheeDrop('odd:clad_steel', 2),
+    post: lycheeDrop('odd:clad_steel', 3),
     max_repeats: { min: 4, max: 4 }
   }).id('odd:lychee/clad_steel')
 

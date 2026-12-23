@@ -32,12 +32,23 @@ def command(text):
     return {"type": "command", "command": text}
 
 
+# The shape of a quest tells the player what kind of quest it is.
+GATE = "gear"  # the tier stops here until it is done
+CHALLENGE = "hexagon"  # an automation problem with more than one good answer
+ROUTE = "diamond"  # one of several ways to the same goal
+SHAPES = {"circle", "square", "rsquare", "diamond", "pentagon", "hexagon", "octagon", "heart", "gear"}
+
+
 def quest(key, title, x, y, tasks, text=(), after=(), rewards=(), icon=None,
-          repeat=False, cooldown=0, hidden=False):
+          repeat=False, cooldown=0, hidden=False, subtitle=None, shape=None, size=None,
+          optional=False, any_of=False, choice=(), hide_lines=False):
     """One quest. text is a paragraph or a list of them. after lists the quests that
-    must be done first, as "key" in the same chapter or "chapter/key" in another.
+    must be done first, as "key" in the same chapter or "chapter/key" in another. With
+    any_of=True one of them is enough, which is how the book offers several routes.
     A repeat quest can be done again, after cooldown seconds. A hidden quest stays
-    out of sight until its dependencies are done.
+    out of sight until its dependencies are done. An optional quest does not count for the
+    completion of its chapter. choice lists rewards of which the player picks one.
+    hide_lines=True leaves out the lines to the quests before it.
 
     The key and the order of tasks and rewards decide the IDs, which hold every
     player's progress. Keep keys as they are, and add new tasks at the end.
@@ -49,4 +60,21 @@ def quest(key, title, x, y, tasks, text=(), after=(), rewards=(), icon=None,
         "after": [after] if isinstance(after, str) else list(after),
         "rewards": [rewards] if isinstance(rewards, dict) else list(rewards),
         "icon": icon, "repeat": repeat, "cooldown": cooldown, "hidden": hidden,
+        "subtitle": subtitle, "shape": shape, "size": size, "optional": optional, "any_of": any_of,
+        "choice": list(choice), "hide_lines": hide_lines,
     }
+
+
+def challenge(key, title, x, y, tasks, **more):
+    """An optional quest about automating something."""
+    return quest(key, title, x, y, tasks, **{"shape": CHALLENGE, "optional": True, **more})
+
+
+def route(key, title, x, y, tasks, **more):
+    """One of several ways to a goal, which some later quest joins with any_of."""
+    return quest(key, title, x, y, tasks, **{"shape": ROUTE, "optional": True, **more})
+
+
+def gate(key, title, x, y, tasks, **more):
+    """A quest that a whole tier waits for."""
+    return quest(key, title, x, y, tasks, **{"shape": GATE, "size": 1.5, **more})

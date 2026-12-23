@@ -53,9 +53,9 @@ return {
       P = "gtceu:steel_gearbox",
     },
     layers = {
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
       { "PHP", "HXH", "PHP" },
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
     },
   },
   thermal_core = {
@@ -69,9 +69,9 @@ return {
       P = "gtceu:cupronickel_coil_block",
     },
     layers = {
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
       { "PHP", "HXH", "PHP" },
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
     },
   },
   reaction_core = {
@@ -85,9 +85,9 @@ return {
       P = "gtceu:solid_machine_casing",
     },
     layers = {
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
       { "PHP", "HXH", "PHP" },
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
     },
   },
   logic_core = {
@@ -101,9 +101,9 @@ return {
       P = "computercraft:computer_normal",
     },
     layers = {
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
       { "PHP", "HXH", "PHP" },
-      { "C-C", "-L-", "C-C" },
+      { "CLC", "LLL", "CLC" },
     },
   },
   machine_tiny = {

@@ -19,7 +19,7 @@ MODULE = os.path.join("kubejs", "data", "computercraft", "lua", "rom", "modules"
 # A winding on every edge of the cube, with firebricks through the middle.
 COIL = (("BWB", "WFW", "BWB"), ("W-W", "-F-", "W-W"), ("BWB", "WFW", "BWB"))
 # Four hulls around a wiring harness. The lid, floor, corners and posts tell the cores apart.
-CORE = (("C-C", "-L-", "C-C"), ("PHP", "HXH", "PHP"), ("C-C", "-L-", "C-C"))
+CORE = (("CLC", "LLL", "CLC"), ("PHP", "HXH", "PHP"), ("CLC", "LLL", "CLC"))
 SHELL = (("WWW", "WWW", "WWW"), ("WWW", "WXW", "WWW"), ("WWW", "WWW", "WWW"))
 HULL, HARNESS = "gtceu:mv_machine_hull", "odd:wiring_harness"
 

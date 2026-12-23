@@ -18,19 +18,23 @@ hash = "97bbfea8c0542f9d49d1808ab222d50ab1a920a2f1275b30c732daf59f43908b"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "a2ed002ec2f2ac9652150a935636a5a65a847ff15df11157179f1ffb9c8fbfae"
+hash = "a4b16ab042405378caf6e70d844bba7839cdf95e97b9d56018e2a12fde268ffe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "318463168bd1587b13c00410dabe42c90f392d24d9ddd8e8b231f34535ef38ff"
+hash = "fa2743ae7606306b707bb4acc56738a5bb911b3c45522c7b9b8ad4249de3e8c1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
-hash = "2a2832bf81558c5bee9b8e5b0fe7c4506f021dfb76ce01f9fad279a692c52d09"
+hash = "1459170a351cd4ed87f8ef8665753de9bfe2241db5766ec310afcba8e9f6989c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "369b4949969f5f90313beeeeae7a2fbda6eb35cb94d26b6f9b19480409e2eacd"
+hash = "ebf1160f4f960ca2b4e9a47fdceae4f03c520093ee44cdc982b671b060b3d189"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/electronics.snbt"
+hash = "31c402079cd1736bb6b66d5d1fce96068aef9ac2a267537b1d745712968c2f40"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -38,31 +42,35 @@ hash = "4ed008120104e8fc4bddf03f9e998ab1e02f1b61ccfba3b3ce68121bbe354396"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "5536702bcf4326c53161ec2f0128ed7eaa2b01d0006fdfd9dd60e546bdf07fa2"
+hash = "18eeca4ffb22f93cce3bc74fa873f674d884cb78e27c6414c4d7c4e20762e1e8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "2756f001532d5b4570391f4113334e84a9509a753b406a64318464926db12223"
+hash = "535ee6c65c5ba2bf9a7086e56533a6a6bcd2f94b2dc0ce0c54fd698aadcd34a6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "66f64d9b1399be85c23b20e613b3bc940db2520b4a6fd91b745c4724ec51d0ab"
+hash = "91e5f8887c4ee77d4b48a1c34c35bb070a9bf88de80a4a833e4e93fd922ad631"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "c2fcd20b23a6672015b3fd35f4c540cd587abce676a210c8964a7323b6e07e8e"
+hash = "292e66f3dcf132b1b00a95a92a626d075d5cd7436ffd3e3553b2e7ecd6b7fd30"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/pocket.snbt"
+hash = "8a9ebe5b5385471f654a1d74a07dbd833847a338df0f170eac1ad2961424bb0a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
-hash = "bd630e1af154814f35c5b89bc56e5ce40ce8e45aea04bbb2c5833c775b01ca03"
+hash = "f4d16c9c56a992a5ba601983c61ceda573c9cee040d8c96ea077ac37cb67b6ee"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "a06d7d542c031406426dc71246b131ef3f8acc3f9b0b9a35dbf2313e17d30407"
+hash = "cef839c2e15ad6fd184247fa0667264d43a5652772db35a78a6085f2c4c4f0ed"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
-hash = "1e3eda95680496b6e9a784e98b7e322a4d9ecaa305f8243e702503fc0d4addb5"
+hash = "60d18385d26eaee460b93ac764c0a6f05ffbfc7c05b59bc0fc1ffa1a9f20e472"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
@@ -70,7 +78,7 @@ hash = "b6804c643368a50796a0c8ac634f9cac301b9e29a9de5d2a1eb92aab9691658a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "7f5e56f6ae32065d1206ef52b16e2e04f60533c2386300e49840bab0fcd8a540"
+hash = "ddf86fb740712e0518542b9030d55357d88d5abd0f9d7d8c8fe36168203da2cb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -202,11 +210,11 @@ hash = "c930ab6488ae3062935c68aeab143de025e0f4a56f6924681604ed307d00216b"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/modules/turtle/odd_fields.lua"
-hash = "8c934b6e589d746e6441dac890e7800451b54608f05e1878862146ac73e49e53"
+hash = "562bf6cc9810d2d902fab277f02f6d86bcc1e2b5ad22cfc90ff71bff2c4b0868"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/blast.lua"
-hash = "7a82ca49444001f141d1ec6225e83426526c1134ea25a2abeb73b3e14aa53315"
+hash = "36688c7cdeb676193030b7845eec51a2d568d2259b00c8e014bb3a78ad6739df"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/certus.lua"
@@ -250,7 +258,7 @@ hash = "ecfa053d9fdf2600b69578d8f8a6882cdd41f3c52c6ae97ade64dc70c759bb34"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/forge_core.json"
-hash = "4737dc793e02b9049d001eaf3b0cd2a1feb8a43ca8bfe929299db04ec128d07d"
+hash = "9cb91e9243ba798a27eede8972b2ed9041fc4d6e3f191981c3be577cbefd5282"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/kanthal_coil.json"
@@ -258,7 +266,7 @@ hash = "03c2f4b2956cac30e8284f6a7d6f63b5961848ef7fdd887a619cc17adafbfd6a"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/logic_core.json"
-hash = "7d39b053ee261dabc0dfd33c42d6c0144b893d5d03f3eaad6289cbcad60a1bcf"
+hash = "578983f131e54fe74c8319b9409880123821afe259c27edd16e867b339d3a9db"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/machine_giant.json"
@@ -290,11 +298,11 @@ hash = "6b855cc9e0d1572fc55de571bcb26e5ef7dfd23567d8ddfa3b069b642b73fcbf"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/reaction_core.json"
-hash = "00359a5016a0b8651837f5bc5816f95d820d065b8d0680b2a20b9da233ac1b0d"
+hash = "987abc3984ae0fd91aca57f097607386bcf44fb2e2fe37bbeddfd511bea7b23f"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/thermal_core.json"
-hash = "6e130269ba165bc8e389338de7a19f3b9ab99e330b3341983847e192bcd32c15"
+hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
@@ -334,7 +342,7 @@ hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 
 [[files]]
 file = "kubejs/server_scripts/lychee.js"
-hash = "2ecc2a8e22c03cf9c913cd052235cd78b40554da6aab7d9873ec402af5ae1cbe"
+hash = "206495f41b2bb5bb17045d352eb2d35f734b1a1724eba228653a82904c0417be"
 
 [[files]]
 file = "kubejs/server_scripts/materials.js"
