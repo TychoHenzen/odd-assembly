@@ -126,7 +126,8 @@ change the idea, not the rule.
    are the favoured tool wherever a system needs blocks placed or items
    dropped.
 5. No gate may depend on a mechanic that only works in singleplayer, so every
-   phase ends with a dedicated-server boot.
+   phase ends with a dedicated-server boot, and with a client boot, because some
+   crashes only happen there.
 6. Each tier needs a named source for every material it consumes. Section 5
    holds that list, and a tier is not done until its row is filled in.
 7. Power flows from GregTech into the other systems, never the other way, so
@@ -679,6 +680,7 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | done | AE2 Crafting Optimizer | 3.0.3 | Bottleneck tool |
 | done | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns. EMI Patternizer is client only, because it crashes a server |
 | done | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
+| done | LDLib | 1.0.52.a | Replaces the 1.0.40.b inside GregTech, which loads an EMI class too early and crashes every client with EMI 1.1.24 |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
 CC: Tweaked comes from Modrinth, because CurseForge has no 1.20.1 file newer than

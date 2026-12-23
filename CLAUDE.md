@@ -49,6 +49,9 @@ changes the design, update the roadmap in the same commit.
     `MasterCoinList.json`. After a recipe or coin change, boot the server first and
     then run the generator.
 - `python scripts/test_checks.py` tests these tools without a server.
+- `scripts\test-client.ps1` boots a real client in `.run/client` and joins a copy of the
+  test world. Run it after every change to `mods/` and before every export, because a
+  server boot does not show client crashes. It opens a game window for a few minutes.
 - `scripts\deploy-prism.ps1` builds the Prism Launcher playtest instance.
 
 ## Gotchas on this machine
