@@ -1,0 +1,7 @@
+# Syntax errors, undefined names and unused code. Layout is left alone, because the tables in
+# scripts/ are lined up by hand. quality-guard reads the line length.
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E9", "F"]

@@ -1,0 +1,3 @@
+{
+  "excludePaths": [".dod-guard/", ".run/", ".tools/", "config/", "defaultconfigs/", "kubejs/data/", "kubejs/assets/"]
+}
