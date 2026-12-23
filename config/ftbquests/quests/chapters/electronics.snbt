@@ -12,7 +12,7 @@
 			dependencies: ["01B7796DA39E541F" "05FCCF8A0957FDD0"]
 			description: ["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them." "" "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press closes the tube. Each glass tube gives two vacuum tubes." "" "You can do it with one deployer and your own hands on a depot. A single LV machine takes about four tubes, though, and there are many of them ahead."]
 			id: "6F0DFA5E2D54B552"
-			rewards: [{ count: 5, id: "626F019850EF2144", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "626F019850EF2144", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			subtitle: "The first line you cannot skip"
@@ -27,7 +27,7 @@
 			icon: "create:deployer"
 			id: "18F00CE6E53ABC73"
 			optional: true
-			rewards: [{ count: 4, id: "10813EE533D0DE8C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "60BE1802BD13DD6D", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "760B69FDEDE0B50D", table_data: { loot_size: 1, rewards: [{ count: 2, item: "create:deployer", type: "item" } { count: 4, item: "create:brass_funnel", type: "item" } { count: 16, item: "gtceu:vacuum_tube", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 4, id: "10813EE533D0DE8C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "60BE1802BD13DD6D", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "760B69FDEDE0B50D", table_data: { loot_size: 1, rewards: [{ count: 2, item: "create:deployer", type: "item" } { count: 4, item: "create:brass_funnel", type: "item" } { count: 16, item: "gtceu:vacuum_tube", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "549EB1D98DBA2358", type: "checkmark" } { count: 64L, id: "741B96006B2263D9", item: "gtceu:vacuum_tube", type: "item" }]
 			title: "Tubes by the Hundred"

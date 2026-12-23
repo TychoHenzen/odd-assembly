@@ -4,6 +4,7 @@ Usage: python scripts/test_checks.py
 """
 import contextlib
 import io
+import json
 import os
 import shutil
 import sys
@@ -20,7 +21,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import factory, gates, lychee  # noqa: E402
+from checks import exports, factory, gates, lychee  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
@@ -494,6 +495,15 @@ class GateTest(unittest.TestCase):
         found = {gate: (len(makers), len(users), around)
                  for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
+
+
+class OrderTest(unittest.TestCase):
+    def test_exports_and_prices_do_not_depend_on_the_order_of_a_boot(self):
+        boots = [[{"id": "b", "n": 1}, {"id": "a", "n": 2}], [{"n": 2, "id": "a"}, {"n": 1, "id": "b"}]]
+        self.assertEqual(*(json.dumps(exports.in_order(boot)) for boot in boots))
+        # Each recipe is less than 0.1% cheaper than the other, so the first one wins.
+        priced = [("b", 0, [Slot(["a:ore"], 1, True)], "a:part", 1), ("a", 0.0001, [Slot(["a:ore"], 1, True)], "a:part", 1)]
+        self.assertEqual(costs.costs({"a:ore": 1}, priced), costs.costs({"a:ore": 1}, priced[::-1]))
 
 
 class FactoryTest(unittest.TestCase):

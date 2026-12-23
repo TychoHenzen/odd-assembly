@@ -12,3 +12,4 @@ CLAUDE.md
 .dod-guard/
 .quality-guard.json
 ruff.toml
+.ruff_cache/
