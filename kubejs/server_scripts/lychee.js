@@ -39,13 +39,17 @@ ServerEvents.recipes(event => {
       {
         type: 'random',
         rolls: { min: 1, max: 2 },
-        entries: Object.keys(ores).map(ore => ({ type: 'drop_item', item: `gtceu:crushed_${ore}_ore`, weight: ores[ore] }))
+        entries: Object.keys(ores).map(ore => ({
+          type: 'drop_item', item: `gtceu:crushed_${ore}_ore`, weight: ores[ore]
+        }))
       }
     ]
   }).id(`odd:lychee/crushed_ore_from_${name}`)
   crack('gravel', 'allthecompressed:gravel_1x', { iron: 4, copper: 3, tin: 2, sphalerite: 2, lead: 2 })
   crack('andesite', 'odd:compressed_crushed_andesite', { stibnite: 4, pyrolusite: 4, realgar: 1, bauxite: 1 })
-  crack('diorite', 'odd:compressed_crushed_diorite', { certus_quartz: 4, vanadium_magnetite: 2, sapphire: 2, cobaltite: 1 })
+  crack('diorite', 'odd:compressed_crushed_diorite', {
+    certus_quartz: 4, vanadium_magnetite: 2, sapphire: 2, cobaltite: 1
+  })
   crack('granite', 'odd:compressed_crushed_granite', { cassiterite: 4, tetrahedrite: 4, ruby: 2 })
 
   Object.keys(ANVIL_PLATES).forEach(block => event.custom({
@@ -137,10 +141,10 @@ ServerEvents.recipes(event => {
     max_repeats: { min: 16, max: 16 }
   }).id(`odd:lychee/${name}`)
   strike('charged_certus', 'gtceu:certus_quartz_gem', 'ae2:charged_certus_quartz_crystal')
-  // Steel is too hard for a small polarizer. Every MV motor takes a magnetic steel rod, so a
-  // factory moves on from storms to Create's Tesla coil, which eats LV power. The coil's own
-  // recipe takes a magnetic steel rod (create.js), so the first one comes from a storm or from
-  // an HV polarizer.
+  // Steel is too hard for a small polarizer. Every MV motor takes a magnetic
+  // steel rod, so a factory moves on from storms to Create's Tesla coil, which
+  // eats LV power. The coil's own recipe takes a magnetic steel rod
+  // (create.js), so the first one comes from a storm or from an HV polarizer.
   strike('magnetic_steel_rod', 'gtceu:steel_rod', 'gtceu:magnetic_steel_rod')
   event.custom({
     type: 'createaddition:charging',

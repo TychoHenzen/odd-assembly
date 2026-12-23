@@ -618,42 +618,54 @@ class PriceTest(unittest.TestCase):
         self.assertGreaterEqual(paid / 10 * 9, 60 * 1.5)
 
 
+def rule(name, wants, makes):
+    return Rule(name, [need(want) for want in wants], [(makes, 1)])
+
+
+COIL_START = ("a:lightning_rod", "a:rod", "a:plate", "@run:gtceu:polarizer:1")
+HV_POLARIZER = "@run:gtceu:polarizer:3"
+
+
+def coil_rules():
+    return [rule("createaddition:crafting/tesla_coil", [coil.ROD, "a:plate"], coil.COIL),
+            rule(coil.STRIKE, ["a:lightning_rod", "a:rod"], coil.ROD),
+            rule(coil.POLARIZER, [HV_POLARIZER, "a:rod"], coil.ROD),
+            rule("odd:hv_polarizer", [coil.ROD], HV_POLARIZER),
+            rule(coil.OWN_RECIPE, [coil.COIL, "a:rod"], coil.ROD)]
+
+
+def solve_coil(rules, drop):
+    return Solver([entry for entry in rules if entry.name not in drop], dict.fromkeys(COIL_START, ENDLESS))
+
+
 class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
-        def rule(name, wants, makes):
-            return Rule(name, [need(want) for want in wants], [(makes, 1)])
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
                  rule("bypass", ["a:dirt"], "a:machine"), rule("idle", ["a:dirt"], "odd:idle")]
         found = {gate: (len(makers), len(users), around)
                  for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
 
+    def test_the_coil_check_accepts_a_rod_that_only_a_strike_or_an_hv_polarizer_makes(self):
+        self.assertEqual(coil.coil_problems(coil_rules(), solve_coil), [])
 
-    def test_the_coil_check_names_every_way_around_a_strike_or_an_hv_polarizer(self):
-        def rule(name, wants, makes):
-            return Rule(name, [need(want) for want in wants], [(makes, 1)])
-
-        def solve(rules, drop):
-            return Solver([entry for entry in rules if entry.name not in drop], dict.fromkeys(start, ENDLESS))
-        start = ("a:lightning_rod", "a:rod", "a:plate", "@run:gtceu:polarizer:1")
-        hv = "@run:gtceu:polarizer:3"
-        rules = [rule("createaddition:crafting/tesla_coil", [coil.ROD, "a:plate"], coil.COIL),
-                 rule(coil.STRIKE, ["a:lightning_rod", "a:rod"], coil.ROD),
-                 rule(coil.POLARIZER, [hv, "a:rod"], coil.ROD),
-                 rule("odd:hv_polarizer", [coil.ROD], hv),
-                 rule(coil.OWN_RECIPE, [coil.COIL, "a:rod"], coil.ROD)]
-        self.assertEqual(coil.coil_problems(rules, solve), [])
+    def test_the_coil_check_names_every_other_way_to_make_the_rod(self):
         for cheat, wants in (("lv", ["@run:gtceu:polarizer:1", "a:rod"]), ("plate", ["a:plate"])):
             with self.subTest(cheat):
-                found = coil.coil_problems(rules + [rule(f"odd:{cheat}", wants, coil.ROD)], solve)
+                found = coil.coil_problems(coil_rules() + [rule(f"odd:{cheat}", wants, coil.ROD)], solve_coil)
                 self.assertIn(f"odd:{cheat} makes {coil.ROD}, but only a strike or an HV polarizer may", found)
-        # A polarizer that an LV machine can run is a way around the storm.
-        weak = [rule(coil.POLARIZER, ["@run:gtceu:polarizer:1", "a:rod"], coil.ROD) if entry.name == coil.POLARIZER
-                else entry for entry in rules]
-        self.assertIn(f"{coil.POLARIZER} must need an HV polarizer or a bigger one", coil.coil_problems(weak, solve))
-        # With no strike recipe at all, nobody can build the first coil.
-        no_strike = [entry for entry in rules if entry.name != coil.STRIKE]
-        self.assertEqual(coil.coil_problems(no_strike, solve), [f"a player cannot reach {coil.COIL}"])
+
+    def test_the_coil_check_rejects_a_polarizer_that_an_lv_machine_can_run(self):
+        # That polarizer is a way around the storm.
+        rules = [entry for entry in coil_rules() if entry.name != coil.POLARIZER]
+        rules.append(rule(coil.POLARIZER, ["@run:gtceu:polarizer:1", "a:rod"], coil.ROD))
+        found = coil.coil_problems(rules, solve_coil)
+        self.assertIn(f"{coil.POLARIZER} must need an HV polarizer or a bigger one", found)
+
+    def test_the_coil_check_fails_when_no_strike_recipe_is_left(self):
+        # Nobody can build the first coil.
+        rules = [entry for entry in coil_rules() if entry.name != coil.STRIKE]
+        self.assertEqual(coil.coil_problems(rules, solve_coil), [f"a player cannot reach {coil.COIL}"])
 
 
 class FactoryTest(unittest.TestCase):

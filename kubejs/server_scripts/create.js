@@ -4,10 +4,10 @@
 ServerEvents.recipes(event => {
   event.remove({ id: 'createaddition:mechanical_crafting/alternator' })
 
-  // The Tesla coil takes a magnetic steel rod in place of its andesite alloy. Before HV only
-  // lightning (and the coil itself) makes that rod, so the first coil costs a storm. That also
-  // puts the coil's recipe for charged certus quartz behind the storm. Everything else in the
-  // mod's recipe stays.
+  // The Tesla coil takes a magnetic steel rod in place of its andesite alloy.
+  // Before HV only lightning (and the coil itself) makes that rod, so the
+  // first coil costs a storm. That also puts the coil's recipe for charged
+  // certus quartz behind the storm. Everything else in the mod's recipe stays.
   event.remove({ id: 'createaddition:mechanical_crafting/tesla_coil' })
   event.custom({
     type: 'create:mechanical_crafting',
