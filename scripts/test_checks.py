@@ -4,6 +4,7 @@ Usage: python scripts/test_checks.py
 """
 import contextlib
 import importlib
+import importlib.util
 import io
 import json
 import os
@@ -23,7 +24,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import exports, factory, gates, lychee  # noqa: E402
+from checks import exports, factory, gates, lychee, rechiseled  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
@@ -581,6 +582,75 @@ class GateTest(unittest.TestCase):
                  for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
 
+
+    def test_every_lv_and_mv_hull_takes_two_stone_insulators(self):
+        scripts = server_scripts()
+        lv, mv = scripts["chisel.js"], scripts["compact_crafting.js"]
+        self.assertIn("event.remove({ id: 'gtceu:shaped/lv_machine_hull' })", lv)
+        self.assertIn("event.remove({ id: 'gtceu:assembler/hull_lv' })", lv)
+        self.assertIn("['PLP', 'CHC', 'I I']", lv)
+        self.assertIn("'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'", lv)
+        self.assertIn("event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })", mv)
+        self.assertIn("['PLP', 'CHC', 'IFI']", mv)
+        self.assertIn("'2x odd:stone_insulator'", mv)
+        # The casing and the frame stay in every hull.
+        for text, part in ((lv, "H: 'gtceu:lv_machine_casing'"), (mv, "H: 'gtceu:mv_machine_casing'"),
+                           (mv, "F: 'odd:miniaturized_frame'"), (mv, "`2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame'")):
+            self.assertIn(part, text)
+
+    def test_only_a_chisel_makes_the_stone_insulator(self):
+        for name, text in server_scripts().items():
+            for line in re.findall(r"(?:shaped|shapeless|stonecutting|itemOutputs|outputItems|output)\(\s*'[^']*stone_insulator", text):
+                self.fail(f"{name} makes a stone insulator without a chisel: {line}")
+        groups = list(rechiseled.pack_groups())
+        self.assertEqual(groups, [["minecraft:smooth_stone", "odd:stone_insulator"]])
+        found = {(inputs[0], tuple(inputs[1:]), outputs[0]) for _, inputs, outputs in rechiseled.actions(groups)}
+        self.assertIn(("minecraft:smooth_stone", ("!rechiseled:chisel",), "odd:stone_insulator"), found)
+        self.assertIn(("minecraft:smooth_stone", ("!rechiseledcreate:mechanical_chisel", "!@rotation"),
+                       "odd:stone_insulator"), found)
+
+    def test_the_pack_has_the_chisel_mods_and_a_picture_of_the_insulator(self):
+        root = os.path.dirname(HERE)
+        for name in ("rechiseled", "rechiseled-create", "supermartijn642s-core-lib"):
+            self.assertTrue(os.path.isfile(os.path.join(root, "mods", name + ".pw.toml")), name)
+        assets = os.path.join(root, "kubejs", "assets", "odd")
+        with open(os.path.join(assets, "models", "block", "stone_insulator.json"), encoding="utf-8") as file:
+            model = json.load(file)
+        self.assertEqual(model["textures"]["insulator"], "odd:block/stone_insulator")
+        self.assertGreaterEqual(len(model["elements"]), 4)
+        # Minecraft refuses a model whose display transform has a number for a scale.
+        for place, transform in model["display"].items():
+            for field in ("rotation", "scale", "translation"):
+                self.assertIn(len(transform.get(field, [0, 0, 0])), (3,), place)
+        self.assertTrue(os.path.isfile(os.path.join(assets, "textures", "block", "stone_insulator.png")))
+        with open(os.path.join(root, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
+            self.assertIn(".model('odd:block/stone_insulator')", file.read())
+
+    def test_the_quest_book_teaches_the_chisel_and_gates_the_lv_hull(self):
+        lv = importlib.import_module("chapters.lv")
+        quests = {q["key"]: q for q in lv.QUESTS}
+        gate = quests["insulator"]
+        self.assertEqual(gate["shape"], "gear")
+        self.assertEqual(gate["after"], ["steam/lv_casing"])
+        self.assertIn('odd:stone_insulator', json.dumps(gate["tasks"]))
+        self.assertEqual(quests["hull"]["after"], ["insulator"])
+        text = " ".join(gate["text"])
+        for part in ("every LV and MV machine hull takes two", "chisel", "smooth stone", "mechanical chisel", "filter"):
+            self.assertIn(part.lower(), text.lower())
+        mv = {q["key"]: q for q in importlib.import_module("chapters.mv").QUESTS}
+        self.assertIn("two stone insulators", " ".join(mv["mv_hull"]["text"]))
+
+    def test_the_world_test_chisels_eight_smooth_stone_into_eight_insulators(self):
+        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+        sites = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sites)
+        built = sites.Sites()
+        sites.world(built)
+        commands = "\n".join(built.commands)
+        self.assertIn('rechiseledcreate:mechanical_chisel[facing=up', commands)
+        self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
+        self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
+        self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
 
 class FactoryTest(unittest.TestCase):
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
