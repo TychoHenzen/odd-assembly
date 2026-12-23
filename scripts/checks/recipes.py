@@ -7,13 +7,13 @@ fit `machine`, for example:
 
     "create:mixing": machine("create:mechanical_mixer", "ingredients", "results"),
 """
-from . import blood_magic, botania, create, lychee
+from . import ae2, blood_magic, botania, create, lychee
 from .adapter import crafting, grid, machine
 from .rules import need
 
 # Mods with several recipe types have a module each. It holds their ADAPTERS, the types
 # they IGNORE, and the ACTIONS that need no recipe.
-MODULES = (create, botania, blood_magic, lychee)
+MODULES = (create, botania, blood_magic, lychee, ae2)
 
 
 def stonecutting(recipe, context):

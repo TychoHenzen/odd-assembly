@@ -1,0 +1,13 @@
+name = "AE2: EMI Quick Fill"
+filename = "ae2_emi_quick_fill-1.20.1-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "35c9e2b79a0510725f19645bbb8c94bae867b67f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8978261
+project-id = 1656642

@@ -1,0 +1,13 @@
+name = "EMI Patternizer"
+filename = "emi_patternizer-1.0.1.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "87e67d1d682dbe779be9d55d5de616c1549c1efb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7790860
+project-id = 1480670

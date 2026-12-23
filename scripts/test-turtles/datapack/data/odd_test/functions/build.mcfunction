@@ -66,4 +66,15 @@ item replace block 4026 102 4011 container.1 with gtceu:tiny_sulfur_dust 8
 setblock 4026 100 4011 minecraft:chest
 setblock 4026 101 4011 computercraft:turtle_normal[facing=south]{ComputerId:904,On:1b,LeftUpgrade:"advancedperipherals:chunky_turtle"}
 
+# certus: a lightning rod in a pit, and the function storm takes the place of a thunderstorm.
+fill 4013 100 4013 4015 100 4014 minecraft:stone
+fill 4013 101 4011 4015 101 4014 minecraft:glass
+fill 4014 101 4012 4014 101 4013 minecraft:air
+setblock 4014 100 4013 minecraft:lightning_rod
+setblock 4014 100 4011 minecraft:chest
+item replace block 4014 100 4011 container.0 with gtceu:certus_quartz_gem 48
+item replace block 4014 100 4011 container.1 with minecraft:coal 1
+setblock 4014 100 4012 computercraft:turtle_normal[facing=south]{ComputerId:905,On:1b,LeftUpgrade:"advancedperipherals:chunky_turtle"}
+
+schedule function odd_test:storm 22s
 schedule function odd_test:refill 10s

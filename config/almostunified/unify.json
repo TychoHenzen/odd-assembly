@@ -35,6 +35,7 @@
     "bitumen",
     "brass",
     "bronze",
+    "certus_quartz",
     "charcoal",
     "chrome",
     "cinnabar",
@@ -47,6 +48,7 @@
     "electrum",
     "elementium",
     "emerald",
+    "ender_pearl",
     "enderium",
     "fluorite",
     "gold",
@@ -95,7 +97,9 @@
   "blockTagInheritanceMode": "ALLOW",
   "blockTagInheritance": {},
   "ignoredTags": [],
-  "ignoredItems": [],
+  "ignoredItems": [
+    "ae2:charged_certus_quartz_crystal"
+  ],
   "ignoredRecipeTypes": [
     "cucumber:shaped_tag"
   ],

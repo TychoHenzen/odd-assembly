@@ -30,6 +30,15 @@ ServerEvents.recipes(event => {
     post: { type: 'drop_item', item: 'minecraft:diamond' },
     max_repeats: { min: 4, max: 4 }
   }).id('odd:lychee/diamond_from_coal')
+
+  // Lightning on a lightning rod charges certus quartz for AE2 (ae2.js). A storm strikes a
+  // rod many times, and each strike charges at most 16 gems.
+  event.custom({
+    type: 'lychee:lightning_channeling',
+    item_in: [{ item: 'gtceu:certus_quartz_gem' }],
+    post: { type: 'drop_item', item: 'ae2:charged_certus_quartz_crystal' },
+    max_repeats: { min: 16, max: 16 }
+  }).id('odd:lychee/charged_certus')
 })
 
 // turtle.place() only clicks a block that is in this tag. With it a turtle lights the

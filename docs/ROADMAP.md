@@ -275,8 +275,8 @@ controller. The Match Field Proxy gives a redstone signal while the pattern is
 complete or shrinking, so a turtle can check it before throwing the catalyst and
 can see when the field is done. The turtle picks up the output.
 
-Every turtle in the pack knows four programs: `frames`, `runes`, `diamonds` and
-`latex`. They are Lua files in `kubejs/data/computercraft/lua/rom`, and the comment
+Every turtle in the pack knows five programs: `frames`, `runes`, `diamonds`,
+`latex` and `certus`. They are Lua files in `kubejs/data/computercraft/lua/rom`, and the comment
 at the top of each one describes its layout. On the test server, `frames` ran six
 fields in a row with no player online, and it went on after the turtle restarted.
 
@@ -316,13 +316,14 @@ assembler for every table tier driven by processing patterns.
   diamond mesh, until GregTech's implosion compressor takes over. TNT needs toluene,
   so the normal explosive is GregTech's powderbarrel, which players craft by hand. It
   needs a flint and steel, because redstone does not light it.
-- **MV:** certus quartz on a lightning rod in a storm becomes charged certus
-  for AE2, until GregTech's polarizer takes over at HV.
+- **MV:** certus quartz next to a lightning rod in a storm becomes charged certus
+  for AE2, until GregTech's polarizer takes over at HV. One strike charges at most 16
+  gems and destroys the rest.
 - **Later tiers:** dripstone dripping and item-inside-fluid recipes make
   special fluids and catalysts, chosen per tier.
 
 Players automate the diamonds with an advanced turtle and the program `diamonds`. A
-blast destroys a normal turtle. The anvil recipe has no program. The other crafts use
+blast destroys a normal turtle. The program `certus` does the lightning craft. The anvil recipe has no program. The other crafts use
 dispensers, droppers and turtles. Lightning needs a lightning rod and thunder, or a Channeling
 trident.
 
@@ -460,20 +461,27 @@ first playtest should confirm that this feels right.
 ### 7.7 AE2
 
 AE2 tiering follows Star Technology's model of one cell size per voltage tier.
-Star Technology built that model on the UELM fork, so its scripts need
-adapting rather than copying.
+Star Technology built that model on the UELM fork, so `ae2.js` takes over the idea and
+writes its own recipes. The parts of an addon take a processor or a GregTech circuit of
+their tier.
 
 - **MV:** the first network. The ME Controller and Drive come from the 5x5
   table, and processors are made in the GregTech forming press and assembler
-  instead of the inscriber. 1k and 4k cells are available. Autocrafting works
-  by putting pattern providers next to GregTech machines' ordinary input buses.
-- **HV:** 16k cells and ExtendedAE basics, such as the extended pattern
-  provider.
-- **EV:** 64k cells and GregTech's own ME input and output buses and hatches,
-  which are EV parts in GregTech 7.5.3.
+  instead of the inscriber, which is removed. 1k and 4k cells are available.
+  Autocrafting works by putting pattern providers next to GregTech machines' ordinary
+  input buses. A void world has no meteorites, so a mixer makes sky stone dust and a
+  forming press makes the processor presses.
+- **HV:** 16k cells, Applied Flux and ExtendedAE basics, such as the extended pattern
+  provider. A polarizer charges certus quartz.
+- **EV:** 64k cells, the assembler matrix, singularities, and GregTech's own ME input and
+  output buses and hatches, which are EV parts in GregTech 7.5.3.
 - **IV:** 256k cells and Advanced AE's quantum computer.
-- **LuV and up:** MEGA cells and GregTech's ME pattern buffer, which is a LuV
-  part.
+- **LuV and up:** GregTech's ME pattern buffer, which is a LuV part, and MEGA cells: 1M at
+  LuV, 4M at ZPM, 16M at UV, 64M and 256M at UHV.
+
+Rule 7 removes every block that makes power for the network: the vibration chamber, the
+crystal resonance generator and the blood generator. A GregTech cable on an energy
+acceptor powers it instead.
 
 From MV on, the pack includes four tools for finding autocrafting
 bottlenecks: AE2 Crafting Time (stall alerts, blocked inputs and time
@@ -633,24 +641,24 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | done | Extended Crafting | 6.0.10 | Last build tagged Forge, with Cucumber 7.0.16 |
 | done | Botania | 1.20.1-456 | With Patchouli 85 and Curios 5.14.1 |
 | done | Blood Magic | 3.3.8-50 | With KubeJS Addon - Blood Magic 1.0.3 |
-| 3 | AE2 | 15.4.12 | Official, not UELM |
-| 3 | ExtendedAE | 1.4.22 | |
-| 3 | MEGA Cells | 2.4.6 | |
-| 3 | AE2 Things | 1.2.1 | From 2023, needs a boot check against AE2 15.4.12 |
-| 3 | Applied Flux | 1.4.1 | |
-| 3 | Advanced AE | 1.3.6 | |
-| 3 | AE2 Wireless Terminals | 15.3.3 | |
-| 3 | AE2 Import Export Card | 1.3.0 | |
-| 3 | ME Requester | 1.2.1 | |
-| 3 | AE Infinity Booster | 2.1.2 | |
-| 3 | Applied Botanics | 1.5.2 | |
-| 3 | BloodMagic AE2 Addition | 1.0.4 | |
-| 3 | Applied Extended Crafting | 1.2.0 | |
-| 3 | AE2 Crafting Time | 1.4.1 | Bottleneck tool |
-| 3 | AE2: Crafting Tree | 1.1.1 | Bottleneck tool |
-| 3 | AE2 Network Analyser | 1.0.6 | Bottleneck tool, old but used by Star Technology |
-| 3 | AE2 Crafting Optimizer | 3.0.3 | Bottleneck tool, needs a boot check |
-| 3 | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns |
+| done | AE2 | 15.4.12 | Official, not UELM |
+| done | ExtendedAE | 1.4.22 | |
+| done | MEGA Cells | 2.4.6 | |
+| done | AE2 Things | 1.2.1 | From 2023, boots with AE2 15.4.12 |
+| done | Applied Flux | 1.4.1 | |
+| done | Advanced AE | 1.3.6 | |
+| done | AE2 Wireless Terminals | 15.3.3 | |
+| done | AE2 Import Export Card | 1.3.0 | |
+| done | ME Requester | 1.2.1 | |
+| done | AE Infinity Booster | 2.1.2 | |
+| done | Applied Botanics | 1.5.2 | |
+| done | BloodMagic AE2 Addition | 1.0.4 | |
+| done | Applied Extended Crafting | 1.2.0 | |
+| done | AE2 Crafting Time | 1.4.1 | Bottleneck tool |
+| done | AE2: Crafting Tree | 1.1.1 | Bottleneck tool |
+| done | AE2 Network Analyser | 1.0.6 | Bottleneck tool, old but used by Star Technology |
+| done | AE2 Crafting Optimizer | 3.0.3 | Bottleneck tool |
+| done | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns. EMI Patternizer is client only, because it crashes a server |
 | 4 | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
@@ -689,11 +697,11 @@ phase is committed and pushed once those checks pass.
 
 ### Phase 3: AE2 at MV
 
-1. Add AE2 and the phase 3 mods from section 12, then boot the server.
+1. Add AE2 and the phase 3 mods from section 12, then boot the server. This is done.
 2. Adapt Star Technology's AE2 tiering scripts for MV and HV, with MIT
-   attribution.
+   attribution. This is done for every tier, together with the quests.
 3. Check the bottleneck tools on a real stall: with one machine unpowered, AE2
-   Crafting Time should name the blocked input.
+   Crafting Time should name the blocked input. This needs a client, so it is still open.
 
 ### Phase 4: shop, quests and the milestone 1 release
 
@@ -728,8 +736,6 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
   7.6 has the cost per circuit, and the first playtest confirms it.
 - **Low:** the test server places the turtles, the proxy and the projectors with
   commands. A client test must confirm that a player can build each site from its quest.
-- **Medium:** AE2 Things 1.2.1 may not load with the current AE2. The phase 3 boot
-  settles this, and the pack can drop it without changing the design.
 - **Medium:** CurseForge may object to the CC: Tweaked jar from Modrinth, which the
   export bundles with the pack. The first upload settles this.
 - **Medium:** Extended Crafting 6.0.10 is the last Forge-tagged build, because

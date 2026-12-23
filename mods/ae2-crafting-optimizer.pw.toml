@@ -1,0 +1,13 @@
+name = "AE2 Crafting Optimizer"
+filename = "aco3.0.3_1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4549690b40033e25182b517895084b3bb48c4b68"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10517987
+project-id = 1611589

@@ -6,6 +6,7 @@ local JOBS = {
   [902] = { "diamonds 2" },
   [903] = { "runes fire 1", "runes air 1", "runes water 1", "runes earth 1" },
   [904] = { "latex 3" },
+  [905] = { "certus 3" },
 }
 
 local function write(...)

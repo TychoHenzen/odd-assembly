@@ -1,0 +1,13 @@
+name = "AE2 Crafting Time"
+filename = "ae2-crafting-time-1.4.1-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f646c07d76fdcfff7ceb872421b639c678a3329f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10414655
+project-id = 1591476

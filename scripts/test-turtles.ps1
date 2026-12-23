@@ -20,7 +20,7 @@ New-Item -ItemType Directory -Force (Split-Path $pack) | Out-Null
 Copy-Item -Recurse (Join-Path $source 'datapack') $pack
 
 $computers = Join-Path $world 'computercraft\computer'
-$turtles = 901, 902, 903, 904
+$turtles = 901, 902, 903, 904, 905
 foreach ($id in $turtles) {
     $folder = Join-Path $computers $id
     if (Test-Path $folder) { Remove-Item -Recurse -Force $folder }
@@ -44,7 +44,8 @@ $allDone = {
     $logs = $turtles | ForEach-Object { Read-TurtleLog $_ }
     if ("$logs" -match '(?m)^(failed|ERROR)') { return $true }
     (Read-TurtleLog 901) -match 'Field 2 gave' -and (Read-TurtleLog 902) -match 'end diamonds' -and
-        (Read-TurtleLog 903) -match 'end runes earth' -and (Read-TurtleLog 904) -match 'end latex'
+        (Read-TurtleLog 903) -match 'end runes earth' -and (Read-TurtleLog 904) -match 'end latex' -and
+        (Read-TurtleLog 905) -match 'end certus'
 }
 $commands = @('function odd_test:load', $allStarted, 'forceload remove all', $framesPlacing, 'computercraft shutdown #901', 'computercraft turn-on #901', $allDone)
 # The anvil needs a moment to land.
@@ -54,6 +55,7 @@ $chests = [ordered]@{
     '4018 101 4001' = @('minecraft:diamond', 8)
     '4026 100 4003' = @('botania:rune_fire', 2), @('botania:rune_air', 2), @('botania:rune_water', 2), @('botania:rune_earth', 2)
     '4026 100 4011' = @('odd:latex_block', 3)
+    '4014 100 4011' = @('ae2:charged_certus_quartz_crystal', 48)
 }
 $commands += $chests.Keys | ForEach-Object { "data get block $_ Items" }
 $commands += 'execute as @e[type=minecraft:item,x=4021,y=100,z=4011,distance=..6] run data get entity @s Item'

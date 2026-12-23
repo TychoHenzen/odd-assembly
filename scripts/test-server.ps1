@@ -90,6 +90,8 @@ $reachedDone = $false
 while (-not $proc.HasExited -and ((Get-Date) - $started).TotalSeconds -lt $TimeoutSeconds) {
     Start-Sleep -Seconds 5
     if ((Test-Path $logPath) -and (Select-String -Path $logPath -Pattern 'Done \(\d' -Quiet)) { $reachedDone = $true; break }
+    # A crash while mods load can leave the process running, so do not wait for it.
+    if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { break }
 }
 $bootSeconds = [int]((Get-Date) - $started).TotalSeconds
 $exitedEarly = $proc.HasExited -and -not $reachedDone
@@ -108,7 +110,9 @@ if ($reachedDone -and -not $proc.HasExited) {
 
 if (-not $proc.HasExited) {
     $proc.StandardInput.WriteLine('stop')
-    if (-not $proc.WaitForExit(120000)) { $proc.Kill() }
+    # Only a server that got up has a world to save.
+    $stopSeconds = if ($reachedDone) { 120 } else { 5 }
+    if (-not $proc.WaitForExit($stopSeconds * 1000)) { $proc.Kill() }
 }
 
 $failures = @()

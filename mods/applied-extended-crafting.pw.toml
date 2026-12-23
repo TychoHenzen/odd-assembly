@@ -1,0 +1,13 @@
+name = "Applied Extended Crafting"
+filename = "applied_extended_crafting-1.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "dcc9f37eeffc893b7f14ea48d6dfbdc89c3a0d8e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8697783
+project-id = 1484112

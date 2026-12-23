@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/almostunified/unify.json"
-hash = "aecd4dbb9c860b5390ce74a80886399be359dd159d9c005fc1d5d9eedd8b4ba9"
+hash = "35daff5b6299cf2a92ace34d6c42e14db5c46d5246a1b39d2afef7fa68df3116"
 
 [[files]]
 file = "config/defaultworldtype/client-config.toml"
@@ -19,6 +19,10 @@ hash = "97bbfea8c0542f9d49d1808ab222d50ab1a920a2f1275b30c732daf59f43908b"
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "095c103726e7e1b3128f380469834bdefaccfc445fc72a86f451656ef6d7a3b7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ae2.snbt"
+hash = "a80e3825dd059bf0e314ac177f650ac9046a915bb70366d9990f27a29204c4f7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -42,7 +46,7 @@ hash = "770914909fde24fd71b5771d593839ae97059e85ac3908d08c7e8b6a50784f38"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "9a5861252dd3313ceb7be53c3534393a37ea4454fccdbd91b4ed3ffbd179e37c"
+hash = "cb899917cd41acae59563dfb6982abd081771d358a928fb4cb5592a3bb6a48cf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -97,6 +101,10 @@ file = "kubejs/data/computercraft/lua/rom/modules/turtle/odd.lua"
 hash = "c930ab6488ae3062935c68aeab143de025e0f4a56f6924681604ed307d00216b"
 
 [[files]]
+file = "kubejs/data/computercraft/lua/rom/programs/turtle/certus.lua"
+hash = "ebe2adb8b43e135bbe445ecc0214dbd86a954df6c0497fc6f9daff2485453b9b"
+
+[[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/diamonds.lua"
 hash = "156ad61b8799ff84f3d3d7df197ef6868967bf1ebb2664d917806849cee3f9f2"
 
@@ -115,6 +123,10 @@ hash = "c801ddd175894ff8fd0eaccba6a0d0cf157464a53188c32e2fe53be8680a2d5c"
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/miniaturized_frame.json"
 hash = "649a6e9ff9f13ed69f4e23ebb63cc1e728aabdd2e5c012208756ec2f60e0f8f5"
+
+[[files]]
+file = "kubejs/server_scripts/ae2.js"
+hash = "c55ee8f30e076f06113adf4237284e74facbe0779ea90d9c89bc4b086e69ec85"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
@@ -142,7 +154,7 @@ hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 
 [[files]]
 file = "kubejs/server_scripts/lychee.js"
-hash = "64c767e36f6bfd795124cc6d80e9f71823c106c53eba18e39492c794cd8c0b12"
+hash = "6e2c94f2c70b6759c6315378f2487f7733a06f0b14ee05c31979025ebc6ed1fc"
 
 [[files]]
 file = "kubejs/server_scripts/materials.js"
@@ -178,6 +190,51 @@ hash = "cc934c7a88542edae70d6260f9c9e1dc25531f0af58304598d9da7be4e3fd45f"
 metafile = true
 
 [[files]]
+file = "mods/advancedae.pw.toml"
+hash = "389be7e5e5f4367b92da7fd39aecd0f32ad1c36cf3309a284287e2e55d256dc1"
+metafile = true
+
+[[files]]
+file = "mods/ae2-crafting-optimizer.pw.toml"
+hash = "dab0fe8606200de1c9b26519006f6eca89d65cbb13434cc1364eaf37af528b7e"
+metafile = true
+
+[[files]]
+file = "mods/ae2-crafting-time.pw.toml"
+hash = "6fde6ab0106ef3ea3ae6624e13299e1d08dd3c0b4be59259ad5d347654efe41a"
+metafile = true
+
+[[files]]
+file = "mods/ae2-crafting-tree.pw.toml"
+hash = "810f804314506f9cb248a13f41ae7ef1e50679bfd9dcb0888d50ae70da4a4181"
+metafile = true
+
+[[files]]
+file = "mods/ae2-emi-quick-fill.pw.toml"
+hash = "1e13b6c7b81b81e8a718d4aeb33ea133e3064fac172cc92ff47bbbfd1fe265fb"
+metafile = true
+
+[[files]]
+file = "mods/ae2-import-export-card.pw.toml"
+hash = "e4c225451a42377a82279c3579dddf607b139807d82127b4626fa128601ab0d4"
+metafile = true
+
+[[files]]
+file = "mods/ae2-network-analyser.pw.toml"
+hash = "59b441c02123a358b138b0e1421fdb085b8138392f2a65ff479e09d3f10098f2"
+metafile = true
+
+[[files]]
+file = "mods/ae2-things-forge.pw.toml"
+hash = "8f7696617249a4be35a9d1a2caecce4e17bbffe823f904d10c6fc8b72c4352ca"
+metafile = true
+
+[[files]]
+file = "mods/aeinfinitybooster.pw.toml"
+hash = "ee40ed5fd4dff41219d5feac131b201e652cc470f35e0c0a1b4af80b78bc3e85"
+metafile = true
+
+[[files]]
 file = "mods/allthecompressed.pw.toml"
 hash = "023dbd597a018bc8914544c9d781fdffc3dc78a3b2fab5f5b6771c119bb81653"
 metafile = true
@@ -185,6 +242,31 @@ metafile = true
 [[files]]
 file = "mods/almostunified.pw.toml"
 hash = "8e9376087852491eb52037279506fefc45e174303530630e8b8afa571b1bd697"
+metafile = true
+
+[[files]]
+file = "mods/applied-botanics-addon.pw.toml"
+hash = "64ad6dacf8e6d1c70567b2119054ab358ff0556feea8037d51379727cef641db"
+metafile = true
+
+[[files]]
+file = "mods/applied-energistics-2-wireless-terminals.pw.toml"
+hash = "f3ddc5ed65361138c4c66fd4abd05b6050b24362dc7bb83a5ca54eafb74dd181"
+metafile = true
+
+[[files]]
+file = "mods/applied-energistics-2.pw.toml"
+hash = "837835bafefef1a9b4215bd05adb23a9f4d2d83602b432aa68f124023079c2b7"
+metafile = true
+
+[[files]]
+file = "mods/applied-extended-crafting.pw.toml"
+hash = "7cff854430029b45d12e6aeb404554975ed5d5e1a72a5c5ab0f326a24e312d33"
+metafile = true
+
+[[files]]
+file = "mods/applied-flux.pw.toml"
+hash = "c602d425be5fb408c5d041db70245978519ab542eff8f62e3fd98f6c30004f10"
 metafile = true
 
 [[files]]
@@ -203,6 +285,11 @@ hash = "b9db465dc932e15bc8b652bb6b675f4b53abc12367eac2a451fc380008474663"
 metafile = true
 
 [[files]]
+file = "mods/bmaddon.pw.toml"
+hash = "6a59a25cce799f02e699cea73acdd2fa50a5c3530101929bf30b1274f99ef301"
+metafile = true
+
+[[files]]
 file = "mods/botania.pw.toml"
 hash = "d90321c5b93cac899c833140d215b98dcd30504e4807e56b05a9f677fd1c3fff"
 metafile = true
@@ -210,6 +297,11 @@ metafile = true
 [[files]]
 file = "mods/cc-tweaked.pw.toml"
 hash = "29ccefead4b56f72c5ebdc26ee20431e35687b5b140845a8031d3f8f9f177c6c"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "d658d6e9437c3d7078f9d8bf3ae46e952990b198d278ce2b131f875e1ee5c296"
 metafile = true
 
 [[files]]
@@ -248,8 +340,18 @@ hash = "15fde21b460da14a373c6976cb4970c2dfa3098c5b4ec851c66d7d5d39ce72b6"
 metafile = true
 
 [[files]]
+file = "mods/emi-patternizer.pw.toml"
+hash = "5049ae0871c24ce1428a2af6e648861cd8f5a401671fd8efe74112f94a1b0c64"
+metafile = true
+
+[[files]]
 file = "mods/emi.pw.toml"
 hash = "09455e81afb0af9383c906f8b48854c1a037ccd26cf7edcecc9685ebb8233e39"
+metafile = true
+
+[[files]]
+file = "mods/ex-pattern-provider.pw.toml"
+hash = "6ad309b0b938305fab3ac8551d7f75396e25fdbc6734ae278ecc9b2bcd8d739f"
 metafile = true
 
 [[files]]
@@ -293,6 +395,16 @@ hash = "fc25884c12d2f08610f6add90578f648c3c01df8d8d643cfa43fe0bb8e0ecc32"
 metafile = true
 
 [[files]]
+file = "mods/geckolib.pw.toml"
+hash = "b855f143da40d3975a390e76987a55c2ad307b5014208238bded1385bef3268c"
+metafile = true
+
+[[files]]
+file = "mods/glodium.pw.toml"
+hash = "2a7944b951ebfaa4dcf963c3e2faf43eb8115d99a4390daa49dd8ea6676e8828"
+metafile = true
+
+[[files]]
 file = "mods/gravestone-mod.pw.toml"
 hash = "b55f3276124e13e8b3899d4d0400e990dea41d228644be34b341e62fe8abed6e"
 metafile = true
@@ -300,6 +412,11 @@ metafile = true
 [[files]]
 file = "mods/gregtechceu-modern.pw.toml"
 hash = "7ce907dafa5ddfd25353cbdd258559f04db20c152f5228f10486d1436c6634d4"
+metafile = true
+
+[[files]]
+file = "mods/guideme.pw.toml"
+hash = "606e38058a2913795ecebcd9b407a453d8fc24cfd3409a9eb431ff56e10bcfe8"
 metafile = true
 
 [[files]]
@@ -345,6 +462,16 @@ metafile = true
 [[files]]
 file = "mods/lycheejs.pw.toml"
 hash = "40a3d945490e66ce86511d6921b708faeed9c6c48cc2651320280ed870631180"
+metafile = true
+
+[[files]]
+file = "mods/mega-cells.pw.toml"
+hash = "10f1b6b632db719ee2da37deb6899ed42e78251a3aba52e75446c74096779e65"
+metafile = true
+
+[[files]]
+file = "mods/merequester.pw.toml"
+hash = "edd3084dd2c10ae697ace9bb2c6a249c6a9d4d92a6d02247169fdab60e55b286"
 metafile = true
 
 [[files]]

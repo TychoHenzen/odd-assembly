@@ -104,21 +104,12 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["491586A3CF023D93"]
-			description: ["Placeholder: Applied Energistics 2 arrives at MV, with tools that show why an autocraft is stuck."]
-			id: "276EABC84C85C394"
-			tasks: [{ id: "45B27CCD720F1596", type: "checkmark" }]
-			title: "ME Network and Autocrafting (coming)"
-			x: 10.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["276EABC84C85C394" "734ED3DF5668075F" "029E2A0CE0A24B69" "139D07D96365D992" "1682F88C6E864AEF"]
+			dependencies: ["496AA7496B4B78C6" "734ED3DF5668075F" "029E2A0CE0A24B69" "139D07D96365D992" "1682F88C6E864AEF"]
 			description: ["This is the end of the first release. Later updates continue into HV."]
 			id: "148CF903A222AD9E"
 			tasks: [{ id: "2272D1BDC8848400", type: "checkmark" }]
 			title: "Milestone 1 Complete"
-			x: 12.0d
+			x: 10.0d
 			y: 0.0d
 		}
 		{

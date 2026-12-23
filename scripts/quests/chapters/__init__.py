@@ -19,6 +19,7 @@ CHAPTERS = [
     "botania",
     "blood",
     "mv",
+    "ae2",
 ]
 
 BOOK_ICON = "compactcrafting:field_projector"

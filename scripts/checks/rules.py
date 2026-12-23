@@ -80,6 +80,9 @@ class Reader:
             return ("gtceu:programmed_circuit",), 1
         if data.get("type") == "bloodmagic:bloodorb":
             return BLOOD_ORBS[data["orb_tier"] - 1:], 1
+        if data.get("type") == "forge:difference":
+            without = self._options(data["subtracted"])[0]
+            return [key for key in self._options(data["base"])[0] if key not in without], amount
         if "ingredient" in data:
             return self._options(data["ingredient"])[0], amount
         if "tag" in data:

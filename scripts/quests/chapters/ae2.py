@@ -1,0 +1,116 @@
+from quest_data import item, quest
+
+TITLE = "10. ME Network"
+ICON = "ae2:controller"
+GROUP = "milestone1"
+
+QUESTS = [
+    quest("certus", "Certus Quartz", 0, 0, item("gtceu:certus_quartz_gem", 32),
+          after=["mv/mv_hull"],
+          text=["Applied Energistics 2 stores everything you own in one network and crafts for you. Certus quartz is its "
+                "main material.",
+                "Crushed diorite gives raw certus quartz with an iron mesh or better. A furnace turns each raw piece "
+                "into two gems."]),
+    quest("charged", "Charged by Lightning", 2, 0, item("ae2:charged_certus_quartz_crystal", 16),
+          after=["certus"],
+          text=["Lightning charges certus quartz. Put a lightning rod under the open sky, wait for a thunderstorm and "
+                "throw 16 gems on the ground right next to the rod.",
+                "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks "
+                "away, because lightning hurts and starts fires. Build the place out of stone.",
+                "At HV a polarizer does this without a storm."]),
+    quest("charged_turtle", "Automate the Lightning", 2, -1.5, [item("minecraft:lightning_rod"), item("computercraft:turtle_normal")],
+          after=["charged", "miniature/turtle"],
+          text=["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three "
+                "sides. Put a chest behind the turtle.",
+                "One block higher, the space above the rod and the turtle stays open to the sky. Put glass all around "
+                "these two spaces, also on top of the chest, so that no crystal rolls away.",
+                "Put certus quartz gems and some coal into the chest, open the turtle and type certus. It lays out 16 gems, picks them "
+                "up again after 20 seconds, and puts the charged ones into the same chest. It works through every storm "
+                "as long as its chunk is loaded, so give it a chunk controller."]),
+    quest("fluix", "Fluix Crystals", 4, 0, item("ae2:fluix_crystal", 16),
+          after=["charged"],
+          text=["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into "
+                "two fluix crystals.",
+                "A dropper over one block of water automates this. Put the three items into it in equal numbers, and let "
+                "a hopper below the water collect the crystals through a filter."]),
+    quest("sky_stone", "Sky Stone", 2, 1.5, [item("ae2:sky_dust", 8), item("ae2:sky_stone_block", 8)],
+          after=["mv/mv_hull"],
+          text="No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and "
+               "glowstone dust, and a compressor turns it into sky stone. Smelt that for smooth sky stone."),
+    quest("presses", "Processor Presses", 4, 1.5,
+          [item("gtceu:mv_forming_press"), item("ae2:silicon_press"), item("ae2:logic_processor_press"),
+           item("ae2:engineering_processor_press"), item("ae2:calculation_processor_press")],
+          after=["certus", "mv/good_circuit"],
+          text=["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A "
+                "press is four steel plates and one plate of silicon, gold, diamond or certus quartz.",
+                "The same machine then prints with them. The press stays in its slot, so one forming press for each kind "
+                "of print can run forever."]),
+    quest("processors", "Processors", 6, 1.5,
+          [item("ae2:logic_processor", 4), item("ae2:engineering_processor", 4), item("ae2:calculation_processor", 4)],
+          after=["presses", "mv/mv_assembler"],
+          text=["Print silicon, gold, diamond and certus quartz plates in the forming press. An MV assembler then joins a "
+                "print, a printed silicon and redstone dust with some liquid soldering alloy.",
+                "Every part of the network takes processors, so give them their own small line of machines."]),
+    quest("controller", "ME Controller", 8, 0, item("ae2:controller"),
+          after=["processors", "fluix", "sky_stone", "odd2/advanced_table"],
+          text=["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth "
+                "sky stone, fluix, engineering processors, MV circuits and an MV machine hull.",
+                "You will want more than one, because each side of a controller block carries 32 channels. Put an "
+                "advanced auto table under a chest to make them."]),
+    quest("drive", "ME Drive", 8, 1.5, item("ae2:drive"),
+          after=["processors", "fluix", "odd2/advanced_table"],
+          text="The drive holds ten storage cells. It is made in the advanced crafting table as well."),
+    quest("power", "Power the Network", 8, -1.5, item("ae2:energy_acceptor"),
+          after=["controller"],
+          text="Put the energy acceptor next to the controller and connect a GregTech cable to it. The network makes no "
+               "power of its own here, and an acceptor on the network does not take power back out."),
+    quest("cell_1k", "1k Storage Cell", 10, 1.5, item("ae2:item_storage_cell_1k"),
+          after=["drive"],
+          text="An MV assembler makes the storage component. Each cell holds up to 63 kinds of items, so use cells for "
+               "many different things and drawers for large amounts of one thing."),
+    quest("cell_4k", "4k Storage Cell", 12, 1.5, item("ae2:item_storage_cell_4k"),
+          after=["cell_1k"],
+          text="Three 1k components make one 4k component. Larger cells come with the next tiers: 16k at HV, 64k at EV "
+               "and 256k at IV."),
+    quest("terminal", "ME Terminal", 10, 0, [item("ae2:crafting_terminal"), item("ae2:storage_bus")],
+          after=["controller", "drive"],
+          text="Put the terminal on a cable to see everything in the network. A storage bus on your drawer controller or "
+               "on an item vault adds what is in there, so nothing has to move."),
+    quest("cpu", "Crafting CPU", 12, 0, [item("ae2:1k_crafting_storage"), item("ae2:crafting_accelerator")],
+          after=["terminal", "cell_1k"],
+          text="A crafting CPU is a solid box of crafting units with at least one crafting storage. It runs one order at a "
+               "time. A co-processor lets it send out more steps at once."),
+    quest("patterns", "Patterns", 12, -1.5, [item("ae2:pattern_encoding_terminal"), item("ae2:blank_pattern", 8)],
+          after=["terminal"],
+          text=["A pattern tells the network how to make something. Look up a recipe and press the plus button to fill it "
+                "into the pattern encoding terminal.",
+                "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed "
+                "circuits and presses out of a processing pattern, because they stay in the machine."]),
+    quest("assembler", "Molecular Assembler", 14, -1.5, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
+          after=["patterns", "cpu"],
+          text="A molecular assembler next to a pattern provider makes everything that a crafting table can make."),
+    quest("autocraft", "Autocraft with GregTech", 14, 0, item("ae2:pattern_provider", 4),
+          after=["patterns", "cpu"],
+          text=["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes "
+                "the ingredients of its processing patterns in.",
+                "The result has to come back into the network. Let the machine eject into the provider, or put an "
+                "import bus or an interface on the output bus.",
+                "Set the programmed circuit in the machine itself and give each circuit setting its own machine. "
+                "GregTech's own ME buses arrive at EV."]),
+    quest("table_provider", "Autocraft in the Big Table", 16, 0,
+          item("applied_extended_crafting:table_advanced_pattern_provider"),
+          after=["autocraft", "odd2/advanced_auto_table"],
+          text="This provider contains an advanced auto table. Give it a processing pattern for the 5x5 recipe, and the "
+               "network makes controllers and drives by itself."),
+    quest("requester", "ME Requester", 16, -1.5, item("merequester:requester"),
+          after=["autocraft"],
+          text="The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders "
+               "more whenever the network runs low."),
+    quest("bottleneck", "Find the Bottleneck", 16, 1.5, item("ae2netanalyser:network_analyser"),
+          after=["autocraft"],
+          text=["When an order is stuck, open the crafting status in a terminal. It shows how long each step takes and "
+                "which one waits. The usual reasons are a machine without power, a full output or a wrong circuit.",
+                "The order preview can also show the whole craft as a tree, so you see what is missing before you start.",
+                "The network analyser shows the channels of a network in the world. A device without a channel does "
+                "nothing."]),
+]

@@ -40,10 +40,7 @@ QUESTS = [
                "phenolic board makes two of them."),
     quest("integrated", "Integrated Circuit", 8, 0, item("gtceu:basic_integrated_circuit", 4), after=["mv_circuit_assembler"]),
     quest("mv_chem", "MV Chemical Reactor", 4, 1.5, item("gtceu:mv_chemical_reactor"), after=["mv_hull"]),
-    quest("ae2", "ME Network and Autocrafting (coming)", 10, 0, check(), after=["integrated"],
-          text="Placeholder: Applied Energistics 2 arrives at MV, with tools that show why an autocraft is "
-               "stuck."),
-    quest("milestone", "Milestone 1 Complete", 12, 0, check(), after=["ae2", "mv_chem", "mv_motor", "mv_sensor", "miniature/automate"],
+    quest("milestone", "Milestone 1 Complete", 10, 0, check(), after=["ae2/autocraft", "mv_chem", "mv_motor", "mv_sensor", "miniature/automate"],
           text="This is the end of the first release. Later updates continue into HV."),
     quest("drilling_rig", "Oil from the Void", 6, 1.5, item("gtceu:mv_fluid_drilling_rig"), after=["mv_hull"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
