@@ -12,7 +12,8 @@ QUESTS = [
           after=["blood/slate", "lv/assembler", "electronics/diodes"],
           text=["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, wood "
                 "pulp and glue into two bare boards. One slate makes two boards.",
-                "Its diodes take doped junctions from a mana pool. Two magics, a glue pot and an assembler for one circuit."]),
+                "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
+                "assembler for one circuit."]),
     quest("mv_casing", "MV Machine Casing", 2, -1.5, item("gtceu:mv_machine_casing", 3),
           after=["aluminium", "steam/lv_casing"],
           text=["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight "
@@ -75,7 +76,7 @@ QUESTS = [
               choice=[reward("ae2:logic_processor", 8), reward("odd:developed_wafer", 8), reward("bloodmagic:blankslate", 16)]),
     quest("mv_chem", "MV Chemical Reactor", 4, 1.5, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"],
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
-               "saves half of the glue in hulls and three quarters of the gallium in diodes."),
+               "saves half of the glue in hulls and three quarters of the gallium in junction diodes."),
     quest("polyethylene", "Polyethylene", 6, 1.5, item("gtceu:polyethylene_plate", 8), after=["lv/chem"],
           text=["Ethylene and oxygen in a chemical reactor. Ethylene comes from ethanol, which wood tar and plants give, or "
                 "from oil.",

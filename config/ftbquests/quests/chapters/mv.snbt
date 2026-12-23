@@ -21,9 +21,9 @@
 		}
 		{
 			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC"]
-			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, wood pulp and glue into two bare boards. One slate makes two boards." "" "Its diodes take doped junctions from a mana pool. Two magics, a glue pot and an assembler for one circuit."]
+			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, wood pulp and glue into two bare boards. One slate makes two boards." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
 			id: "6CED13200B9D3FDB"
-			rewards: [{ count: 3, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
 			x: 2.0d
@@ -55,7 +55,7 @@
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
 			description: ["An assembler makes the emitter, and an LV assembler is enough. It takes a rune of fire and a rune of air."]
 			id: "50B9FBFE10B36CAA"
-			rewards: [{ count: 6, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "65FDD7B03D7EDCDE", item: "gtceu:mv_emitter", type: "item" }]
 			title: "MV Emitter"
 			x: 5.0d
@@ -65,7 +65,7 @@
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
 			description: ["The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."]
 			id: "139D07D96365D992"
-			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "17FD598FC045255C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0523B90BD56ED505", item: "gtceu:mv_sensor", type: "item" }]
 			title: "MV Sensor"
 			x: 5.0d
@@ -151,7 +151,7 @@
 			icon: "gtceu:good_integrated_circuit"
 			id: "68B88FD6F949E5A5"
 			optional: true
-			rewards: [{ id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "73303435E87451A9", type: "checkmark" } { count: 16L, id: "24D7E19D6F6AB0BF", item: "gtceu:good_integrated_circuit", type: "item" }]
 			title: "The Circuit Plant"
@@ -160,7 +160,7 @@
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "41D659A53020B9E7" "6D274176DE8899D8"]
-			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in diodes."]
+			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in junction diodes."]
 			id: "734ED3DF5668075F"
 			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02CD53747BF08B08", item: "gtceu:mv_chemical_reactor", type: "item" }]
@@ -224,7 +224,7 @@
 			description: ["The last drawer upgrade and the long range wireless terminal need aluminium plates and MV circuits here."]
 			id: "4FE360D091049B59"
 			optional: true
-			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "54655B210863EFBE", item: "functionalstorage:netherite_upgrade", type: "item" } { id: "1643739D02035FD7", item: "toms_storage:ts.adv_wireless_terminal", type: "item" }]
 			title: "Advanced Storage"
 			x: 2.0d
