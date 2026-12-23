@@ -4,7 +4,8 @@
 -- turtle and a chest for the runes below it. Point a mana spreader at the altar.
 --
 -- The altar tosses the runes up. Put a block on each of the other three sides of the space
--- above the altar, so that they fall back onto the altar, where the turtle takes them.
+-- above the altar, and one more on top of that space. Without that lid a rune can land on the
+-- supply chest, and the turtle then waits forever.
 --
 -- The supply chest needs a Wand of the Forest, livingrock, mana powder, manasteel ingots
 -- and the three items of the rune, which the table below lists. Each craft makes two runes.

@@ -35,6 +35,7 @@ setblock 4026 100 4004 minecraft:stone
 setblock 4026 101 4004 botania:runic_altar
 fill 4025 102 4004 4027 102 4005 minecraft:glass
 setblock 4026 102 4004 minecraft:air
+setblock 4026 103 4004 minecraft:glass
 setblock 4026 102 4003 minecraft:chest
 item replace block 4026 102 4003 container.0 with botania:mana_powder 4
 item replace block 4026 102 4003 container.1 with botania:manasteel_ingot 4

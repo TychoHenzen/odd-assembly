@@ -45,7 +45,8 @@ QUESTS = [
           text=["Hoppers and pipes cannot fill the runic altar, but a turtle can.",
                 "Put the turtle next to the altar, facing it. Put a chest with supplies on top of the turtle and a "
                 "chest for the runes below it. Put a block on each of the other three sides of the space above the "
-                "altar, because the runes jump up and would fall beside it. Point a mana spreader at the altar.",
+                "altar, and one more on top of that space, because the runes jump up and would land out of reach. "
+                "Point a mana spreader at the altar.",
                 "Put a Wand of the Forest, livingrock, mana powder, manasteel ingots and the items of the rune into the "
                 "supply chest, and leave one slot free. Open the turtle and type runes fire, runes air, runes water or "
                 "runes earth. Add a number to stop after that many crafts, for example runes fire 10.",

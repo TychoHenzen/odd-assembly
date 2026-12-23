@@ -30,7 +30,7 @@ hash = "c802f58a32856a7504c30b8cfd1c07508014d3ce1d7a00fac932ef06066215f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "c3f1726dc5d7390be0eef2b47abe6df1bf640faf9eec1089bd6dd97ffac2f021"
+hash = "85d57ccf22e46d78cf7d892057aba8071194e54f935ca194184259e47bc380cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -138,7 +138,7 @@ hash = "8565058c71b119b150e30174942eb6160e32de8d221a88fbad6533976a93f773"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/runes.lua"
-hash = "c801ddd175894ff8fd0eaccba6a0d0cf157464a53188c32e2fe53be8680a2d5c"
+hash = "fd157cd6250f95abb37ae9782e246c889a84fc733db5c5919542cc751380ee9f"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/miniaturized_frame.json"
