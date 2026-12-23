@@ -5,9 +5,19 @@ ICON = "gtceu:lv_machine_hull"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("hull", "LV Machine Hull", 0, 0, item("gtceu:lv_machine_hull"), after=["steam/lv_casing"], shape="gear",
-          text="Every LV machine starts with a hull, and every hull takes a casing from your mechanical crafters. You will "
-               "build dozens, so let the wall of crafters run while you do the rest."),
+    gate("insulator", "Stone Insulator", -2, 0, item("odd:stone_insulator", 2), after=["steam/lv_casing"],
+         text=["Every LV and MV machine hull takes two stone insulators, one beside each cable, and only a chisel makes "
+               "them. Craft a chisel from an iron ingot and a stick, smelt stone into smooth stone, then open the chisel "
+               "on a block of smooth stone and pick the insulator. One block gives one insulator. The stonecutter and "
+               "the saw do not make it.",
+               "To automate it, put an andesite casing and a chisel together into a mechanical chisel. Set its filter to "
+               "the stone insulator, power it with a shaft, and drop smooth stone on it or feed it from a belt or a "
+               "funnel. Without the filter it picks any variant, and the filter keeps it on the insulator. It chisels "
+               "with no player near it. You need dozens by MV, because every MV hull takes two as well."]),
+    quest("hull", "LV Machine Hull", 0, 0, item("gtceu:lv_machine_hull"), after=["insulator"], shape="gear",
+          text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters and two stone "
+               "insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run while "
+               "you do the rest."),
     quest("cable", "Cables", 2, -1.5, item("gtceu:tin_single_cable", 16), after=["hull", "odd2/cables"],
           text="Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so keep "
                "the generators close to the machines."),
