@@ -291,7 +291,7 @@
 		{
 			description: ["Extended Crafting has tables for recipes that do not fit a normal crafting table. The basic table is a 3x3 grid, and every bigger table is built from the one before it."]
 			id: "5DC4FBA39A858FBB"
-			rewards: [{ count: 8, id: "658181C28A7C7725", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "4A70E605A7BB9275", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "658181C28A7C7725", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4A70E605A7BB9275", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "696B6A5D17AE932B", item: "extendedcrafting:basic_table", type: "item" }]
 			title: "Bigger Crafting Tables"
 			x: 0.0d
