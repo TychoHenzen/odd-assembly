@@ -7,9 +7,11 @@ fit `machine`, for example:
 
     "create:mixing": machine("create:mechanical_mixer", "ingredients", "results"),
 """
+from collections import Counter
+
 from . import ae2, blood_magic, botania, create, lychee
 from .adapter import crafting, grid, machine
-from .rules import need
+from .rules import Slot, need
 
 # Mods with several recipe types have a module each. It holds their ADAPTERS, the types
 # they IGNORE, and the ACTIONS that need no recipe.
@@ -78,13 +80,29 @@ def barrel(*inputs):
     return adapt
 
 
+def field_cells(recipe):
+    """How many blocks of each component one miniaturization field takes."""
+    # Only a mixed layer brings its own size, so a recipe of nothing else may leave it out.
+    size, cells = recipe.get("recipeSize", 0), Counter()
+    for layer in recipe["layers"]:
+        kind = layer["type"].split(":")[-1]
+        if kind == "filled":
+            cells[layer["component"]] += size * size
+        elif kind == "hollow":
+            cells[layer["wall"]] += 4 * (size - 1)
+        elif kind == "mixed":
+            cells.update(mark for row in layer["pattern"] for mark in row)
+        elif kind != "empty":
+            raise ValueError(f"unknown layer type {kind}")
+    return cells
+
+
 def miniaturization(recipe, context):
-    # ASSUMPTION: one of each block is enough to count as reachable, because the
-    # recipe gives patterns instead of block counts, and all blocks here renew.
     slots = [need("compactcrafting:field_projector", amount=4), context.read.slot(recipe["catalyst"])]
-    for component in recipe["components"].values():
-        if component["block"] != "minecraft:air":
-            slots.append(context.read.slot(context.read.block(component["block"])))
+    cells = field_cells(recipe)
+    for mark, component in recipe["components"].items():
+        if cells[mark] and component["block"] != "minecraft:air":
+            slots.append(Slot((context.read.block(component["block"]),), cells[mark], True))
     yield slots, [context.read.output(output) for output in recipe["outputs"]]
 
 
@@ -174,6 +192,7 @@ ADAPTERS = {
 # These types have their logic in code instead of JSON. Most only change the color,
 # contents or trim of an item. world.py has rules for the ones that make a new item.
 IGNORED = {
+    "patchouli:shapeless_book_recipe",  # A guide book, which nothing needs.
     "almostunified:client_recipe_tracker",  # Tells recipe viewers which recipes were converted.
     "minecraft:smithing_trim", "minecraft:crafting_decorated_pot",
     *("minecraft:crafting_special_" + name for name in (

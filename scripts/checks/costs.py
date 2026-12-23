@@ -6,6 +6,8 @@ cheap side road can never lower it.
 """
 from collections import defaultdict, deque
 
+from . import lychee
+
 # What one craft adds. It keeps things that take only free materials from costing nothing.
 WORK = 0.02
 # What a recipe uses besides items, for each EU, mana and life point. A piece of coal gives
@@ -23,6 +25,8 @@ MAX_CHANGES = 200
 def missed(recipe, read):
     """How much of each output a recipe fails to give on average, because of its chances. A
     byproduct at ten percent counts as a tenth of an item, so it costs ten crafts."""
+    if recipe["type"].startswith("lychee:") and recipe["type"] != "lychee:crafting":
+        return lychee.missed(recipe, read)
     found = defaultdict(float)
 
     def search(data):

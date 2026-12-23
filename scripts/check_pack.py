@@ -3,6 +3,7 @@
     python scripts/check_pack.py                     check IDs and quest items
     python scripts/check_pack.py --why ITEM          print a chain of recipes to an item
     python scripts/check_pack.py --without ITEM ...  list what a player loses without these
+    python scripts/check_pack.py --gates             list what uses each part of the pack, and ways around it
 
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for. scripts/checks/allowlist.txt
@@ -16,6 +17,7 @@ import sys
 
 from checks import world
 from checks.exports import load_exports
+from checks.gates import print_gates
 from checks.reach import Reach, describe, print_chain
 from checks.references import References, quest_problems, quest_tasks, read_quests
 from checks.solver import Solver
@@ -153,6 +155,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--why", metavar="ITEM")
     mode.add_argument("--without", metavar="ITEM", nargs="+")
+    mode.add_argument("--gates", action="store_true")
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
@@ -163,6 +166,8 @@ def main():
         return why(reach, find_key(options.why, exports))
     if options.without:
         return without(exports, reach, [find_key(name, exports) for name in options.without])
+    if options.gates:
+        return 1 if print_gates(reach.rules, solve(reach), exports.items) else 0
     return check(exports, reach)
 
 

@@ -43,4 +43,36 @@ ServerEvents.recipes(event => {
         .EUt(30)
     })
   })
+
+  // A heart valve is a rubber ring that a blood altar brought to life. Every MV pump beats
+  // with two of them. A tier 1 altar is enough.
+  event.custom({
+    type: 'bloodmagic:altar',
+    input: { tag: 'forge:rings/rubber' },
+    output: { item: 'odd:heart_valve' },
+    upgradeLevel: 0,
+    altarSyphon: 500,
+    consumptionRate: 10,
+    drainRate: 5
+  }).id('odd:blood_magic/heart_valve')
+  ;['rubber', 'silicone_rubber', 'styrene_butadiene_rubber'].forEach(rubber => {
+    event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
+    event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
+  })
+  event.shaped('gtceu:mv_electric_pump', ['SXV', 'dPw', 'VMC'], {
+    S: '#forge:screws/bronze',
+    X: '#forge:rotors/bronze',
+    V: 'odd:heart_valve',
+    P: 'gtceu:steel_normal_fluid_pipe',
+    M: 'gtceu:mv_electric_motor',
+    C: 'gtceu:copper_single_cable',
+    d: '#gtceu:tools/crafting_screwdrivers',
+    w: '#gtceu:tools/crafting_wrenches'
+  }).id('odd:blood_magic/mv_electric_pump')
+  event.recipes.gtceu.assembler('odd:mv_electric_pump')
+    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe', '#forge:screws/bronze',
+      '#forge:rotors/bronze', '2x odd:heart_valve', 'gtceu:mv_electric_motor')
+    .itemOutputs('gtceu:mv_electric_pump')
+    .duration(100)
+    .EUt(30)
 })

@@ -136,6 +136,7 @@ ACTIONS = [
     ("digging gravel", ["minecraft:gravel"], ["minecraft:flint"]),
     ("digging clay", ["minecraft:clay"], ["4 minecraft:clay_ball"]),
     ("breaking glowstone", ["minecraft:glowstone"], ["2 minecraft:glowstone_dust"]),
+    ("mining a grown crystal bed", ["odd:crystal_cluster", PICKAXE], ["2 odd:silicon_seed", "odd:crystal_bed"]),
     ("breaking a melon", ["minecraft:melon"], ["3 minecraft:melon_slice"]),
 
     # Fishing.
@@ -169,6 +170,14 @@ for color in COLORS:
     ACTIONS.append((f"wetting {color} concrete powder",
                     [f"minecraft:{color}_concrete_powder", "!1000 fluid:minecraft:water"],
                     [f"minecraft:{color}_concrete"]))
+
+
+def ore_rules(read):
+    """Mining a GregTech ore block that an orechid grew. Other ore blocks have no source."""
+    for ore in read.items_like(r"gtceu:(?!crushed_|purified_|refined_).*_ore"):
+        raw = ore.replace("gtceu:", "gtceu:raw_").removesuffix("_ore")
+        if raw in read.exports.items:
+            yield read.world_rule(f"mining {ore}", [ore, PICKAXE], [raw])
 
 
 def fluid_container_actions(buckets):

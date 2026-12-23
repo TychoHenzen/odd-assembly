@@ -1,0 +1,98 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 400,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "C",
+          "-",
+          "C"
+        ],
+        [
+          "-",
+          "L",
+          "-"
+        ],
+        [
+          "C",
+          "-",
+          "C"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "P",
+          "H",
+          "P"
+        ],
+        [
+          "H",
+          "X",
+          "H"
+        ],
+        [
+          "P",
+          "H",
+          "P"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "C",
+          "-",
+          "C"
+        ],
+        [
+          "-",
+          "L",
+          "-"
+        ],
+        [
+          "C",
+          "-",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "H": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:mv_machine_hull"
+    },
+    "X": {
+      "type": "compactcrafting:block",
+      "block": "odd:wiring_harness"
+    },
+    "L": {
+      "type": "compactcrafting:block",
+      "block": "odd:clad_steel"
+    },
+    "C": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:steel_frame"
+    },
+    "P": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:steel_gearbox"
+    }
+  },
+  "catalyst": {
+    "id": "gtceu:lv_electric_piston"
+  },
+  "outputs": [
+    {
+      "id": "odd:forge_core",
+      "Count": 4
+    }
+  ]
+}
