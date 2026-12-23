@@ -12,7 +12,8 @@ QUESTS = [
           after=["blood/slate", "lv/assembler", "electronics/diodes"],
           text=["Its phenolic circuit board takes a blank slate from the blood altar. A chemical reactor makes two "
                 "boards from one slate, and your hands make only one.",
-                "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]),
+                "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
+                "assembler for one circuit."]),
     quest("mv_casing", "MV Machine Casing", 2, -1.5, item("gtceu:mv_machine_casing", 3),
           after=["aluminium", "steam/lv_casing"],
           text=["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight "
