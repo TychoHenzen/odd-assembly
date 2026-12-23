@@ -91,7 +91,8 @@ function Copy-MainDownloads([string]$GameDir) {
 
 function Get-PackUri {
     # packwiz-installer accepts a file:// URI, so no local web server is needed.
-    ([System.Uri](Join-Path $RepoRoot 'pack.toml')).AbsoluteUri
+    $path = (Join-Path $RepoRoot 'pack.toml') -replace '\\', '/'
+    'file:///' + [System.Uri]::EscapeUriString($path.TrimStart('/'))
 }
 
 function Copy-ManualMods([string]$ModsDir) {

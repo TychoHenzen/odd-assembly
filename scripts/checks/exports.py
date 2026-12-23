@@ -45,10 +45,14 @@ def in_order(data):
     if isinstance(data, dict):
         return {key: in_order(data[key]) for key in sorted(data)}
     if isinstance(data, list):
-        data = [in_order(entry) for entry in data]
-        if all(isinstance(entry, dict) and isinstance(entry.get("id"), str) for entry in data):
-            return sorted(data, key=lambda entry: entry["id"])
+        return sort_named([in_order(entry) for entry in data])
     return data
+
+
+def sort_named(entries):
+    if all(isinstance(entry, dict) and "id" in entry for entry in entries):
+        return sorted(entries, key=lambda entry: entry["id"])
+    return entries
 
 
 def load_exports(root):

@@ -80,6 +80,9 @@ Before you push, a change must pass the same checks as CI (`.github/workflows/ci
 4. `test-client.ps1` after a change to `mods/`, `kubejs/startup_scripts/` or `kubejs/assets/`. CI
    does not run this either.
 
+- The CI job `quality-guard` also wants each pull request to remove one old finding from the files it
+  touches, and it reports every new `TestCase` class as dead code. Add tests to a class in
+  `test_checks.py` that exists.
 - A worktree works without setup. The scripts copy Forge and the mods from the main checkout.
 - One game runs at a time on this machine. The scripts wait for each other, and one that
   prints BUSY tested nothing, so run it again.
