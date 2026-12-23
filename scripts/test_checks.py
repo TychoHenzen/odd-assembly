@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -339,6 +340,40 @@ class ReferenceTest(unittest.TestCase):
                           'tasks: [{ id: "8000000000000000", item: "a:dirt", type: "item" }\n'
                           '{ fluid: "a:no", type: "fluid" }] }] }')
         self.assertEqual(len(list(quest_problems({"q": data}, fake_exports()))), 4)
+
+    def test_diodes_come_from_junctions_and_from_wafers(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "kubejs/server_scripts/electronics.js"), newline="") as file:
+            script = file.read()
+        removed = re.search(r"\[((?:\s*'diode_[a-z_]+',?)+)\s*\]\s*\.forEach\(name => event\.remove", script)
+        self.assertIsNotNone(removed, "the list of removed diode recipes moved")
+        # E1: the two stock wafer recipes stay, so they need no junction and no gallium arsenide.
+        self.assertEqual(re.findall(r"'(diode_[a-z_]+)'", removed.group(1)),
+                         ["diode_glass", "diode_glass_annealed", "diode_polyethylene", "diode_polyethylene_annealed"])
+        # E2: a pile makes four junctions for 4000 mana.
+        pool = re.search(r"type: 'botania:mana_infusion',(.*?)\}\)\.id\('odd:botania/doped_junction'\)", script, re.S).group(1)
+        self.assertIn("input: { tag: 'forge:small_dusts/gallium_arsenide' }", pool)
+        self.assertIn("output: { item: 'odd:doped_junction', count: 4 }", pool)
+        self.assertIn("mana: 4000", pool)
+        # Keeps: each junction recipe still takes one junction, and no assembler takes gallium arsenide.
+        for name, count in (("glass", 1), ("glass_annealed", 2), ("polyethylene", 2), ("polyethylene_annealed", 4)):
+            self.assertRegex(script, r"diode\('diode_%s', '[a-z_]+', '[a-z]+', %d\)" % (name, count))
+        self.assertIn("'odd:doped_junction'", script.split("const diode =")[1])
+        self.assertNotIn("gallium_arsenide", script.split("const diode =")[1])
+        # Keeps: the pocket anchor still takes doped junctions.
+        with open(os.path.join(root, "kubejs/server_scripts/extended_crafting.js"), newline="") as file:
+            self.assertIn("odd:doped_junction", file.read())
+
+    def test_the_quests_name_both_diode_routes(self):
+        from chapters import electronics, lv, mv
+        text = {key: " ".join(entry["text"] if isinstance(entry["text"], list) else [entry["text"]])
+                for module in (electronics, lv, mv) for entry in module.QUESTS for key in [entry["key"]]}
+        self.assertIn("4000 mana", text["junction"])
+        self.assertIn("four junctions", text["junction"])
+        self.assertIn("silicon wafer", text["diodes"])
+        self.assertIn("without any mana", text["junction"])
+        for key, words in text.items():
+            self.assertNotIn("every one of them now has a little mana", words, key)
 
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):

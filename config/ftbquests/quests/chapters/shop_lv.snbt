@@ -185,7 +185,7 @@
 			icon: "extendedcrafting:basic_auto_table"
 			id: "47DD25BEA597732F"
 			rewards: [{ id: "1188C657D4016C29", item: "extendedcrafting:basic_auto_table", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "7A06579DF3EF6225", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 4L, id: "402F07C8373E84C0", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "7A06579DF3EF6225", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "402F07C8373E84C0", item: "odd:steel_coin", type: "item" }]
 			title: "Basic Auto Table"
 			x: 7.5d
 			y: 4.0d

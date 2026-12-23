@@ -46,15 +46,19 @@ ServerEvents.recipes(event => {
       .EUt(120)
   })
 
-  // A mana pool dopes gallium arsenide into a junction, and every diode takes one.
+  // A mana pool dopes one small pile of gallium arsenide into four junctions, so mana makes the
+  // rare gallium go four times as far. A junction takes the place of the gallium arsenide in
+  // the diode recipes below.
   event.custom({
     type: 'botania:mana_infusion',
     input: { tag: 'forge:small_dusts/gallium_arsenide' },
-    output: { item: 'odd:doped_junction' },
-    mana: 1000
+    output: { item: 'odd:doped_junction', count: 4 },
+    mana: 4000
   }).id('odd:botania/doped_junction')
-  ;['diode_glass', 'diode_glass_annealed', 'diode_polyethylene', 'diode_polyethylene_annealed',
-    'diode_polyethylene_wafer', 'diode_polyethylene_annealed_wafer']
+  // The diodes from a silicon wafer (gtceu:assembler/diode_polyethylene_wafer and
+  // diode_polyethylene_annealed_wafer) keep GregTech's own recipes, which need no junction and
+  // no mana. Gallium arsenide itself goes into no assembler recipe.
+  ;['diode_glass', 'diode_glass_annealed', 'diode_polyethylene', 'diode_polyethylene_annealed']
     .forEach(name => event.remove({ id: `gtceu:assembler/${name}` }))
   const diode = (name, wire, fluid, count) => event.recipes.gtceu.assembler(`odd:${name}`)
     .itemInputs(`4x #forge:fine_wires/${wire}`, 'odd:doped_junction')
