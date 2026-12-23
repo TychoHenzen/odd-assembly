@@ -3,6 +3,7 @@
 Usage: python scripts/test_checks.py
 """
 import contextlib
+import importlib
 import io
 import json
 import os
@@ -351,6 +352,34 @@ class ReferenceTest(unittest.TestCase):
                           'tasks: [{ id: "8000000000000000", item: "a:dirt", type: "item" }\n'
                           '{ fluid: "a:no", type: "fluid" }] }] }')
         self.assertEqual(len(list(quest_problems({"q": data}, fake_exports()))), 4)
+
+    def test_the_assembler_presses_the_slate_into_the_bare_phenolic_board(self):
+        script = server_scripts()["blood_magic.js"]
+        # Without this remove GregTech's own recipe makes bare boards from wood dust and glue, slate or no slate.
+        remove = "event.remove({ output: 'gtceu:phenolic_circuit_board' })"
+        self.assertEqual(script.count(remove), 1)
+        self.assertLess(script.index(remove), script.index("gtceu.assembler('odd:phenolic_board')"))
+        assembler = script[script.index(remove):script.index("event.remove({ output: 'gtceu:phenolic_printed")]
+        for part in ("2x #forge:dusts/wood", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
+                     "'2x gtceu:phenolic_circuit_board'"):
+            self.assertIn(part, assembler)
+        etching = script[script.index("event.remove({ output: 'gtceu:phenolic_printed"):script.index("A heart valve")]
+        self.assertNotIn("blankslate", etching)
+        self.assertNotIn("event.shaped", etching)
+        for part in ("iron_iii_chloride: 100", "sodium_persulfate: 200", "'4x #forge:foils/silver'",
+                     "'gtceu:phenolic_printed_circuit_board'"):
+            self.assertIn(part, etching)
+
+    def test_the_quests_put_the_slate_in_the_bare_board(self):
+        wanted = {("mv", "good_circuit"): ("assembler", "two"), ("blood", "slate_line"): ("assembler", "two"),
+                  ("lv", "chem"): ("reactor takes none",)}
+        for (key, name), parts in wanted.items():
+            module = importlib.import_module(f"chapters.{key}")
+            text = " ".join(next(q for q in module.QUESTS if q["key"] == name)["text"])
+            self.assertNotIn("by hand", text)
+            self.assertNotIn("your hands", text)
+            for part in parts:
+                self.assertIn(part, text)
 
     def test_diodes_come_from_junctions_and_from_wafers(self):
         scripts = server_scripts()

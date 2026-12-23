@@ -26,7 +26,7 @@ hash = "4b717908d1079395d0f4d7500efebb1440df8ef602d6ac3d748132b5222a808d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
-hash = "ddcbe9b74728a844069ee74ffa9fcb2c4ba99c79bf85566fa4f43e7a4b457edc"
+hash = "56b1934dab6db6dc443c27f715f6b4611c79dbc10a401942831a2ce8908ed4f3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
@@ -42,7 +42,7 @@ hash = "d89b6dd45cfc2e8eb6b04ab9e406b614673470f8375572b6cd6fb6d31ffcc99c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "2c52b7205b85790c67d7e467eaffbc6787218e1ab3014ce37dc0b83a23a4d089"
+hash = "1cf3a2ae736646f0a4b32df8018a5b46db05e1e353f62b54e70fed9d9887cc47"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
@@ -50,7 +50,7 @@ hash = "009851c8f1a976b0ffedaf38879877134cbd50d70d548a41b87706d5048d1ff1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "b52bed6bd72bdb248181abb2dcbe3badd2edb8cfef47f59d8fe7e463b1689466"
+hash = "89022b4b6136cdd914d8d1a73afbdc7e2fcc31bb9c7f8ba879afc983646903ef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -310,7 +310,7 @@ hash = "3db4964d03801742f3a2dc0fd5e7b4ac2f87518b052a1c02d820eba8ae868296"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "cd0db2ebd97ea409c74b8d6b188ea5e24023c1282388bb4e61116fcf5b940504"
+hash = "6171453e58dc91fd9e9bdef64620e1c6dc0bb462834206d6390740b496a0fb7b"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
