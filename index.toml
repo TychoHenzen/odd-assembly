@@ -330,7 +330,7 @@ hash = "85e236ad8080c4595ef6912bddd3553f91d84027b28b12bf492703e301b14100"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
-hash = "956e9b45414262a2b71b38be818146a37f4f5dbccd2589793eb5042ef7f33fa1"
+hash = "db3a904bf0261440ff49803ad582d483df40a5c8efad7d55b2284ee5995b1ba3"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
