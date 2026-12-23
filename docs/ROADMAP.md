@@ -141,7 +141,7 @@ crafting column, and section 5 explains the resource column.
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps, anvil cracking | Clamp kiln for all bricks, deployer line for vacuum tubes, latex pools for circuit boards, Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, heating coils from a miniaturization field, blast diamonds, mana junctions in every diode | Tom's crafting terminal, drawer controller |
+| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
 | MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames in every MV hull, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
@@ -434,8 +434,12 @@ removes the mana fluxfield, because it turns mana into Forge Energy.
   sensors. An emitter sends, so `gtceu:mv_emitter` takes fire and air. A sensor
   receives, so `gtceu:mv_sensor` takes water and earth. Only an assembler makes the
   emitter, because its recipe no longer fits a crafting grid. An LV assembler is enough.
-- **MV:** a mana pool turns a small pile of gallium arsenide into an
-  `odd:doped_junction` for 1000 mana, and every diode takes one.
+- **MV:** a mana pool turns a small pile of gallium arsenide into four
+  `odd:doped_junction` for 4000 mana, so mana makes the rare gallium go four times as far. A
+  junction takes the place of the gallium arsenide in the four stock diode recipes. The two
+  stock silicon wafer recipes (`diode_polyethylene_wafer` and `diode_polyethylene_annealed_wafer`)
+  stay as GregTech ships them, need no junction and no mana, and give 2 and 4 diodes. Gallium
+  arsenide goes into no assembler recipe directly.
 - **HV:** the seasonal runes go into HV emitters and sensors, and manasteel
   makes the field core's casing.
 - **EV:** Terrasteel from the Terrestrial Agglomeration Plate goes into EV
@@ -544,7 +548,7 @@ after a recipe change.
 | Machine cores | 60 (15 fields) | `field forge_core` and so on |
 | Wiring harnesses | 15 | Advanced auto table |
 | MV mechanisms | 63 | Deployer line |
-| Doped junctions | 137 (137000 mana) | Dropper and hopper on a mana pool |
+| Doped junctions | 137 (34 piles, 136000 mana) | Dropper and hopper on a mana pool |
 | Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
 | Developed wafers | 161 | Create spout and a lit stream, or two pools |
 | Silicon seeds | 80 (40 grown clusters) | `tend crystals` |
@@ -553,7 +557,8 @@ Vacuum tubes are missing, because integrated circuits replace them once the lase
 runs. Until then each LV circuit takes two, and only a deployer line makes them.
 
 `check_pack.py --gates` lists every `odd:` part with its users, and every recipe that goes
-around it. The only ways around are the phosphorus doped wafers, which need an HV blast furnace.
+around it. The ways around are the phosphorus doped wafers, which need an HV blast furnace, and
+the stock silicon wafer diodes, which skip the doped junction on purpose.
 
 ## 8. Ores, unification and compression
 

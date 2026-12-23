@@ -165,9 +165,9 @@
 		}
 		{
 			dependencies: ["1E11603893D736DF" "62A2532A310B1993"]
-			description: ["A diode is a crystal that lets current through one way, and mana is very good at telling a crystal what to do. Throw a small pile of gallium arsenide dust into a mana pool. It takes 1000 mana." "" "Each MV circuit takes diodes, so every one of them now has a little mana in it."]
+			description: ["A diode is a crystal that lets current through one way, and mana is very good at telling a crystal what to do. Throw a small pile of gallium arsenide dust into a mana pool. It takes 4000 mana and gives four junctions, so mana makes the rare gallium go four times as far." "" "A silicon wafer makes diodes without any mana, and the Diodes quest says how. The junction is the way to start when you have only a little gallium."]
 			id: "43A2258819332165"
-			rewards: [{ count: 7, id: "21ECA5ACE53CB1B2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "21ECA5ACE53CB1B2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "6996EA7FBA9E5CCF", item: "odd:doped_junction", type: "item" }]
@@ -177,9 +177,9 @@
 		}
 		{
 			dependencies: ["43A2258819332165"]
-			description: ["One junction makes one diode with copper wire and glass, two if either the wire is annealed copper or the glass is polyethylene, and four if both are." "" "The assembler takes all of these. The better recipe costs you a chemical reactor and saves three quarters of the gallium, which is the rarest thing in here."]
+			description: ["One junction makes one diode with copper wire and glass, two if either the wire is annealed copper or the glass is polyethylene, and four if both are. The assembler takes all of these. The better recipe costs you a chemical reactor and saves three quarters of the gallium, which is the rarest thing in here." "" "A plain silicon wafer needs no gallium and no mana. Put it in the assembler with four fine copper wires and polyethylene for two diodes, or with four fine annealed copper wires for four. The wafer is the cheaper route once you can make silicon."]
 			id: "17716B4C4DF926BC"
-			rewards: [{ count: 8, id: "43385AB42F67CECB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "43385AB42F67CECB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "63D0139BCB000B73", item: "gtceu:diode", type: "item" }]
 			title: "Diodes"
 			x: 2.0d
@@ -187,11 +187,11 @@
 		}
 		{
 			dependencies: ["17716B4C4DF926BC" "094BF50B397569E0"]
-			description: ["Problem: a pool hands out mana to anything that falls in, and takes in only what your flowers make." "" "A dropper over the pool and a hopper below it are enough for the items, because the pool changes them at once. Hold the dropper with a comparator, which reads how full the pool is." "" "Work out the flow. Thirty-two junctions take 32000 mana, and a rune takes 5200 for each craft. One pair of endoflames is no longer enough for both."]
+			description: ["Problem: a pool hands out mana to anything that falls in, and takes in only what your flowers make." "" "A dropper over the pool and a hopper below it are enough for the items, because the pool changes them at once. Hold the dropper with a comparator, which reads how full the pool is." "" "Work out the flow. Thirty-two junctions are eight piles and take 32000 mana, and a rune takes 5200 for each craft. One pair of endoflames is no longer enough for both."]
 			icon: "botania:mana_pool"
 			id: "71FB950807C86580"
 			optional: true
-			rewards: [{ count: 6, id: "5E6E2FF1B065C021", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2C0F9AC8204008B4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "5E6E2FF1B065C021", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "2C0F9AC8204008B4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "3258331F5C98D51D", type: "checkmark" } { count: 32L, id: "12FE1351D6BA41C3", item: "odd:doped_junction", type: "item" }]
 			title: "Mana on Tap"
