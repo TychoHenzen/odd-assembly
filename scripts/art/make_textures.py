@@ -88,6 +88,17 @@ def harness():
     return image
 
 
+def insulator():
+    """Grey stone with ribs, which the model's discs and pin cut from."""
+    color = (150, 152, 158)
+    image, draw = canvas(color, 4, 21)
+    for y in range(0, SIZE, 4):
+        draw.line((0, y, 15, y), fill=shade(color, 34))
+        draw.line((0, y + 1, 15, y + 1), fill=shade(color, 12))
+        draw.line((0, y + 3, 15, y + 3), fill=shade(color, -46))
+    return image
+
+
 def core(accent, symbol):
     """A machine core: a dark steel shell around a lit symbol, one point per filled mark."""
     image, draw = canvas((96, 102, 112), 4, 7)
@@ -179,6 +190,7 @@ def main():
         "unfired_firebricks": bricks((186, 176, 160), (150, 140, 126), 12),
         "clad_steel": clad(), "wiring_harness": harness(),
         "crystal_bed": crystal_bed(False), "crystal_cluster": crystal_bed(True),
+        "stone_insulator": insulator(),
     }
     for metal, color in (("cupronickel", (184, 132, 96)), ("kanthal", (170, 168, 130))):
         block[f"{metal}_winding"], block[f"{metal}_winding_top"] = winding(color)
