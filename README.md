@@ -38,6 +38,9 @@ the server headless and prints PASS or FAIL. It fails if the server does not
 reach "Done", if a crash report appears, or if KubeJS logs errors. The server
 needs several GB of free memory, so close other Minecraft instances first.
 
+After that, `scripts\test-turtles.ps1` runs the pack's turtle programs on the same server
+with no player online. It takes about four minutes.
+
 ## Tooling
 
 You need packwiz (`go install github.com/packwiz/packwiz@latest`) and a Java 17

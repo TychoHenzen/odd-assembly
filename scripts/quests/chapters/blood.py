@@ -9,8 +9,17 @@ QUESTS = [
           text="Stand next to the altar and use the knife. Each cut costs you health and puts life essence into the "
                "altar. Let your health grow back before you cut yourself again."),
     quest("slate", "Blank Slate", 2, 0, item("bloodmagic:blankslate", 8), after=["altar"],
-          text="Put stone into an altar that holds enough life essence and wait. Hoppers and pipes can fill and empty "
-               "the altar, so slates are easy to automate once you have a source of life essence."),
+          text="Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every "
+               "circuit board from MV on takes a slate."),
+    quest("slate_line", "Automate the Slates", 0, 1.5, check(), after=["slate"],
+          text=["Phenolic circuit boards need blank slates. A slate makes one board by hand and two boards in a "
+                "chemical reactor. An MV electronic circuit therefore costs 1000 or 500 life essence, and an MV "
+                "integrated circuit costs half of that, because one board makes two.",
+                "A pipe or a hopper puts stone into the altar, and a pipe with a filter for blank slates takes them "
+                "out. Let the altar take one stone at a time.",
+                "Your own blood is enough for the first boards. Before you make circuits in bulk, build the Well of "
+                "Suffering, which gives 500 life essence for each zombie. Tick this quest when slates come out "
+                "without you."]),
     quest("weak_orb", "Weak Blood Orb", 2, -1.5, item("bloodmagic:weakbloodorb"), after=["altar"],
           text="A diamond in the altar becomes an orb. The orb links you to your soul network, which stores life "
                "essence. Leave the orb in a filled altar to fill the network."),
@@ -43,12 +52,16 @@ QUESTS = [
           text="Click a ritual stone with one of these tools to draw a rune on it. The tier 3 altar makes all five, "
                "and the dusk tool comes from a block of coal here. Ghast tears for the air tool come from soul sand "
                "in a sieve with a diamond mesh."),
+    quest("diviner", "Dusk Ritual Diviner", 12, 1.5, item("bloodmagic:ritualdivinerdusk"), after=["inscription"],
+          text="The diviner places ritual stones for you, with their runes on them. Choose a ritual with it and click "
+               "the master ritual stone until every stone stands. It takes imbued slates here, which a tier 3 altar "
+               "makes."),
     quest("activation", "Activation Crystal", 10, -1.5, item("bloodmagic:activationcrystalweak"), after=["third_tier"],
           text="Craft a lava crystal and put it into the tier 3 altar. The crystal starts a ritual."),
     quest("well", "Well of Suffering", 12, 0, check(), after=["ritual_stones", "inscription", "activation"],
           text=["This ritual hurts every mob near it and puts their life essence into a blood altar. Build it under a "
-                "dark platform where mobs spawn, with the altar close by. The guide book shows the pattern, which "
-                "needs 36 ritual stones with runes on them.",
+                "dark platform where mobs spawn, with the altar close by. It needs 36 ritual stones with runes on "
+                "them, and the dusk ritual diviner sets them for you.",
                 "Starting it costs 40000 life essence from your network, so fill a magician's orb first. After that "
                 "your slates no longer cost your own blood. Tick this quest when it runs."]),
 ]

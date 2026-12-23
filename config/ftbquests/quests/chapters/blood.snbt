@@ -18,12 +18,21 @@
 		}
 		{
 			dependencies: ["653EA47C0524C208"]
-			description: ["Put stone into an altar that holds enough life essence and wait. Hoppers and pipes can fill and empty the altar, so slates are easy to automate once you have a source of life essence."]
+			description: ["Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every circuit board from MV on takes a slate."]
 			id: "29E2387F2DD13C30"
 			tasks: [{ count: 8L, id: "23C8F9D864FC7A1F", item: "bloodmagic:blankslate", type: "item" }]
 			title: "Blank Slate"
 			x: 2.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["29E2387F2DD13C30"]
+			description: ["Phenolic circuit boards need blank slates. A slate makes one board by hand and two boards in a chemical reactor. An MV electronic circuit therefore costs 1000 or 500 life essence, and an MV integrated circuit costs half of that, because one board makes two." "" "A pipe or a hopper puts stone into the altar, and a pipe with a filter for blank slates takes them out. Let the altar take one stone at a time." "" "Your own blood is enough for the first boards. Before you make circuits in bulk, build the Well of Suffering, which gives 500 life essence for each zombie. Tick this quest when slates come out without you."]
+			id: "1210C8D32EFA60DE"
+			tasks: [{ id: "29AC258B33364A5D", type: "checkmark" }]
+			title: "Automate the Slates"
+			x: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["653EA47C0524C208"]
@@ -97,6 +106,15 @@
 			y: 1.5d
 		}
 		{
+			dependencies: ["06F60782D3B567BA"]
+			description: ["The diviner places ritual stones for you, with their runes on them. Choose a ritual with it and click the master ritual stone until every stone stands. It takes imbued slates here, which a tier 3 altar makes."]
+			id: "39F49507F3B2A63D"
+			tasks: [{ id: "6E006457EA2CFDD4", item: "bloodmagic:ritualdivinerdusk", type: "item" }]
+			title: "Dusk Ritual Diviner"
+			x: 12.0d
+			y: 1.5d
+		}
+		{
 			dependencies: ["62144FA904A77786"]
 			description: ["Craft a lava crystal and put it into the tier 3 altar. The crystal starts a ritual."]
 			id: "2F4BC60C40CE978B"
@@ -107,7 +125,7 @@
 		}
 		{
 			dependencies: ["2D38B53B1AB0153C" "06F60782D3B567BA" "2F4BC60C40CE978B"]
-			description: ["This ritual hurts every mob near it and puts their life essence into a blood altar. Build it under a dark platform where mobs spawn, with the altar close by. The guide book shows the pattern, which needs 36 ritual stones with runes on them." "" "Starting it costs 40000 life essence from your network, so fill a magician's orb first. After that your slates no longer cost your own blood. Tick this quest when it runs."]
+			description: ["This ritual hurts every mob near it and puts their life essence into a blood altar. Build it under a dark platform where mobs spawn, with the altar close by. It needs 36 ritual stones with runes on them, and the dusk ritual diviner sets them for you." "" "Starting it costs 40000 life essence from your network, so fill a magician's orb first. After that your slates no longer cost your own blood. Tick this quest when it runs."]
 			id: "4AB09AF0704A9802"
 			tasks: [{ id: "5CFF116F239EE6FD", type: "checkmark" }]
 			title: "Well of Suffering"

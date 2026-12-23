@@ -90,11 +90,20 @@
 		}
 		{
 			dependencies: ["2EEDF4E48BE441BF"]
-			description: ["The runes of water, fire, earth and air are the first ones, and the later runes are made of them." "" "Hoppers and pipes cannot fill the altar. To automate it, let a dropper or a turtle drop the ingredients on it, let a dispenser click it with a Wand of the Forest, and let a Hopperhock flower pick up the rune."]
+			description: ["The runes of water, fire, earth and air are the first ones, and the later runes are made of them." "" "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]
 			id: "086B9B6785323501"
 			tasks: [{ id: "1AD1E4289482AC11", item: "botania:rune_water", type: "item" } { id: "7F1C7AD381C92AEA", item: "botania:rune_fire", type: "item" } { id: "1203956CB97EE091", item: "botania:rune_earth", type: "item" } { id: "2CEA3A82C51F30F8", item: "botania:rune_air", type: "item" }]
 			title: "Elemental Runes"
 			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["086B9B6785323501" "7CEE3C7926847FDA"]
+			description: ["Hoppers and pipes cannot fill the runic altar, but a turtle can." "" "Put the turtle next to the altar, facing it. Put a chest with supplies on top of the turtle and a chest for the runes below it. Put a block on each of the other three sides of the space above the altar, because the runes jump up and would fall beside it. Point a mana spreader at the altar." "" "Put a Wand of the Forest, livingrock, mana powder, manasteel ingots and the items of the rune into the supply chest, and leave one slot free. Open the turtle and type runes fire, runes air, runes water or runes earth. Add a number to stop after that many crafts, for example runes fire 10." "" "One craft uses 5200 mana, so give the altar a full mana pool. Tick this quest when it runs."]
+			id: "6130F0CE0D0BD231"
+			tasks: [{ id: "346FF1BB2CB99FEB", type: "checkmark" }]
+			title: "Automate the Runes"
+			x: 16.0d
 			y: 0.0d
 		}
 	]

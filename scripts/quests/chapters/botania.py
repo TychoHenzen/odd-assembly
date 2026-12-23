@@ -1,4 +1,4 @@
-from quest_data import item, quest
+from quest_data import check, item, quest
 
 TITLE = "7. Botania"
 ICON = "botania:pure_daisy"
@@ -39,7 +39,15 @@ QUESTS = [
            item("botania:rune_air")],
           after=["runic_altar"],
           text=["The runes of water, fire, earth and air are the first ones, and the later runes are made of them.",
-                "Hoppers and pipes cannot fill the altar. To automate it, let a dropper or a turtle drop the "
-                "ingredients on it, let a dispenser click it with a Wand of the Forest, and let a Hopperhock flower "
-                "pick up the rune."]),
+                "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a "
+                "rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]),
+    quest("rune_turtle", "Automate the Runes", 16, 0, check(), after=["elemental_runes", "miniature/turtle"],
+          text=["Hoppers and pipes cannot fill the runic altar, but a turtle can.",
+                "Put the turtle next to the altar, facing it. Put a chest with supplies on top of the turtle and a "
+                "chest for the runes below it. Put a block on each of the other three sides of the space above the "
+                "altar, because the runes jump up and would fall beside it. Point a mana spreader at the altar.",
+                "Put a Wand of the Forest, livingrock, mana powder, manasteel ingots and the items of the rune into the "
+                "supply chest, and leave one slot free. Open the turtle and type runes fire, runes air, runes water or "
+                "runes earth. Add a number to stop after that many crafts, for example runes fire 10.",
+                "One craft uses 5200 mana, so give the altar a full mana pool. Tick this quest when it runs."]),
 ]

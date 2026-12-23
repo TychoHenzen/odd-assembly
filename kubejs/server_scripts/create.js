@@ -12,9 +12,137 @@ ServerEvents.recipes(event => {
     .id('create:crafting/kinetics/item_vault')
   event.shaped('create_connected:item_silo', ['BCB'], { B: bronze, C: barrel })
     .id('create_connected:crafting/kinetics/item_silo')
+
+  // Turtles need a precision mechanism in place of one ingot. CC: Tweaked's own recipe type
+  // keeps the ID and the label of the computer. An advanced turtle also crafts from a
+  // normal one, which has paid for its mechanism.
+  const turtle = (kind, metal) => {
+    event.remove({ id: `computercraft:turtle_${kind}` })
+    event.custom({
+      type: 'computercraft:turtle',
+      category: 'redstone',
+      pattern: ['#P#', '#C#', '#I#'],
+      key: {
+        '#': { tag: `forge:ingots/${metal}` },
+        P: { item: 'create:precision_mechanism' },
+        C: { item: `computercraft:computer_${kind}` },
+        I: { tag: 'forge:chests/wooden' }
+      },
+      result: { item: `computercraft:turtle_${kind}` }
+    }).id(`odd:create/turtle_${kind}`)
+  }
+  turtle('normal', 'iron')
+  turtle('advanced', 'gold')
+
+  // One mechanism per voltage tier, made on a line of deployers with a press at its end. A
+  // later tier sends the part around the line more often.
+  const mechanism = (tier, metal, cable, loops) => {
+    const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
+    const step = (type, held) => ({ type: type, ingredients: [incomplete].concat(held), results: [incomplete] })
+    // check_pack: types
+    const deploying = 'create:deploying'
+    const pressing = 'create:pressing'
+    // check_pack: end
+    event.custom({
+      type: 'create:sequenced_assembly',
+      ingredient: { tag: `forge:plates/${metal}` },
+      transitionalItem: incomplete,
+      sequence: [
+        step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
+        step(deploying, [{ tag: `forge:small_springs/${metal}` }]),
+        step(deploying, [{ item: `gtceu:${cable}_single_cable` }]),
+        step(pressing, [])
+      ],
+      results: [{ item: `odd:${tier}_mechanism` }],
+      loops: loops
+    }).id(`odd:create/${tier}_mechanism`)
+  }
+  mechanism('lv', 'steel', 'tin', 1)
+  mechanism('mv', 'aluminium', 'copper', 2)
+
+  // Robot arms and conveyor modules. The mechanism takes the place of one cable. It holds
+  // at least one cable itself, so GregTech's recycling never returns more than went in.
+  const RUBBERS = ['rubber', 'silicone_rubber', 'styrene_butadiene_rubber']
+  const movingParts = (tier, rod, cable) => {
+    const part = `odd:${tier}_mechanism`
+    const wire = `gtceu:${cable}_single_cable`
+    const motor = `gtceu:${tier}_electric_motor`
+    const piston = `gtceu:${tier}_electric_piston`
+    const circuit = `#gtceu:circuits/${tier}`
+    const arm = `gtceu:${tier}_robot_arm`
+    const conveyor = `gtceu:${tier}_conveyor_module`
+
+    event.remove({ id: `gtceu:shaped/robot_arm_${tier}` })
+    event.remove({ id: `gtceu:assembler/robot_arm_${tier}` })
+    event.shaped(arm, ['CGC', 'MRM', 'PXR'], {
+      C: wire, G: part, M: motor, R: `#forge:rods/${rod}`, P: piston, X: circuit
+    }).id(`odd:create/${tier}_robot_arm`)
+    event.recipes.gtceu.assembler(`odd:${tier}_robot_arm`)
+      .itemInputs(`2x ${wire}`, part, `2x #forge:rods/${rod}`, `2x ${motor}`, piston, circuit)
+      .itemOutputs(arm)
+      .duration(100)
+      .EUt(30)
+
+    RUBBERS.forEach(rubber => {
+      event.remove({ id: `gtceu:shaped/conveyor_module_${tier}_${rubber}` })
+      event.remove({ id: `gtceu:assembler/conveyor_module_${tier}_${rubber}` })
+      event.shaped(conveyor, ['RRR', 'MGM', 'RRR'], { R: `#forge:plates/${rubber}`, M: motor, G: part })
+        .id(`odd:create/${tier}_conveyor_module_${rubber}`)
+      event.recipes.gtceu.assembler(`odd:${tier}_conveyor_module_${rubber}`)
+        .itemInputs(part, `2x ${motor}`)
+        .inputFluids(`gtceu:${rubber} 864`)
+        .itemOutputs(conveyor)
+        .duration(100)
+        .EUt(30)
+    })
+  }
+  movingParts('lv', 'steel', 'tin')
+  movingParts('mv', 'aluminium', 'copper')
+
+  // Machine casings only come from mechanical crafters, and the grid grows with the tier.
+  // Each casing still takes eight plates, which is what GregTech's recycling returns.
+  const casing = (tier, count, pattern, key) => {
+    event.remove({ id: `gtceu:shaped/casing_${tier}` })
+    event.remove({ id: `gtceu:assembler/casing_${tier}` })
+    event.custom({
+      type: 'create:mechanical_crafting',
+      acceptMirrored: false,
+      pattern: pattern,
+      key: key,
+      result: { item: `gtceu:${tier}_machine_casing`, count: count }
+    }).id(`odd:create/${tier}_machine_casing`)
+  }
+  casing('lv', 2, ['PPPPP', 'PR RP', 'P C P', 'PR RP', 'PPPPP'], {
+    P: { tag: 'forge:plates/steel' },
+    R: { tag: 'forge:rods/iron' },
+    C: { item: 'create:andesite_casing' }
+  })
+  casing('mv', 3, ['PPPPPP', 'PPRRPP', 'PRCCRP', 'PRCCRP', 'PPRRPP', 'PPPPPP'], {
+    P: { tag: 'forge:plates/aluminium' },
+    R: { tag: 'forge:rods/steel' },
+    C: { item: 'create:brass_casing' }
+  })
+
+  // Washing GregTech's crushed ore in front of a fan. An ore washer gives the same purified
+  // ore, and the fan adds the nuggets. Create already turns sand into soul sand over soul
+  // fire.
+  const washing = (ore, nugget) => event.custom({
+    type: 'create:splashing',
+    ingredients: [{ item: `gtceu:crushed_${ore}_ore` }],
+    results: [{ item: `gtceu:purified_${ore}_ore` }, { item: nugget, count: 2, chance: 0.5 }]
+  }).id(`odd:create/wash_crushed_${ore}`)
+  washing('iron', 'minecraft:iron_nugget')
+  washing('copper', 'gtceu:copper_nugget')
+  washing('gold', 'minecraft:gold_nugget')
+  washing('sphalerite', 'gtceu:zinc_nugget')
+  ;['tin', 'lead', 'nickel', 'silver'].forEach(metal => washing(metal, `gtceu:${metal}_nugget`))
 })
 
 // JEI and EMI both leave out what this tag holds.
 ServerEvents.tags('item', event => {
   event.add('c:hidden_from_recipe_viewers', 'createaddition:alternator')
+
+  // Slice & Dice lets its slicer hold every item of this tag, which Forge does not have on
+  // 1.20.1. Without the tag the slicer accepts no tool at all.
+  event.add('forge:tools/axes', '#minecraft:axes')
 })

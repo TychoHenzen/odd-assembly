@@ -39,13 +39,14 @@ QUESTS = [
                 "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an "
                 "extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a "
                 "plate mold it presses two ingots into a plate. Every cable needs a rubber plate."]),
-    quest("latex_turtle", "Automate the Latex", 8, 4.5, check(), after=["latex_block"],
-          text=["A turtle can run this whole chain without fuel. Put it on the ground with the hanging bucket in front "
-                "of it and a barrel on its left, and give it empty buckets and tiny piles of sulfur dust.",
-                "With an empty bucket selected, turtle.place() takes the latex from the hanging bucket. It does nothing "
-                "until that bucket is full, so the turtle can try again every few seconds. Then the turtle turns left, "
-                "and turtle.place() with the latex bucket selected pours it into the barrel. turtle.drop(1) adds the "
-                "sulfur, and turtle.suck() takes the finished block.",
+    quest("latex_turtle", "Automate the Latex", 8, 4.5, check(), after=["latex_block", "miniature/turtle"],
+          text=["Every cable, pump and conveyor needs rubber, so tap many trees and let a turtle do the rounds. A "
+                "turtle needs a precision mechanism, which comes later in this chapter.",
+                "Put the turtle on the ground with the hanging bucket in front of it and a barrel on its left. Put a "
+                "chest with empty buckets and tiny piles of sulfur dust on top of it, and a chest for the latex blocks "
+                "below it.",
+                "Open the turtle and type latex. It needs no fuel, and it waits until the bucket is full. To start the "
+                "program again after a restart, type edit startup and write shell.run(\"latex\") into the file.",
                 "Tick this quest when your turtle works."]),
     quest("andesite_alloy", "Andesite Alloy", 0, 6.5, item("create:andesite_alloy", 16), after=["tools"],
           text="Create builds its machines from andesite alloy, which takes andesite and iron or zinc nuggets. "
@@ -60,8 +61,10 @@ QUESTS = [
           after=["water_wheel"],
           text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."),
     quest("fan", "Encased Fan", 4, 8, item("create:encased_fan"), after=["water_wheel"],
-          text="Air that blows through water washes crushed ore into nuggets. Air that blows through soul fire turns "
-               "sand into soul sand. Leave the items on a depot or a belt in front of the fan."),
+          text=["Air that blows through water washes crushed ore. It gives purified ore, and every other piece gives two "
+                "nuggets as well, which an ore washer does not do.",
+                "Air that blows through soul fire turns sand into soul sand. To automate either one, run a belt past "
+                "the front of the fan and let a funnel put the results into a chest."]),
     quest("vault", "Item Vault", 0, 8, item("create:item_vault", 4), after=["andesite_alloy"],
           text=["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each "
                 "other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks "
@@ -79,6 +82,30 @@ QUESTS = [
           after=["mechanical_press"],
           text="A saw cuts whole trees when it moves on a contraption, and it cuts wood when it stands still. A "
                "deployer uses an item just as a player does."),
+    quest("lv_casing", "LV Machine Casing", 10, 6.5, item("gtceu:lv_machine_casing", 2),
+          after=["crafters", "steel"],
+          text=["Every LV machine has a casing inside, and in this pack only mechanical crafters make casings. One "
+                "craft gives two of them for sixteen steel plates, so each costs eight plates.",
+                "Build a wall of five by five crafters, and point them all along one path that ends at a chest. The "
+                "recipe leaves four cells empty. Put a crafter slot cover on each of those.",
+                "The wall needs 50 stress units for each RPM. Four water wheels run it at 8 RPM, and it also works "
+                "more slowly on one.",
+                "To automate it, let belts with funnels or hoppers feed the crafters from behind. A crafter with a "
+                "filled slot takes nothing more, so the wall starts by itself when every cell is full."]),
+    quest("precision", "Precision Mechanism", 10, 8, item("create:precision_mechanism"), after=["saw_deployer"],
+          text=["Turtles need precision mechanisms here, and turtles run most of the odd machines in this pack.",
+                "Start with a gold plate. A deployer has to put a cogwheel, a large cogwheel and an iron nugget on it, "
+                "and it needs all of that five times. Now and then the part breaks and you get scrap.",
+                "To automate it, set three deployers above a belt, one for each item. Let the belt run in a loop, and "
+                "let a funnel with a filter take the finished mechanisms off."]),
+    quest("lv_mechanism", "LV Mechanism", 12, 8, item("odd:lv_mechanism", 4), after=["precision", "rubber", "steel"],
+          text=["Every LV robot arm and every LV conveyor module needs one of these, so your first assembler takes "
+                "four.",
+                "Start with a steel plate. Deployers add a small steel gear, a small steel spring and a tin cable, and "
+                "then a press finishes the part. It never breaks.",
+                "To automate it, set three deployers and a press in one line above a belt. Give each deployer its "
+                "item with a funnel or a hopper, and put steel plates on the start of the belt. The part goes past "
+                "each machine only once, so the belt needs no loop."]),
     quest("hp_boiler", "High Pressure Steam", 8, 0, item("gtceu:hp_steam_solid_boiler"), after=["boiler", "steel"],
           text="Steel boilers make steam twice as fast."),
     quest("drawer_upgrades", "Bigger Drawers", 2, 3,

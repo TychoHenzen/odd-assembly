@@ -1,0 +1,25 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 200,
+  "layers": [
+    { "type": "compactcrafting:filled", "component": "F" },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        ["F", "F", "F"],
+        ["F", "R", "F"],
+        ["F", "F", "F"]
+      ]
+    },
+    { "type": "compactcrafting:filled", "component": "F" }
+  ],
+  "components": {
+    "F": { "type": "compactcrafting:block", "block": "gtceu:steel_frame" },
+    "R": { "type": "compactcrafting:block", "block": "minecraft:redstone_block" }
+  },
+  "catalyst": { "id": "minecraft:ender_pearl" },
+  "outputs": [
+    { "id": "odd:miniaturized_frame", "Count": 4 }
+  ]
+}

@@ -11,4 +11,13 @@ ServerEvents.recipes(event => {
     }).id(`extendedcrafting:${tier}_auto_table`)
   autoTable('basic', '#gtceu:circuits/lv')
   autoTable('advanced', '#gtceu:circuits/mv')
+
+  // The 5x5 table belongs to MV, so aluminium takes the place of the mod's gold block.
+  event.shaped('extendedcrafting:advanced_table', ['BAB', 'CIC', 'BSB'], {
+    A: 'extendedcrafting:advanced_catalyst',
+    B: 'extendedcrafting:advanced_component',
+    C: ['extendedcrafting:basic_table', 'extendedcrafting:basic_auto_table'],
+    I: '#forge:storage_blocks/aluminium',
+    S: 'extendedcrafting:black_iron_slate'
+  }).id('extendedcrafting:advanced_table')
 })

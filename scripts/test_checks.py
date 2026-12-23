@@ -206,7 +206,7 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(made, [("a:stone", 3), ("a:dust", 1)])
         slots, _ = self.adapt({"type": "lychee:item_exploding", "item_in": {"item": "a:dirt"},
                                "post": {"type": "drop_item", "item": "a:stone"}})
-        self.assertIn(need("minecraft:tnt"), slots)
+        self.assertIn(need("minecraft:tnt", "gtceu:powderbarrel"), slots)
 
     def test_extended_crafting_needs_a_table_that_fits(self):
         recipe = {"type": "extendedcrafting:shaped_table", "pattern": ["XXXXX", "  X  "],

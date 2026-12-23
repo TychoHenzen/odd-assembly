@@ -9,6 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["4D8DEA072823E281"]
 			description: ["A steam turbine turns steam from your boilers into LV electricity."]
 			id: "63AAA4E5929974CF"
 			tasks: [{ id: "151F2F70A3A1D0D3", item: "gtceu:lv_steam_turbine", type: "item" }]
@@ -27,6 +28,7 @@
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
+			description: ["Every LV machine starts with a hull, and every hull takes a casing from your mechanical crafters."]
 			id: "72ADA77FDE9B23A8"
 			tasks: [{ id: "50E05B7225AED4FC", item: "gtceu:lv_machine_hull", type: "item" }]
 			title: "LV Machine Hull"
@@ -75,8 +77,8 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["68DB62E81BBE6685"]
-			description: ["The assembler makes better circuits and most machine parts."]
+			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685" "4D5D35534587B254"]
+			description: ["The assembler makes better circuits and most machine parts. Its two robot arms and two conveyor modules take one LV mechanism each."]
 			id: "4D04E53CBEF0EF61"
 			tasks: [{ id: "79823B233399C2FB", item: "gtceu:lv_assembler", type: "item" }]
 			title: "LV Assembler"

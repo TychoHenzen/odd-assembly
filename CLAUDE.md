@@ -18,6 +18,10 @@ changes the design, update the roadmap in the same commit.
   phase as done until the script prints PASS.
   - To run server commands, call the script with `powershell -Command "& scripts\test-server.ps1
     -Commands @('list','seed')"`. With `-File`, a list arrives as one single command.
+- `powershell -ExecutionPolicy Bypass -File scripts\test-turtles.ps1` proves on the
+  test server that the turtle programs work with no player online. It takes about
+  four minutes and needs the world of an earlier boot. Run it after a change to
+  the programs, or to a recipe that they run.
 - Each boot writes the final recipes, the item, block and fluid IDs, the tags and
   the GregTech machines to `.run/server/kubejs/exported/`. Boot again after a
   change to `kubejs/` or `mods/`, because the two scripts below read that export.
@@ -78,6 +82,11 @@ changes the design, update the roadmap in the same commit.
 - KubeJS items, blocks and fluids that the pack adds use the `odd:` namespace.
 - Recipes go in `kubejs/server_scripts/`, one file per system, such as
   `create.js`, `botania.js` or `shop.js`.
+- Files in `kubejs/data/` act as a data pack. It holds the recipes that KubeJS cannot
+  write, such as Compact Crafting's, and the turtle programs in
+  `computercraft/lua/rom/`. The programs share `modules/turtle/odd.lua`.
+- `turtle.place()` only clicks blocks in the tag `computercraft:turtle_can_use`. Add
+  a block there when a program has to click it.
 - Scripts borrowed from Star Technology are MIT-licensed. Keep its license
   notice in a comment at the top of each borrowed file.
 - FTB Quests 2001.4 writes SNBT. An item task looks like

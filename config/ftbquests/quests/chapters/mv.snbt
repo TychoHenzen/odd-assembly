@@ -17,6 +17,8 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61"]
+			description: ["Its phenolic circuit board takes a blank slate from the blood altar. A chemical reactor makes two boards from one slate, and your hands make only one."]
 			id: "6CED13200B9D3FDB"
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
@@ -24,12 +26,40 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["6D61973EBE95925A"]
+			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281"]
+			description: ["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight steel rods and four brass casings, and gives three casings." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
+			id: "4850463FB4AC2292"
+			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" }]
+			title: "MV Machine Casing"
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
+			description: ["Every MV hull takes an MV casing and a miniaturized frame. Build the turtle for the frames before you build many machines."]
 			id: "4361E93458372BDB"
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
 			title: "MV Machine Hull"
 			x: 2.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
+			description: ["An assembler makes the emitter, and an LV assembler is enough. It takes a rune of fire and a rune of air."]
+			id: "50B9FBFE10B36CAA"
+			tasks: [{ id: "65FDD7B03D7EDCDE", item: "gtceu:mv_emitter", type: "item" }]
+			title: "MV Emitter"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
+			description: ["The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."]
+			id: "139D07D96365D992"
+			tasks: [{ id: "0523B90BD56ED505", item: "gtceu:mv_sensor", type: "item" }]
+			title: "MV Sensor"
+			x: 6.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["4361E93458372BDB"]
@@ -40,7 +70,8 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "2AC4DDDCB5524931"]
+			description: ["Its robot arms and conveyor modules take MV mechanisms."]
 			id: "4E04E8E9E5E420F4"
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]
 			title: "MV Assembler"
@@ -48,8 +79,8 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["4E04E8E9E5E420F4"]
-			description: ["Integrated circuits are cheaper and smaller than electronic ones."]
+			dependencies: ["4E04E8E9E5E420F4" "50B9FBFE10B36CAA"]
+			description: ["It needs an MV emitter. Integrated circuits are cheaper and smaller than electronic ones, and each phenolic board makes two of them."]
 			id: "12CBFD035B785BA3"
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
 			title: "MV Circuit Assembler"
@@ -82,7 +113,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["276EABC84C85C394" "734ED3DF5668075F" "029E2A0CE0A24B69"]
+			dependencies: ["276EABC84C85C394" "734ED3DF5668075F" "029E2A0CE0A24B69" "139D07D96365D992" "1682F88C6E864AEF"]
 			description: ["This is the end of the first release. Later updates continue into HV."]
 			id: "148CF903A222AD9E"
 			tasks: [{ id: "2272D1BDC8848400", type: "checkmark" }]

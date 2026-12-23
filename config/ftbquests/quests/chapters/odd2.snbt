@@ -9,26 +9,72 @@
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["Placeholder: Extended Crafting tables, with automation through Auto Tables or AE2."]
+			description: ["Extended Crafting has tables for recipes that do not fit a normal crafting table. The basic table is a 3x3 grid, and every bigger table is built from the one before it."]
 			id: "5DC4FBA39A858FBB"
-			tasks: [{ id: "696B6A5D17AE932B", type: "checkmark" }]
-			title: "Bigger Crafting Tables (coming)"
+			tasks: [{ id: "696B6A5D17AE932B", item: "extendedcrafting:basic_table", type: "item" }]
+			title: "Bigger Crafting Tables"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			description: ["Placeholder: Lychee recipes made by dropping items on blocks, lightning and more."]
+			dependencies: ["5DC4FBA39A858FBB" "68DB62E81BBE6685"]
+			description: ["An auto table crafts by itself. Give it power, save a recipe in it, and let pipes or hoppers bring the items and take the result."]
+			id: "6B5BBAA1F59538F1"
+			tasks: [{ id: "69C8A5CF7A037211", item: "extendedcrafting:basic_auto_table", type: "item" }]
+			title: "Basic Auto Table"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5DC4FBA39A858FBB" "6D61973EBE95925A"]
+			description: ["The 5x5 table takes a block of aluminium, so it belongs to MV."]
+			id: "62E8EA65021B70F1"
+			tasks: [{ id: "562F3AD3FAD3B6D7", item: "extendedcrafting:advanced_table", type: "item" }]
+			title: "Advanced Crafting Table"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62E8EA65021B70F1" "6CED13200B9D3FDB"]
+			description: ["This is the 5x5 table that crafts by itself. It takes MV circuits."]
+			id: "03E24B4F2DB96491"
+			tasks: [{ id: "5C3121D1CBABDB1B", item: "extendedcrafting:advanced_auto_table", type: "item" }]
+			title: "Advanced Auto Table"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			description: ["Some recipes happen in the world. Put down a block of compressed gravel and let an anvil fall on it. The gravel breaks into one or two pieces of crushed iron, copper, tin, sphalerite or lead ore." "" "The crushed ore can go straight into the wash of an encased fan."]
 			id: "5408D9ED68E91279"
-			tasks: [{ id: "6F59CB7732F08861", type: "checkmark" }]
-			title: "Crafting in the World (coming)"
+			tasks: [{ id: "6F59CB7732F08861", item: "allthecompressed:gravel_1x", type: "item" }]
+			title: "Crafting in the World"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
-			description: ["Placeholder: one part made by Create sequenced assembly or mechanical crafters."]
+			dependencies: ["5408D9ED68E91279"]
+			description: ["An explosion turns coal blocks into diamonds. Two coal blocks give one diamond, and one blast gives at most four." "" "Dig a hole of one block and put obsidian on its other five sides. Put a powderbarrel into the hole, click it with a flint and steel, throw eight coal blocks in and run. TNT works as well."]
+			id: "66A17F27DEF397F7"
+			tasks: [{ count: 4L, id: "5A921E2D43607AB1", item: "minecraft:diamond", type: "item" } { id: "73D94737B1F2EDA0", item: "gtceu:powderbarrel", type: "item" }]
+			title: "Industrial Diamonds"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["66A17F27DEF397F7" "7CEE3C7926847FDA"]
+			description: ["Use an advanced turtle, because a blast destroys a normal one. Put it in front of the open side of the hole, facing it, and put one chest behind the turtle. Leave the other sides of the turtle free, because the blast reaches a little around it." "" "Put a flint and steel, coal blocks and powderbarrels into the chest. Open the turtle and type diamonds, or diamonds 10 to stop after ten blasts. The diamonds go into the same chest."]
+			id: "30D715116DC4C3D3"
+			tasks: [{ id: "7BDDF206D6DA72CA", item: "computercraft:turtle_advanced", type: "item" }]
+			title: "Automate the Diamonds"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4D5D35534587B254" "6D61973EBE95925A"]
+			description: ["Every MV robot arm and every MV conveyor module takes one MV mechanism." "" "Start with an aluminium plate. Deployers add a small aluminium gear, a small aluminium spring and a copper cable, and then a press closes it. The part goes through all of this twice." "" "To automate it, use the line of three deployers and a press from the LV mechanism. Let the belt bring the part back to the first deployer, and let a funnel with a filter take the finished mechanisms off."]
 			id: "2AC4DDDCB5524931"
-			tasks: [{ id: "6193EAA368FA9C6E", type: "checkmark" }]
-			title: "Contraptions (coming)"
+			tasks: [{ count: 4L, id: "6193EAA368FA9C6E", item: "odd:mv_mechanism", type: "item" }]
+			title: "MV Mechanism"
 			x: 0.0d
 			y: 3.0d
 		}

@@ -140,7 +140,7 @@ crafting column, and section 5 explains the resource column.
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps | Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Lychee in-world crafts, Create LV casing | Tom's crafting terminal, drawer controller |
+| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, Lychee in-world crafts | Tom's crafting terminal, drawer controller |
 | MV | M1 | Diamond mesh, fluid drilling | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism and casing | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
@@ -255,10 +255,12 @@ ID was checked against the pack's item export.
 ### 7.1 Compact Crafting (miniaturization fields)
 
 - **MV:** an `odd:miniaturized_frame` goes into every MV machine hull
-  (`gtceu:mv_machine_hull`). Its recipe is a 3x3x3 field of steel frame boxes
-  around a redstone core, plus a catalyst. Players build the first few by
-  hand, and then one turtle places the pattern and throws the catalyst, which
-  is the automation the quest teaches.
+  (`gtceu:mv_machine_hull`). Its recipe is a 3x3x3 field with 26 steel frame
+  boxes around a redstone block, and the catalyst is an ender pearl. One field
+  takes ten seconds and gives four frames. Sixty MV machines therefore take 15
+  fields and 390 frame boxes, which is too much to place by hand. The pearl ties
+  the field to a mob farm, which the Well of Suffering needs as well. The
+  projectors and the Match Field Proxy need no MV part.
 - **HV:** Compact Machines blocks are crafted in a field (section 9). An
   `odd:field_core` goes into every field generator from HV up
   (`gtceu:hv_field_generator` and higher), because a field generator should
@@ -269,13 +271,24 @@ ID was checked against the pack's item export.
   `gtceu:quantum_eye`.
 
 Players automate fields with turtles that carry an Advanced Peripherals chunk
-controller. The Match Field Proxy gives a redstone signal when the pattern is
-complete, so a turtle can check it before throwing the catalyst. The output
-drops as an item, and a hopper or the turtle picks it up.
+controller. The Match Field Proxy gives a redstone signal while the pattern is
+complete or shrinking, so a turtle can check it before throwing the catalyst and
+can see when the field is done. The turtle picks up the output.
+
+Every turtle in the pack knows four programs: `frames`, `runes`, `diamonds` and
+`latex`. They are Lua files in `kubejs/data/computercraft/lua/rom`, and the comment
+at the top of each one describes its layout. On the test server, `frames` ran six
+fields in a row with no player online, and it went on after the turtle restarted.
+
+The recipe is a data file in `kubejs/data/odd/recipes/compact_crafting/`, because
+KubeJS cannot create this recipe type. The pack removes three of the mod's example
+recipes, which made diamonds from glass or iron and would bypass section 7.3.
 
 ### 7.2 Extended Crafting
 
-- **MV:** the Advanced 5x5 table makes the AE2 ME Controller and ME Drive.
+- **MV:** the Advanced 5x5 table makes the AE2 ME Controller and ME Drive. The table
+  takes a block of aluminium instead of gold, so it belongs to MV. The basic table and
+  its auto table are within reach at LV.
 - **HV:** combination crafting on the pedestal altar fuses Botania and Blood
   Magic materials into hybrid items, starting with the field core's catalyst.
 - **EV:** the Elite 7x7 table makes the GregTech assembly line controller
@@ -296,18 +309,21 @@ assembler for every table tier driven by processing patterns.
 
 ### 7.3 Lychee in-world crafting
 
-- **Steam:** a falling anvil crushes compressed gravel into crushed ore bits,
-  as a small early bonus.
-- **LV:** coal blocks caught in a TNT blast become industrial diamonds. This is
-  the slow early route to the diamond mesh, until GregTech's implosion
-  compressor takes over.
+- **Steam:** a falling anvil breaks compressed gravel into one or two pieces of
+  crushed iron, copper, tin, sphalerite or lead ore, as a small early bonus.
+- **LV:** coal blocks caught in a blast become industrial diamonds. Two blocks give
+  one diamond, and one blast gives at most four. This is the slow early route to the
+  diamond mesh, until GregTech's implosion compressor takes over. TNT needs toluene,
+  so the normal explosive is GregTech's powderbarrel, which players craft by hand. It
+  needs a flint and steel, because redstone does not light it.
 - **MV:** certus quartz on a lightning rod in a storm becomes charged certus
   for AE2, until GregTech's polarizer takes over at HV.
 - **Later tiers:** dripstone dripping and item-inside-fluid recipes make
   special fluids and catalysts, chosen per tier.
 
-Players automate these with dispensers, droppers and turtles, which drop items
-and place TNT. Lightning needs a lightning rod and thunder, or a Channeling
+Players automate the diamonds with an advanced turtle and the program `diamonds`. A
+blast destroys a normal turtle. The anvil recipe has no program. The other crafts use
+dispensers, droppers and turtles. Lightning needs a lightning rod and thunder, or a Channeling
 trident.
 
 ### 7.4 Create
@@ -353,21 +369,23 @@ an early wheel is worth building. Replacing one LV motor takes 34 water wheels o
 
 Each Create mechanic has its own job:
 
-- **Sequenced assembly** makes one mechanism per tier, from the precision
-  mechanism at steam up to `odd:uv_mechanism`, with that tier's GregTech
-  plates, springs and small gears as the deployer inputs. Each tier's robot
-  arm and conveyor module needs its mechanism, for example
-  `gtceu:hv_robot_arm`. The precision mechanism is also required for CC:
+- **Sequenced assembly** makes one mechanism per tier: the precision mechanism at
+  steam, `odd:lv_mechanism`, `odd:mv_mechanism` and so on up to `odd:uv_mechanism`.
+  The deployer inputs are that tier's small gear, small spring and cable, on that tier's
+  plate. LV goes through the line once and MV twice. Each tier's robot arm and conveyor
+  module needs its mechanism, for example `gtceu:hv_robot_arm`. In the robot arm it takes
+  the place of one cable, which it contains. The precision mechanism goes into CC:
   Tweaked turtles, which ties Create to the turtle theme from the start.
 - **Mechanical crafting** makes each voltage tier's machine casing, from
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
-  needs. The grid grows with the tier, from 5x5 at LV to 9x9 at IV and beyond,
-  so players need wider crafter arrays fed by belts. This differs from
+  needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
+  MV fills a 6x6 grid and gives three casings for 24 aluminium plates. The grid grows
+  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. This differs from
   Extended Crafting, whose tables make one-off controllers (section 7.2),
   because casings are needed in bulk.
-- **Fan processing** gives Create-only intermediate steps. Washing sieved
-  crushed ore gives bonus nuggets from steam on, and haunting makes soul sand
-  and other Nether materials that a void world has no other early source for.
+- **Fan processing** gives Create-only intermediate steps. Washing GregTech's
+  crushed ore gives purified ore and bonus nuggets from steam on. Create itself haunts
+  sand into soul sand.
 - **Superheated mixing** in a basin over a blaze burner fed with blaze cake
   makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
   picked when that tier is built.
@@ -386,7 +404,9 @@ bone meal and dyes. Endoflames that burn coal make the first mana. The pack
 removes the mana fluxfield, because it turns mana into Forge Energy.
 
 - **MV:** the four elemental runes from the runic altar go into MV emitters and
-  sensors (`gtceu:mv_emitter`, `gtceu:mv_sensor`).
+  sensors. An emitter sends, so `gtceu:mv_emitter` takes fire and air. A sensor
+  receives, so `gtceu:mv_sensor` takes water and earth. Only an assembler makes the
+  emitter, because its recipe no longer fits a crafting grid. An LV assembler is enough.
 - **HV:** the seasonal runes go into HV emitters and sensors, and manasteel
   makes the field core's casing.
 - **EV:** Terrasteel from the Terrestrial Agglomeration Plate goes into EV
@@ -395,10 +415,11 @@ removes the mana fluxfield, because it turns mana into Forge Energy.
 - **LuV:** Gaia spirits from the Gaia Guardian fight go into LuV field
   generators.
 
-The runic altar cannot take hopper or pipe input. To automate it, something
-drops the inputs onto the altar, a dispenser holding a Wand of the Forest
-starts the craft, and a Hopperhock collects the rune. A turtle can do all
-three steps, which matches the turtle theme. Applied Botanics stores mana in
+The runic altar cannot take hopper or pipe input. The turtle program `runes` clicks the
+items onto the altar, starts it with a Wand of the Forest and takes the runes. The altar
+tosses the runes up, so three blocks around the space above it keep them in reach. The
+test server made all four runes this way, with mana added by commands. A mana spreader
+gives the mana in play, 5200 for each craft. Applied Botanics stores mana in
 AE2.
 
 ### 7.6 Blood Magic
@@ -407,7 +428,8 @@ Blood Magic slates go into GregTech printed circuit boards, one slate grade per
 board tier, so every circuit costs blood:
 
 - **MV:** blank slates go into phenolic boards
-  (`gtceu:phenolic_printed_circuit_board`).
+  (`gtceu:phenolic_printed_circuit_board`). One slate makes one board by hand, or two
+  in a chemical reactor.
 - **HV:** reinforced slates go into plastic boards
   (`gtceu:plastic_printed_circuit_board`).
 - **EV:** imbued slates go into epoxy boards
@@ -421,11 +443,19 @@ farm, and the BloodMagic AE2 Addition mod connects the altar to AE2.
 
 The Well of Suffering needs dusk runes. The mod makes the dusk tool in a tier 4
 altar, which needs bloodstone from dungeons, so the pack makes it in a tier 3
-altar like the other inscription tools.
+altar like the other inscription tools. The dusk ritual diviner, which places the
+ritual's 36 stones, takes imbued slates from the same altar instead of demonic ones.
 
-Slates in every board from MV on may be too much early (Medium risk). The
-first playtest should check how much blood MV circuits need, and if it is too
-much, MV can start with a smaller cost.
+A blank slate costs 1000 life essence, so MV circuits cost this much:
+
+| MV circuit | Board made by hand | Boards made in a reactor |
+|------------|--------------------|--------------------------|
+| `gtceu:good_electronic_circuit` | 1000 | 500 |
+| `gtceu:good_integrated_circuit` | 500 | 250 |
+
+A cut with the sacrificial knife gives 200 life essence, and the Well of Suffering gives
+500 for each zombie. One zombie therefore pays for one or two circuits (Low risk). The
+first playtest should confirm that this feels right.
 
 ### 7.7 AE2
 
@@ -652,11 +682,10 @@ phase is committed and pushed once those checks pass.
 2. Add Lychee, Create, Extended Crafting, Botania and Blood Magic, and apply the
    Create power rules from section 7.4. This is done, and so is the bronze item
    vault recipe.
-3. Write the LV and MV gates from section 7: the miniaturized frame, the
-   precision mechanism for turtles, the MV mechanism, the LV and MV machine
-   casings from mechanical crafters, the 5x5 table recipes, the elemental runes, the blank slates and the Lychee crafts.
-4. Write a test turtle program that runs the miniaturized frame recipe without
-   anyone watching, and keep it in the repo's test folder.
+3. Write the steam, LV and MV gates from section 7, with their quests. This is done,
+   except for the client test. The recipes of the 5x5 table wait for AE2 in phase 3.
+4. Write the turtle programs and a test that runs them without anyone watching. This is
+   done, and `scripts\test-turtles.ps1` runs the test.
 
 ### Phase 3: AE2 at MV
 
@@ -670,7 +699,7 @@ phase is committed and pushed once those checks pass.
 
 1. Add Lightman's Currency, the GregTech coin chain, the coin mold
    recipes and the shop quest generator (section 11).
-2. Replace the "(coming)" quests with real ones, and add coin rewards.
+2. Replace the last "(coming)" quests, for AE2 and the shop, and add coin rewards.
 3. Export the CurseForge zip, import it into the CurseForge app, and play the
    first hour on a fresh world. Then release milestone 1 as an alpha.
 
@@ -695,8 +724,10 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
   this, and KubeJS coin items are the fallback.
 - **Medium:** shop prices and coin rewards need tuning against real crafting
   costs. The value table and the generator script make each retune one run.
-- **Medium:** Blood Magic slates in every circuit board may be too grindy at
-  MV. The first playtest settles this.
+- **Low:** Blood Magic slates in every circuit board may be too grindy at MV. Section
+  7.6 has the cost per circuit, and the first playtest confirms it.
+- **Low:** the test server places the turtles, the proxy and the projectors with
+  commands. A client test must confirm that a player can build each site from its quest.
 - **Medium:** AE2 Things 1.2.1 may not load with the current AE2. The phase 3 boot
   settles this, and the pack can drop it without changing the design.
 - **Medium:** CurseForge may object to the CC: Tweaked jar from Modrinth, which the
