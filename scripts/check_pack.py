@@ -7,7 +7,9 @@
     python scripts/check_pack.py --factory           count the odd crafts behind an MV factory
 
 The check fails when a script or quest names an ID that does not exist, or when a
-player cannot reach an item that a quest asks for. scripts/checks/allowlist.txt
+player cannot reach an item that a quest asks for. It also fails when a player can
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py).
+scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
 scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
 fluid:minecraft:water. Exit code 0 means no problems.
@@ -19,6 +21,7 @@ import sys
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
 import prices  # noqa: E402
 from checks import world  # noqa: E402
+from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import print_factory  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
@@ -85,6 +88,7 @@ def check(exports, reach):
     references.check_scripts(os.path.join(ROOT, "kubejs"))
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    problems += [(text, None) for text in coil_problems(reach.rules)]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 
