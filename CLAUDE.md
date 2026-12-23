@@ -62,6 +62,38 @@ changes the design, update the roadmap in the same commit.
   server boot does not show client crashes. It opens a game window for a few minutes.
 - `scripts\deploy-prism.ps1` builds the Prism Launcher playtest instance.
 
+## Automated work
+
+The issues in the GitHub Project "Odd Assembly" are the backlog, and Archon's `pbi-dispatch`
+works through them. An idea enters through `dod-guard:add-backlog-idea` as a Backlog issue,
+`refine-backlog-item` makes it a Todo PBI, `next-ticket` builds it on one branch,
+`submit-draft-pr` opens the pull request, `review-pr` reviews it, and only `complete-pr`
+merges. Nobody pushes to `main`.
+
+Before you push, a change must pass the same checks as CI (`.github/workflows/ci.yml`):
+
+1. `test_checks.py` and `ruff check scripts`, always.
+2. `test-server.ps1`, then `gen_quests.py .` and `check_pack.py`, after a change to `kubejs/`,
+   `config/`, `defaultconfigs/`, `mods/` or `scripts/quests/`. Commit the quest files.
+3. `test-turtles.ps1` for each group that the change touches, after a change to a recipe in the
+   world, a field or a turtle program. CI does not run it, so put its last line in the pull request.
+4. `test-client.ps1` after a change to `mods/`, `kubejs/startup_scripts/` or `kubejs/assets/`. CI
+   does not run this either.
+
+- The CI job `quality-guard` also wants each pull request to remove one old finding from the files it
+  touches, and it reports every new `TestCase` class as dead code. Add tests to a class in
+  `test_checks.py` that exists.
+- A worktree works without setup. The scripts copy Forge and the mods from the main checkout.
+- One game runs at a time on this machine. The scripts wait for each other, and one that
+  prints BUSY tested nothing, so run it again.
+- `index.toml`, the hash in `pack.toml` and the files in `config/ftbquests/quests/` are generated.
+  On a merge conflict in them, take either side and run `packwiz refresh` and `gen_quests.py`
+  (after a boot) again. Never merge them by hand.
+- A recipe change must keep `docs/ROADMAP.md` true, and `--gates` and `--factory` show whether
+  an odd craft still matters. Say in the pull request what they printed for the items you changed.
+- Judge a recipe against what GregTech ships. Read the mod's own recipe before you remove
+  it, and name in the pull request what the player loses.
+
 ## Gotchas on this machine
 
 - Never run `packwiz-installer.jar` directly. It pops up an error dialog on
@@ -74,9 +106,9 @@ changes the design, update the roadmap in the same commit.
 - `.gitattributes` sets `* -text`, so files stay byte-exact and packwiz
   hashes match on every clone. Never convert line endings.
 - Some mods block automatic downloads through the CurseForge API. Their jars
-  live in `manual-mods/`, which git ignores, and `manual-mods/README.md` lists
-  them. When `packwiz curseforge add` reports such a mod, add it to that table
-  and ask the owner to download the jar.
+  live in `manual-mods/`, and `manual-mods/README.md` lists them. When
+  `packwiz curseforge add` reports such a mod, stop and ask the owner to download the
+  jar and to confirm that its license allows it in git.
 - List files that only tests use in `.packwizignore` so they stay out of the
   pack. Never list pack content (`config/`, `kubejs/`, `mods/`,
   `defaultconfigs/`) there.

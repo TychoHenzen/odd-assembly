@@ -1,0 +1,6 @@
+# Project-scoped Archon config. It inherits ~/.archon/config.yaml.
+# ASSUMPTION: the default branch stays main and the GitHub remote stays origin. With both
+# pinned, a run starts without asking the network for them.
+worktree:
+  baseBranch: main
+  remote: origin

@@ -1,0 +1,184 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Lint the Python tools
+        run: pipx run ruff==0.17.8 check scripts
+
+      - name: Test the Python tools
+        run: python scripts/test_checks.py
+
+      - name: Check the syntax of the KubeJS scripts
+        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' | xargs -0 -n1 node --check
+
+      - name: Check the syntax of the turtle programs
+        run: |
+          sudo apt-get install -y -qq lua5.2 > /dev/null
+          git ls-files -z '*.lua' | xargs -0 -n1 luac5.2 -p
+
+  server-boot:
+    name: Server boot and recipe checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Java
+        id: java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.25.0
+          cache: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install packwiz
+        run: |
+          go install github.com/packwiz/packwiz@170b22d78595
+          go env GOPATH | sed 's|$|/bin|' >> "$GITHUB_PATH"
+
+      - name: Check that the pack index is current
+        run: |
+          packwiz refresh
+          git diff --exit-code --stat
+
+      # The mods and Forge's libraries take most of the job, and they change only with these files.
+      - name: Restore the server's downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .tools
+            .run/server/libraries
+            .run/server/mods
+          key: server-${{ hashFiles('pack.toml', 'mods/*.toml') }}
+          restore-keys: server-
+
+      - name: Boot the server
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+        run: scripts/test-server.ps1 -MaxMemoryMB 5120 -TimeoutSeconds 900
+
+      - name: Check recipes and progression
+        run: python scripts/check_pack.py
+
+      - name: Check that the quest files are current
+        run: |
+          python scripts/quests/gen_quests.py .
+          git diff --exit-code --stat
+
+      - name: Upload the server logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: server-logs
+          path: |
+            .run/server/logs
+            .run/server/crash-reports
+          if-no-files-found: ignore
+
+  actionlint:
+    name: GitHub Actions lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.25.0
+
+      - name: Run actionlint
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+  quality-guard:
+    name: quality-guard
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One gate run per pull request: a newer push cancels the older run, so an older run cannot overwrite the single
+    # quality gate comment with findings from a head that is no longer current.
+    concurrency:
+      group: quality-guard-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check out dod-guard quality-guard gate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TychoHenzen/dod-guard
+          ref: 6b5c561d98be30697327893532740d9e55e42bfc
+          path: .dod-guard
+
+      # Fails when the pull request adds a medium or high finding, or removes too few of the findings already in the
+      # files it changes. .quality-guard.json (read from the merge base) excludes generated data and
+      # .dod-guard/, the scanner checkout above, so that entry must follow the checkout's path.
+      - name: Block new findings in changed files
+        run: >-
+          node .dod-guard/packages/quality-guard/skills/quality-refactor/scripts/quality-pr-gate.mjs
+          --base=${{ github.event.pull_request.base.sha }}
+          --report=quality-gate-report.md --comment=quality-gate-comment.md
+          --report-link=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: Upload the quality gate report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-gate-report
+          path: quality-gate-report.md
+          if-no-files-found: ignore
+
+      # Best effort: a token that cannot comment (forks, Dependabot) only logs a warning.
+      - name: Update the quality gate comment
+        if: always() && hashFiles('quality-gate-comment.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          node .dod-guard/packages/quality-guard/skills/quality-refactor/scripts/quality-pr-gate-comment.mjs
+          --repo=${{ github.repository }} --pr=${{ github.event.pull_request.number }}
+          --body=quality-gate-comment.md
+

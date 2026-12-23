@@ -81,7 +81,9 @@ def priced_rules(rules, recipes, read, reaches):
 def costs(raw, priced):
     """Returns {key: cost of one} for everything that can be made from the raw values, and
     {key: name of its cheapest recipe}."""
-    priced = list(priced)
+    # Names alone decide the order, so that two boots of one pack give the same prices.
+    priced = sorted(((name, total, sorted(inputs, key=lambda slot: (sorted(slot.options), slot.amount)), key, amount)
+                     for name, total, inputs, key, amount in priced), key=lambda rule: (rule[0], rule[3], rule[4]))
     users = defaultdict(list)
     for index, (_, _, inputs, _, _) in enumerate(priced):
         for slot in inputs:

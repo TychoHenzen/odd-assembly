@@ -34,7 +34,7 @@ hash = "89f5945f65ae4933be67a7cbb6dce7d4a6aefc79e70c5ccf0062015ec47b973e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "1fc62cc413df6eec5bbee2344439f25f4e4a990e3ed93f114e8b7d3f34f35595"
+hash = "098fdbd42be070487ca140300158e6aa233806d7707e137d14f8ec6c545338ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -62,7 +62,7 @@ hash = "60b5ce259524195997c51001015f33fd28865e17aff17efdf662372be943a36c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
-hash = "c0d10fbcc8ab6051d42975d587d7357275dfc510ebc15105d70d62911c320729"
+hash = "aae341f5720bb7f8685d17c4a83e0feaf20539fa463f343328d39a2bcd117a21"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
