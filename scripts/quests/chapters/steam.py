@@ -19,8 +19,8 @@ QUESTS = [
     gate("steel", "Steel", 6, -1.5, item("gtceu:steel_ingot", 16), after=["pbf"],
          text=["Steel is the way out of the steam age. Machine casings, mechanisms, frame boxes and vacuum tubes all "
                "take it.",
-               "Your first LV machines need more than a stack of it. Wrought iron from a furnace goes through the blast "
-               "furnace faster than plain iron, so smelt your iron ingots into nuggets of wrought iron first."],
+               "Your first LV machines need more than a stack of it. Let the blast furnace run while you build the "
+               "Create lines, because it takes minutes for each ingot."],
          choice=[reward("gtceu:firebricks", 8), reward("gtceu:coke_gem", 16), reward("minecraft:campfire", 8)]),
     quest("boiler", "Steam Power", 2, 0, item("gtceu:lp_steam_solid_boiler"), after=["tools"],
           text="Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before "

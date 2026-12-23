@@ -40,7 +40,7 @@
 			dependencies: ["6E2F5E709C5C3DB4"]
 			description: ["Do not cut down your only tree without a sapling to replant."]
 			id: "478DC5469F94A757"
-			rewards: [{ count: 6, id: "10B807C467D5BCBC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "10B807C467D5BCBC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "2F52E412571B8B0B", item: "minecraft:oak_log", type: "item" }]
 			title: "Timber"
 			x: 2.0d
@@ -90,7 +90,7 @@
 			dependencies: ["02F4C586554696AA"]
 			description: ["The first mesh. Sifting dirt gives pebbles and seeds, sand gives cactus and sugar cane, and dust gives bone meal."]
 			id: "204B0FC72B052CA8"
-			rewards: [{ count: 7, id: "73804387E6E20EC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "73804387E6E20EC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0AE142FC8D94EE59", item: "exnihilosequentia:string_mesh", type: "item" }]
 			title: "String Mesh"
 			x: 8.0d
@@ -120,7 +120,7 @@
 			dependencies: ["204B0FC72B052CA8"]
 			description: ["You craft each mesh from the one before it. A better mesh keeps every drop of the weaker meshes and adds more. The flint mesh gives the first ore pieces from gravel."]
 			id: "45B7DBB79C7E801D"
-			rewards: [{ count: 9, id: "5945FE1294312651", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "5945FE1294312651", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CC8C7AA82327874", item: "exnihilosequentia:flint_mesh", type: "item" }]
 			title: "Flint Mesh"
 			x: 10.0d

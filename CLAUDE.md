@@ -18,10 +18,11 @@ changes the design, update the roadmap in the same commit.
   phase as done until the script prints PASS.
   - To run server commands, call the script with `powershell -Command "& scripts\test-server.ps1
     -Commands @('list','seed')"`. With `-File`, a list arrives as one single command.
-- `powershell -ExecutionPolicy Bypass -File scripts\test-turtles.ps1` proves on the
-  test server that the turtle programs work with no player online. It takes about
-  four minutes and needs the world of an earlier boot. Run it after a change to
-  the programs, or to a recipe that they run.
+- `powershell -ExecutionPolicy Bypass -File scripts\test-turtles.ps1 -Group <basic|fields|world>`
+  proves on the test server that the turtle programs and the crafts in the world work with
+  no player online. Each group takes about four minutes and needs the world of an earlier
+  boot. Run the groups that a change touches. `scripts/test-turtles/sites.py` builds the
+  sites, and a new field gets its test from there without more work.
 - Each boot writes the final recipes, the item, block and fluid IDs, the tags and
   the GregTech machines to `.run/server/kubejs/exported/`. Boot again after a
   change to `kubejs/` or `mods/`, because the two scripts below read that export.
@@ -32,6 +33,9 @@ changes the design, update the roadmap in the same commit.
   - `--why <item>` prints one chain of recipes that leads to an item.
   - `--without <item>` lists everything a player loses when that item is banned.
     Use it to prove that a gate item really gates something.
+  - `--gates` lists what uses each `odd:` part and which recipes go around it.
+  - `--factory` counts how much of each odd craft an MV factory takes. Run it after adding
+    a craft. A craft that it needs only once or twice is a toll and not a step in a supply chain.
   - `scripts/checks/recipes.py` holds one adapter per recipe type. Create, Botania,
     Blood Magic and Lychee have a module of their own next to it, which also lists
     what players do with the mod without a recipe. Add an adapter for each type that
@@ -49,6 +53,10 @@ changes the design, update the roadmap in the same commit.
     `MasterCoinList.json`. After a recipe or coin change, boot the server first and
     then run the generator.
 - `python scripts/test_checks.py` tests these tools without a server.
+- `python scripts/gen_fields.py` writes the miniaturization recipes and the turtle module
+  `odd_fields.lua` from its table `FIELDS`. Never edit those files by hand.
+- `python scripts/art/make_textures.py` draws the textures of the `odd:` items and blocks. It
+  needs Pillow.
 - `scripts\test-client.ps1` boots a real client in `.run/client` and joins a copy of the
   test world. Run it after every change to `mods/` and before every export, because a
   server boot does not show client crashes. It opens a game window for a few minutes.
@@ -79,6 +87,12 @@ changes the design, update the roadmap in the same commit.
 - CC: Tweaked comes from Modrinth and is pinned, because CurseForge's newest 1.20.1
   file crashes with Create 6.
 
+- LycheeJS turns a plain string in `block_in`, `source_block` or `target_block` into an
+  empty predicate, without an error. Write `{ blocks: ['id'] }`.
+- Lychee's recipes that tick at random do nothing without the mod Kiwi.
+- Compact Machines deletes items outside of a registered room, and its dimension is 48
+  blocks high. The test command `odd_test_room` makes a room without a player.
+
 ## Conventions
 
 - Server configs that every new world must start with go in `defaultconfigs/`. A
@@ -101,6 +115,9 @@ changes the design, update the roadmap in the same commit.
   `{ count: 4L, id: "...", item: "minecraft:x", type: "item" }`, and quest IDs
   are 16 hex characters that start with 0 to 7. FTB Quests cannot read higher
   ones, so it swaps them for random IDs and drops the dependencies on them.
+- A quest needs text. `gate`, `route` and `challenge` in `quest_data.py` set the shape that
+  tells the player what kind of quest it is. A challenge names the problem, at least two
+  designs and how they fail.
 - Keep a quest's key once players have the quest. The key decides its ID, and the
   ID holds the players' progress.
 - Command rewards in quests must set `elevate_perms: true`, or they fail for

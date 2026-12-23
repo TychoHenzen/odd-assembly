@@ -20,7 +20,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import gates, lychee  # noqa: E402
+from checks import factory, gates, lychee  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
@@ -494,6 +494,15 @@ class GateTest(unittest.TestCase):
         found = {gate: (len(makers), len(users), around)
                  for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
+
+
+class FactoryTest(unittest.TestCase):
+    def test_counts_through_a_chain_and_stops_at_a_loop(self):
+        priced = [("machine", 0, [Slot(["odd:part"], 4, True)], "a:machine", 1), ("part", 0, [Slot(["a:block"], 1, True)], "odd:part", 2),
+                  ("block", 0, [Slot(["a:ingot"], 9, True)], "a:block", 1), ("ingot", 0, [Slot(["a:block"], 1, True)], "a:ingot", 9)]
+        recipe = {key: name for name, _, _, key, _ in priced}
+        items, crafts = factory.demand({"a:machine": 3}, dict.fromkeys(recipe, 1), recipe, priced)
+        self.assertEqual((items["odd:part"], items["a:block"], crafts["part"]), (12, 12, 6))
 
 
 class FieldTest(unittest.TestCase):

@@ -31,7 +31,7 @@
 			dependencies: ["697D232F3FF618E6" "38C32FC95160558F"]
 			description: ["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its bricks bake over campfires, not in a furnace." "" "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]
 			id: "19B1FEC87F8466DC"
-			rewards: [{ id: "529843B80C87295F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "547D313298BE3C4D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "529843B80C87295F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "547D313298BE3C4D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1EBB009B6D51D8DE", item: "gtceu:coke_oven", type: "item" }]
 			title: "Coke Oven"
 			x: 2.0d
@@ -49,7 +49,7 @@
 		}
 		{
 			dependencies: ["1D6BBF4E789C2DC9"]
-			description: ["Steel is the way out of the steam age. Machine casings, mechanisms, frame boxes and vacuum tubes all take it." "" "Your first LV machines need more than a stack of it. Wrought iron from a furnace goes through the blast furnace faster than plain iron, so smelt your iron ingots into nuggets of wrought iron first."]
+			description: ["Steel is the way out of the steam age. Machine casings, mechanisms, frame boxes and vacuum tubes all take it." "" "Your first LV machines need more than a stack of it. Let the blast furnace run while you build the Create lines, because it takes minutes for each ingot."]
 			id: "05FCCF8A0957FDD0"
 			rewards: [{ count: 2, id: "69C7661F59E683A3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "63D5AA3905150029", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "5564AD67DC8D087A", table_data: { loot_size: 1, rewards: [{ count: 8, item: "gtceu:firebricks", type: "item" } { count: 16, item: "gtceu:coke_gem", type: "item" } { count: 8, item: "minecraft:campfire", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "gear"
@@ -73,7 +73,7 @@
 			dependencies: ["7EBF0F45DD8AC3F1"]
 			description: ["Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."]
 			id: "6EE834116B2BD019"
-			rewards: [{ count: 5, id: "495297B234705965", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4E66B72E8DBB65C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "495297B234705965", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "4E66B72E8DBB65C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0E22415570E63A98", item: "gtceu:lp_steam_macerator", type: "item" }]
 			title: "Steam Macerator"
 			x: 4.0d
@@ -83,7 +83,7 @@
 			dependencies: ["7EBF0F45DD8AC3F1"]
 			description: ["Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."]
 			id: "2DEC5088A9E3E903"
-			rewards: [{ id: "621EA44CDCA60324", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "08A68391BF76AD15", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "621EA44CDCA60324", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "08A68391BF76AD15", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "05C523C19F73A93F", item: "gtceu:lp_steam_alloy_smelter", type: "item" }]
 			title: "Steam Alloy Smelter"
 			x: 4.0d
@@ -103,7 +103,7 @@
 			dependencies: ["7EBF0F45DD8AC3F1"]
 			description: ["It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."]
 			id: "240396A5FEBC867D"
-			rewards: [{ id: "3D7DD7BC110B0E11", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6328B22E2DD07403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "3D7DD7BC110B0E11", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6328B22E2DD07403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "25BD28DDC7DD4CB2", item: "gtceu:lp_steam_compressor", type: "item" }]
 			title: "Steam Compressor"
 			x: 6.0d
@@ -113,7 +113,7 @@
 			dependencies: ["7EBF0F45DD8AC3F1"]
 			description: ["It squeezes nearly three times as much rubber out of latex as a furnace does. Every cable that does not come from a pool profits from it."]
 			id: "5213A6DA0C1CC557"
-			rewards: [{ id: "50FB2F6C54433E21", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "554831DD935663BB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "50FB2F6C54433E21", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "554831DD935663BB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "794C81F4B56BA7CB", item: "gtceu:lp_steam_extractor", type: "item" }]
 			title: "Steam Extractor"
 			x: 6.0d
@@ -123,7 +123,7 @@
 			dependencies: ["697D232F3FF618E6"]
 			description: ["Rubber starts as latex from jungle trees. Sifting dirt with a string mesh gives jungle saplings." "" "Put a tap on the side of a jungle log and click the tap with an empty bucket to hang the bucket under it. One log can hold four taps."]
 			id: "303CE45D9E91E17F"
-			rewards: [{ count: 5, id: "6C3430C61E1506FA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "6C3430C61E1506FA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "797827F9451BC92F", item: "treetap:tap", type: "item" }]
 			title: "Tree Tap"
 			x: 2.0d
@@ -133,7 +133,7 @@
 			dependencies: ["303CE45D9E91E17F"]
 			description: ["The bucket fills in two minutes. Click it with an empty bucket to take the latex. The hanging bucket stays there and fills again."]
 			id: "19372318AE35A161"
-			rewards: [{ count: 2, id: "355DED00CEE6859F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "355DED00CEE6859F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "645EBD105722EE0F", item: "odd:latex_bucket", type: "item" }]
 			title: "Latex"
 			x: 4.0d
@@ -153,7 +153,7 @@
 			dependencies: ["5213A6DA0C1CC557" "6DEFC3380299BBEE"]
 			description: ["A latex block crafts into four sticky resin, which you need for resistors." "" "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a plate mold it presses two ingots into a plate. Conveyors, thick cables and wiring harnesses need the plates. Thin cables can also take their coat straight from a pool of latex."]
 			id: "411D97FC69A9C887"
-			rewards: [{ count: 5, id: "7DB0A3E41B1F2E4C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "7DB0A3E41B1F2E4C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" } { count: 2L, id: "6F039247CD2641CF", item: "gtceu:rubber_plate", type: "item" }]
 			title: "Rubber"
 			x: 8.0d
@@ -192,7 +192,7 @@
 			dependencies: ["062B6EADDBCF3508"]
 			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."]
 			id: "2BD2E154F53FAA1B"
-			rewards: [{ id: "6DE0003146718931", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "66DB755489248841", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "6DE0003146718931", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "66DB755489248841", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4F7D4A082DF7AEA3", item: "create:mechanical_press", type: "item" } { id: "259551DF2A8D2004", item: "create:mechanical_mixer", type: "item" } { id: "4F940E31D9B1C171", item: "create:basin", type: "item" }]
 			title: "Press and Mixer"
 			x: 4.0d
@@ -212,7 +212,7 @@
 			dependencies: ["285A323A450307BC"]
 			description: ["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks long." "" "Connect Tom's inventory connector to a vault, and your storage terminal shows what it holds."]
 			id: "0E3178C15A0FE95F"
-			rewards: [{ id: "32223FD0BC471F53", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "64B175EDF1148FBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "32223FD0BC471F53", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "64B175EDF1148FBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "2A14BF83613BD58E", item: "create:item_vault", type: "item" }]
 			title: "Item Vault"
 			x: 0.0d
@@ -222,7 +222,7 @@
 			dependencies: ["2BD2E154F53FAA1B"]
 			description: ["Mixing brass needs heat. Craft an empty blaze burner, let a blaze doll make a blaze in a barrel of lava, and click the blaze with the empty burner." "" "The caught blaze heats a basin above it while you feed it coal or charcoal."]
 			id: "4C2591E6F904E16D"
-			rewards: [{ count: 3, id: "0052ACDE9E6D4438", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "72E0C24A401BF4EA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "0052ACDE9E6D4438", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2C7335DB04C1F819", item: "create:blaze_burner", type: "item" }]
 			title: "Catch a Blaze"
 			x: 6.0d
@@ -232,7 +232,7 @@
 			dependencies: ["2BD2E154F53FAA1B"]
 			description: ["Mechanical crafters join into a crafting grid that can be larger than 3x3. Use a wrench to point them all along one path, and give them rotation."]
 			id: "21C950BFB3BE1AF5"
-			rewards: [{ id: "7B24262D6C945B40", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6AFFA01E2552D40E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "7B24262D6C945B40", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6AFFA01E2552D40E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2653784523F4553E", item: "create:brass_casing", type: "item" } { count: 3L, id: "297853960D2A10F2", item: "create:mechanical_crafter", type: "item" }]
 			title: "Mechanical Crafters"
 			x: 8.0d
@@ -242,7 +242,7 @@
 			dependencies: ["2BD2E154F53FAA1B"]
 			description: ["A saw cuts whole trees when it moves on a contraption, and it cuts wood when it stands still. A deployer uses an item just as a player does."]
 			id: "01B7796DA39E541F"
-			rewards: [{ count: 2, id: "37FD5164E458A4FB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "1DA6DAD170049F51", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "37FD5164E458A4FB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "1DA6DAD170049F51", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47DE14217BF0EB24", item: "create:mechanical_saw", type: "item" } { id: "7693F535D99986E1", item: "create:deployer", type: "item" }]
 			title: "Saw and Deployer"
 			x: 8.0d
@@ -294,7 +294,7 @@
 			dependencies: ["7B8ABA058CF1AABF"]
 			description: ["Upgrades let a drawer hold more. The copper upgrade is made of bronze plates here, and the gold upgrade is made of wrought iron plates."]
 			id: "7E0E624A0673A35B"
-			rewards: [{ count: 2, id: "32B647DA14BCDF52", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "4CA97E141B639787", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "32B647DA14BCDF52", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "4CA97E141B639787", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "179731559256C519", item: "functionalstorage:copper_upgrade", type: "item" } { id: "2D2D76439BE14059", item: "functionalstorage:gold_upgrade", type: "item" }]
 			title: "Bigger Drawers"
 			x: 2.0d
@@ -304,7 +304,7 @@
 			dependencies: ["05FCCF8A0957FDD0" "7E0E624A0673A35B"]
 			description: ["The diamond upgrade is made of steel plates here, and it needs a gold upgrade."]
 			id: "629D418B0CB05AB5"
-			rewards: [{ count: 3, id: "039876FD16A13506", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "039876FD16A13506", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4086BE2AEF33B7CC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "42734A7E5EC8BC4D", item: "functionalstorage:diamond_upgrade", type: "item" }]
 			title: "Steel Drawers"
 			x: 8.0d

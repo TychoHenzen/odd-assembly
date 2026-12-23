@@ -23,7 +23,7 @@
 			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC"]
 			description: ["Its phenolic circuit board takes a blank slate from the blood altar. A chemical reactor makes two boards from one slate, and your hands make only one." "" "Its diodes take doped junctions from a mana pool. Two magics, a glue pot and an assembler for one circuit."]
 			id: "6CED13200B9D3FDB"
-			rewards: [{ count: 4, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
 			x: 2.0d
@@ -33,7 +33,7 @@
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281"]
 			description: ["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight steel rods and four brass casings, and gives three casings." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			id: "4850463FB4AC2292"
-			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" }]
 			title: "MV Machine Casing"
 			x: 2.0d
@@ -43,7 +43,7 @@
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
 			description: ["Every MV hull takes an MV casing and a miniaturized frame. Build the turtle for the frames before you build many machines." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
-			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
@@ -55,7 +55,7 @@
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
 			description: ["An assembler makes the emitter, and an LV assembler is enough. It takes a rune of fire and a rune of air."]
 			id: "50B9FBFE10B36CAA"
-			rewards: [{ count: 7, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "65FDD7B03D7EDCDE", item: "gtceu:mv_emitter", type: "item" }]
 			title: "MV Emitter"
 			x: 5.0d
@@ -65,7 +65,7 @@
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
 			description: ["The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."]
 			id: "139D07D96365D992"
-			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "17FD598FC045255C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "17FD598FC045255C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0523B90BD56ED505", item: "gtceu:mv_sensor", type: "item" }]
 			title: "MV Sensor"
 			x: 5.0d
@@ -75,7 +75,7 @@
 			dependencies: ["6D61973EBE95925A" "445AA35D082E50A5"]
 			description: ["The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla coil. Motors go into everything, so make them in batches of sixteen."]
 			id: "029E2A0CE0A24B69"
-			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "6CC5AFF44BB0ECD8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "24FCEB84FB977264", item: "gtceu:mv_electric_motor", type: "item" }]
 			title: "MV Motor"
 			x: 2.0d
@@ -83,9 +83,9 @@
 		}
 		{
 			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C"]
-			description: ["An MV pump beats with two heart valves from the blood altar. Chemical reactors, fluid regulators and the drilling rig take pumps."]
+			description: ["An MV pump beats with two heart valves from the blood altar. Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."]
 			id: "41D659A53020B9E7"
-			rewards: [{ count: 2, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "184784BC3973DA52", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "184784BC3973DA52", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B4A5DF148FFAB24", item: "gtceu:mv_electric_pump", type: "item" }]
 			title: "MV Pump"
 			x: 2.0d
@@ -95,7 +95,7 @@
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "2AC4DDDCB5524931" "008042C53A23E80F"]
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			id: "4E04E8E9E5E420F4"
-			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]
@@ -127,7 +127,7 @@
 			dependencies: ["4E04E8E9E5E420F4" "50B9FBFE10B36CAA" "491586A3CF023D93"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
-			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
@@ -137,7 +137,7 @@
 		}
 		{
 			dependencies: ["73AF8118DCB8E5A4"]
-			description: ["A chip replaces a handful of tubes, and one chip makes two basic circuits. One wafer cuts into eight chips, one boule into sixteen wafers, and one seed grows one boule." "" "So 256 circuits hang on one crystal that grew under a dripping stalactite."]
+			description: ["A chip replaces a handful of tubes, and one chip makes two basic circuits. One wafer cuts into eight chips, one boule into sixteen wafers, and eight seeds grow one boule." "" "So 256 circuits hang on four crystals that grew under a dripping stalactite."]
 			id: "491586A3CF023D93"
 			rewards: [{ id: "72F93E86AC50E1C6", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "38D185E265177548", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "7385F4D7A4481F92", item: "gtceu:basic_integrated_circuit", type: "item" } { id: "5C81B84517F0748A", item: "gtceu:lv_circuit_assembler", type: "item" }]
@@ -151,7 +151,7 @@
 			icon: "gtceu:good_integrated_circuit"
 			id: "68B88FD6F949E5A5"
 			optional: true
-			rewards: [{ id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "73303435E87451A9", type: "checkmark" } { count: 16L, id: "24D7E19D6F6AB0BF", item: "gtceu:good_integrated_circuit", type: "item" }]
 			title: "The Circuit Plant"
@@ -162,7 +162,7 @@
 			dependencies: ["4361E93458372BDB" "6D274176DE8899D8"]
 			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in diodes."]
 			id: "734ED3DF5668075F"
-			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02CD53747BF08B08", item: "gtceu:mv_chemical_reactor", type: "item" }]
 			title: "MV Chemical Reactor"
 			x: 4.0d
@@ -194,7 +194,7 @@
 			dependencies: ["734ED3DF5668075F"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
-			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
 			x: 4.0d
@@ -203,7 +203,7 @@
 		{
 			description: ["Crushed diorite gives cobaltite and vanadium magnetite with an iron mesh or better. An orechid finds them too."]
 			id: "32F02DF7150F7504"
-			rewards: [{ count: 4, id: "5BE3180863466652", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6160BBA6D7AC503B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "5BE3180863466652", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "6160BBA6D7AC503B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "47ECC03DCC6CE28C", item: "gtceu:raw_cobaltite", type: "item" } { count: 4L, id: "725298B1B3383C10", item: "gtceu:raw_vanadium_magnetite", type: "item" }]
 			title: "Ores for MV"
 			x: 0.0d
@@ -213,7 +213,7 @@
 			dependencies: ["32F02DF7150F7504"]
 			description: ["In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, because the pieces are rare."]
 			id: "037AF0878D881476"
-			rewards: [{ id: "5BB8E1373240766D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "7F3B2D847B7F69AD", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5BB8E1373240766D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "7F3B2D847B7F69AD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "510A995FA7FA66C0", item: "gtceu:raw_platinum", type: "item" }]
 			title: "Platinum"
 			x: 2.0d

@@ -30,12 +30,12 @@ QUESTS = [
                "clay with silicon and quartzite dust pressed into it.",
                "Put the bed below a stalactite: a block of water, a stone block under it, pointed dripstone under that, and "
                "the bed at least two blocks below the tip. Then wait."]),
-    quest("seeds", "Silicon Seeds", 2, 3, item("odd:silicon_seed", 4), after=["crystal_bed"],
+    quest("seeds", "Silicon Seeds", 2, 3, item("odd:silicon_seed", 8), after=["crystal_bed"],
           subtitle="Drip. Drip.",
           text=["Now and then a drop falls and the bed grows a cluster of crystals. Mine the cluster for two silicon seeds. "
                 "The bed drops as well, so you can put it down again.",
                 "It takes minutes for each drop, and no machine makes it faster. Only a longer row of stalactites gives more "
-                "seeds. One seed makes sixteen wafers, so a dozen beds are plenty for MV."]),
+                "seeds. A boule takes eight seeds and makes sixteen wafers, so start with a dozen beds."]),
     challenge("crystal_farm", "The Crystal Cave", 4, 3, [check(), item("odd:silicon_seed", 16)],
               after=["seeds", "miniature/chunky"], icon="minecraft:pointed_dripstone",
               text=["Problem: the clusters finish at random, and a cluster that nobody mines catches no more drops.",
@@ -48,7 +48,7 @@ QUESTS = [
                     "anywhere else, because this farm earns while you sleep."]),
     quest("boule", "The Boule", 4, 4.5, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
           after=["seeds", "lv/ebf"],
-          text="The electric blast furnace pulls 32 silicon dust and one seed into a boule, which takes seven and a half "
+          text="The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half "
                "minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."),
 
     # Light

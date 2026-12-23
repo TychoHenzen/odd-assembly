@@ -140,10 +140,10 @@ crafting column, and section 5 explains the resource column.
 
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
-| Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps | Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, Lychee in-world crafts | Tom's crafting terminal, drawer controller |
-| MV | M1 | Diamond mesh, fluid drilling | Miniaturized frames in every MV hull, Botania elemental runes, Blood Magic slates in circuit boards, Advanced 5x5 table, Create MV mechanism and casing | First network, 1k and 4k cells, pattern providers on GT input buses |
-| HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, Compact Machines, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
+| Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps, anvil cracking | Clamp kiln for all bricks, deployer line for vacuum tubes, latex pools for circuit boards, Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
+| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, heating coils from a miniaturization field, blast diamonds, mana junctions in every diode | Tom's crafting terminal, drawer controller |
+| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames in every MV hull, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
+| HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
 | IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
 | LuV and ZPM | M5 | Void miner tier 3, rare fluid drilling | 7x7x7 miniaturization, Ultimate 9x9 table, Gaia items, ethereal slates, Create LuV and ZPM mechanisms and casings | MEGA cells, GregTech pattern buffer |
@@ -160,7 +160,7 @@ source for each tier's key materials.
 | Steam | Iron, copper, tin, gold, lead, nickel, zinc, silver, coal, redstone | Ex Nihilo sieve drops, unified to GregTech raw ore |
 | Steam | Rubber | Latex taps on jungle trees (section 6) |
 | LV | Aluminium, sulfur, saltpeter, gems (ruby, sapphire, apatite, lapis) | Custom sieve tables by mesh tier, run in the GregTech LV sifter for bulk |
-| MV | Silicon, chrome (from ruby), platinum, oil | Silicon from sand chemistry, platinum from sieving with a diamond mesh, oil from the fluid drilling rig |
+| MV | Silicon, chrome, platinum, nickel, oil | Silicon from sand chemistry, chrome from ruby or the orechid's chromite, platinum from a diamond mesh or the orechid's cooperite, oil from the fluid drilling rig |
 | HV | Titanium (rutile, ilmenite), tungsten precursors, certus quartz | An ore factory multiblock that turns compressed crushed stone into GregTech ores, adapted from Star Technology |
 | EV | Tungsten, iridium, osmium, platinum group | Void miner tier 1 (a KubeJS GregTech multiblock) and platinum group sludge chemistry |
 | IV | Naquadah, europium, rare earths | Void miner tier 2 |
@@ -184,6 +184,11 @@ dirt, leaves, soul sand and every block that is sifted in water.
 Dirt gives pebbles of andesite, diorite and granite. In bulk, players make
 these rocks from cobblestone and nether quartz, and a GregTech rock breaker
 makes them from MV on.
+
+**The orechid is the second MV ore source.** It turns stone into ore for 17500 mana a
+block. On plain stone it gives thirteen GregTech ores, four of which no sieve gives:
+garnierite, chromite, molybdenite and cooperite. On deepslate it keeps vanilla's ores. The
+pack replaces the pixie dust in its recipe, which only the elves of a later tier sell.
 
 **Fluid drilling works over the void.** GregTech picks a fluid vein for every 8
 by 8 chunks from the world seed and the biome, and it never looks at the blocks
@@ -255,15 +260,25 @@ ID was checked against the pack's item export.
 
 ### 7.1 Compact Crafting (miniaturization fields)
 
-- **MV:** an `odd:miniaturized_frame` goes into every MV machine hull
-  (`gtceu:mv_machine_hull`). Its recipe is a 3x3x3 field with 26 steel frame
-  boxes around a redstone block, and the catalyst is an ender pearl. One field
-  takes ten seconds and gives four frames. Sixty MV machines therefore take 15
-  fields and 390 frame boxes, which is too much to place by hand. The pearl ties
-  the field to a mob farm, which the Well of Suffering needs as well. The
-  projectors and the Match Field Proxy need no MV part.
-- **HV:** Compact Machines blocks are crafted in a field (section 9). An
-  `odd:field_core` goes into every field generator from HV up
+Every field up to MV is a 3x3x3 cube. `scripts/gen_fields.py` holds all layouts, and
+writes the recipes and the module that the turtle program reads.
+
+| Tier | Field | What goes in | What comes out | Who needs it |
+|------|-------|--------------|----------------|--------------|
+| LV | `cupronickel_coil` | 12 windings, 8 bronze frame boxes, 3 firebricks, tin alloy ingot | 6 coils | The blast furnace (16) and thermal cores |
+| LV | `miniaturized_frame` | 26 steel frame boxes, redstone block, ender pearl | 4 frames | Every MV hull |
+| MV | `forge_core` | 4 MV hulls, harness, 10 clad steel, 8 steel frame boxes, 4 gearboxes, LV piston | 4 cores | Machines that hit, cut and press |
+| MV | `thermal_core` | 4 MV hulls, harness, 10 clad steel, 8 firebricks, 4 coils, blaze powder | 4 cores | Machines that burn and melt |
+| MV | `reaction_core` | 4 MV hulls, harness, 10 fluid tanks, 8 mana glass, 4 solid casings, blank slate | 4 cores | Machines that stir and split fluids |
+| MV | `logic_core` | 4 MV hulls, harness, 10 redstone blocks, 8 quartz glass, 4 computers, charged certus | 4 cores | Assemblers, engravers, scanners |
+| MV | `kanthal_coil` | 12 kanthal windings, 8 aluminium frame boxes, 3 firebricks, copper ingot | 6 coils | A better blast furnace |
+| MV | `machine_tiny` to `machine_maximum` | 26 walls, a block that sets the size, pocket anchor | 1 room | Compact Machines (section 9) |
+
+`MV_CORES` in `compact_crafting.js` says which core each MV machine takes. Hatches, buses,
+buffers, transformers and AE2's blocks keep the plain hull, because players need them by
+the dozen.
+
+- **HV:** an `odd:field_core` goes into every field generator from HV up
   (`gtceu:hv_field_generator` and higher), because a field generator should
   come from a field.
 - **EV:** recipes grow to 5x5x5 with several layers, so the turtle program has
@@ -276,13 +291,14 @@ controller. The Match Field Proxy gives a redstone signal while the pattern is
 complete or shrinking, so a turtle can check it before throwing the catalyst and
 can see when the field is done. The turtle picks up the output.
 
-Every turtle in the pack knows five programs: `frames`, `runes`, `diamonds`,
-`latex` and `certus`. They are Lua files in `kubejs/data/computercraft/lua/rom`, and the comment
-at the top of each one describes its layout. On the test server, `frames` ran six
-fields in a row with no player online, and it went on after the turtle restarted.
+Every turtle in the pack knows seven programs: `field`, `tend`, `dip`, `blast`, `strike`,
+`runes` and `latex`. `frames`, `diamonds` and `certus` are short names for three of their
+jobs. They are Lua files in `kubejs/data/computercraft/lua/rom`, and the comment at the top
+of each one describes its layout. On the test server they ran every field, kiln, pool and
+blast with no player online, and the frame turtle went on after a restart.
 
-The recipe is a data file in `kubejs/data/odd/recipes/compact_crafting/`, because
-KubeJS cannot create this recipe type. The pack removes three of the mod's example
+The recipes are data files in `kubejs/data/odd/recipes/compact_crafting/`, because
+KubeJS cannot create this recipe type. The pack removes four of the mod's example
 recipes, which made diamonds from glass or iron and would bypass section 7.3.
 
 ### 7.2 Extended Crafting
@@ -290,6 +306,9 @@ recipes, which made diamonds from glass or iron and would bypass section 7.3.
 - **MV:** the Advanced 5x5 table makes the AE2 ME Controller and ME Drive. The table
   takes a block of aluminium instead of gold, so it belongs to MV. The basic table and
   its auto table are within reach at LV.
+- **MV:** the same table makes the wiring harness, which is the middle of every machine
+  core field, and the pocket anchor of section 9. With 25 cells they do not fit a molecular
+  assembler, so they need an auto table or Applied Extended Crafting's assembler.
 - **HV:** combination crafting on the pedestal altar fuses Botania and Blood
   Magic materials into hybrid items, starting with the field core's catalyst.
 - **EV:** the Elite 7x7 table makes the GregTech assembly line controller
@@ -310,23 +329,29 @@ assembler for every table tier driven by processing patterns.
 
 ### 7.3 Lychee in-world crafting
 
-- **Steam:** a falling anvil breaks compressed gravel into one or two pieces of
-  crushed iron, copper, tin, sphalerite or lead ore, as a small early bonus.
-- **LV:** coal blocks caught in a blast become industrial diamonds. Two blocks give
-  one diamond, and one blast gives at most four. This is the slow early route to the
-  diamond mesh, until GregTech's implosion compressor takes over. TNT needs toluene,
-  so the normal explosive is GregTech's powderbarrel, which players craft by hand. It
-  needs a flint and steel, because redstone does not light it.
-- **MV:** certus quartz next to a lightning rod in a storm becomes charged certus
-  for AE2, until GregTech's polarizer takes over at HV. One strike charges at most 16
-  gems and destroys the rest.
-- **Later tiers:** dripstone dripping and item-inside-fluid recipes make
-  special fluids and catalysts, chosen per tier.
+Each craft is a different automation problem. `kubejs/server_scripts/lychee.js` holds them:
 
-Players automate the diamonds with an advanced turtle and the program `diamonds`. A
-blast destroys a normal turtle. The program `certus` does the lightning craft. The anvil recipe has no program. The other crafts use
-dispensers, droppers and turtles. Lightning needs a lightning rod and thunder, or a Channeling
-trident.
+| Tier | Craft | Replaces | The problem |
+|------|-------|----------|-------------|
+| Steam | An anvil cracks compressed gravel, andesite, diorite and granite into crushed ore | - (an extra route) | Lift the anvil again |
+| Steam | An anvil flattens a metal block into 8 plates (11 metals) | - (an extra route) | The same, with spare anvils |
+| Steam | Smoke from campfires bakes coke oven bricks, firebricks and mud | The furnace and crafting recipes of both bricks | Blocks finish at random times |
+| Steam | A pool of latex coats wood plates and thin cables, creosote soaks planks | Every other resin circuit board recipe | The pool empties by chance |
+| LV | A blast turns 2 coal blocks into a diamond | - | Exact amounts, blast-proof tools |
+| MV | A blast welds aluminium and steel into 3 clad steel | New item | The same, with two inputs |
+| MV | Lightning magnetizes steel rods and charges certus quartz | The MV polarizer for steel | Storms are rare |
+| MV | A Tesla coil magnetizes steel rods for 8000 FE | The MV polarizer for steel | Power |
+| MV | Dripstone grows crystals on a crystal bed | Gallium arsenide in the silicon boule | Slow, and needs a loaded chunk |
+| MV | A pool or a spout coats wafers, light in water develops them | Plain wafers in the laser engraver | Light, and telling wet from dry |
+| MV | Water quenches hot kanthal | - (next to the chemical bath) | The pool empties by chance |
+
+Lychee needs the mod Kiwi for the crafts that tick at random. Smoke reaches two layers of
+bricks, so kilns grow wide. An item sinks in a pool, so the hole must be one block deep. One
+lightning strike changes at most 16 items and destroys the rest. Explosives are GregTech's
+powderbarrels, because TNT needs toluene, and only a flint and steel lights them.
+
+LycheeJS turns a plain string in `block_in`, `source_block` or `target_block` into an empty
+predicate. Write `{ blocks: ['id'] }` instead. `check_pack.py` fails on an empty one.
 
 ### 7.4 Create
 
@@ -409,6 +434,8 @@ removes the mana fluxfield, because it turns mana into Forge Energy.
   sensors. An emitter sends, so `gtceu:mv_emitter` takes fire and air. A sensor
   receives, so `gtceu:mv_sensor` takes water and earth. Only an assembler makes the
   emitter, because its recipe no longer fits a crafting grid. An LV assembler is enough.
+- **MV:** a mana pool turns a small pile of gallium arsenide into an
+  `odd:doped_junction` for 1000 mana, and every diode takes one.
 - **HV:** the seasonal runes go into HV emitters and sensors, and manasteel
   makes the field core's casing.
 - **EV:** Terrasteel from the Terrestrial Agglomeration Plate goes into EV
@@ -432,6 +459,9 @@ board tier, so every circuit costs blood:
 - **MV:** blank slates go into phenolic boards
   (`gtceu:phenolic_printed_circuit_board`). One slate makes one board by hand, or two
   in a chemical reactor.
+- **MV:** a rubber ring in the altar becomes an `odd:heart_valve` for 500 life essence.
+  Every MV pump takes two. The MV chemical reactor, mixer, centrifuge, ore washer and
+  chemical bath take pumps in place of plain motors.
 - **HV:** reinforced slates go into plastic boards
   (`gtceu:plastic_printed_circuit_board`).
 - **EV:** imbued slates go into epoxy boards
@@ -494,6 +524,36 @@ hatches must be usable at MV, but that cannot hold, because the hatches are EV
 parts. The new requirement is that MV autocrafting works through pattern
 providers on GregTech input buses, and that ME hatches arrive at EV.
 
+### 7.8 What the odd crafts cost a factory
+
+Rule 2 says that an odd craft must be needed per machine or per circuit. This table proves
+it with numbers. `python scripts/check_pack.py --factory` computes them for 60 MV machines, a
+blast furnace and 64 MV circuits, along the cheapest recipe of every item, so run it again
+after a recipe change.
+
+| Craft | Amount | Automated by |
+|-------|--------|--------------|
+| Latex blocks set in barrels | 157 | Turtle program `latex` |
+| Boards dipped in latex | 140 | `dip boards`, or a Create pump with an open pipe |
+| Firebricks from the kiln | 28 (and 32 or more for the primitive blast furnace) | `tend fire`, or deployers and drills |
+| Magnetic steel rods | 188 | Tesla coils, `strike steel` |
+| Clad steel | 60 (5 blasts) | `blast clad` with an advanced turtle |
+| Frames | 62 (16 fields) | `field miniaturized_frame` |
+| Coils | 24 (4 fields) | `field cupronickel_coil` |
+| Machine cores | 60 (15 fields) | `field forge_core` and so on |
+| Wiring harnesses | 15 | Advanced auto table |
+| MV mechanisms | 63 | Deployer line |
+| Doped junctions | 124 (124000 mana) | Dropper and hopper on a mana pool |
+| Slates and heart valves | 58 and 36 (76000 life essence) | Pipes on the altar, Well of Suffering |
+| Developed wafers | 19 | Create spout and a lit stream, or two pools |
+| Silicon seeds | 10 | `tend crystals` |
+
+Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
+runs. Until then each LV circuit takes two, and only a deployer line makes them.
+
+`check_pack.py --gates` lists every `odd:` part with its users, and every recipe that goes
+around it. The only ways around are the phosphorus doped wafers, which need an HV blast furnace.
+
 ## 8. Ores, unification and compression
 
 Every metal exists once. Vanilla keeps iron, copper and gold, and GregTech owns
@@ -525,20 +585,29 @@ all the others.
 
 ## 9. Compact Machines
 
-Compact Machines is an optional HV convenience for building compact factories.
-It is not a required gate, because of its room-size and loading limits.
+Compact Machines is the capstone of MV and of milestone 1. No later recipe needs a room,
+because of the limits on size and loading.
 
-- Compact Machines blocks are crafted in a miniaturization field, which ties
-  them to section 7.1.
-- Items, fluids and energy use the built-in tunnels.
-- Redstone has no tunnel, so signals cross between a room and the world
-  through AE2: a level emitter inside the room, connected over an AE2 Quantum
-  Network Bridge.
-- Rooms need chunk loading. The first test is whether FTB Chunks can force-load
-  chunks in the Compact Machines dimension, which needs a spike. If it cannot,
-  the pack adds ChickenChunks, and players put a loader inside each room.
-- The Compact Machines quest warns players not to drop or break items near a
-  room's ceiling, because of the open bug.
+- The `odd:pocket_anchor` takes one thing from every odd system: the four machine cores,
+  developed wafers, doped junctions, heart valves, charged certus, an MV emitter and MV
+  sensors. The 5x5 table makes four of them at once. It must not take the MV field
+  generator, whose superconductor needs an HV blast furnace.
+- A room is 26 walls and one block in a miniaturization field, with an anchor as the
+  catalyst. Copper, iron, gold, aluminium, diamond and netherite blocks set the size.
+- **Loading is solved.** No room is larger than its chunk, and a turtle with a chunk
+  controller keeps the chunk of its room loaded. On the test server a turtle dipped cables in
+  a large room with no player online. The pack needs no ChickenChunks. The machine block
+  outside needs a loaded chunk as well.
+- A large room is 9 blocks wide and high inside. This is exactly the space that a small
+  field with its four projectors takes.
+- Items, fluids and energy use the built-in tunnels. The energy tunnel carries FE, which
+  GregTech machines do not take, so a room with GregTech machines gets steam and a turbine.
+- Redstone has no tunnel, so signals cross through AE2: a level emitter inside the room,
+  connected over an AE2 Quantum Network Bridge.
+- The dimension has a fixed time of midnight and no weather. Wafers need lamps there, and
+  lightning crafts do not work.
+- The quests warn about the redstone, the loading and the bug near the ceiling. The mod
+  deletes every item outside of a room.
 
 ## 10. Storage before AE2
 
@@ -681,7 +750,8 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | done | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns. EMI Patternizer is client only, because it crashes a server |
 | done | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
 | done | LDLib | 1.0.52.a | Replaces the 1.0.40.b inside GregTech, which loads an EMI class too early and crashes every client with EMI 1.1.24 |
-| 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
+| done | Kiwi | 11.10.3 | Lychee's crafts that tick at random need it |
+| done | Compact Machines | 6.0.3 | Section 9 |
 
 CC: Tweaked comes from Modrinth, because CurseForge has no 1.20.1 file newer than
 1.113.1, and that version crashes with Create 6. KubeJS Botania 1.4.0 is not in
@@ -734,6 +804,20 @@ phase is committed and pushed once those checks pass.
    first hour on a fresh world. Then release milestone 1 as an alpha. The export works,
    but the import and the playtest are still open.
 
+### Phase 4b: depth from Steam to MV
+
+The first version of the gates was too thin: miniaturization had one recipe, and most odd
+crafts made a single item once. This phase put them into the supply chains.
+
+1. Spike every mechanic on a live server first. This is done.
+2. Write the crafts of sections 7.1 to 7.6 and prove with `--factory` that a factory needs
+   them in bulk. This is done.
+3. Rebuild the quest book. Gates are gears, alternative routes are diamonds that join in an
+   any-one-of quest, and automation challenges are hexagons. Each challenge names the problem, at
+   least two designs and how each one fails. This is done.
+4. Test every turtle program and every craft in the world without a player. This is done, in the
+   three groups of `scripts\test-turtles.ps1`.
+
 ### Phase 5 onward: one milestone per tier
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
@@ -742,7 +826,7 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 2. Add that tier's gates from section 7 and their automation quests.
 3. Add that tier's AE2 stage.
 4. Add that tier's Create mechanism, machine casing and, from HV on, its
-   superheated mixing recipe. At HV, also add Compact Machines.
+   superheated mixing recipe.
 5. Playtest the tier on a dedicated server before release.
 
 ## 14. Risks
@@ -758,6 +842,11 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
   7.6 has the cost per circuit, and the first playtest confirms it.
 - **Low:** the test server places the turtles, the proxy and the projectors with
   commands. A client test must confirm that a player can build each site from its quest.
+- **Medium:** nobody has played the new Steam to MV chain from start to end. The times of the
+  kiln and the crystal farm depend on random ticks, and only a playtest shows whether
+  they feel slow or tedious. The number of beds, campfires and seeds is easy to change.
+- **Low:** the Create designs in the quests (drills on a gantry, a pump with an open pipe, a lit
+  stream) follow how the mods work, but only the turtle designs ran in a test.
 - **Medium:** CurseForge may object to the CC: Tweaked jar from Modrinth, which the
   export bundles with the pack. The first upload settles this.
 - **Medium:** Extended Crafting 6.0.10 is the last Forge-tagged build, because

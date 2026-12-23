@@ -38,8 +38,8 @@ QUESTS = [
           text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
                "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
     quest("mv_pump", "MV Pump", 2, 3, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve"],
-          text="An MV pump beats with two heart valves from the blood altar. Chemical reactors, fluid regulators and the "
-               "drilling rig take pumps."),
+          text="An MV pump beats with two heart valves from the blood altar. Chemical reactors, mixers, centrifuges and ore "
+               "washers take pumps, and so does the drilling rig."),
     gate("mv_assembler", "MV Assembler", 4, 0, item("gtceu:mv_assembler"),
          after=["mv_hull", "good_circuit", "odd2/create", "miniature/logic_core"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
@@ -62,8 +62,8 @@ QUESTS = [
     quest("integrated", "Integrated Circuit", 8, 0, [item("gtceu:basic_integrated_circuit", 4), item("gtceu:lv_circuit_assembler")],
           after=["electronics/chips"],
           text=["A chip replaces a handful of tubes, and one chip makes two basic circuits. One wafer cuts into eight chips, one "
-                "boule into sixteen wafers, and one seed grows one boule.",
-                "So 256 circuits hang on one crystal that grew under a dripping stalactite."]),
+                "boule into sixteen wafers, and eight seeds grow one boule.",
+                "So 256 circuits hang on four crystals that grew under a dripping stalactite."]),
     challenge("circuit_plant", "The Circuit Plant", 8, 1.5, [check(), item("gtceu:good_integrated_circuit", 16)],
               after=["integrated", "electronics/litho_line"], icon="gtceu:good_integrated_circuit",
               text=["Join the lines: wafers from the light pool, slates from the altar, junctions from the mana pool, cable "

@@ -75,4 +75,11 @@ ServerEvents.recipes(event => {
     .itemOutputs('gtceu:mv_electric_pump')
     .duration(100)
     .EUt(30)
+  // Machines that stir and split fluids take pumps where GregTech has plain motors. A pump
+  // contains a motor, so taking the machine apart still never gives more than went in.
+  ;['chemical_reactor', 'mixer', 'centrifuge', 'ore_washer', 'chemical_bath'].forEach(machine => {
+    // check_pack: ignore
+    event.replaceInput({ id: `gtceu:shaped/mv_${machine}` }, 'gtceu:mv_electric_motor', 'gtceu:mv_electric_pump')
+    // check_pack: end
+  })
 })
