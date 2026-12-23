@@ -230,10 +230,10 @@
 		}
 		{
 			dependencies: ["5408D9ED68E91279" "105C91D7A815046F"]
-			description: ["Every MV motor takes a magnetic steel rod, and steel is too hard for a small polarizer. Only an HV polarizer can do it. Before that you need a much stronger field, and there are two places to get one."]
+			description: ["Every MV motor takes a magnetic steel rod, and steel is too hard for a small polarizer. Only an HV polarizer can do it. Before that you need a much stronger field, and the first one comes from the sky."]
 			id: "4579AB2E12C9ABB5"
 			rewards: [{ count: 2, id: "408E3F6192A208B5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			subtitle: "Two ways to a magnet"
+			subtitle: "A storm first, then a coil"
 			tasks: [{ id: "3A47B41298F6F34C", item: "minecraft:lightning_rod", type: "item" }]
 			title: "Steel That Points North"
 			x: 0.0d
@@ -252,8 +252,8 @@
 			y: 14.25d
 		}
 		{
-			dependencies: ["4579AB2E12C9ABB5" "21C950BFB3BE1AF5"]
-			description: ["A Tesla coil over a belt or a depot does the same for 8000 FE each, which is 2000 EU. Connect it to a GregTech cable." "" "It works in any weather and as fast as you can feed it, but it takes a lot of LV power. Start with one coil and count your turbines before you build the second."]
+			dependencies: ["51BCA23914951914" "21C950BFB3BE1AF5"]
+			description: ["The Tesla coil needs a magnetic steel rod in its recipe, and the first one comes from a storm. Once you have it, a coil over a belt or a depot magnetizes steel rods for 8000 FE each, which is 2000 EU. Connect it to a GregTech cable." "" "It works in any weather and as fast as you can feed it, but it takes a lot of LV power. Start with one coil and count your turbines before you build the second."]
 			id: "55468A6C4BC4DB3E"
 			optional: true
 			rewards: [{ count: 3, id: "0644F2928C1833E7", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "2B7F159D0EA1F437", item: "odd:bronze_coin", team_reward: true, type: "item" }]

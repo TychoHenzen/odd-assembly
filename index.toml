@@ -54,7 +54,7 @@ hash = "89022b4b6136cdd914d8d1a73afbdc7e2fcc31bb9c7f8ba879afc983646903ef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "8a604dfb01cb9a2da1b2020095dd963cd515fb20b588df5944d6ab5c0b9ceb4a"
+hash = "8e1837f67933091f196e0bec58073fd5e7f0f7250cc548d8ddc9142543512f4c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
@@ -326,7 +326,7 @@ hash = "556cb7329e8f686db3795b16d723eca74b27a129f0449687f7d28c7ed18abcb8"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "85e236ad8080c4595ef6912bddd3553f91d84027b28b12bf492703e301b14100"
+hash = "5491ccca4275254b5526c31a2acfff165899112ced6f4934f637d9126ea7875c"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -342,7 +342,7 @@ hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 
 [[files]]
 file = "kubejs/server_scripts/lychee.js"
-hash = "206495f41b2bb5bb17045d352eb2d35f734b1a1724eba228653a82904c0417be"
+hash = "d4a36c515f5f3959ff7ae07436b215c2d40484229a28b322085210de17b7bd55"
 
 [[files]]
 file = "kubejs/server_scripts/materials.js"

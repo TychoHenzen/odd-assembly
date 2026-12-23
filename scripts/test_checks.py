@@ -23,7 +23,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import exports, factory, gates, lychee  # noqa: E402
+from checks import coil, exports, factory, gates, lychee  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
@@ -416,6 +416,53 @@ class ReferenceTest(unittest.TestCase):
         for key, words in text.items():
             self.assertNotIn("every one of them now has a little mana", words, key)
 
+    def test_the_tesla_coil_needs_a_magnetic_steel_rod_from_a_storm(self):
+        scripts = server_scripts()
+        # E1: the mod's own grid, with the andesite alloy in the middle swapped for the rod.
+        coil = re.search(r"event\.remove\(\{ id: 'createaddition:mechanical_crafting/tesla_coil' \}\)(.*?)"
+                         r"\.id\('createaddition:mechanical_crafting/tesla_coil'\)", scripts["create.js"], re.S)
+        self.assertIsNotNone(coil, "the Tesla coil recipe moved")
+        text = coil.group(1)
+        self.assertIn("pattern: ['SSS', ' A ', 'CBC', 'PEP']", text)
+        for key, ingredient in (("A", "item: 'gtceu:magnetic_steel_rod'"), ("C", "item: 'createaddition:capacitor'"),
+                                ("P", "tag: 'forge:plates/brass'"), ("B", "item: 'create:brass_casing'"),
+                                ("S", "item: 'createaddition:copper_spool'"), ("E", "item: 'create:electron_tube'")):
+            self.assertIn(f"{key}: {{ {ingredient} }}", text)
+        self.assertNotIn("andesite_alloy", text)
+        self.assertIn("result: { item: 'createaddition:tesla_coil' }", text)
+        # E3: the coil quest waits for the storm quest, and says why.
+        from chapters import odd2
+        quests = {entry["key"]: entry for entry in odd2.QUESTS}
+        self.assertIn("storm_steel", quests["tesla_steel"]["after"])
+        words = " ".join(quests["tesla_steel"]["text"])
+        self.assertIn("magnetic steel rod", words)
+        self.assertIn("storm", words)
+        # Keeps: the supply quest still takes either route, and the coil still magnetizes for 8000 FE.
+        self.assertEqual(set(quests["magnet_supply"]["after"]), {"storm_steel", "tesla_steel"})
+        self.assertTrue(quests["magnet_supply"]["any_of"])
+        lychee_script = scripts["lychee.js"]
+        self.assertRegex(lychee_script, r"input: \{ item: 'gtceu:steel_rod', count: 1 \},\s*"
+                                        r"result: \{ item: 'gtceu:magnetic_steel_rod', count: 1 \},\s*energy: 8000,")
+        self.assertIn("max_repeats: { min: 16, max: 16 }", lychee_script)
+        self.assertIn("strike('charged_certus'", lychee_script)
+        self.assertIn("strike('magnetic_steel_rod'", lychee_script)
+
+    def test_the_coil_still_charges_certus_and_the_supply_quest_still_takes_32_rods(self):
+        # Keeps: no script removes the mod's own recipe that charges certus quartz in the coil.
+        for name, script in server_scripts().items():
+            self.assertNotIn("compat/ae2/charged_certus_quartz", script, name)
+        folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
+        if os.path.exists(os.path.join(folder, "recipes.json")):
+            # The exported recipes are the ones the last server boot ended with.
+            shipped = exports.load_exports(os.path.dirname(HERE))
+            shipped.load_recipes()
+            self.assertIn("createaddition:compat/ae2/charged_certus_quartz", {entry["id"] for entry in shipped.recipes})
+            self.assertNotIn("createaddition:compat/ae2/charged_certus_quartz", shipped.removed_recipe_ids)
+        # Keeps: "A Supply of Magnets" asks for 32 magnetic steel rods and takes either route.
+        from chapters import odd2
+        supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
+        self.assertEqual(supply["tasks"], [item("gtceu:magnetic_steel_rod", 32)])
+
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
             self.assertLess(int(gen_quests.qid("chapter", str(number)), 16), 2 ** 63)
@@ -571,15 +618,54 @@ class PriceTest(unittest.TestCase):
         self.assertGreaterEqual(paid / 10 * 9, 60 * 1.5)
 
 
+def rule(name, wants, makes):
+    return Rule(name, [need(want) for want in wants], [(makes, 1)])
+
+
+COIL_START = ("a:lightning_rod", "a:rod", "a:plate", "@run:gtceu:polarizer:1")
+HV_POLARIZER = "@run:gtceu:polarizer:3"
+
+
+def coil_rules():
+    return [rule("createaddition:crafting/tesla_coil", [coil.ROD, "a:plate"], coil.COIL),
+            rule(coil.STRIKE, ["a:lightning_rod", "a:rod"], coil.ROD),
+            rule(coil.POLARIZER, [HV_POLARIZER, "a:rod"], coil.ROD),
+            rule("odd:hv_polarizer", [coil.ROD], HV_POLARIZER),
+            rule(coil.OWN_RECIPE, [coil.COIL, "a:rod"], coil.ROD)]
+
+
+def solve_coil(rules, drop):
+    return Solver([entry for entry in rules if entry.name not in drop], dict.fromkeys(COIL_START, ENDLESS))
+
+
 class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
-        def rule(name, wants, makes):
-            return Rule(name, [need(want) for want in wants], [(makes, 1)])
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
                  rule("bypass", ["a:dirt"], "a:machine"), rule("idle", ["a:dirt"], "odd:idle")]
         found = {gate: (len(makers), len(users), around)
                  for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
+
+    def test_the_coil_check_accepts_a_rod_that_only_a_strike_or_an_hv_polarizer_makes(self):
+        self.assertEqual(coil.coil_problems(coil_rules(), solve_coil), [])
+
+    def test_the_coil_check_names_every_other_way_to_make_the_rod(self):
+        for cheat, wants in (("lv", ["@run:gtceu:polarizer:1", "a:rod"]), ("plate", ["a:plate"])):
+            with self.subTest(cheat):
+                found = coil.coil_problems(coil_rules() + [rule(f"odd:{cheat}", wants, coil.ROD)], solve_coil)
+                self.assertIn(f"odd:{cheat} makes {coil.ROD}, but only a strike or an HV polarizer may", found)
+
+    def test_the_coil_check_rejects_a_polarizer_that_an_lv_machine_can_run(self):
+        # That polarizer is a way around the storm.
+        rules = [entry for entry in coil_rules() if entry.name != coil.POLARIZER]
+        rules.append(rule(coil.POLARIZER, ["@run:gtceu:polarizer:1", "a:rod"], coil.ROD))
+        found = coil.coil_problems(rules, solve_coil)
+        self.assertIn(f"{coil.POLARIZER} must need an HV polarizer or a bigger one", found)
+
+    def test_the_coil_check_fails_when_no_strike_recipe_is_left(self):
+        # Nobody can build the first coil.
+        rules = [entry for entry in coil_rules() if entry.name != coil.STRIKE]
+        self.assertEqual(coil.coil_problems(rules, solve_coil), [f"a player cannot reach {coil.COIL}"])
 
 
 class FactoryTest(unittest.TestCase):
