@@ -138,8 +138,9 @@ ServerEvents.recipes(event => {
   }).id(`odd:lychee/${name}`)
   strike('charged_certus', 'gtceu:certus_quartz_gem', 'ae2:charged_certus_quartz_crystal')
   // Steel is too hard for a small polarizer. Every MV motor takes a magnetic steel rod, so a
-  // factory moves on from storms to Create's Tesla coil, which eats LV power. A polarizer
-  // can do it from HV on.
+  // factory moves on from storms to Create's Tesla coil, which eats LV power. The coil's own
+  // recipe takes a magnetic steel rod (create.js), so the first one comes from a storm or from
+  // an HV polarizer.
   strike('magnetic_steel_rod', 'gtceu:steel_rod', 'gtceu:magnetic_steel_rod')
   event.custom({
     type: 'createaddition:charging',

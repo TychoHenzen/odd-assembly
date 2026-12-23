@@ -326,7 +326,7 @@ hash = "556cb7329e8f686db3795b16d723eca74b27a129f0449687f7d28c7ed18abcb8"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "85e236ad8080c4595ef6912bddd3553f91d84027b28b12bf492703e301b14100"
+hash = "fb92eef02e801df7bbfe9a29270debd6a77ae3ef7534992205e11d0de148343e"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -342,7 +342,7 @@ hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 
 [[files]]
 file = "kubejs/server_scripts/lychee.js"
-hash = "206495f41b2bb5bb17045d352eb2d35f734b1a1724eba228653a82904c0417be"
+hash = "e89ddefc843a6a107691aa34271f780b12709029cbb25f35fab50f05c3a17ff1"
 
 [[files]]
 file = "kubejs/server_scripts/materials.js"
