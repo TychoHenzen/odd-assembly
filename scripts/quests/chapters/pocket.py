@@ -9,8 +9,8 @@ QUESTS = [
          after=["miniature/core_stock", "electronics/develop", "electronics/junction", "blood/heart_valve", "mv/mv_emitter",
                 "mv/mv_sensor", "ae2/charged", "odd2/advanced_table"],
          subtitle="Everything you have built, in one item",
-         text=["Four kinds of cores, developed wafers, doped junctions, heart valves, charged certus, and an emitter with four "
-               "sensors around it. The advanced crafting table joins them into four anchors.",
+         text=["Four kinds of cores, developed wafers, doped junctions, heart valves, charged certus, and an emitter between "
+               "two sensors. The advanced crafting table joins them into four anchors.",
                "There is no new trick in this recipe. It asks whether the lines that you built are still running. If all of "
                "them are, the 25 cells fill themselves."],
          choice=[reward("compactcrafting:field_projector", 4), reward("odd:wiring_harness", 4), reward("computercraft:turtle_advanced", 2)]),

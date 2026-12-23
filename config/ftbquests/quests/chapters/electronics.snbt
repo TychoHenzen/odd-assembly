@@ -12,7 +12,7 @@
 			dependencies: ["01B7796DA39E541F" "05FCCF8A0957FDD0"]
 			description: ["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them." "" "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press closes the tube. Each glass tube gives two vacuum tubes." "" "You can do it with one deployer and your own hands on a depot. A single LV machine takes about four tubes, though, and there are many of them ahead."]
 			id: "6F0DFA5E2D54B552"
-			rewards: [{ count: 6, id: "626F019850EF2144", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "626F019850EF2144", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			subtitle: "The first line you cannot skip"
@@ -27,7 +27,7 @@
 			icon: "create:deployer"
 			id: "18F00CE6E53ABC73"
 			optional: true
-			rewards: [{ count: 4, id: "10813EE533D0DE8C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "60BE1802BD13DD6D", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "760B69FDEDE0B50D", table_data: { loot_size: 1, rewards: [{ count: 2, item: "create:deployer", type: "item" } { count: 4, item: "create:brass_funnel", type: "item" } { count: 16, item: "gtceu:vacuum_tube", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 4, id: "10813EE533D0DE8C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "60BE1802BD13DD6D", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "760B69FDEDE0B50D", table_data: { loot_size: 1, rewards: [{ count: 2, item: "create:deployer", type: "item" } { count: 4, item: "create:brass_funnel", type: "item" } { count: 16, item: "gtceu:vacuum_tube", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "549EB1D98DBA2358", type: "checkmark" } { count: 64L, id: "741B96006B2263D9", item: "gtceu:vacuum_tube", type: "item" }]
 			title: "Tubes by the Hundred"
@@ -50,7 +50,7 @@
 			dependencies: ["754850A8A2898560"]
 			description: ["Now and then a drop falls and the bed grows a cluster of crystals. Mine the cluster for two silicon seeds. The bed drops as well, so you can put it down again." "" "It takes minutes for each drop, and no machine makes it faster. Only a longer row of stalactites gives more seeds. A boule takes eight seeds and makes sixteen wafers, so start with a dozen beds."]
 			id: "40443E589CE90B5E"
-			rewards: [{ count: 3, id: "6231192E6E74725E", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "3AD234850AC6B61E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "6231192E6E74725E", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3AD234850AC6B61E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			subtitle: "Drip. Drip."
 			tasks: [{ count: 8L, id: "7CB777838823DBD4", item: "odd:silicon_seed", type: "item" }]
 			title: "Silicon Seeds"
@@ -63,7 +63,7 @@
 			icon: "minecraft:pointed_dripstone"
 			id: "6BA1FBF87169CC49"
 			optional: true
-			rewards: [{ count: 6, id: "60B6DC2A9547D4FC", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "06C09BFA9B221DFA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "60B6DC2A9547D4FC", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "06C09BFA9B221DFA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "5B7878B63504E48F", type: "checkmark" } { count: 16L, id: "55AC573F6C1C6A2F", item: "odd:silicon_seed", type: "item" }]
 			title: "The Crystal Cave"
@@ -142,8 +142,8 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "008042C53A23E80F"]
-			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up." "" "Ground gems make the first lenses. Look at the sieve for a ruby and at crushed andesite and diorite for the rest."]
+			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "029E2A0CE0A24B69" "008042C53A23E80F"]
+			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
 			id: "2B4259BC6FA98434"
 			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"

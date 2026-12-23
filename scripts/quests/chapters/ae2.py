@@ -41,16 +41,19 @@ QUESTS = [
     quest("presses", "Processor Presses", 4, 1.5,
           [item("gtceu:mv_forming_press"), item("ae2:silicon_press"), item("ae2:logic_processor_press"),
            item("ae2:engineering_processor_press"), item("ae2:calculation_processor_press")],
-          after=["certus", "mv/good_circuit"],
+          after=["certus", "mv/good_circuit", "mv/mv_motor", "miniature/forge_core"],
           text=["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A "
                 "press is four steel plates and one plate of silicon, gold, diamond or certus quartz.",
                 "The same machine then prints with them. The press stays in its slot, so one forming press for each kind "
                 "of print can run forever."]),
     quest("processors", "Processors", 6, 1.5,
           [item("ae2:logic_processor", 4), item("ae2:engineering_processor", 4), item("ae2:calculation_processor", 4)],
-          after=["presses", "mv/mv_assembler"],
-          text=["Print silicon, gold, diamond and certus quartz plates in the forming press. An MV assembler then joins a "
-                "print, a printed silicon and redstone dust with some liquid soldering alloy.",
+          after=["presses", "mv/mv_assembler", "electronics/develop"],
+          text=["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer "
+                "from your lithography. An MV assembler then joins a print, a printed silicon and redstone dust with some "
+                "liquid soldering alloy.",
+                "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light "
+                "pool were built for, and it shows at once whether they are large enough.",
                 "Every part of the network takes processors, so give them their own small line of machines."]),
     quest("controller", "ME Controller", 8, 0, item("ae2:controller"),
           after=["processors", "fluix", "sky_stone", "odd2/advanced_table"],

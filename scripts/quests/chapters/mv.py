@@ -41,11 +41,11 @@ QUESTS = [
           text="An MV pump beats with two heart valves from the blood altar. Chemical reactors, mixers, centrifuges and ore "
                "washers take pumps, and so does the drilling rig."),
     gate("mv_assembler", "MV Assembler", 4, 0, item("gtceu:mv_assembler"),
-         after=["mv_hull", "good_circuit", "odd2/create", "miniature/logic_core"],
+         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you "
                "craft anything by hand from here on."]),
-    quest("mv_power", "MV Power", 4, -1.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "miniature/thermal_core"],
+    quest("mv_power", "MV Power", 4, -1.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
           text=["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good "
                 "enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that "
@@ -73,7 +73,7 @@ QUESTS = [
                     "Failure: a network that orders all circuits at once drains every buffer, and then the slowest line "
                     "decides. Keep a stock and refill it, instead of ordering when you need them."],
               choice=[reward("ae2:logic_processor", 8), reward("odd:developed_wafer", 8), reward("bloodmagic:blankslate", 16)]),
-    quest("mv_chem", "MV Chemical Reactor", 4, 1.5, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "miniature/reaction_core"],
+    quest("mv_chem", "MV Chemical Reactor", 4, 1.5, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"],
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
                "saves half of the glue in hulls and three quarters of the gallium in diodes."),
     quest("polyethylene", "Polyethylene", 6, 1.5, item("gtceu:polyethylene_plate", 8), after=["lv/chem"],

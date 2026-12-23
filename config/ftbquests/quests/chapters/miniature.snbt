@@ -153,7 +153,7 @@
 		}
 		{
 			dependencies: ["662B0D0CEC994868" "6CED13200B9D3FDB"]
-			description: ["Kanthal is iron, aluminium and chromium. The electric blast furnace needs two MV energy hatches for it." "" "The ingots come out hot, and a chemical bath is the slow way to cool them. Throw them into a pool of water instead. Each takes eight seconds, and the steam takes the pool with it after about eight ingots." "" "No sieve gives chromium. The orechid does, and so do ruby and some other byproducts."]
+			description: ["Kanthal is iron, aluminium and chromium. The electric blast furnace needs two MV energy hatches for it." "" "The ingots come out hot, and a chemical bath is the slow way to cool them. Throw them into a pool of water instead. Each takes eight seconds, and the steam takes the pool with it after about eight ingots." "" "The sieve gives chromium only inside rubies, which you split in an electrolyzer. An orechid grows chromite, which holds much more of it."]
 			id: "77371A35CCF7E4D3"
 			rewards: [{ id: "08BC7E819F383FE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "20550C7E0C92EB71", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3455444E0E543327", item: "gtceu:hot_kanthal_ingot", type: "item" } { count: 8L, id: "268355E4C98AA91B", item: "gtceu:kanthal_ingot", type: "item" }]

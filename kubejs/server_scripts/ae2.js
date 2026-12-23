@@ -86,7 +86,9 @@ ServerEvents.recipes(event => {
     .EUt(EU_PER_TICK[tier])
 
   press('ae2:silicon_press', 'mv', '#forge:plates/silicon')
-  print('ae2:printed_silicon', 'mv', 'ae2:silicon_press', '#forge:plates/silicon')
+  // Every processor takes a wafer that went through the light (electronics.js), so the network
+  // is the big customer of the crystal farm.
+  print('ae2:printed_silicon', 'mv', 'ae2:silicon_press', 'odd:developed_wafer')
   const PROCESSORS = { logic: 'gold', engineering: 'diamond', calculation: 'certus_quartz' }
   Object.keys(PROCESSORS).forEach(kind => {
     const plate = `#forge:plates/${PROCESSORS[kind]}`

@@ -498,7 +498,8 @@ their tier.
 
 - **MV:** the first network. The ME Controller and Drive come from the 5x5
   table, and processors are made in the GregTech forming press and assembler
-  instead of the inscriber, which is removed. 1k and 4k cells are available.
+  instead of the inscriber, which is removed. The silicon print goes on an
+  `odd:developed_wafer`, so each processor takes one. 1k and 4k cells are available.
   Autocrafting works by putting pattern providers next to GregTech machines' ordinary
   input buses. A void world has no meteorites, so a mixer makes sky stone dust and a
   forming press makes the processor presses.
@@ -528,25 +529,25 @@ providers on GregTech input buses, and that ME hatches arrive at EV.
 
 Rule 2 says that an odd craft must be needed per machine or per circuit. This table proves
 it with numbers. `python scripts/check_pack.py --factory` computes them for 60 MV machines, a
-blast furnace and 64 MV circuits, along the cheapest recipe of every item, so run it again
+blast furnace, 64 MV circuits and a first ME network, along the cheapest recipe of every item, so run it again
 after a recipe change.
 
 | Craft | Amount | Automated by |
 |-------|--------|--------------|
-| Latex blocks set in barrels | 157 | Turtle program `latex` |
-| Boards dipped in latex | 140 | `dip boards`, or a Create pump with an open pipe |
+| Latex blocks set in barrels | 165 | Turtle program `latex` |
+| Boards dipped in latex | 158 | `dip boards`, or a Create pump with an open pipe |
 | Firebricks from the kiln | 28 (and 32 or more for the primitive blast furnace) | `tend fire`, or deployers and drills |
 | Magnetic steel rods | 188 | Tesla coils, `strike steel` |
 | Clad steel | 60 (5 blasts) | `blast clad` with an advanced turtle |
-| Frames | 62 (16 fields) | `field miniaturized_frame` |
+| Frames | 66 (16 fields) | `field miniaturized_frame` |
 | Coils | 24 (4 fields) | `field cupronickel_coil` |
 | Machine cores | 60 (15 fields) | `field forge_core` and so on |
 | Wiring harnesses | 15 | Advanced auto table |
 | MV mechanisms | 63 | Deployer line |
-| Doped junctions | 124 (124000 mana) | Dropper and hopper on a mana pool |
-| Slates and heart valves | 58 and 36 (76000 life essence) | Pipes on the altar, Well of Suffering |
-| Developed wafers | 19 | Create spout and a lit stream, or two pools |
-| Silicon seeds | 10 | `tend crystals` |
+| Doped junctions | 137 (137000 mana) | Dropper and hopper on a mana pool |
+| Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
+| Developed wafers | 161 | Create spout and a lit stream, or two pools |
+| Silicon seeds | 80 (40 grown clusters) | `tend crystals` |
 
 Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
 runs. Until then each LV circuit takes two, and only a deployer line makes them.

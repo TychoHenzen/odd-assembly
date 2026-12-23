@@ -17,7 +17,7 @@ QUESTS = [
                 "Pistons, pumps, conveyors and robot arms all contain motors. When something takes surprisingly many of "
                 "your cables, this is where they went."]),
     gate("circuit", "Basic Circuit", 2, 0, item("gtceu:basic_electronic_circuit", 2),
-         after=["hull", "electronics/tubes", "odd2/pools"],
+         after=["hull", "electronics/tubes", "odd2/pools", "steam/latex_block"],
          text=["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every machine "
                "from here on needs circuits.",
                "This is where the odd crafts of the steam age come together. If the tubes or the boards still need your "

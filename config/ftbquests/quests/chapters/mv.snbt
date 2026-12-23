@@ -92,7 +92,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "2AC4DDDCB5524931" "008042C53A23E80F"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F"]
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			id: "4E04E8E9E5E420F4"
 			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -104,7 +104,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "2B0B6EFF8B0B9EA1"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1"]
 			description: ["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good enough for the first machines." "" "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that has too little power loses its progress, so watch the first long recipes."]
 			id: "0B2EED99251D0B43"
 			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -159,7 +159,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6D274176DE8899D8"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "41D659A53020B9E7" "6D274176DE8899D8"]
 			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in diodes."]
 			id: "734ED3DF5668075F"
 			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
