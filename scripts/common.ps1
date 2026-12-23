@@ -2,7 +2,11 @@
 
 $ErrorActionPreference = 'Stop'
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$ToolsDir = Join-Path $RepoRoot '.tools'
+# A git worktree, such as an Archon build, takes the downloads of the main checkout.
+$MainRoot = $RepoRoot
+$gitDir = git -C $RepoRoot rev-parse --path-format=absolute --git-common-dir
+if ($LASTEXITCODE -eq 0 -and (Split-Path -Leaf $gitDir) -eq '.git') { $MainRoot = Split-Path -Parent $gitDir }
+$ToolsDir = Join-Path $MainRoot '.tools'
 $BootstrapJar = Join-Path $ToolsDir 'packwiz-installer-bootstrap.jar'
 # Keep the packwiz-installer jar the bootstrap downloads in .tools instead of the game folder.
 $MainJar = Join-Path $ToolsDir 'packwiz-installer.jar'
@@ -23,7 +27,10 @@ function Get-PackVersions {
 
 function Find-Java17 {
     # Minecraft 1.20.1 with Forge 47 needs Java 17.
-    if ($env:JAVA17_HOME -and (Test-Path "$env:JAVA17_HOME\bin\java.exe")) { return "$env:JAVA17_HOME\bin\java.exe" }
+    if ($env:JAVA17_HOME) {
+        $exe = Join-Path $env:JAVA17_HOME $(if ($IsLinux) { 'bin/java' } else { 'bin\java.exe' })
+        if (Test-Path $exe) { return $exe }
+    }
     $candidates = Get-ChildItem -Path 'C:\Program Files\Eclipse Adoptium', 'C:\Program Files\Java', 'C:\Program Files\Microsoft' `
         -Directory -Filter 'jdk-17*' -ErrorAction SilentlyContinue | Sort-Object Name -Descending
     foreach ($c in $candidates) {
@@ -52,6 +59,33 @@ function Initialize-Bootstrap {
     if (-not (Test-Path $BootstrapJar)) {
         New-Item -ItemType Directory -Force $ToolsDir | Out-Null
         Invoke-WebRequest -Uri $BootstrapUrl -OutFile $BootstrapJar
+    }
+}
+
+function Enter-GameLock {
+    # Two games at once would share a port and run this machine out of memory, and worktrees
+    # build in parallel. The lock ends with this PowerShell process.
+    $script:gameLock = New-Object System.Threading.Mutex($false, 'Global\OddAssemblyGame')
+    try {
+        if ($script:gameLock.WaitOne(0)) { return }
+        Write-Host 'Another test server or client is running. Waiting for it, for at most 6 minutes.'
+        if (-not $script:gameLock.WaitOne([TimeSpan]::FromMinutes(6))) {
+            throw 'BUSY: another test server or client is still running. Nothing was tested. Run this again.'
+        }
+    }
+    catch [System.Threading.AbandonedMutexException] {
+        # Its owner died, and the lock is ours now.
+    }
+}
+
+function Copy-MainDownloads([string]$GameDir) {
+    # Saves a new worktree from fetching Forge and all mods again. packwiz.json lists what
+    # the installer put there, so it can remove mods that this branch does not have.
+    if ($MainRoot -eq $RepoRoot -or (Test-Path (Join-Path $GameDir 'mods'))) { return }
+    $source = Join-Path $MainRoot $GameDir.Substring($RepoRoot.Length + 1)
+    foreach ($name in 'libraries', 'mods', 'packwiz.json') {
+        $path = Join-Path $source $name
+        if (Test-Path $path) { Copy-Item $path -Destination $GameDir -Recurse -Force }
     }
 }
 

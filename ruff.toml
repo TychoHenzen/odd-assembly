@@ -1,0 +1,6 @@
+# Syntax errors, undefined names and unused code. Layout is left alone, because the tables in
+# scripts/ are lined up by hand.
+target-version = "py312"
+
+[lint]
+select = ["E9", "F"]

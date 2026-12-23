@@ -20,6 +20,8 @@ param(
 
 $clientDir = Join-Path $RepoRoot '.run\client'
 New-Item -ItemType Directory -Force $clientDir | Out-Null
+Enter-GameLock
+Copy-MainDownloads $clientDir
 Update-PackIndex
 $versions = Get-PackVersions
 $java = Find-Java17

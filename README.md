@@ -11,19 +11,16 @@ live in `mods/`, and `pack.toml` sets the Minecraft and Forge versions.
 
 ## Playtesting in Prism Launcher
 
-1. Download the jars listed in `manual-mods/README.md` into `manual-mods/`.
-   The authors of those mods don't allow automatic downloads, so you have to
-   fetch the jars yourself.
-2. From a terminal in this folder, run the deploy script, `scripts\deploy-prism.ps1`:
+1. From a terminal in this folder, run the deploy script, `scripts\deploy-prism.ps1`:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\deploy-prism.ps1
    ```
 
-3. Restart Prism Launcher, or press F5 in it, and launch "Odd Assembly (dev)".
+2. Restart Prism Launcher, or press F5 in it, and launch "Odd Assembly (dev)".
 
-Each time you launch, Prism re-syncs mods and configs from the folder you ran
-the deploy script in. After the first deploy, run `scripts\deploy-prism.ps1`
+Each time you launch, Prism pulls the newest `main` if the folder you ran the
+deploy script in is on it without changes, and re-syncs mods and configs from there. After the first deploy, run `scripts\deploy-prism.ps1`
 again only when the Minecraft or Forge version changes or you add a new manual
 download.
 

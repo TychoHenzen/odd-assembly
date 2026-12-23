@@ -21,12 +21,15 @@ param(
 $serverDir = Join-Path $RepoRoot '.run\server'
 if ($Clean -and (Test-Path $serverDir)) { Remove-Item -Recurse -Force $serverDir }
 New-Item -ItemType Directory -Force $serverDir | Out-Null
+Enter-GameLock
+Copy-MainDownloads $serverDir
 
 Update-PackIndex
 $versions = Get-PackVersions
 $java = Find-Java17
 $forgeId = "$($versions.Minecraft)-$($versions.Forge)"
-$argsFile = Join-Path $serverDir "libraries\net\minecraftforge\forge\$forgeId\win_args.txt"
+$argsName = if ($IsLinux) { 'unix_args.txt' } else { 'win_args.txt' }
+$argsFile = Join-Path $serverDir "libraries\net\minecraftforge\forge\$forgeId\$argsName"
 
 if (-not (Test-Path $argsFile)) {
     $installer = Join-Path $ToolsDir "forge-$forgeId-installer.jar"
@@ -70,7 +73,7 @@ $crashesBefore = @(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count
 
 $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = $java
-$psi.Arguments = "@user_jvm_args.txt @libraries/net/minecraftforge/forge/$forgeId/win_args.txt nogui"
+$psi.Arguments = "@user_jvm_args.txt @libraries/net/minecraftforge/forge/$forgeId/$argsName nogui"
 $psi.WorkingDirectory = $serverDir
 $psi.UseShellExecute = $false
 $psi.RedirectStandardInput = $true

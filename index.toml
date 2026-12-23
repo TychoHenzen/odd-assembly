@@ -1,6 +1,58 @@
 hash-format = "sha256"
 
 [[files]]
+file = ".ruff_cache/0.16.4/10898383630500615984"
+hash = "86de1294e7dff2da3c387fdf9955e7b1aff78088ba5e2c0e9ddf8cd4cf520f21"
+
+[[files]]
+file = ".ruff_cache/0.16.4/18290526952926408638"
+hash = "0b793a021ba183b67a2983153474d42623be62d327c6d8d8fa5bc79039cc0c45"
+
+[[files]]
+file = ".ruff_cache/0.16.4/3264888944768741182"
+hash = "3b855d7b65ab3fa18f5049eba120dbe578caf10a072b93f09c090cfe9f28ee43"
+
+[[files]]
+file = ".ruff_cache/0.16.4/6532694679784665252"
+hash = "0545584fbbce9f4ee93c7ee201079513164ba5fda8dd0a48e758c46097334dca"
+
+[[files]]
+file = ".ruff_cache/0.16.4/7676975031053291570"
+hash = "3696165341f1a745902bd8d74dd11f2b959de0716906ff9ddf762a8fa4e1f5c0"
+
+[[files]]
+file = ".ruff_cache/0.16.4/7793769721795741178"
+hash = "8ff7f57a643843418d4e1f310b54066ce46196ddcdbfa49802bfecee1306769c"
+
+[[files]]
+file = ".ruff_cache/0.17.8/10352861377962161432"
+hash = "b8d98097c33daa9454c28412260abc54325aeec5f3f875b58c379c790b9048d7"
+
+[[files]]
+file = ".ruff_cache/0.17.8/14680802822377581806"
+hash = "d5f7f121209a7172f13a4b3d67d6a9aeea9a3047d36787e36bcd6a73e768a4ca"
+
+[[files]]
+file = ".ruff_cache/0.17.8/6959535262227930905"
+hash = "92219b02a863b11facbe8ac933b5c19fb3bd36deceb3563ebe3d66ae0b785540"
+
+[[files]]
+file = ".ruff_cache/0.17.8/6981031574827468691"
+hash = "ab5d3b0970b657751a9e1bdb8c1f0d6538d45a00baef2a969c08a12d39fd44f5"
+
+[[files]]
+file = ".ruff_cache/0.17.8/7479359514159936542"
+hash = "e8b79ec6c0bbc49af6381b820a63136a88c9069a31889c7517e2bbbf77141cba"
+
+[[files]]
+file = ".ruff_cache/0.17.8/8498115249312583015"
+hash = "f92f3ba118785227a29d9362b2ae5da4402c17658ca270989d49e0349d77257f"
+
+[[files]]
+file = ".ruff_cache/CACHEDIR.TAG"
+hash = "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae"
+
+[[files]]
 file = "config/almostunified/unify.json"
 hash = "35daff5b6299cf2a92ace34d6c42e14db5c46d5246a1b39d2afef7fa68df3116"
 

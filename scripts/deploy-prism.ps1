@@ -3,8 +3,8 @@
 # Run it from a normal terminal (not from a sandboxed app), because it writes to
 # %APPDATA%\PrismLauncher. Restart Prism, or press F5 in it, to see a new instance.
 #
-# The instance gets a pre-launch command that re-syncs mods and configs from this
-# repo every time you press Launch, so after the first deploy you only need to
+# The instance gets a pre-launch command (prelaunch.ps1) that takes the newest main and
+# re-syncs mods and configs from this repo every time you press Launch, so after the first deploy you only need to
 # rerun this script when pack.toml changes Minecraft or Forge versions or when a
 # new manual download is added.
 
@@ -37,10 +37,9 @@ $mmcPack = [ordered]@{
 }
 Write-Utf8NoBom (Join-Path $instDir 'mmc-pack.json') ($mmcPack | ConvertTo-Json -Depth 5)
 
-# packwiz-installer installs into the current directory unless told otherwise, so pass
-# the instance's minecraft folder explicitly. Prism expands $INST_JAVA and $INST_MC_DIR.
-$preLaunch = ("`"`$INST_JAVA`" -jar `"$BootstrapJar`" --bootstrap-main-jar `"$MainJar`" -g -s client " +
-    "--pack-folder `"`$INST_MC_DIR`" `"$(Get-PackUri)`"") -replace '\\', '/'
+# Prism expands $INST_JAVA and $INST_MC_DIR.
+$preLaunch = ("powershell -NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $PSScriptRoot 'prelaunch.ps1')`" " +
+    "`"`$INST_JAVA`" `"`$INST_MC_DIR`"") -replace '\\', '/'
 # instance.cfg is a Qt INI file: a value with quotes inside must itself be quoted, with
 # each inner quote escaped, or Qt strips the quotes and glues the arguments together.
 $preLaunchIni = '"' + ($preLaunch -replace '"', '\"') + '"'
