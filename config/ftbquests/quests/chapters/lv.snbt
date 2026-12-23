@@ -12,7 +12,7 @@
 			dependencies: ["4D8DEA072823E281"]
 			description: ["A steam turbine turns steam from your boilers into LV electricity."]
 			id: "63AAA4E5929974CF"
-			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "151F2F70A3A1D0D3", item: "gtceu:lv_steam_turbine", type: "item" }]
 			title: "LV Power"
 			x: 0.0d
@@ -41,7 +41,7 @@
 		{
 			dependencies: ["72ADA77FDE9B23A8"]
 			id: "105C91D7A815046F"
-			rewards: [{ count: 9, id: "6A30344D86CC60B3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "6A30344D86CC60B3", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "166EF38B6764EC74", item: "gtceu:lv_electric_motor", type: "item" }]
 			title: "Electric Motor"
 			x: 4.0d
@@ -60,7 +60,7 @@
 		{
 			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
 			id: "18729FD68EF30A29"
-			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "79ED7001B7D45707", item: "gtceu:lv_macerator", type: "item" }]
 			title: "LV Macerator"
 			x: 6.0d
@@ -78,7 +78,7 @@
 		{
 			dependencies: ["68DB62E81BBE6685"]
 			id: "5F74C76CE6970F25"
-			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "714F2403B8F74BD3", item: "gtceu:lv_wiremill", type: "item" }]
 			title: "LV Wiremill"
 			x: 6.0d
@@ -107,7 +107,7 @@
 		{
 			dependencies: ["06869B6A9C5A685E"]
 			id: "6F51146EC0C33085"
-			rewards: [{ count: 2, id: "2763F2DEA055C996", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "6CF74A9B3B78A8DD", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "2763F2DEA055C996", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "6CF74A9B3B78A8DD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "6A21321C38226EDF", item: "gtceu:cupronickel_coil_block", type: "item" }]
 			title: "Cupronickel Coils"
 			x: 12.0d
@@ -116,7 +116,7 @@
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
 			id: "5A8165C499D82609"
-			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "533FA96956E743C0", item: "gtceu:lv_chemical_reactor", type: "item" }]
 			title: "LV Chemical Reactor"
 			x: 10.0d
@@ -126,7 +126,7 @@
 			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
 			description: ["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed blocks too." "" "Put a mesh in the second input slot. The sifter does not use the mesh up, but a better mesh gives better drops, just as it does in a sieve."]
 			id: "3AC68D892CBCAA69"
-			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "649C26FEF8AE4D51", item: "gtceu:lv_sifter", type: "item" }]
 			title: "LV Sifter"
 			x: 6.0d
@@ -146,7 +146,7 @@
 			dependencies: ["68DB62E81BBE6685"]
 			description: ["Link drawers to the controller with the linking tool. The controller sorts whatever you put into it, so one pipe can fill all of your drawers."]
 			id: "33D68094B87D322D"
-			rewards: [{ count: 2, id: "78107F0111AEB3C6", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "78107F0111AEB3C6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "470BCEAE17BC32F8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "38F485AA54086299", item: "functionalstorage:storage_controller", type: "item" }]
 			title: "Storage Controller"
 			x: 8.0d
@@ -156,7 +156,7 @@
 			dependencies: ["105C91D7A815046F" "68DB62E81BBE6685"]
 			description: ["This motor turns LV power into rotation for Create. Connect a GregTech cable to it and set the speed on its side. Mechanical crafters make it." "" "Power only flows this way in this pack. Nothing turns rotation back into electricity. One motor on one amp of LV power is worth about 23 large water wheels, so build your Create factory on motors from here on."]
 			id: "44A67932B8CF3DFD"
-			rewards: [{ id: "76483A7974C339A4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4784F95EF1237613", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "76483A7974C339A4", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "45CD54BAE7077D1F", item: "createaddition:electric_motor", type: "item" }]
 			title: "Rotation from Electricity"
 			x: 6.0d
@@ -166,7 +166,7 @@
 			dependencies: ["06869B6A9C5A685E"]
 			description: ["Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more metal that way."]
 			id: "4DAC9EF4570A7ED4"
-			rewards: [{ id: "13F961BCDBF3B105", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "581CF2225B80C706", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "13F961BCDBF3B105", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "581CF2225B80C706", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "14953D6955BC58DE", item: "gtceu:raw_aluminium", type: "item" }]
 			title: "Aluminium Ore"
 			x: 12.0d
@@ -176,7 +176,7 @@
 			dependencies: ["4D04E53CBEF0EF61"]
 			description: ["The diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in an electrolyzer. Refined bauxite gives gallium too."]
 			id: "1E11603893D736DF"
-			rewards: [{ count: 3, id: "0F576CB9FCDDADB0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "5EABC20B31548DDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "0F576CB9FCDDADB0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "5EABC20B31548DDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "386E9E6787A1F6EE", item: "gtceu:raw_realgar", type: "item" } { count: 4L, id: "0346D150AD398719", item: "gtceu:raw_sphalerite", type: "item" }]
 			title: "Gallium and Arsenic"
 			x: 10.0d
@@ -186,7 +186,7 @@
 			dependencies: ["4D04E53CBEF0EF61"]
 			description: ["Shape an empty mold with a file to get a coin mold. A forming press with this mold turns bronze plates into bronze coins and steel plates into steel coins. The mold is not used up." "" "Each tier has its own coin, made of its own metal in a forming press of its own voltage. All coins cost about the same for their worth, so mint the metal that you have too much of."]
 			id: "5AB39FABA381B295"
-			rewards: [{ count: 8, id: "215B7201F694F49C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "76AD82D63468B228", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "215B7201F694F49C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "76AD82D63468B228", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B3C9E202F7CDE19", item: "gtceu:lv_forming_press", type: "item" } { id: "032813E037F06DC1", item: "odd:coin_mold", type: "item" } { count: 8L, id: "306DE5A84CDE65D6", item: "odd:steel_coin", type: "item" }]
 			title: "Mint Your Own Coins"
 			x: 10.0d

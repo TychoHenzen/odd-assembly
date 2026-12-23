@@ -41,7 +41,7 @@ ServerEvents.recipes(event => {
 
   // The last part of the MV tier takes one thing from every odd system. Each room of Compact
   // Machines uses one up as its catalyst.
-  big('pocket_anchor', { item: 'odd:pocket_anchor', count: 4 }, ['FQVQT', 'QJWJQ', 'VWEWV', 'QJWJQ', 'RQVQL'], {
+  big('pocket_anchor', { item: 'odd:pocket_anchor', count: 4 }, ['FQVQT', 'QJSJQ', 'VWEWV', 'QJSJQ', 'RQVQL'], {
     F: { item: 'odd:forge_core' },
     T: { item: 'odd:thermal_core' },
     R: { item: 'odd:reaction_core' },
@@ -50,6 +50,8 @@ ServerEvents.recipes(event => {
     V: { item: 'odd:heart_valve' },
     J: { item: 'odd:doped_junction' },
     W: { item: 'odd:developed_wafer' },
-    E: { item: 'gtceu:mv_field_generator' }
+    // Not the MV field generator, because its superconductor needs an HV blast furnace.
+    E: { item: 'gtceu:mv_emitter' },
+    S: { item: 'gtceu:mv_sensor' }
   })
 })

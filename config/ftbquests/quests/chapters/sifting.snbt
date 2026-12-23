@@ -49,7 +49,7 @@
 			dependencies: ["259208427B5DFCE2" "64DF2CB346FB445E"]
 			description: ["Three copper and one tin make bronze, the metal of the steam age."]
 			id: "4BD03139D2942ABB"
-			rewards: [{ id: "7FBAD147DE2B47BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "3A5EE0F74F5D6E25", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "7FBAD147DE2B47BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "3A5EE0F74F5D6E25", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "3189338731F4EB09", item: "gtceu:bronze_ingot", type: "item" }]
 			title: "Bronze"
 			x: 2.0d
@@ -59,7 +59,7 @@
 			dependencies: ["6C18B08476F5D493"]
 			description: ["Lead pieces come from gravel and nickel pieces come from dust. You need lead for solder, and nickel for the coils of your first blast furnace."]
 			id: "5AE22DA4EEAAD4CF"
-			rewards: [{ count: 2, id: "75F23FEF8F4365CA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "7A0F8AEF06FC516C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "75F23FEF8F4365CA", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "7A0F8AEF06FC516C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "1EA07744F12A29BB", item: "exnihilosequentia:lead_pieces", type: "item" } { count: 16L, id: "365AE25EE01B632B", item: "exnihilosequentia:nickel_pieces", type: "item" }]
 			title: "Lead and Nickel"
 			x: 4.0d
@@ -88,7 +88,7 @@
 			dependencies: ["360D6108353546B3" "152D448528E262BF"]
 			description: ["Place the inventory connector against your chests and drawers, and the terminal on the connector. The terminal shows everything they hold in one list. Cables reach storage that is further away."]
 			id: "5BDDA830E972FF55"
-			rewards: [{ count: 9, id: "434719C9F54BDB82", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "434719C9F54BDB82", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "6AD4A4BB09CA488F", item: "toms_storage:ts.storage_terminal", type: "item" } { id: "77AD3B90A19191F8", item: "toms_storage:ts.inventory_connector", type: "item" }]
 			title: "Storage Terminal"
 			x: 2.0d
@@ -98,7 +98,7 @@
 			dependencies: ["6C18B08476F5D493"]
 			description: ["Nine gravel make one compressed gravel. A sieve with an iron mesh or better gives about eight times the drops from it, in a single sift. You lose a little material and save a lot of time."]
 			id: "6276BDDE85D1C53B"
-			rewards: [{ count: 6, id: "6F18230E69F5AAEC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 7, id: "6F18230E69F5AAEC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "1F806F0E14AFAE8C", item: "allthecompressed:gravel_1x", type: "item" }]
 			title: "Compressed Gravel"
 			x: 4.0d
@@ -118,7 +118,7 @@
 			dependencies: ["6C18B08476F5D493"]
 			description: ["Hammer sand into dust and sift the dust. It gives redstone, sulfur, lapis and nickel. An iron mesh adds glowstone and blaze powder."]
 			id: "26CBE480BBF08692"
-			rewards: [{ count: 2, id: "303149EEB4426624", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1C968C0DE605ACD0", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "303149EEB4426624", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "3B3762FE6F18639D", item: "minecraft:redstone", type: "item" } { count: 4L, id: "38C2CA3F1C414BC7", item: "gtceu:raw_sulfur", type: "item" }]
 			title: "Redstone and Sulfur"
 			x: 4.0d
@@ -148,7 +148,7 @@
 			dependencies: ["6C18B08476F5D493"]
 			description: ["A diamond mesh nearly doubles most metals. It is also the only way to sift platinum, which comes from crushed diorite."]
 			id: "7B7C08CB8F181D94"
-			rewards: [{ id: "5FA30BF9866F00ED", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4FB2C7F66BE82399", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5FA30BF9866F00ED", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "4FB2C7F66BE82399", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2082FBED6EB6EA0A", item: "exnihilosequentia:diamond_mesh", type: "item" }]
 			title: "Diamond Mesh"
 			x: 6.0d

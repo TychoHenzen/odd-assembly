@@ -31,7 +31,7 @@
 			dependencies: ["5DC4FBA39A858FBB" "6D61973EBE95925A"]
 			description: ["The 5x5 table takes a block of aluminium, so it belongs to MV."]
 			id: "62E8EA65021B70F1"
-			rewards: [{ count: 3, id: "32D174452422164C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "5E7EB6B89B23913F", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "32D174452422164C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "5E7EB6B89B23913F", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "562F3AD3FAD3B6D7", item: "extendedcrafting:advanced_table", type: "item" }]
 			title: "Advanced Crafting Table"
 			x: 4.0d
@@ -41,7 +41,7 @@
 			dependencies: ["62E8EA65021B70F1" "6CED13200B9D3FDB"]
 			description: ["This is the 5x5 table that crafts by itself. It takes MV circuits."]
 			id: "03E24B4F2DB96491"
-			rewards: [{ count: 3, id: "0D81EE0068B8DC03", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "3BE7F22A12918F71", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "0D81EE0068B8DC03", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "3BE7F22A12918F71", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5C3121D1CBABDB1B", item: "extendedcrafting:advanced_auto_table", type: "item" }]
 			title: "Advanced Auto Table"
 			x: 6.0d
@@ -60,7 +60,7 @@
 			dependencies: ["5408D9ED68E91279"]
 			description: ["An explosion turns coal blocks into diamonds. Two coal blocks give one diamond, and one blast gives at most four." "" "Dig a hole of one block and put obsidian on its other five sides. Put a powderbarrel into the hole, click it with a flint and steel, throw eight coal blocks in and run. TNT works as well."]
 			id: "66A17F27DEF397F7"
-			rewards: [{ count: 8, id: "7D81ED3D0604A52A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "2472011E1469EDBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "7D81ED3D0604A52A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "2472011E1469EDBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "5A921E2D43607AB1", item: "minecraft:diamond", type: "item" } { id: "73D94737B1F2EDA0", item: "gtceu:powderbarrel", type: "item" }]
 			title: "Industrial Diamonds"
 			x: 2.0d
@@ -70,7 +70,7 @@
 			dependencies: ["66A17F27DEF397F7" "7CEE3C7926847FDA"]
 			description: ["Use an advanced turtle, because a blast destroys a normal one. Put it in front of the open side of the hole, facing it, and put one chest behind the turtle. Leave the other sides of the turtle free, because the blast reaches a little around it." "" "Put a flint and steel, coal blocks and powderbarrels into the chest. Open the turtle and type diamonds, or diamonds 10 to stop after ten blasts. The diamonds go into the same chest."]
 			id: "30D715116DC4C3D3"
-			rewards: [{ count: 3, id: "0B6D58F200772BD3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "3030295C42826E40", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "0B6D58F200772BD3", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3030295C42826E40", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7BDDF206D6DA72CA", item: "computercraft:turtle_advanced", type: "item" }]
 			title: "Automate the Diamonds"
 			x: 4.0d
@@ -80,7 +80,7 @@
 			dependencies: ["4D5D35534587B254" "6D61973EBE95925A"]
 			description: ["Every MV robot arm and every MV conveyor module takes one MV mechanism." "" "Start with an aluminium plate. Deployers add a small aluminium gear, a small aluminium spring and a copper cable, and then a press closes it. The part goes through all of this twice." "" "To automate it, use the line of three deployers and a press from the LV mechanism. Let the belt bring the part back to the first deployer, and let a funnel with a filter take the finished mechanisms off."]
 			id: "2AC4DDDCB5524931"
-			rewards: [{ count: 9, id: "18CF21D748012CB7", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "19C2F2F8280FEE09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "18CF21D748012CB7", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "19C2F2F8280FEE09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6193EAA368FA9C6E", item: "odd:mv_mechanism", type: "item" }]
 			title: "MV Mechanism"
 			x: 0.0d

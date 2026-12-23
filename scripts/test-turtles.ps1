@@ -47,7 +47,8 @@ $allDone = {
     }
     $true
 }
-$commands = @('function odd_test:load', $allStarted, 'forceload remove all')
+$commands = @('odd_test_room', 'function odd_test:load', $allStarted, 'forceload remove all',
+    'execute in compactmachines:compact_world run forceload remove all')
 if ($Group -eq 'basic') {
     # Long enough for the frames turtle to place a part of the pattern, and then it restarts.
     $commands += @({ Start-Sleep -Seconds 10; $true }, 'computercraft shutdown #901', 'computercraft turn-on #901')
@@ -56,7 +57,7 @@ $commands += $allDone
 if ($Group -eq 'basic') { $commands += 'function odd_test:anvil' }
 # Anvils need a moment to land, and items to come to rest.
 $commands += { Start-Sleep -Seconds 4; $true }
-$commands += $plan.chests | ForEach-Object { "data get block $($_.at) Items" }
+$commands += $plan.chests | ForEach-Object { "$($_.inside)data get block $($_.at) Items" }
 foreach ($spot in $plan.ground) {
     $x, $y, $z = $spot.at -split ' '
     $commands += "say ground $($spot.at)"

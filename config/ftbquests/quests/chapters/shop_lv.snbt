@@ -24,7 +24,7 @@
 			icon: "gtceu:raw_aluminium"
 			id: "393C44627895DEC8"
 			rewards: [{ count: 16, id: "0F6513EB64C6CDB1", item: "gtceu:raw_aluminium", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "0A94F494FE5F63A4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "61D663680E872616", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "0A94F494FE5F63A4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "61D663680E872616", item: "odd:steel_coin", type: "item" }]
 			title: "16 Raw Aluminium"
 			x: 1.5d
 			y: 0.0d
@@ -35,7 +35,7 @@
 			icon: "gtceu:raw_realgar"
 			id: "5161EBFD62ED69EB"
 			rewards: [{ count: 8, id: "38B3625DCEC4CD67", item: "gtceu:raw_realgar", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "64C5B2EF7D52D542", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "351AA2907DFC5F23", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "64C5B2EF7D52D542", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "351AA2907DFC5F23", item: "odd:steel_coin", type: "item" }]
 			title: "8 Raw Realgar"
 			x: 2.5d
 			y: 0.0d
@@ -46,7 +46,7 @@
 			icon: "gtceu:raw_sphalerite"
 			id: "753D109B70109E3D"
 			rewards: [{ count: 8, id: "1E9CA51E6CFAB1CC", item: "gtceu:raw_sphalerite", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "40787BC1C722CFB2", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "4D3B9023BD643028", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, id: "40787BC1C722CFB2", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "4D3B9023BD643028", item: "odd:steel_coin", type: "item" }]
 			title: "8 Raw Sphalerite"
 			x: 3.5d
 			y: 0.0d
@@ -66,7 +66,7 @@
 			icon: "gtceu:tin_single_cable"
 			id: "1C5A70347844C8CB"
 			rewards: [{ count: 16, id: "510379644C5FB39D", item: "gtceu:tin_single_cable", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "270F89AD71782B6D", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 8L, id: "121CA0DD22CCB786", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "270F89AD71782B6D", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "121CA0DD22CCB786", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Tin Cables"
 			x: 1.5d
 			y: 2.0d
@@ -88,7 +88,7 @@
 			icon: "gtceu:lv_electric_motor"
 			id: "3768F49731E945B2"
 			rewards: [{ count: 2, id: "5369764974CBCDC2", item: "gtceu:lv_electric_motor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "2620F4AE63931304", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "2620F4AE63931304", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "389B17D604EC960B", item: "odd:bronze_coin", type: "item" }]
 			title: "2 LV Electric Motors"
 			x: 3.5d
 			y: 2.0d
@@ -99,7 +99,7 @@
 			icon: "gtceu:cupronickel_coil_block"
 			id: "3BCD64C3653340C6"
 			rewards: [{ count: 4, id: "1A8808DB36F56B35", item: "gtceu:cupronickel_coil_block", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "0AB03BAD30FE6090", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "30952C8EB41FDF30", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "0AB03BAD30FE6090", item: "odd:aluminium_coin", type: "item" }]
 			title: "4 Cupronickel Coils"
 			x: 4.5d
 			y: 2.0d
@@ -110,7 +110,7 @@
 			icon: "gtceu:powderbarrel"
 			id: "403391AC07380916"
 			rewards: [{ count: 4, id: "1C19F387ED10D677", item: "gtceu:powderbarrel", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "367807898BF473DB", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "7604EEE9FD6F871E", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "367807898BF473DB", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "7604EEE9FD6F871E", item: "odd:steel_coin", type: "item" }]
 			title: "4 Powderbarrels"
 			x: 5.5d
 			y: 2.0d
@@ -152,7 +152,7 @@
 			icon: "createaddition:electric_motor"
 			id: "6012236F40846EBE"
 			rewards: [{ id: "71EE79FC323D5F99", item: "createaddition:electric_motor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "32472F565987C83B", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "68DCA4A3EEBAC55B", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, id: "32472F565987C83B", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "68DCA4A3EEBAC55B", item: "odd:steel_coin", type: "item" }]
 			title: "Create Electric Motor"
 			x: 3.5d
 			y: 4.0d
@@ -163,7 +163,7 @@
 			icon: "computercraft:turtle_normal"
 			id: "25CDF19B21286469"
 			rewards: [{ id: "0F70FEC7D3B92B27", item: "computercraft:turtle_normal", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 9L, id: "00D083A7BF79788F", item: "odd:steel_coin", type: "item" } { consume_items: true, id: "061C962BD1F002B9", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "00D083A7BF79788F", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "061C962BD1F002B9", item: "odd:bronze_coin", type: "item" }]
 			title: "Turtle"
 			x: 4.5d
 			y: 4.0d
@@ -174,7 +174,7 @@
 			icon: "computercraft:turtle_advanced"
 			id: "39DCAB53A17A891A"
 			rewards: [{ id: "7689FBDF099DB642", item: "computercraft:turtle_advanced", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "1D07E73472253226", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 4L, id: "2C084869FFFA9565", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "1D07E73472253226", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "2C084869FFFA9565", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Turtle"
 			x: 5.5d
 			y: 4.0d
@@ -185,7 +185,7 @@
 			icon: "advancedperipherals:chunk_controller"
 			id: "62565E9DB069FF0B"
 			rewards: [{ id: "4FF68AD79F6BBCE0", item: "advancedperipherals:chunk_controller", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "58B4F037318FEFEE", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "09253E3F79A71928", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, id: "58B4F037318FEFEE", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "09253E3F79A71928", item: "odd:steel_coin", type: "item" }]
 			title: "Chunk Controller"
 			x: 6.5d
 			y: 4.0d
@@ -196,7 +196,7 @@
 			icon: "extendedcrafting:basic_auto_table"
 			id: "47DD25BEA597732F"
 			rewards: [{ id: "1188C657D4016C29", item: "extendedcrafting:basic_auto_table", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "7A06579DF3EF6225", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "402F07C8373E84C0", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "7A06579DF3EF6225", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 4L, id: "402F07C8373E84C0", item: "odd:steel_coin", type: "item" }]
 			title: "Basic Auto Table"
 			x: 7.5d
 			y: 4.0d

@@ -18,6 +18,7 @@ CHUNKY = 'LeftUpgrade:"advancedperipherals:chunky_turtle"'
 PICKAXE = 'RightUpgrade:"minecraft:diamond_pickaxe"'
 PROXY = 'compactcrafting:match_proxy{{field:{{center:{{X:{x},Y:101,Z:{z}}}}}}}'
 # The rooms differ only in their middle block, so one of them is enough.
+ROOMS = "execute in compactmachines:compact_world run "
 SKIPPED_FIELDS = ("miniaturized_frame", "machine_small", "machine_normal", "machine_large", "machine_giant",
                   "machine_maximum")
 
@@ -25,9 +26,10 @@ SKIPPED_FIELDS = ("miniaturized_frame", "machine_small", "machine_normal", "mach
 class Sites:
     def __init__(self):
         self.commands, self.turtles, self.chests, self.next_id = [], [], [], 910
+        self.inside = ""  # what goes before each command, to build in another dimension
 
     def add(self, *lines):
-        self.commands += lines
+        self.commands += [self.inside + line for line in lines]
 
     def chest(self, x, y, z, items):
         self.add(f"setblock {x} {y} {z} minecraft:chest")
@@ -45,7 +47,7 @@ class Sites:
         self.next_id += 1
 
     def expect(self, x, y, z, *wants):
-        self.chests.append({"at": f"{x} {y} {z}", "wants": [{"item": item, "count": count} for item, count in wants]})
+        self.chests.append({"inside": self.inside, "at": f"{x} {y} {z}", "wants": [{"item": item, "count": count} for item, count in wants]})
 
 
 def field_site(sites, x, z, name):
@@ -83,12 +85,13 @@ def row_site(sites, x, z, kind, raw, products, under=None, over=()):
     sites.expect(x, 101, z, *products)
 
 
-def dip_site(sites, x, z, kind, item, pool, product):
-    sites.add(f"fill {x - 1} 100 {z} {x + 1} 102 {z + 2} minecraft:stone", f"setblock {x} 101 {z + 1} minecraft:air")
-    sites.chest(x, 102, z, [(item, 16)] + [(pool + "_bucket", 1)] * 14)
-    sites.chest(x, 100, z, [])
-    sites.turtle(x, 101, z, [f"dip {kind} 16"])
-    sites.expect(x, 100, z, (product, 16))
+def dip_site(sites, x, y, z, kind, item, pool, product):
+    sites.add(f"fill {x - 1} {y - 1} {z} {x + 1} {y + 1} {z + 2} minecraft:stone",
+              f"setblock {x} {y} {z + 1} minecraft:air")
+    sites.chest(x, y + 1, z, [(item, 16)] + [(pool + "_bucket", 1)] * 14)
+    sites.chest(x, y - 1, z, [])
+    sites.turtle(x, y, z, [f"dip {kind} 16"])
+    sites.expect(x, y - 1, z, (product, 16))
 
 
 def fields(sites):
@@ -115,7 +118,7 @@ def world(sites):
             ("tin", "gtceu:tin_single_wire", "odd:latex", "gtceu:tin_single_cable"),
             ("wood", "minecraft:oak_planks", "gtceu:creosote", "gtceu:treated_wood_planks"),
             ("wafers", "gtceu:silicon_wafer", "odd:photoresist", "odd:resist_wafer"))):
-        dip_site(sites, 4049 + 4 * index, 4002, *job)
+        dip_site(sites, 4049 + 4 * index, 101, 4002, *job)
 
     # The blast needs an advanced turtle.
     sites.add("fill 4065 100 4003 4067 102 4004 minecraft:obsidian", "setblock 4066 101 4003 minecraft:air")
@@ -144,6 +147,17 @@ def world(sites):
     sites.turtle(4086, 100, 4008, ["strike steel 1"])
     sites.expect(4086, 100, 4007, ("gtceu:magnetic_steel_rod", 16))
     sites.add("schedule function odd_test:storm 22s")
+    room(sites)
+
+
+def room(sites):
+    """The chunk controller has to keep a Compact Machines room running too, because a room is
+    never larger than its chunk. The command odd_test_room made this one. It is empty from
+    4 1 -1020 to 12 9 -1012."""
+    sites.inside = ROOMS
+    sites.add("fill 4 1 -1020 12 9 -1012 minecraft:air")
+    dip_site(sites, 8, 2, -1017, "tin", "gtceu:tin_single_wire", "odd:latex", "gtceu:tin_single_cable")
+    sites.inside = ""
 
 
 def basic(sites):
@@ -180,10 +194,10 @@ def main(group, folder):
     loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
     written = {
         "build": "\n".join(sites.commands),
-        "load": f"forceload add {area}\nfunction odd_test:wait",
+        "load": f"forceload add {area}\n{ROOMS}forceload add 0 -1024\nfunction odd_test:wait",
         # A new world has to generate the chunks first, and a block cannot be placed before that.
         "wait": "scoreboard objectives add odd_test dummy\nscoreboard players set ready odd_test 0\n"
-                f"execute {loaded} run scoreboard players set ready odd_test 1\n"
+                f"execute {loaded} in compactmachines:compact_world if loaded 0 2 -1024 run scoreboard players set ready odd_test 1\n"
                 "execute if score ready odd_test matches 1 run function odd_test:build\n"
                 "execute if score ready odd_test matches 0 run schedule function odd_test:wait 1s",
     }
