@@ -22,8 +22,9 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import exports, factory, gates, lychee  # noqa: E402
+from checks import exports, factory, gates, lychee, world  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
+from checks.reach import Reach  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
 from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
@@ -418,6 +419,22 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("strike('charged_certus'", lychee_script)
         self.assertIn("strike('magnetic_steel_rod'", lychee_script)
 
+    def test_the_coil_still_charges_certus_and_the_supply_quest_still_takes_32_rods(self):
+        # Keeps: no script removes the mod's own recipe that charges certus quartz in the coil.
+        for name, script in server_scripts().items():
+            self.assertNotIn("compat/ae2/charged_certus_quartz", script, name)
+        folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
+        if os.path.exists(os.path.join(folder, "recipes.json")):
+            # The exported recipes are the ones the last server boot ended with.
+            shipped = exports.load_exports(os.path.dirname(HERE))
+            shipped.load_recipes()
+            self.assertIn("createaddition:compat/ae2/charged_certus_quartz", {entry["id"] for entry in shipped.recipes})
+            self.assertNotIn("createaddition:compat/ae2/charged_certus_quartz", shipped.removed_recipe_ids)
+        # Keeps: "A Supply of Magnets" asks for 32 magnetic steel rods and takes either route.
+        from chapters import odd2
+        supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
+        self.assertEqual(supply["tasks"], [item("gtceu:magnetic_steel_rod", 32)])
+
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
             self.assertLess(int(gen_quests.qid("chapter", str(number)), 16), 2 ** 63)
@@ -582,6 +599,51 @@ class GateTest(unittest.TestCase):
         found = {gate: (len(makers), len(users), around)
                  for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
+
+
+    def test_every_way_to_a_coil_passes_through_a_strike_or_an_hv_polarizer(self):
+        def rule(name, wants, makes):
+            return Rule(name, [need(want) for want in wants], [(makes, 1)])
+        # The coil wants a magnetic rod. Only a strike or an HV polarizer makes the first one, and
+        # the HV machine itself wants a rod, so a player who skips the storm has no way in.
+        rules = [rule("coil", ["a:rod_magnetic", "a:plate"], "a:coil"),
+                 rule("strike", ["a:lightning_rod", "a:rod"], "a:rod_magnetic"),
+                 rule("polarizer", ["@run:polarizer:hv", "a:rod"], "a:rod_magnetic"),
+                 rule("hv", ["a:rod_magnetic"], "@run:polarizer:hv"),
+                 rule("lv_polarizer", ["@run:polarizer:lv", "a:iron"], "a:iron_magnetic")]
+        start = {key: ENDLESS for key in ("a:lightning_rod", "a:rod", "a:plate", "a:iron", "@run:polarizer:lv")}
+        self.assertTrue(Solver(rules, start).reaches("a:coil"))
+        for kept in (["coil", "polarizer", "hv", "lv_polarizer"], ["coil", "strike", "hv", "lv_polarizer"]):
+            solver = Solver([entry for entry in rules if entry.name in kept], start)
+            self.assertEqual(solver.reaches("a:coil"), "strike" in kept, kept)
+        self.assertFalse(Solver([entry for entry in rules if entry.name != "strike"], start).reaches("a:coil"))
+
+    def test_the_real_pack_reaches_the_coil_only_through_a_strike_or_an_hv_polarizer(self):
+        root = os.path.dirname(HERE)
+        if not os.path.exists(os.path.join(root, exports.EXPORT_DIR, "recipes.json")):
+            self.skipTest("no exports, so run scripts/test-server.ps1 first")
+        shipped = exports.load_exports(root)
+        shipped.load_recipes()
+        rules = Reach(shipped).rules
+        rod, coil, strike = "gtceu:magnetic_steel_rod", "createaddition:tesla_coil", "odd:lychee/magnetic_steel_rod"
+        polarizers = [entry for entry in rules if entry.name == "odd:polarizer/magnetic_steel_rod"]
+        self.assertEqual(len(polarizers), 1)
+        # The polarizer rule needs an HV or bigger polarizer, and the coil's own recipe needs a coil.
+        self.assertTrue(all(int(option.split(":")[3]) >= 3 for option in polarizers[0].slots[0].options))
+        self.assertEqual({entry.name for entry in rules if any(key == rod for key, _ in entry.outputs)},
+                         {strike, polarizers[0].name, "odd:create/magnetic_steel_rod"})
+
+        def solve(drop):
+            return Solver([entry for entry in rules if entry.name not in drop], world.START,
+                          unlikely=world.NEVER_FOUND.fullmatch)
+        self.assertTrue(solve(()).reaches(coil))
+        # Without the lightning recipe the coil is reachable only if an HV polarizer is.
+        without_strike = solve({strike})
+        hv_runs = [key for key in without_strike.supply if key.startswith("@run:gtceu:polarizer:") and int(key.split(":")[3]) >= 3]
+        self.assertEqual(without_strike.reaches(coil), bool(hv_runs))
+        # And without the polarizer too, there is no way left.
+        self.assertFalse(solve({strike, polarizers[0].name}).reaches(rod))
+        self.assertFalse(solve({strike, polarizers[0].name}).reaches(coil))
 
 
 class FactoryTest(unittest.TestCase):
