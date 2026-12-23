@@ -10,7 +10,7 @@ QUESTS = [
                "altar. Let your health grow back before you cut yourself again."),
     quest("slate", "Blank Slate", 2, 0, item("bloodmagic:blankslate", 8), after=["altar"],
           text="Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every "
-               "circuit board from MV on takes a slate."),
+               "circuit board from MV on is pressed from a slate."),
     quest("heart_valve", "Heart Valve", 0, -1.5, item("odd:heart_valve", 2), after=["altar", "steam/rubber"],
           text=["Lay a rubber ring in the altar and it begins to beat. Each valve takes 500 life essence, and every MV pump "
                 "has two of them.",
@@ -18,8 +18,8 @@ QUESTS = [
                 "rings in turn needs an answer to the question what comes out next. A second altar is the lazy answer, "
                 "and a good one."]),
     quest("slate_line", "Automate the Slates", 0, 1.5, check(), after=["slate"],
-          text=["Phenolic circuit boards need blank slates. A slate makes one board by hand and two boards in a "
-                "chemical reactor. An MV electronic circuit therefore costs 1000 or 500 life essence, and an MV "
+          text=["Phenolic circuit boards need blank slates. An assembler presses one slate, wood pulp and glue into "
+                "two bare boards. An MV electronic circuit therefore costs 500 life essence, and an MV "
                 "integrated circuit costs half of that, because one board makes two.",
                 "A pipe or a hopper puts stone into the altar, and a pipe with a filter for blank slates takes them "
                 "out. Let the altar take one stone at a time.",

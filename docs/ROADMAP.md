@@ -457,12 +457,14 @@ AE2.
 
 ### 7.6 Blood Magic
 
-Blood Magic slates go into GregTech printed circuit boards, one slate grade per
+Blood Magic slates go into GregTech circuit boards, one slate grade per
 board tier, so every circuit costs blood:
 
-- **MV:** blank slates go into phenolic boards
-  (`gtceu:phenolic_printed_circuit_board`). One slate makes one board by hand, or two
-  in a chemical reactor.
+- **MV:** blank slates go into the bare phenolic board (`gtceu:phenolic_circuit_board`).
+  An assembler presses one slate, 2 wood pulp and 100 mB of glue into two bare boards,
+  twice GregTech's own recipe. The chemical reactor then etches a bare board into a
+  `gtceu:phenolic_printed_circuit_board` with GregTech's own amounts and no slate.
+  No hand recipe is left.
 - **MV:** a rubber ring in the altar becomes an `odd:heart_valve` for 500 life essence.
   Every MV pump takes two. The MV chemical reactor, mixer, centrifuge, ore washer and
   chemical bath take pumps in place of plain motors.
@@ -484,10 +486,10 @@ ritual's 36 stones, takes imbued slates from the same altar instead of demonic o
 
 A blank slate costs 1000 life essence, so MV circuits cost this much:
 
-| MV circuit | Board made by hand | Boards made in a reactor |
-|------------|--------------------|--------------------------|
-| `gtceu:good_electronic_circuit` | 1000 | 500 |
-| `gtceu:good_integrated_circuit` | 500 | 250 |
+| MV circuit | Life essence |
+|------------|--------------|
+| `gtceu:good_electronic_circuit` | 500 |
+| `gtceu:good_integrated_circuit` | 250 |
 
 A cut with the sacrificial knife gives 200 life essence, and the Well of Suffering gives
 500 for each zombie. One zombie therefore pays for one or two circuits (Low risk). The

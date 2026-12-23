@@ -150,7 +150,7 @@
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
-			description: ["Plastics, acids and etchants start here. The reactor makes the boards of good circuits from one blank slate for two, where your hands need a whole slate for each." "" "Build two. One of them will be busy with polyethylene for the rest of the tier."]
+			description: ["Plastics, acids and etchants start here. The reactor etches a bare phenolic board with silver foil and an etchant into a printed board. The slate went into the bare board in the assembler, so the reactor takes none." "" "Build two. One of them will be busy with polyethylene for the rest of the tier."]
 			id: "5A8165C499D82609"
 			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "533FA96956E743C0", item: "gtceu:lv_chemical_reactor", type: "item" }]

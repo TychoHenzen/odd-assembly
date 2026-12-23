@@ -10,8 +10,8 @@ QUESTS = [
                "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
     quest("good_circuit", "Good Circuit", 2, -3.5, item("gtceu:good_electronic_circuit", 2),
           after=["blood/slate", "lv/assembler", "electronics/diodes"],
-          text=["Its phenolic circuit board takes a blank slate from the blood altar. A chemical reactor makes two "
-                "boards from one slate, and your hands make only one.",
+          text=["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, "
+                "wood pulp and glue into two bare boards. One slate makes two boards.",
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
                 "assembler for one circuit."]),
     quest("mv_casing", "MV Machine Casing", 2, -1.5, item("gtceu:mv_machine_casing", 3),
