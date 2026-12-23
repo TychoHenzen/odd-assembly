@@ -1,0 +1,393 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "shop_steam"
+	group: "163DE572F1755FB3"
+	icon: "odd:bronze_coin"
+	id: "237C2C55C3DE6E3E"
+	order_index: 10
+	progression_mode: "linear"
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "exnihilosequentia:iron_pieces"
+			id: "1CD807717A4674FD"
+			tasks: [{ id: "3B4BA9DB32117A23", type: "checkmark" }]
+			title: "Raw Materials"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["152D448528E262BF"]
+			icon: "exnihilosequentia:iron_pieces"
+			id: "6A1180759EF088EE"
+			rewards: [{ count: 16, id: "0DA4D735A8E71456", item: "exnihilosequentia:iron_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "0F40B1255705A251", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "5D5141E204BA649A", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Iron Pieces"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["259208427B5DFCE2"]
+			icon: "exnihilosequentia:copper_pieces"
+			id: "34FFD6990333738D"
+			rewards: [{ count: 16, id: "450634BC91C83F9F", item: "exnihilosequentia:copper_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "77DFCB88D3D6D011", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "2710A17FA0E97A7E", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Copper Pieces"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["64DF2CB346FB445E"]
+			icon: "exnihilosequentia:tin_pieces"
+			id: "03B11286249481B0"
+			rewards: [{ count: 16, id: "6E46C999A62D9DF4", item: "exnihilosequentia:tin_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "6052CFDFC20A0BAC", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "777CAA6FC46AE586", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Tin Pieces"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["5AE22DA4EEAAD4CF"]
+			icon: "exnihilosequentia:lead_pieces"
+			id: "29261B1E699235AC"
+			rewards: [{ count: 16, id: "66FCFCC9DDBB745E", item: "exnihilosequentia:lead_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "47674CDDEC107ABA", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "284D29F3B16D6FBE", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Lead Pieces"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["5AE22DA4EEAAD4CF"]
+			icon: "exnihilosequentia:nickel_pieces"
+			id: "735DE8BF54D6B4B8"
+			rewards: [{ count: 16, id: "0EC48885AE16E92A", item: "exnihilosequentia:nickel_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "6EA77ED3EBB1C8C0", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "6226B9FF597A4B84", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Nickel Pieces"
+			x: 5.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["18C0521307082B6B"]
+			icon: "exnihilosequentia:gold_pieces"
+			id: "1FFC1BC1872A1167"
+			rewards: [{ count: 8, id: "2CC309E4606556B2", item: "exnihilosequentia:gold_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "179A21A0D52B04D3", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "0C22D6AD81CAE48D", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Gold Pieces"
+			x: 6.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["18C0521307082B6B"]
+			icon: "exnihilosequentia:silver_pieces"
+			id: "7B68FEB021920A20"
+			rewards: [{ count: 8, id: "5F71C8977BD94047", item: "exnihilosequentia:silver_pieces", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "0FC984E79F3EB0E1", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "1DC1A9F3CC6457C3", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Silver Pieces"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["26CBE480BBF08692"]
+			icon: "minecraft:redstone"
+			id: "1F7B1113E12AE315"
+			rewards: [{ count: 16, id: "34478F520641E350", item: "minecraft:redstone", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "61538EF73FF8FCF0", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "75F31DDE53C424B3", item: "odd:steel_coin", type: "item" }]
+			title: "16 Redstone Dust"
+			x: 8.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["26CBE480BBF08692"]
+			icon: "gtceu:raw_sulfur"
+			id: "13BCD1F33D2BC4D2"
+			rewards: [{ count: 8, id: "545A642B4CE53ABB", item: "gtceu:raw_sulfur", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "044BE134D8DF9E5C", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 4L, id: "04F2A07D66BF8CE7", item: "odd:steel_coin", type: "item" }]
+			title: "8 Raw Sulfur"
+			x: 1.5d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["27B19F2890AF9F74"]
+			icon: "exnihilosequentia:crushed_andesite"
+			id: "626AE5CFF7BF0161"
+			rewards: [{ count: 32, id: "4EC98CF585B00F72", item: "exnihilosequentia:crushed_andesite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "30EF4731CFBCF58F", item: "odd:steel_coin", type: "item" } { consume_items: true, id: "5CCB127715C97B42", item: "odd:bronze_coin", type: "item" }]
+			title: "32 Crushed Andesite"
+			x: 2.5d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["27B19F2890AF9F74"]
+			icon: "exnihilosequentia:crushed_diorite"
+			id: "14F942A05BD29372"
+			rewards: [{ count: 32, id: "06FE93C36884E298", item: "exnihilosequentia:crushed_diorite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "0D362BCF1E5CD415", item: "odd:steel_coin", type: "item" } { consume_items: true, id: "6494B23D77478CD7", item: "odd:bronze_coin", type: "item" }]
+			title: "32 Crushed Diorite"
+			x: 3.5d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["27B19F2890AF9F74"]
+			icon: "exnihilosequentia:crushed_granite"
+			id: "799F69EC126DFFF5"
+			rewards: [{ count: 32, id: "358D7754DFACDA3B", item: "exnihilosequentia:crushed_granite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "0E3BA8623C6A6E5B", item: "odd:steel_coin", type: "item" } { consume_items: true, id: "234F6AAA59699F40", item: "odd:bronze_coin", type: "item" }]
+			title: "32 Crushed Granite"
+			x: 4.5d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["6276BDDE85D1C53B"]
+			icon: "allthecompressed:gravel_1x"
+			id: "362744D1E17BDF43"
+			rewards: [{ count: 8, id: "6D0B7012C823E31D", item: "allthecompressed:gravel_1x", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "70F770F38C6CD3B0", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "7D5F5E2FCFBD6E69", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Compressed Gravel"
+			x: 5.5d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["478DC5469F94A757"]
+			icon: "minecraft:oak_log"
+			id: "188FC6A2AB77FA06"
+			rewards: [{ count: 32, id: "37DC480C73D7071F", item: "minecraft:oak_log", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "6C4F5894373E2CCB", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "25A3542144DB38CD", item: "odd:steel_coin", type: "item" }]
+			title: "32 Oak Logs"
+			x: 6.5d
+			y: 1.0d
+		}
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "gtceu:bronze_ingot"
+			id: "468F8DD84D403A6E"
+			tasks: [{ id: "69D3A927CF6C2B7C", type: "checkmark" }]
+			title: "Components"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["4BD03139D2942ABB"]
+			icon: "gtceu:bronze_ingot"
+			id: "1F78142DA54EAE7A"
+			rewards: [{ count: 16, id: "4A8720E8C3271B92", item: "gtceu:bronze_ingot", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "5906DFF32BA15545", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "320AD49E7611C887", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Bronze Ingots"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["05FCCF8A0957FDD0"]
+			icon: "gtceu:steel_ingot"
+			id: "29C059464A1B28E5"
+			rewards: [{ count: 16, id: "135A782CAB7DF67E", item: "gtceu:steel_ingot", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "0D878944D5A24B09", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "41929DB4F5A5ED39", item: "odd:steel_coin", type: "item" }]
+			title: "16 Steel Ingots"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["411D97FC69A9C887"]
+			icon: "gtceu:rubber_plate"
+			id: "209CB924BC7BB278"
+			rewards: [{ count: 8, id: "15E58E9DC8BBAC59", item: "gtceu:rubber_plate", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "2BBE2D8BF349655C", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "1F6D631D5826C8FC", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Rubber Sheets"
+			x: 3.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["285A323A450307BC"]
+			icon: "create:andesite_alloy"
+			id: "4767AEA667A14A93"
+			rewards: [{ count: 16, id: "5B646B23B54D73FA", item: "create:andesite_alloy", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "228AD069F197B9F8", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "08064263D1FD4130", item: "odd:bronze_coin", type: "item" }]
+			title: "16 Andesite Alloy"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["21C950BFB3BE1AF5"]
+			icon: "create:brass_casing"
+			id: "4A579194CA562A49"
+			rewards: [{ count: 4, id: "6AB37F716C9DC1A2", item: "create:brass_casing", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "1CD3D32844FB7C36", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "6410AC38926A0B2C", item: "odd:bronze_coin", type: "item" }]
+			title: "4 Brass Casings"
+			x: 5.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["21C950BFB3BE1AF5"]
+			icon: "create:mechanical_crafter"
+			id: "248AB5284FEA1752"
+			rewards: [{ count: 4, id: "51DC949AF62C0C3D", item: "create:mechanical_crafter", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "0164607BFAA1D694", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "0E0E1380ED985C0F", item: "odd:steel_coin", type: "item" }]
+			title: "4 Mechanical Crafters"
+			x: 6.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["2BD2E154F53FAA1B"]
+			icon: "create:mechanical_press"
+			id: "14D163A59199EBD6"
+			rewards: [{ id: "0DABFEA32F3787A8", item: "create:mechanical_press", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "29025246B900D992", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "21BD600BB5D81231", item: "odd:bronze_coin", type: "item" }]
+			title: "Mechanical Press"
+			x: 7.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["01B7796DA39E541F"]
+			icon: "create:deployer"
+			id: "5208F4113E969870"
+			rewards: [{ id: "4B0FF0CA916B63CE", item: "create:deployer", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "38B6DCC74D523209", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "0F93327BA2B6BD96", item: "odd:steel_coin", type: "item" }]
+			title: "Deployer"
+			x: 8.5d
+			y: 3.0d
+		}
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "exnihilosequentia:iron_mesh"
+			id: "42456A01C0DC874D"
+			tasks: [{ id: "5E49EE1E46D0096A", type: "checkmark" }]
+			title: "Quality of Life"
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["6C18B08476F5D493"]
+			icon: "exnihilosequentia:iron_mesh"
+			id: "3BE8352F3F6F1BBD"
+			rewards: [{ id: "5075ED2A5B1F1A3E", item: "exnihilosequentia:iron_mesh", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "3368F3F0B519B4C5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "4243B9D35D8C8115", item: "odd:bronze_coin", type: "item" }]
+			title: "Iron Mesh"
+			x: 1.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["7B7C08CB8F181D94"]
+			icon: "exnihilosequentia:diamond_mesh"
+			id: "716237F7DA771E29"
+			rewards: [{ id: "75639ADAFE543CDA", item: "exnihilosequentia:diamond_mesh", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "6CAF83A5047029FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "4B09F4B5BD84BDD8", item: "odd:steel_coin", type: "item" }]
+			title: "Diamond Mesh"
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["360D6108353546B3"]
+			icon: "functionalstorage:oak_1"
+			id: "6514795D746E4452"
+			rewards: [{ count: 4, id: "3461DA383313C77D", item: "functionalstorage:oak_1", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "0067552D88F0C19F", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "466F1D1E702710B4", item: "odd:bronze_coin", type: "item" }]
+			title: "4 Drawers"
+			x: 3.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["7E0E624A0673A35B"]
+			icon: "functionalstorage:copper_upgrade"
+			id: "624956719A3A8959"
+			rewards: [{ id: "59AD9E72B97F1EB5", item: "functionalstorage:copper_upgrade", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "75D26299AA2573B1", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "1EFB97DFE67B84CE", item: "odd:bronze_coin", type: "item" }]
+			title: "Copper Drawer Upgrade"
+			x: 4.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["7E0E624A0673A35B"]
+			icon: "functionalstorage:gold_upgrade"
+			id: "10C75F50CC1EEB91"
+			rewards: [{ id: "60B84A30F589EFAD", item: "functionalstorage:gold_upgrade", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "7F25AD9B0951D83E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "02CBC94F44138131", item: "odd:steel_coin", type: "item" }]
+			title: "Gold Drawer Upgrade"
+			x: 5.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["629D418B0CB05AB5"]
+			icon: "functionalstorage:diamond_upgrade"
+			id: "7313D42FA8848B3B"
+			rewards: [{ id: "1A9C1926F4E2B274", item: "functionalstorage:diamond_upgrade", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "5920616548F54447", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "25BF2797E766CC40", item: "odd:steel_coin", type: "item" }]
+			title: "Diamond Drawer Upgrade"
+			x: 6.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["5BDDA830E972FF55"]
+			icon: "toms_storage:ts.storage_terminal"
+			id: "6D971DD29D79F759"
+			rewards: [{ id: "73179C7B1B7CFF89", item: "toms_storage:ts.storage_terminal", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "748A0067422ED8DC", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "72B6B6DE9CE89DFB", item: "odd:bronze_coin", type: "item" }]
+			title: "Storage Terminal"
+			x: 7.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["5BDDA830E972FF55"]
+			icon: "toms_storage:ts.inventory_connector"
+			id: "018905BD70510E97"
+			rewards: [{ id: "12CF12CFCCD1DDBB", item: "toms_storage:ts.inventory_connector", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "65CB493B09A97040", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "1A4C6647A7CBD835", item: "odd:bronze_coin", type: "item" }]
+			title: "Inventory Connector"
+			x: 8.5d
+			y: 5.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0E3178C15A0FE95F"]
+			icon: "create:item_vault"
+			id: "3FCBEA5B1A87795A"
+			rewards: [{ count: 4, id: "0C7C5974DC06E589", item: "create:item_vault", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "72E822A1E48CF3E2", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 3L, id: "745C9DE4D38BB2FA", item: "odd:bronze_coin", type: "item" }]
+			title: "4 Item Vaults"
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["303CE45D9E91E17F"]
+			icon: "treetap:tap"
+			id: "26126BF51E988AE3"
+			rewards: [{ id: "32DBE9D751C7BA85", item: "treetap:tap", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "71421AEF3AB4997D", item: "odd:steel_coin", type: "item" }]
+			title: "Tree Tap"
+			x: 2.5d
+			y: 6.0d
+		}
+	]
+	title: "Shop: Steam Age"
+}

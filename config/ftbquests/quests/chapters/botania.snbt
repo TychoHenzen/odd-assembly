@@ -11,6 +11,7 @@
 		{
 			description: ["Mystical flowers do not grow on an island in the void by themselves. Use floral fertilizer on grass and flowers of random colors appear. It is made of bone meal and any four dyes."]
 			id: "0DE3AE4EC3AE29D9"
+			rewards: [{ count: 2, id: "3D8AC496334BBFA9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "20518BA2EAF18378", item: "botania:fertilizer", type: "item" }]
 			title: "Floral Fertilizer"
 			x: 0.0d
@@ -20,6 +21,7 @@
 			dependencies: ["0DE3AE4EC3AE29D9"]
 			description: ["Mystical flowers craft into petals. Fill the apothecary with water, throw in the petals of a recipe, and throw in a seed at the end."]
 			id: "1D8F0FF0D4514BE9"
+			rewards: [{ id: "6057E1EFCA7C2CC2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7CA6147DF2DC8CFC", item: "botania:apothecary_default", type: "item" }]
 			title: "Petal Apothecary"
 			x: 2.0d
@@ -29,6 +31,7 @@
 			dependencies: ["1D8F0FF0D4514BE9"]
 			description: ["Four white petals make a pure daisy. It slowly changes the eight blocks around it."]
 			id: "7C2774BFB92079A6"
+			rewards: [{ id: "1721C984217FD4B4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4B630E5601D38066", item: "botania:pure_daisy", type: "item" }]
 			title: "Pure Daisy"
 			x: 4.0d
@@ -38,6 +41,7 @@
 			dependencies: ["7C2774BFB92079A6"]
 			description: ["Put stone and logs around the pure daisy. Stone turns into livingrock and logs turn into livingwood. Almost everything in Botania is made of these two."]
 			id: "31220AADFCF89D59"
+			rewards: [{ count: 8, id: "03937834CD78B62B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "1BAECE84D18C998B", item: "botania:livingrock", type: "item" } { count: 8L, id: "20232746C7ABD42F", item: "botania:livingwood_log", type: "item" }]
 			title: "Living Stone and Wood"
 			x: 6.0d
@@ -47,6 +51,7 @@
 			dependencies: ["31220AADFCF89D59"]
 			description: ["Use the wand to point mana spreaders, to see how much mana a block holds and to start the runic altar."]
 			id: "221C0EA82BB617C3"
+			rewards: [{ count: 5, id: "574A2D48D6DBACCF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "6F0028872A5BCE8E", item: "botania:twig_wand", type: "item" }]
 			title: "Wand of the Forest"
 			x: 6.0d
@@ -56,6 +61,7 @@
 			dependencies: ["31220AADFCF89D59"]
 			description: ["Endoflames burn coal and charcoal that lies on the ground near them and make mana from it. Plant them close to a mana spreader."]
 			id: "094BF50B397569E0"
+			rewards: [{ count: 2, id: "4285BE3D6502F7A5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "68F48C048D67E7DB", item: "botania:endoflame", type: "item" }]
 			title: "Endoflame"
 			x: 8.0d
@@ -65,6 +71,7 @@
 			dependencies: ["31220AADFCF89D59"]
 			description: ["A spreader takes mana from the flowers around it and shoots it at whatever you point it at. Point it at a mana pool to store the mana."]
 			id: "62A2532A310B1993"
+			rewards: [{ count: 6, id: "16F2EB3C73CCB2AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3967C466B2C2A949", item: "botania:mana_spreader", type: "item" } { id: "1BA4CCEA62EA9056", item: "botania:mana_pool", type: "item" }]
 			title: "Mana Pool"
 			x: 8.0d
@@ -74,6 +81,7 @@
 			dependencies: ["62A2532A310B1993"]
 			description: ["Throw iron, ender pearls and diamonds into a pool that holds enough mana."]
 			id: "37FE44D4EED11E54"
+			rewards: [{ count: 5, id: "222F18D9DE895DF0", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4DD51A43C712FA69", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "4EFDA52CC352B855", item: "botania:manasteel_ingot", type: "item" } { id: "63D8F4C935878838", item: "botania:mana_pearl", type: "item" } { id: "1A4F839FAA2F1491", item: "botania:mana_diamond", type: "item" }]
 			title: "Mana Infusion"
 			x: 10.0d
@@ -83,6 +91,7 @@
 			dependencies: ["37FE44D4EED11E54"]
 			description: ["Throw the ingredients on the altar and point a mana spreader at it. When the altar has enough mana, throw one livingrock on it and click it with the wand."]
 			id: "2EEDF4E48BE441BF"
+			rewards: [{ id: "5FE9F2D176850AD6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4A7686A9F066AC6E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "28D6D250B819769A", item: "botania:runic_altar", type: "item" }]
 			title: "Runic Altar"
 			x: 12.0d
@@ -92,6 +101,7 @@
 			dependencies: ["2EEDF4E48BE441BF"]
 			description: ["The runes of water, fire, earth and air are the first ones, and the later runes are made of them." "" "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]
 			id: "086B9B6785323501"
+			rewards: [{ count: 2, id: "4A59815C13112D53", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1AD1E4289482AC11", item: "botania:rune_water", type: "item" } { id: "7F1C7AD381C92AEA", item: "botania:rune_fire", type: "item" } { id: "1203956CB97EE091", item: "botania:rune_earth", type: "item" } { id: "2CEA3A82C51F30F8", item: "botania:rune_air", type: "item" }]
 			title: "Elemental Runes"
 			x: 14.0d

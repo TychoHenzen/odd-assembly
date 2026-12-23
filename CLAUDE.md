@@ -81,7 +81,7 @@ changes the design, update the roadmap in the same commit.
 - To hide an item from JEI and EMI, add it to the `c:hidden_from_recipe_viewers` tag.
 - KubeJS items, blocks and fluids that the pack adds use the `odd:` namespace.
 - Recipes go in `kubejs/server_scripts/`, one file per system, such as
-  `create.js`, `botania.js` or `shop.js`.
+  `create.js`, `botania.js` or `coins.js`.
 - Files in `kubejs/data/` act as a data pack. It holds the recipes that KubeJS cannot
   write, such as Compact Crafting's, and the turtle programs in
   `computercraft/lua/rom/`. The programs share `modules/turtle/odd.lua`.

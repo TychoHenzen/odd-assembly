@@ -11,6 +11,7 @@
 		{
 			description: ["Stand next to the altar and use the knife. Each cut costs you health and puts life essence into the altar. Let your health grow back before you cut yourself again."]
 			id: "653EA47C0524C208"
+			rewards: [{ id: "24C55C8A08BD14AB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "05C2BA28F787CDF5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "17AD8D5C0901B4F3", item: "bloodmagic:altar", type: "item" } { id: "23239E16F878A3CD", item: "bloodmagic:sacrificialdagger", type: "item" }]
 			title: "Blood Altar"
 			x: 0.0d
@@ -20,6 +21,7 @@
 			dependencies: ["653EA47C0524C208"]
 			description: ["Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every circuit board from MV on takes a slate."]
 			id: "29E2387F2DD13C30"
+			rewards: [{ count: 8, id: "43EB35EB6DACDAB0", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "23C8F9D864FC7A1F", item: "bloodmagic:blankslate", type: "item" }]
 			title: "Blank Slate"
 			x: 2.0d
@@ -38,6 +40,7 @@
 			dependencies: ["653EA47C0524C208"]
 			description: ["A diamond in the altar becomes an orb. The orb links you to your soul network, which stores life essence. Leave the orb in a filled altar to fill the network."]
 			id: "4D9D7B1574914D11"
+			rewards: [{ count: 2, id: "44D2A860C7DFF6FC", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0158F7D4742710AD", item: "bloodmagic:weakbloodorb", type: "item" }]
 			title: "Weak Blood Orb"
 			x: 2.0d
@@ -47,6 +50,7 @@
 			dependencies: ["653EA47C0524C208"]
 			description: ["String in the altar becomes a soul snare. Throw snares at a mob and then kill it, and it drops demon will."]
 			id: "06392DBEA389D2AA"
+			rewards: [{ count: 6, id: "6019B2CD64C53034", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "77AA8801892FBB2A", item: "bloodmagic:soulsnare", type: "item" } { id: "739DA7B348AFD83E", item: "bloodmagic:basemonstersoul", type: "item" }]
 			title: "Demon Will"
 			x: 2.0d
@@ -56,6 +60,7 @@
 			dependencies: ["29E2387F2DD13C30" "06392DBEA389D2AA"]
 			description: ["The forge crafts with demon will. Make a petty tartaric gem first, because it holds the will that you collect."]
 			id: "5727A6A958C79A3C"
+			rewards: [{ id: "45404E8D74FB8215", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "1F2E8DEBEFA3668D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3053E5CF5D987AC7", item: "bloodmagic:soulforge", type: "item" } { id: "50DD5795325B9BCB", item: "bloodmagic:soulgempetty", type: "item" }]
 			title: "Hellfire Forge"
 			x: 4.0d
@@ -65,6 +70,7 @@
 			dependencies: ["29E2387F2DD13C30" "4D9D7B1574914D11"]
 			description: ["Put eight blood runes in a ring around the altar, one block lower. The altar is now tier 2 and makes reinforced slates and the apprentice blood orb."]
 			id: "2F86E15872470748"
+			rewards: [{ id: "0D2880FCDB00B784", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "30B42BF96EDBCF50", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "4E337A1314B5E7F5", item: "bloodmagic:blankrune", type: "item" }]
 			title: "A Better Altar"
 			x: 4.0d
@@ -73,6 +79,7 @@
 		{
 			dependencies: ["2F86E15872470748"]
 			id: "4DF03256270DF3B1"
+			rewards: [{ count: 2, id: "19927FD797AED7D0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "1F7BDE98A3D9B865", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02188922782698E1", item: "bloodmagic:apprenticebloodorb", type: "item" } { count: 4L, id: "3163F8E82F1572AB", item: "bloodmagic:reinforcedslate", type: "item" }]
 			title: "Apprentice Blood Orb"
 			x: 6.0d
@@ -82,6 +89,7 @@
 			dependencies: ["4DF03256270DF3B1"]
 			description: ["Twenty more runes and four pillars with glowstone on top make a tier 3 altar. The Sanguine Scientiem, the mod's guide book, shows where each block goes."]
 			id: "62144FA904A77786"
+			rewards: [{ count: 8, id: "71C910F2D08F3CBA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "65882910B1DD496F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 20L, id: "093AF734DDA5F8F0", item: "bloodmagic:blankrune", type: "item" } { count: 4L, id: "108C49605FB3AD04", item: "minecraft:glowstone", type: "item" }]
 			title: "Tier Three"
 			x: 8.0d
@@ -91,6 +99,7 @@
 			dependencies: ["62144FA904A77786"]
 			description: ["A ritual is a pattern of ritual stones around one master ritual stone."]
 			id: "2D38B53B1AB0153C"
+			rewards: [{ count: 2, id: "56DEA6E4420467CD", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "00E91F98C718096C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3532E7F46E74B9EE", item: "bloodmagic:magicianbloodorb", type: "item" } { id: "4662CCE39047C22F", item: "bloodmagic:masterritualstone", type: "item" } { count: 36L, id: "4ACE3CF0182981B2", item: "bloodmagic:ritualstone", type: "item" }]
 			title: "Ritual Stones"
 			x: 10.0d
@@ -100,6 +109,7 @@
 			dependencies: ["62144FA904A77786"]
 			description: ["Click a ritual stone with one of these tools to draw a rune on it. The tier 3 altar makes all five, and the dusk tool comes from a block of coal here. Ghast tears for the air tool come from soul sand in a sieve with a diamond mesh."]
 			id: "06F60782D3B567BA"
+			rewards: [{ count: 4, id: "724C0F430A101B99", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "62C1CF3CE3523B78", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "507BFAB324A35322", item: "bloodmagic:waterscribetool", type: "item" } { id: "30B48BFDCF68D723", item: "bloodmagic:firescribetool", type: "item" } { id: "367778ACCE766D79", item: "bloodmagic:earthscribetool", type: "item" } { id: "147A91718C397489", item: "bloodmagic:airscribetool", type: "item" } { id: "27DB1A66A6A6DDDE", item: "bloodmagic:duskscribetool", type: "item" }]
 			title: "Inscription Tools"
 			x: 10.0d
@@ -109,6 +119,7 @@
 			dependencies: ["06F60782D3B567BA"]
 			description: ["The diviner places ritual stones for you, with their runes on them. Choose a ritual with it and click the master ritual stone until every stone stands. It takes imbued slates here, which a tier 3 altar makes."]
 			id: "39F49507F3B2A63D"
+			rewards: [{ id: "41FCF6CEEC80826F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "5FAEBDBA9556D69C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "6E006457EA2CFDD4", item: "bloodmagic:ritualdivinerdusk", type: "item" }]
 			title: "Dusk Ritual Diviner"
 			x: 12.0d
@@ -118,6 +129,7 @@
 			dependencies: ["62144FA904A77786"]
 			description: ["Craft a lava crystal and put it into the tier 3 altar. The crystal starts a ritual."]
 			id: "2F4BC60C40CE978B"
+			rewards: [{ count: 4, id: "685850CD1B715102", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "0A663939C0DDA800", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "6994FB49B8F19FA0", item: "bloodmagic:activationcrystalweak", type: "item" }]
 			title: "Activation Crystal"
 			x: 10.0d

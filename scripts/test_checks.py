@@ -15,13 +15,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
 import gen_quests  # noqa: E402
+import shop  # noqa: E402
 import snbt  # noqa: E402
+from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
 from checks.rules import Reader, Rule, Slot, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
+from prices import Prices  # noqa: E402
+from quest_data import check, item, quest  # noqa: E402
 from quest_data import check, command, fluid, item, quest, reward  # noqa: E402
 
 
@@ -309,7 +313,7 @@ class GeneratorTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root)
-        self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib
+        self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP
         self.modules = {
             "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
                 quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
@@ -318,13 +322,16 @@ class GeneratorTest(unittest.TestCase):
                 quest("next", 'The "next" one', 1, 0.5, check(), after=["one/start"], icon="a:hammer", hidden=True)]),
         }
         gen_quests.book = types.SimpleNamespace(
-            GROUPS=[("first", "First"), ("second", "Second")], CHAPTERS=["one", "two"], BOOK_ICON="a:dirt", BOOK="{ }\n")
+            GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")], CHAPTERS=["one", "two"], BOOK_ICON="a:dirt", BOOK="{ }\n")
         gen_quests.load_exports = lambda root: fake_exports()
+        gen_quests.prices = types.SimpleNamespace(
+            Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2}, coin_chain=lambda root: [("a:stone", 1)])
+        shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])
         self.addCleanup(self.restore)
 
     def restore(self):
-        gen_quests.book, gen_quests.load_exports, gen_quests.importlib = self.saved
+        gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP = self.saved
 
     def run_generator(self):
         real = os.listdir
@@ -357,6 +364,10 @@ class GeneratorTest(unittest.TestCase):
         self.assertTrue(second["quests"][0]["hide_until_deps_complete"])
         groups = self.read("chapter_groups.snbt")["chapter_groups"]
         self.assertEqual(second["group"], groups[1]["id"])
+        stall = self.read("chapters/shop_lv.snbt")
+        buy = stall["quests"][1]
+        self.assertEqual((stall["progression_mode"], buy["dependencies"]), ("linear", [first["id"]]))
+        self.assertEqual((buy["rewards"][0]["team_reward"], buy["tasks"][0]["consume_items"]), (True, True))
 
     def test_writes_nothing_when_something_is_wrong(self):
         quests = self.modules["one"].QUESTS
@@ -372,6 +383,79 @@ class GeneratorTest(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+
+
+class CostTest(unittest.TestCase):
+    def test_takes_the_cheapest_recipe(self):
+        priced = [("dear", 0, [need("a:ore", amount=3)], "a:plate", 1),
+                  ("cheap", 0.5, [need("a:ore", amount=2)], "a:plate", 2)]
+        self.assertEqual(costs.costs({"a:ore": 1}, priced)[0]["a:plate"], 1.25)
+
+    def test_an_item_without_a_raw_value_has_no_cost(self):
+        self.assertNotIn("a:plate", costs.costs({}, [("press", 0, [need("a:ore", amount=1)], "a:plate", 1)])[0])
+
+    def test_a_recipe_that_makes_its_own_input_is_an_error(self):
+        priced = [("copy", 0, [need("a:gem", amount=1)], "a:gem2", 2),
+                  ("back", 0, [need("a:gem2", amount=1)], "a:gem", 1), ("dig", 0, [need("a:ore", amount=1)], "a:gem", 1)]
+        with self.assertRaisesRegex(ValueError, "a:gem"):
+            costs.costs({"a:ore": 1}, priced)
+
+
+COINS = [("a:small", 1), ("a:middle", 10), ("a:big", 100)]
+
+
+class PriceTest(unittest.TestCase):
+    def setUp(self):
+        self.prices = Prices({"a:small": 1, "a:middle": 10, "a:big": 100, "a:gem": 7, "a:hull": 101}, COINS)
+
+    def test_a_price_is_one_and_a_half_times_the_value_rounded_up(self):
+        self.assertEqual(self.prices.price("a:gem", 1), [("a:middle", 1), ("a:small", 1)])
+        self.assertEqual(self.prices.price("a:hull", 1), [("a:big", 1), ("a:middle", 6)])
+
+    def test_a_reward_is_a_quarter_of_the_value_rounded_down(self):
+        self.assertEqual(self.prices.reward([("a:gem", 5)]), [("a:small", 8)])
+        self.assertEqual(self.prices.reward([("a:gem", 1)]), [("a:small", 1)])
+
+    def test_reports_a_coin_that_costs_too_much_to_mint(self):
+        self.assertEqual(list(self.prices.problems()), [])
+        dear = Prices({"a:small": 1, "a:middle": 12}, COINS)
+        self.assertIn("a:middle", next(dear.problems()))
+
+    def test_a_price_covers_the_cheapest_way_to_mint_it(self):
+        # The middle coin is cheap here, so a player would pay with that one.
+        cheap = Prices({"a:small": 1, "a:middle": 9, "a:gem": 60}, COINS)
+        paid = sum(dict(COINS)[coin] * count for coin, count in cheap.price("a:gem", 1))
+        self.assertGreaterEqual(paid / 10 * 9, 60 * 1.5)
+
+
+class ShopTest(unittest.TestCase):
+    def setUp(self):
+        self.modules = {"one": types.SimpleNamespace(QUESTS=[
+            quest("late", "Late", 0, 0, item("a:gem", 4), after=["early"]),
+            quest("early", "Early", 0, 0, item("a:gem")),
+            quest("read", "Read", 0, 0, check()),
+        ])}
+        self.prices = Prices({"a:small": 1, "a:gem": 7}, COINS)
+        self.addCleanup(setattr, shop, "SHOP", shop.SHOP)
+
+    def build(self, sold):
+        shop.SHOP = [("lv", "Shop", "a:small", {"Raw Materials": [(sold, 2, "Gems")]})]
+        return shop.build(self.modules, self.prices)
+
+    def test_a_buy_quest_opens_after_the_first_quest_with_the_item(self):
+        chapters, problems = self.build("a:gem")
+        buy = chapters["shop_lv"].QUESTS[1]
+        self.assertEqual(problems, [])
+        self.assertEqual(buy["after"], ["one/early"])
+        self.assertTrue(buy["repeat"] and chapters["shop_lv"].LINEAR and buy["tasks"][0]["consume"])
+
+    def test_refuses_to_sell_what_no_quest_asks_for(self):
+        self.assertIn("no quest asks for it", self.build("a:hull")[1][0])
+
+    def test_only_quests_with_items_pay_coins(self):
+        self.assertEqual(shop.add_rewards(self.modules, self.prices), [])
+        self.assertEqual([[reward["count"] for reward in entry["rewards"]] for entry in self.modules["one"].QUESTS],
+                         [[7], [1], []])
 
 
 if __name__ == "__main__":

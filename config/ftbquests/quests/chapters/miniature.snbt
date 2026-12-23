@@ -11,6 +11,7 @@
 		{
 			description: ["Four field projectors that face each other create a miniaturization field. Blocks in the field and a catalyst thrown into it are compressed into something new." "" "For the smallest field, choose the middle block of the field first. Then put a projector four blocks away from it on each of the four sides, all at the same height, and let them all face the middle. The field is three blocks wide, long and high."]
 			id: "3B941812265610CB"
+			rewards: [{ count: 5, id: "1002F380A876F59A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6217CC3E3906641F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "528CEFA9FB50B782", item: "compactcrafting:field_projector", type: "item" }]
 			title: "Field Projectors"
 			x: 0.0d
@@ -20,6 +21,7 @@
 			dependencies: ["3B941812265610CB" "05FCCF8A0957FDD0"]
 			description: ["Every MV machine hull takes one miniaturized frame. One field gives four of them." "" "Put a redstone block in the middle of the field and 26 steel frame boxes around it, so that the whole field is full. Then throw one ender pearl into the field and wait ten seconds." "" "Do it by hand once. After that you will want a turtle, because sixty MV machines take fifteen fields and 390 frame boxes."]
 			id: "6DB9A388B4EFF235"
+			rewards: [{ count: 2, id: "44C1AD3D5EFB740A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "1BE7F7279450B0D2", item: "odd:miniaturized_frame", type: "item" }]
 			title: "Miniaturized Frame"
 			x: 2.0d
@@ -29,6 +31,7 @@
 			dependencies: ["2C5D1E14708A6D76"]
 			description: ["Turtles place blocks, drop items and use tools, so they run the odd machines of this pack. Each one takes a precision mechanism." "" "This pack adds four programs to every turtle. Type frames for miniaturized frames, runes for Botania runes, diamonds for industrial diamonds or latex for tree taps. The quest of each machine shows where the turtle and its chests go." "" "Turtles burn coal to move. The programs take it from the supply chest."]
 			id: "7CEE3C7926847FDA"
+			rewards: [{ id: "2AB731F1782F0C2F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "0FA4534369B651E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2974001D4C49A236", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Turtle"
 			x: 4.0d
@@ -38,6 +41,7 @@
 			dependencies: ["7CEE3C7926847FDA"]
 			description: ["Equip a turtle with a chunk controller and it keeps its own chunk loaded while it works. Put the whole machine inside one chunk, because the chunks next to it can still unload."]
 			id: "252F0A1CC0101B8D"
+			rewards: [{ id: "330F3D6E7677594C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "5CC05DF256F260E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "639639F43C82BCC4", item: "advancedperipherals:chunk_controller", type: "item" }]
 			title: "Chunk Controller"
 			x: 6.0d
@@ -47,6 +51,7 @@
 			dependencies: ["7CEE3C7926847FDA" "6DB9A388B4EFF235"]
 			description: ["The program frames builds the field, throws the pearl and collects the frames, again and again." "" "Put the turtle above the middle of the field, with one empty block between the turtle and the field. Put a chest in front of the turtle for supplies and a chest behind it for the frames. The field needs solid ground below it." "" "Sneak and click one of the projectors with a match field proxy, and then put the proxy on top of the turtle. It tells the turtle when the pattern is right and when the field is done." "" "Fill the supply chest with steel frame boxes, redstone blocks, ender pearls and coal. Open the turtle and type frames, or frames 15 to stop after fifteen fields. An assembler makes the frame boxes from steel rods, and a mob farm gives the pearls." "" "To start it again after a restart, type edit startup and write shell.run(\"frames\") into the file. The turtle remembers which step it was on. Tick this quest when it runs."]
 			id: "1682F88C6E864AEF"
+			rewards: [{ id: "28B669A7A806FF97", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "677C1AE6E77FEC97", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "61ABA875C2B5B501", type: "checkmark" } { id: "5E540F8F4B7FDE66", item: "compactcrafting:match_proxy", type: "item" }]
 			title: "Automated Miniaturization"
 			x: 6.0d

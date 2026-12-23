@@ -10,6 +10,17 @@ QUESTS = [
                 " and a lot of patience.",
                 "Falling into the void will not kill you: you drop back onto the last block you stood on. If "
                 "you die anyway, your items wait in a gravestone."]),
+    quest("coins", "Coins and the Shop", 0, 1.5, check(), after=["welcome"], icon="odd:bronze_coin",
+          text=["Most quests pay you in coins. Ten coins of one tier are worth one coin of the next: bronze, steel, "
+                "aluminium and so on.",
+                "The shop chapters sell materials, components and handy things. Everything there costs more than making "
+                "it, so use the shop for the one thing that holds you up. You can buy an item only after you have made "
+                "it once.",
+                "From LV on you can also mint coins yourself."]),
+    quest("wallet", "Wallet and ATM", 0, 3, [item("lightmanscurrency:wallet_leather"), item("lightmanscurrency:atm")],
+          after=["coins"],
+          text="A wallet keeps your coins together, and an ATM changes them into larger or smaller ones. Take the coins "
+               "out of the wallet before you pay in the shop."),
     quest("logs", "Timber", 2, 0, item("minecraft:oak_log", 8), after=["welcome"],
           text="Do not cut down your only tree without a sapling to replant."),
     quest("crook", "Crook", 4, -1.5, item("exnihilosequentia:wooden_crook"), after=["logs"],

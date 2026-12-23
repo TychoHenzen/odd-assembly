@@ -589,7 +589,9 @@ steel at LV, aluminium at MV, stainless steel at HV, titanium at EV,
 tungstensteel at IV, and so on up the tiers. Lightman's own coin mint is
 turned off with its `canMint` setting. Instead, each coin is pressed in a
 GregTech forming press of its own voltage tier with an `odd:coin_mold`, so
-making a coin takes that tier's power and material processing. The coin chain
+making a coin takes that tier's power and material processing. The bronze coin is
+the exception: steam has no forming press, so an LV press makes it at ULV power, and
+steam players earn their coins from quests. The coin chain
 also sets the exchange rate between tiers, which the pack starts at 10 coins
 of one tier to 1 of the next. Lightman's wallets and ATM give change between
 tiers.
@@ -597,8 +599,12 @@ tiers.
 **Shop quests.** Each shop item is a repeatable FTB Quests quest that takes
 coins and gives the item. Each buy quest depends on the quest where the
 player first makes that item, so the shop never sells something the player
-has not made. Command rewards must set `elevate_perms: true`, or non-operators
-cannot buy them on a server.
+has not made. The shop chapters are linear, because in FTB Quests' default flexible
+mode a player can pay for a quest that is still locked. The rewards are plain items
+and not commands, so buying needs no operator rights, and a team gets each one once.
+
+The products of the unusual crafts are not for sale. Their materials are cheap, so a
+machine hull or a rune from the shop would be easier than automating it.
 
 **Balance.** Because coins can be crafted, a coin's value is the material cost
 of minting it, and every price follows from that:
@@ -613,15 +619,26 @@ of minting it, and every price follows from that:
    paid.
 4. Quest rewards pay coins worth a set share of the quest's own material cost,
    starting at 25 percent, so quests give a head start without paying for
-   the next tier.
+   the next tier. The smallest reward is one bronze coin.
+5. An ATM changes every coin into the others, so money is worth what the cheapest
+   coin costs to mint. The generator fails when minting another tier's coin costs
+   over 15 percent more than that.
+6. Lightman's own coin mint, chocolate coins, coin loot, villager trades and starting
+   coins are all off, so quests and presses are the only sources of coins.
 
-A script must generate the shop quests and prices from the value table, so a
-rebalance is one edit and one run instead of hand-editing many quests.
+**The generator.** `scripts/quests/values.py` holds the value of each raw material, and
+`scripts/checks/costs.py` works out every other cost from the exported recipes, with
+power, mana and blood included. A drop that comes by chance counts for its average
+amount. `scripts/quests/shop.py` lists what each tier sells. One run of
+`gen_quests.py` turns these into the shop chapters and the coin rewards, and it fails
+when an item has no cost or when no quest asks for it.
 
-The 1.20.1 format of `MasterCoinList.json` changed in Lightman's Currency 2.2,
-and nobody has checked it against 2.3.0.6 yet (Medium risk). If custom coins
-do not work there, the fallback is KubeJS coin items with the same tiers,
-which keeps the quests and prices the same but loses the wallets and change.
+Result: Lightman's Currency 2.3.0.6 accepts the custom coin list on a server boot, so
+the fallback of plain KubeJS coins is not needed. The wallet and ATM screens need a
+client test.
+
+GregTech's arc furnace made 16 steel out of a maintenance hatch that takes 8, which would
+have been free money. `materials.js` fixes this for the hatch and for minecarts.
 
 ## 12. Mods to add, by phase
 
@@ -659,7 +676,7 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | done | AE2 Network Analyser | 1.0.6 | Bottleneck tool, old but used by Star Technology |
 | done | AE2 Crafting Optimizer | 3.0.3 | Bottleneck tool |
 | done | AE2: EMI Quick Fill, EMI Patternizer | 1.0.1 each | Help with encoding patterns. EMI Patternizer is client only, because it crashes a server |
-| 4 | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
+| done | Lightman's Currency | 2.3.0.6 | Coins and wallets (section 11) |
 | 5 | Compact Machines | 6.0.3 | Plus ChickenChunks only if the spike fails |
 
 CC: Tweaked comes from Modrinth, because CurseForge has no 1.20.1 file newer than
@@ -706,10 +723,12 @@ phase is committed and pushed once those checks pass.
 ### Phase 4: shop, quests and the milestone 1 release
 
 1. Add Lightman's Currency, the GregTech coin chain, the coin mold
-   recipes and the shop quest generator (section 11).
+   recipes and the shop quest generator (section 11). This is done.
 2. Replace the last "(coming)" quests, for AE2 and the shop, and add coin rewards.
+   This is done.
 3. Export the CurseForge zip, import it into the CurseForge app, and play the
-   first hour on a fresh world. Then release milestone 1 as an alpha.
+   first hour on a fresh world. Then release milestone 1 as an alpha. The export works,
+   but the import and the playtest are still open.
 
 ### Phase 5 onward: one milestone per tier
 
@@ -727,9 +746,8 @@ Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 - **Medium:** Create's stress capacities need tuning so that early water wheels
   are worth building but cannot carry a factory past LV. The first playtest
   settles this.
-- **Medium:** Lightman's Currency 2.3.0.6 may not accept the custom coin
-  chain, because the coin list format changed in 2.2. The phase 4 boot settles
-  this, and KubeJS coin items are the fallback.
+- **Low:** a server boot accepts the custom coin chain, but only a client can show
+  that wallets and the ATM exchange the coins.
 - **Medium:** shop prices and coin rewards need tuning against real crafting
   costs. The value table and the generator script make each retune one run.
 - **Low:** Blood Magic slates in every circuit board may be too grindy at MV. Section

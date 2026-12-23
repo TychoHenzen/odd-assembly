@@ -183,6 +183,9 @@ IGNORED = {
     *("computercraft:" + name for name in (
         "clear_colour", "colour", "disk", "printout", "pocket_computer_upgrade", "turtle_upgrade")),
     "functionalstorage:framed_recipe", "gtceu:crafting_facade_cover", "gtceu:crafting_tool_head_replace",
+    # They copy or color tickets, and carry a wallet's coins over into a better wallet.
+    # ASSUMPTION: no quest or recipe asks for a ticket or for a wallet above leather.
+    *("lightmanscurrency:" + name for name in ("crafting_wallet_upgrade", "ticket", "ticket_master", "coupon")),
     # Made of every singularity, and the pack has none before UV.
     "extendedcrafting:ultimate_singularity",
 }

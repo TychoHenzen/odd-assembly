@@ -1,0 +1,537 @@
+{
+  "Chains": [
+    {
+      "chain": "main",
+      "name": {
+        "text": "Coins"
+      },
+      "displayType": "lightmanscurrency:coin",
+      "InputType": "DEFAULT",
+      "CoreChain": [
+        {
+          "Coin": "odd:bronze_coin",
+          "initial": {
+            "text": "Br"
+          },
+          "plural": {
+            "text": "Bronze Coins"
+          }
+        },
+        {
+          "Coin": "odd:steel_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "St"
+          },
+          "plural": {
+            "text": "Steel Coins"
+          }
+        },
+        {
+          "Coin": "odd:aluminium_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "Al"
+          },
+          "plural": {
+            "text": "Aluminium Coins"
+          }
+        },
+        {
+          "Coin": "odd:stainless_steel_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "SS"
+          },
+          "plural": {
+            "text": "Stainless Steel Coins"
+          }
+        },
+        {
+          "Coin": "odd:titanium_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "Ti"
+          },
+          "plural": {
+            "text": "Titanium Coins"
+          }
+        },
+        {
+          "Coin": "odd:tungsten_steel_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "TS"
+          },
+          "plural": {
+            "text": "Tungstensteel Coins"
+          }
+        },
+        {
+          "Coin": "odd:rhodium_plated_palladium_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "RP"
+          },
+          "plural": {
+            "text": "Rhodium-Plated Palladium Coins"
+          }
+        },
+        {
+          "Coin": "odd:naquadah_alloy_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "Nq"
+          },
+          "plural": {
+            "text": "Naquadah Alloy Coins"
+          }
+        },
+        {
+          "Coin": "odd:darmstadtium_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "Ds"
+          },
+          "plural": {
+            "text": "Darmstadtium Coins"
+          }
+        },
+        {
+          "Coin": "odd:neutronium_coin",
+          "exchangeRate": 10,
+          "initial": {
+            "text": "Nt"
+          },
+          "plural": {
+            "text": "Neutronium Coins"
+          }
+        }
+      ],
+      "ATMData": {
+        "ExchangeButtons": [
+          {
+            "x": 5,
+            "y": 34,
+            "width": 82,
+            "height": 18,
+            "command": "exchangeAllUp",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:bronze_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 24,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 26,
+                "y": 1,
+                "item": "odd:aluminium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 38,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 40,
+                "y": 1,
+                "item": "odd:stainless_steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 52,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 54,
+                "y": 1,
+                "item": "odd:titanium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 66,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 68,
+                "y": 1,
+                "item": "odd:tungsten_steel_coin"
+              }
+            ]
+          },
+          {
+            "x": 89,
+            "y": 34,
+            "width": 82,
+            "height": 18,
+            "command": "exchangeAllDown",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:tungsten_steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:titanium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 24,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 26,
+                "y": 1,
+                "item": "odd:stainless_steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 38,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 40,
+                "y": 1,
+                "item": "odd:aluminium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 52,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 54,
+                "y": 1,
+                "item": "odd:steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 66,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 68,
+                "y": 1,
+                "item": "odd:bronze_coin"
+              }
+            ]
+          },
+          {
+            "x": 6,
+            "y": 61,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeDown-odd:steel_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:bronze_coin"
+              }
+            ]
+          },
+          {
+            "x": 6,
+            "y": 88,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeUp-odd:bronze_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:bronze_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:steel_coin"
+              }
+            ]
+          },
+          {
+            "x": 41,
+            "y": 61,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeDown-odd:aluminium_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:aluminium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:steel_coin"
+              }
+            ]
+          },
+          {
+            "x": 41,
+            "y": 88,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeUp-odd:steel_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:aluminium_coin"
+              }
+            ]
+          },
+          {
+            "x": 75,
+            "y": 61,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeDown-odd:stainless_steel_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:stainless_steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:aluminium_coin"
+              }
+            ]
+          },
+          {
+            "x": 75,
+            "y": 88,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeUp-odd:aluminium_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:aluminium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:stainless_steel_coin"
+              }
+            ]
+          },
+          {
+            "x": 109,
+            "y": 61,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeDown-odd:titanium_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:titanium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:stainless_steel_coin"
+              }
+            ]
+          },
+          {
+            "x": 109,
+            "y": 88,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeUp-odd:stainless_steel_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:stainless_steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:titanium_coin"
+              }
+            ]
+          },
+          {
+            "x": 144,
+            "y": 61,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeDown-odd:tungsten_steel_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:tungsten_steel_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:titanium_coin"
+              }
+            ]
+          },
+          {
+            "x": 144,
+            "y": 88,
+            "width": 26,
+            "height": 18,
+            "command": "exchangeUp-odd:titanium_coin",
+            "icons": [
+              {
+                "type": "lightmanscurrency:item",
+                "x": -2,
+                "y": 1,
+                "item": "odd:titanium_coin"
+              },
+              {
+                "type": "lightmanscurrency:small_arrow",
+                "x": 10,
+                "y": 6,
+                "direction": "RIGHT"
+              },
+              {
+                "type": "lightmanscurrency:item",
+                "x": 12,
+                "y": 1,
+                "item": "odd:tungsten_steel_coin"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -49,7 +49,7 @@ def crafting(recipe, context):
 
 def _is_tool(cell):
     # A tool loses durability in the grid but stays. A blood orb stays too.
-    return isinstance(cell, dict) and (str(cell.get("tag")).startswith("forge:tools/")
+    return isinstance(cell, dict) and (str(cell.get("tag")).startswith(("forge:tools/", "gtceu:tools/"))
                                        or cell.get("type") == "bloodmagic:bloodorb")
 
 

@@ -87,3 +87,23 @@ ServerEvents.tags('item', event => {
     for (let level = 1; level <= 9; level++) event.add(hidden, `allthecompressed:${block}_${level}x`)
   })
 })
+
+// GregTech works out what an item recycles into after the scripts ran, so removing such a
+// recipe does nothing. When an item has two recipes it adds the parts of both: a maintenance
+// hatch, made of 8 steel, melted into 16. These copies of its recipes replace the parts that
+// it noted before with their own.
+ServerEvents.recipes(event => {
+  const replace = (name, output, inputs, ticks, eu) => {
+    event.remove({ id: `gtceu:assembler/${name}` })
+    return event.recipes.gtceu.assembler(`odd:${name}`).itemInputs(inputs).itemOutputs(output)
+      .duration(ticks).EUt(eu).removePreviousMaterialInfo()
+  }
+  replace('maintenance_hatch', 'gtceu:maintenance_hatch', ['gtceu:lv_machine_hull'], 100, 30).circuit(8).addMaterialInfo(true)
+  // Five iron and not GregTech's four, because a chest or hopper minecart gives back five.
+  replace('minecart', 'minecraft:minecart', ['4x #forge:plates/iron', '4x #forge:rings/iron'], 100, 4)
+    .addMaterialInfo(true)
+  // These only drop their recycling data, because GregTech would count the iron twice.
+  ;['chest', 'furnace', 'hopper', 'tnt'].forEach(load => {
+    replace(`${load}_minecart`, `minecraft:${load}_minecart`, ['minecraft:minecart', `minecraft:${load}`], 100, 4)
+  })
+})

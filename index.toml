@@ -18,51 +18,71 @@ hash = "97bbfea8c0542f9d49d1808ab222d50ab1a920a2f1275b30c732daf59f43908b"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "095c103726e7e1b3128f380469834bdefaccfc445fc72a86f451656ef6d7a3b7"
+hash = "a2ed002ec2f2ac9652150a935636a5a65a847ff15df11157179f1ffb9c8fbfae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "a80e3825dd059bf0e314ac177f650ac9046a915bb70366d9990f27a29204c4f7"
+hash = "7666c8fe85a29a94fa1f77fa863303d35fa6b80d61e727f89e43696dd77afdce"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
-hash = "9e3877c4e6957d6378430d1d1e3f614324a0a5b9ec2039f3ea2f99b8aaef44e3"
+hash = "c802f58a32856a7504c30b8cfd1c07508014d3ce1d7a00fac932ef06066215f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "cb7a0ac50e257417e65bc7b1757563de0928eafc817495461ca746ef858a0572"
+hash = "c3f1726dc5d7390be0eef2b47abe6df1bf640faf9eec1089bd6dd97ffac2f021"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
-hash = "f238ed8c2fc4feb79c4cd7f865d25cb264f1592e7838c5519496012e5c088898"
+hash = "d89b6dd45cfc2e8eb6b04ab9e406b614673470f8375572b6cd6fb6d31ffcc99c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "b839339c19b4ecf1f8efd17113335c04c86ebac9a290788ba6b20c98a4292ab4"
+hash = "10563db7ceb4424b923afe52ab25bb924d347b517587ad84cecb5f3007d14a3f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "770914909fde24fd71b5771d593839ae97059e85ac3908d08c7e8b6a50784f38"
+hash = "0f2e79a4a1da12f4f45ff4d25ecdf7a8a5090b7d9e3d4156e5754ef72014ba91"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "cb899917cd41acae59563dfb6982abd081771d358a928fb4cb5592a3bb6a48cf"
+hash = "fdb49df510113c42267d6159415ce585032685865fd605c958f2a9891024f712"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "c8bd6e8d14f453fcf252ab23af0dfe56d0fdd91b14cd899a0696dc2d7f2e098c"
+hash = "85fc87482d44434c445a27556b3955430b4f56e01018bac7f20f40bd0978faf0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/shop_lv.snbt"
+hash = "4842a6a8d65e5fab6448ed67a4dd17bec75c7ec52948ade7e45a97765b6901a8"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/shop_mv.snbt"
+hash = "7385c45442e305b9eac1f3abc71a987930a80d6625a15af2b29b05da04054897"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/shop_steam.snbt"
+hash = "056ac76019773d54805394aa293822530dffedac8515162466b4704e6ea22962"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
-hash = "2bc5e196875cad87a3da6b886c80d6b080d86f646bccee8f29d1fef39d73a5fb"
+hash = "7b679623d2970b307b4b6a71bafdd56d5d0a710921ae4ecdb8eaee37f7cf51e3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "87804fb523e731c319dab12e9bf6da9ffc70cf871aba900333b497add8ca4310"
+hash = "ab03dcaa66aaf6299794581dd9ace9abdc5a64ff898373973138795f9ad5304a"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "822fe69ec1f37da8f5f1ac6ee0f8782cc62361c20333df900dac17090168cbf7"
+
+[[files]]
+file = "config/lightmanscurrency-common.txt"
+hash = "2a9fc73f291e368e58aaea2c13c4ea051d692726a6219935e3d19dec740ebbca"
+
+[[files]]
+file = "config/lightmanscurrency/MasterCoinList.json"
+hash = "081e6aeedea36d84edbac822f96f73a53390f2fc8b93941a94671aa110a023fc"
 
 [[files]]
 file = "defaultconfigs/create-server.toml"
@@ -137,6 +157,10 @@ file = "kubejs/server_scripts/botania.js"
 hash = "8a98937d0e1dc478ba4fd2fa9489cea401eb3c356a6a7e82b1ff7e70b8502405"
 
 [[files]]
+file = "kubejs/server_scripts/coins.js"
+hash = "20cd1e480768121a44c43f61747604c6ba9cd5682c66761b87a7869eddb5c4cd"
+
+[[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
 hash = "afc39e77296c91ad34ed3f97fae192112fad3e4c7b56bebbc53126a005f551b4"
 
@@ -158,7 +182,7 @@ hash = "6e2c94f2c70b6759c6315378f2487f7733a06f0b14ee05c31979025ebc6ed1fc"
 
 [[files]]
 file = "kubejs/server_scripts/materials.js"
-hash = "7f1c4d6df5870e32e65e9b30f4bcb962f3d66f778519ee1a8861bf46a5b6bd88"
+hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
@@ -167,6 +191,10 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 [[files]]
 file = "kubejs/server_scripts/storage.js"
 hash = "154f7a63799df59fe8b39961432e5ea893310db8ba215619352504039a649dd8"
+
+[[files]]
+file = "kubejs/startup_scripts/coins.js"
+hash = "92ffaff4d94ba1d3df59de9d1023e9d1eccd6bb42027b9273dacb4e9b0a4fa20"
 
 [[files]]
 file = "kubejs/startup_scripts/compressed_blocks.js"
@@ -452,6 +480,11 @@ metafile = true
 [[files]]
 file = "mods/libx.pw.toml"
 hash = "2c255a6aff5c016d8769777fd9e23f4bbc256d103fb45eef12b1d6af77249ba1"
+metafile = true
+
+[[files]]
+file = "mods/lightmans-currency.pw.toml"
+hash = "ce39465c8ae02181c90b44536edd8571d294698ddf07aece09ea35f42baf23f8"
 metafile = true
 
 [[files]]

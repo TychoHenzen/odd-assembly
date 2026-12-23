@@ -18,8 +18,29 @@
 		}
 		{
 			dependencies: ["6E2F5E709C5C3DB4"]
+			description: ["Most quests pay you in coins. Ten coins of one tier are worth one coin of the next: bronze, steel, aluminium and so on." "" "The shop chapters sell materials, components and handy things. Everything there costs more than making it, so use the shop for the one thing that holds you up. You can buy an item only after you have made it once." "" "From LV on you can also mint coins yourself."]
+			icon: "odd:bronze_coin"
+			id: "19BAF22643603DBF"
+			tasks: [{ id: "2BE08A44BD53EDE1", type: "checkmark" }]
+			title: "Coins and the Shop"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["19BAF22643603DBF"]
+			description: ["A wallet keeps your coins together, and an ATM changes them into larger or smaller ones. Take the coins out of the wallet before you pay in the shop."]
+			id: "7C44B2460887BC98"
+			rewards: [{ id: "445D2D3385F14761", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "79C63F9DF8B764C3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "1431326D4D84F24E", item: "lightmanscurrency:wallet_leather", type: "item" } { id: "4DEDB13F1435ED4B", item: "lightmanscurrency:atm", type: "item" }]
+			title: "Wallet and ATM"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6E2F5E709C5C3DB4"]
 			description: ["Do not cut down your only tree without a sapling to replant."]
 			id: "478DC5469F94A757"
+			rewards: [{ count: 5, id: "10B807C467D5BCBC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "2F52E412571B8B0B", item: "minecraft:oak_log", type: "item" }]
 			title: "Timber"
 			x: 2.0d
@@ -29,6 +50,7 @@
 			dependencies: ["478DC5469F94A757"]
 			description: ["Breaking leaves with a crook gives more saplings and can drop silkworms."]
 			id: "20D4326910F82EF8"
+			rewards: [{ id: "67D22DA3ACE603C0", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "77E49ED2A022B44B", item: "exnihilosequentia:wooden_crook", type: "item" }]
 			title: "Crook"
 			x: 4.0d
@@ -38,6 +60,7 @@
 			dependencies: ["478DC5469F94A757"]
 			description: ["Fill a barrel with saplings, leaves and other plant matter to compost it into dirt."]
 			id: "07289247BC1D35B6"
+			rewards: [{ id: "5784D45388D19A59", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "707A111803E14E9B", item: "exnihilosequentia:oak_barrel", type: "item" }]
 			title: "Composting"
 			x: 4.0d
@@ -47,6 +70,7 @@
 			dependencies: ["478DC5469F94A757"]
 			description: ["Hammer cobblestone into gravel, gravel into sand and sand into dust."]
 			id: "29C19571C60D932E"
+			rewards: [{ id: "49CC351178ADA32B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5A71A2E57144329E", item: "exnihilosequentia:wooden_hammer", type: "item" }]
 			title: "Hammer Time"
 			x: 4.0d
@@ -56,6 +80,7 @@
 			dependencies: ["07289247BC1D35B6" "29C19571C60D932E"]
 			description: ["The sieve is the heart of the island. Put a mesh in, then sift dirt, gravel, sand and dust."]
 			id: "02F4C586554696AA"
+			rewards: [{ id: "6CFC49A3CCE69EF1", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5AFA538056AFA730", item: "exnihilosequentia:oak_sieve", type: "item" }]
 			title: "Sieve"
 			x: 6.0d
@@ -65,6 +90,7 @@
 			dependencies: ["02F4C586554696AA"]
 			description: ["The first mesh. Sifting dirt gives pebbles and seeds, sand gives cactus and sugar cane, and dust gives bone meal."]
 			id: "204B0FC72B052CA8"
+			rewards: [{ count: 6, id: "73804387E6E20EC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0AE142FC8D94EE59", item: "exnihilosequentia:string_mesh", type: "item" }]
 			title: "String Mesh"
 			x: 8.0d
@@ -74,6 +100,7 @@
 			dependencies: ["204B0FC72B052CA8"]
 			description: ["Four stone pebbles make a cobblestone, so you can finally build outward. Dirt also gives andesite, diorite and granite pebbles. Keep them, because these rocks hold ores of their own."]
 			id: "02294B5616213114"
+			rewards: [{ id: "725A196038080C21", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "7B8ABF2D4AEE73F5", item: "exnihilosequentia:stone_pebble", type: "item" }]
 			title: "Pebbles to Stone"
 			x: 10.0d
@@ -83,6 +110,7 @@
 			dependencies: ["02294B5616213114"]
 			description: ["Put a heat source such as a torch under a fired crucible to melt cobblestone into lava. A wooden crucible turns leaves into water."]
 			id: "156BA1F98D74D2F3"
+			rewards: [{ count: 5, id: "1EE1E953EE35EAED", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4DD7DC871BEE8C3C", item: "exnihilosequentia:fired_crucible", type: "item" }]
 			title: "Crucible"
 			x: 12.0d
@@ -92,6 +120,7 @@
 			dependencies: ["204B0FC72B052CA8"]
 			description: ["You craft each mesh from the one before it. A better mesh keeps every drop of the weaker meshes and adds more. The flint mesh gives the first ore pieces from gravel."]
 			id: "45B7DBB79C7E801D"
+			rewards: [{ count: 8, id: "5945FE1294312651", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CC8C7AA82327874", item: "exnihilosequentia:flint_mesh", type: "item" }]
 			title: "Flint Mesh"
 			x: 10.0d

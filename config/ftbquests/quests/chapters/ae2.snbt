@@ -12,6 +12,7 @@
 			dependencies: ["4361E93458372BDB"]
 			description: ["Applied Energistics 2 stores everything you own in one network and crafts for you. Certus quartz is its main material." "" "Crushed diorite gives raw certus quartz with an iron mesh or better. A furnace turns each raw piece into two gems."]
 			id: "0C6D97BDC072028A"
+			rewards: [{ count: 3, id: "01EC27EF4A27E887", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "11CBDCA18A720B95", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 32L, id: "62F81206C5E2A9E4", item: "gtceu:certus_quartz_gem", type: "item" }]
 			title: "Certus Quartz"
 			x: 0.0d
@@ -21,6 +22,7 @@
 			dependencies: ["0C6D97BDC072028A"]
 			description: ["Lightning charges certus quartz. Put a lightning rod under the open sky, wait for a thunderstorm and throw 16 gems on the ground right next to the rod." "" "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks away, because lightning hurts and starts fires. Build the place out of stone." "" "At HV a polarizer does this without a storm."]
 			id: "58C98B926297F2C6"
+			rewards: [{ id: "67C241BD46AD30CD", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "3DFA72B25DFFE9AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "1660BED780E76113", item: "ae2:charged_certus_quartz_crystal", type: "item" }]
 			title: "Charged by Lightning"
 			x: 2.0d
@@ -30,6 +32,7 @@
 			dependencies: ["58C98B926297F2C6" "7CEE3C7926847FDA"]
 			description: ["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three sides. Put a chest behind the turtle." "" "One block higher, the space above the rod and the turtle stays open to the sky. Put glass all around these two spaces, also on top of the chest, so that no crystal rolls away." "" "Put certus quartz gems and some coal into the chest, open the turtle and type certus. It lays out 16 gems, picks them up again after 20 seconds, and puts the charged ones into the same chest. It works through every storm as long as its chunk is loaded, so give it a chunk controller."]
 			id: "67991DCD4EBCEEE2"
+			rewards: [{ id: "0B268CAF89F1DDA8", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "4C9FC8DAA66E03B7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "67D2F285A800C377", item: "minecraft:lightning_rod", type: "item" } { id: "13A3202C246007A9", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Automate the Lightning"
 			x: 2.0d
@@ -39,6 +42,7 @@
 			dependencies: ["58C98B926297F2C6"]
 			description: ["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into two fluix crystals." "" "A dropper over one block of water automates this. Put the three items into it in equal numbers, and let a hopper below the water collect the crystals through a filter."]
 			id: "671364ED4F8BFB2B"
+			rewards: [{ count: 2, id: "2131ED3050C97D09", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "729534B4BD2EABAF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "7520BF951891038E", item: "ae2:fluix_crystal", type: "item" }]
 			title: "Fluix Crystals"
 			x: 4.0d
@@ -48,6 +52,7 @@
 			dependencies: ["4361E93458372BDB"]
 			description: ["No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and glowstone dust, and a compressor turns it into sky stone. Smelt that for smooth sky stone."]
 			id: "701AB3F6E90B720E"
+			rewards: [{ count: 5, id: "7251EE26AC0A19D2", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "0AF1E47AB440CC91", item: "ae2:sky_dust", type: "item" } { count: 8L, id: "74CA5A104E5111DC", item: "ae2:sky_stone_block", type: "item" }]
 			title: "Sky Stone"
 			x: 2.0d
@@ -57,6 +62,7 @@
 			dependencies: ["0C6D97BDC072028A" "6CED13200B9D3FDB"]
 			description: ["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A press is four steel plates and one plate of silicon, gold, diamond or certus quartz." "" "The same machine then prints with them. The press stays in its slot, so one forming press for each kind of print can run forever."]
 			id: "37D7A6C9639EC6FC"
+			rewards: [{ count: 2, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "61F6C72F20C093A4", item: "gtceu:mv_forming_press", type: "item" } { id: "26A0EA3F4BA91EC9", item: "ae2:silicon_press", type: "item" } { id: "5DB44A3ED3436735", item: "ae2:logic_processor_press", type: "item" } { id: "492D982A0D274A1B", item: "ae2:engineering_processor_press", type: "item" } { id: "6EFF8807DD428B6C", item: "ae2:calculation_processor_press", type: "item" }]
 			title: "Processor Presses"
 			x: 4.0d
@@ -66,6 +72,7 @@
 			dependencies: ["37D7A6C9639EC6FC" "4E04E8E9E5E420F4"]
 			description: ["Print silicon, gold, diamond and certus quartz plates in the forming press. An MV assembler then joins a print, a printed silicon and redstone dust with some liquid soldering alloy." "" "Every part of the network takes processors, so give them their own small line of machines."]
 			id: "1E8BF1C1E27E19CA"
+			rewards: [{ id: "2A656A2E888E1AD7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "0667E4B3D4F3DAED", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "40CB61A56D404B75", item: "ae2:logic_processor", type: "item" } { count: 4L, id: "0BD7B92002A318A8", item: "ae2:engineering_processor", type: "item" } { count: 4L, id: "2382AD10729BF54A", item: "ae2:calculation_processor", type: "item" }]
 			title: "Processors"
 			x: 6.0d
@@ -75,6 +82,7 @@
 			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "701AB3F6E90B720E" "62E8EA65021B70F1"]
 			description: ["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth sky stone, fluix, engineering processors, MV circuits and an MV machine hull." "" "You will want more than one, because each side of a controller block carries 32 channels. Put an advanced auto table under a chest to make them."]
 			id: "66523B4931953826"
+			rewards: [{ count: 2, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7DF6D1226E74028E", item: "ae2:controller", type: "item" }]
 			title: "ME Controller"
 			x: 8.0d
@@ -84,6 +92,7 @@
 			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "62E8EA65021B70F1"]
 			description: ["The drive holds ten storage cells. It is made in the advanced crafting table as well."]
 			id: "6F93BA517F8DC049"
+			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "650B8BD221CEF20C", item: "ae2:drive", type: "item" }]
 			title: "ME Drive"
 			x: 8.0d
@@ -93,6 +102,7 @@
 			dependencies: ["66523B4931953826"]
 			description: ["Put the energy acceptor next to the controller and connect a GregTech cable to it. The network makes no power of its own here, and an acceptor on the network does not take power back out."]
 			id: "29C70CBD3D3405D2"
+			rewards: [{ id: "4B336E4025BC7987", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "365A6E5B0D45FA2A", item: "ae2:energy_acceptor", type: "item" }]
 			title: "Power the Network"
 			x: 8.0d
@@ -102,6 +112,7 @@
 			dependencies: ["6F93BA517F8DC049"]
 			description: ["An MV assembler makes the storage component. Each cell holds up to 63 kinds of items, so use cells for many different things and drawers for large amounts of one thing."]
 			id: "3439BC1DB8C2B61F"
+			rewards: [{ count: 4, id: "4C2489F60FE1E1E6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "42EB42BF44A539EC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "44C6E0A021FD5415", item: "ae2:item_storage_cell_1k", type: "item" }]
 			title: "1k Storage Cell"
 			x: 10.0d
@@ -111,6 +122,7 @@
 			dependencies: ["3439BC1DB8C2B61F"]
 			description: ["Three 1k components make one 4k component. Larger cells come with the next tiers: 16k at HV, 64k at EV and 256k at IV."]
 			id: "6123BD32F7492BE4"
+			rewards: [{ id: "26B99AFA9A4DF553", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4A64632BB97E226A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "416A6EAFEAAB2350", item: "ae2:item_storage_cell_4k", type: "item" }]
 			title: "4k Storage Cell"
 			x: 12.0d
@@ -120,6 +132,7 @@
 			dependencies: ["66523B4931953826" "6F93BA517F8DC049"]
 			description: ["Put the terminal on a cable to see everything in the network. A storage bus on your drawer controller or on an item vault adds what is in there, so nothing has to move."]
 			id: "79E69FC3F80DD517"
+			rewards: [{ count: 5, id: "67AA6FF012593985", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "075F990CD08824F6", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1994917E715E2CDA", item: "ae2:crafting_terminal", type: "item" } { id: "579C3714AC365449", item: "ae2:storage_bus", type: "item" }]
 			title: "ME Terminal"
 			x: 10.0d
@@ -129,6 +142,7 @@
 			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F"]
 			description: ["A crafting CPU is a solid box of crafting units with at least one crafting storage. It runs one order at a time. A co-processor lets it send out more steps at once."]
 			id: "02929D693AD66F09"
+			rewards: [{ id: "079C73D53FED1ECB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "4FE941478CBE302D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5C154A61B421CBDF", item: "ae2:1k_crafting_storage", type: "item" } { id: "53A222216DDD8ECA", item: "ae2:crafting_accelerator", type: "item" }]
 			title: "Crafting CPU"
 			x: 12.0d
@@ -138,6 +152,7 @@
 			dependencies: ["79E69FC3F80DD517"]
 			description: ["A pattern tells the network how to make something. Look up a recipe and press the plus button to fill it into the pattern encoding terminal." "" "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed circuits and presses out of a processing pattern, because they stay in the machine."]
 			id: "212B26EBD72DC407"
+			rewards: [{ id: "6668777C09C07B18", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "00C070911C947CEF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "383977F5DA666369", item: "ae2:pattern_encoding_terminal", type: "item" } { count: 8L, id: "2CB54C2B0F982A17", item: "ae2:blank_pattern", type: "item" }]
 			title: "Patterns"
 			x: 12.0d
@@ -147,6 +162,7 @@
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09"]
 			description: ["A molecular assembler next to a pattern provider makes everything that a crafting table can make."]
 			id: "27160E01BD1F4846"
+			rewards: [{ count: 3, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
 			title: "Molecular Assembler"
 			x: 14.0d
@@ -156,6 +172,7 @@
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09"]
 			description: ["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes the ingredients of its processing patterns in." "" "The result has to come back into the network. Let the machine eject into the provider, or put an import bus or an interface on the output bus." "" "Set the programmed circuit in the machine itself and give each circuit setting its own machine. GregTech's own ME buses arrive at EV."]
 			id: "496AA7496B4B78C6"
+			rewards: [{ count: 7, id: "46CD7107D5D55497", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "2AC3CFF2B0015AC8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6E64B6CA6FF5DF10", item: "ae2:pattern_provider", type: "item" }]
 			title: "Autocraft with GregTech"
 			x: 14.0d
@@ -165,6 +182,7 @@
 			dependencies: ["496AA7496B4B78C6" "03E24B4F2DB96491"]
 			description: ["This provider contains an advanced auto table. Give it a processing pattern for the 5x5 recipe, and the network makes controllers and drives by itself."]
 			id: "5101201543E926BD"
+			rewards: [{ count: 4, id: "2D4FB08CC93CAB31", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CB090C0969C8782", item: "applied_extended_crafting:table_advanced_pattern_provider", type: "item" }]
 			title: "Autocraft in the Big Table"
 			x: 16.0d
@@ -174,6 +192,7 @@
 			dependencies: ["496AA7496B4B78C6"]
 			description: ["The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders more whenever the network runs low."]
 			id: "6F7F6B916B300FE6"
+			rewards: [{ id: "43731C05C94B27D2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "2B5ADE5540A0BB2D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7B7F2091201B7700", item: "merequester:requester", type: "item" }]
 			title: "ME Requester"
 			x: 16.0d
@@ -183,6 +202,7 @@
 			dependencies: ["496AA7496B4B78C6"]
 			description: ["When an order is stuck, open the crafting status in a terminal. It shows how long each step takes and which one waits. The usual reasons are a machine without power, a full output or a wrong circuit." "" "The order preview can also show the whole craft as a tree, so you see what is missing before you start." "" "The network analyser shows the channels of a network in the world. A device without a channel does nothing."]
 			id: "1D0D172BBE673339"
+			rewards: [{ count: 2, id: "592360C97619E5BE", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "6D62954C2FFD3FC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5FCFF9ECAC51DCBB", item: "ae2netanalyser:network_analyser", type: "item" }]
 			title: "Find the Bottleneck"
 			x: 16.0d

@@ -52,4 +52,10 @@ QUESTS = [
           text="The diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives "
                "arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in "
                "an electrolyzer. Refined bauxite gives gallium too."),
+    quest("mint", "Mint Your Own Coins", 10, 4.5, [item("gtceu:lv_forming_press"), item("odd:coin_mold"), item("odd:steel_coin", 8)],
+          after=["assembler"],
+          text=["Shape an empty mold with a file to get a coin mold. A forming press with this mold turns bronze plates "
+                "into bronze coins and steel plates into steel coins. The mold is not used up.",
+                "Each tier has its own coin, made of its own metal in a forming press of its own voltage. All coins cost "
+                "about the same for their worth, so mint the metal that you have too much of."]),
 ]

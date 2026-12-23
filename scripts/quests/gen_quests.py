@@ -4,7 +4,8 @@ in scripts/quests/chapters/.
 Edit the chapter modules, never the generated files: a run overwrites every
 quest file, so edits made with the in-game quest editor are lost unless they are
 moved into the modules first. chapters/__init__.py lists the chapters and their
-order, and quest_data.py documents what a quest can hold.
+order, and quest_data.py documents what a quest can hold. shop.py adds the shop chapters
+and the coin rewards, with prices that prices.py works out from values.py and the recipes.
 
 The run checks everything first, against the item and fluid IDs that the test
 server exported. When it finds a problem it writes nothing and exits with 1.
@@ -20,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
 import chapters as book  # noqa: E402
+import prices  # noqa: E402
+import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 
 
@@ -72,6 +75,8 @@ def reward_snbt(chapter, quest, index):
         fields["item"] = text_snbt(given["item"])
         if given["count"] > 1:
             fields["count"] = str(given["count"])
+        if given["team"]:
+            fields["team_reward"] = "true"
     else:
         # Without elevate_perms the command fails for players who are not operators.
         fields.update(command=text_snbt(given["command"]), elevate_perms="true")
@@ -113,6 +118,7 @@ def chapter_snbt(index, key, module):
              f"\ticon: {text_snbt(module.ICON)}",
              f'\tid: "{qid("chapter", key)}"',
              f"\torder_index: {index}",
+             *(['\tprogression_mode: "linear"'] if getattr(module, "LINEAR", False) else []),
              "\tquest_links: [ ]",
              "\tquests: ["]
     for quest in module.QUESTS:
@@ -172,8 +178,8 @@ def find_problems(modules, exports):
     groups = {key for key, _ in book.GROUPS}
     quests = {(key, quest["key"]): quest for key, module in modules.items() for quest in module.QUESTS}
     files = {name[:-3] for name in os.listdir(os.path.join(HERE, "chapters")) if name.endswith(".py")} - {"__init__"}
-    problems += [f"{name}.py is not listed in chapters/__init__.py" for name in sorted(files - set(modules))]
-    if len(modules) != len(book.CHAPTERS):
+    problems += [f"{name}.py is not listed in chapters/__init__.py" for name in sorted(files - set(book.CHAPTERS))]
+    if len(set(book.CHAPTERS)) != len(book.CHAPTERS):
         problems.append("chapters/__init__.py lists a chapter twice")
     if book.BOOK_ICON not in exports.items:
         problems.append(f"unknown item {book.BOOK_ICON} as the icon of the quest book")
@@ -199,7 +205,11 @@ def find_problems(modules, exports):
 def main(root):
     exports = load_exports(root)
     modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
-    problems = find_problems(modules, exports)
+    money = prices.Prices(prices.item_costs(exports), prices.coin_chain(root))
+    stalls, problems = shop.build(modules, money)
+    problems += [*money.problems(), *shop.add_rewards(modules, money)]
+    modules.update(stalls)
+    problems += find_problems(modules, exports)
     files = {}
     if not problems:
         files = {"data.snbt": book.BOOK, "chapter_groups.snbt": groups_snbt()}

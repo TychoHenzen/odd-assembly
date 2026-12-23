@@ -20,9 +20,10 @@ def fluid(fluid_id, amount=1000):
     return {"type": "fluid", "fluid": fluid_id, "amount": amount}
 
 
-def reward(item_id, count=1):
-    """A reward that gives items."""
-    return {"type": "item", "item": item_id, "count": count}
+def reward(item_id, count=1, team=False):
+    """A reward that gives items. With team=True a team gets it once, and otherwise every
+    member of the team does."""
+    return {"type": "item", "item": item_id, "count": count, "team": team}
 
 
 def command(text):

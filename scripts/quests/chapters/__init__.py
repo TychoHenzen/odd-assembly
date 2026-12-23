@@ -7,6 +7,7 @@ name in CHAPTERS, which also sets the order of the chapters in the book.
 # Chapter groups as (key, title), in the order the book shows them.
 GROUPS = [
     ("milestone1", "Milestone 1: Island to MV"),
+    ("shop", "Shop"),
 ]
 
 CHAPTERS = [
