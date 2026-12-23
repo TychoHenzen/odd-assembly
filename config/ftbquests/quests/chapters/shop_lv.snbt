@@ -52,39 +52,6 @@
 			y: 0.0d
 		}
 		{
-			can_repeat: true
-			dependencies: ["66A17F27DEF397F7"]
-			icon: "minecraft:diamond"
-			id: "37D5C487AD421AB6"
-			rewards: [{ count: 2, id: "06B91F0562AD5D4F", item: "minecraft:diamond", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "2E2160353530DE8D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "729F70829246C3F0", item: "odd:steel_coin", type: "item" }]
-			title: "2 Diamonds"
-			x: 4.5d
-			y: 0.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["31220AADFCF89D59"]
-			icon: "botania:livingrock"
-			id: "4F24B062806E514C"
-			rewards: [{ count: 32, id: "2E7016AF92D508B0", item: "botania:livingrock", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "6FE7B46D0BACD2A3", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "66D8FEE872A8DCED", item: "odd:bronze_coin", type: "item" }]
-			title: "32 Livingrock"
-			x: 5.5d
-			y: 0.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["31220AADFCF89D59"]
-			icon: "botania:livingwood_log"
-			id: "4024E66613E59AFF"
-			rewards: [{ count: 16, id: "1AB390D3C0EF9AAB", item: "botania:livingwood_log", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "189D6C85D9E277FF", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "07FDC9A43749B223", item: "odd:bronze_coin", type: "item" }]
-			title: "16 Livingwood Logs"
-			x: 6.5d
-			y: 0.0d
-		}
-		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
 			icon: "gtceu:tin_single_cable"
 			id: "4DB9208066F091F7"
@@ -146,28 +113,6 @@
 			tasks: [{ consume_items: true, count: 2L, id: "367807898BF473DB", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "7604EEE9FD6F871E", item: "odd:steel_coin", type: "item" }]
 			title: "4 Powderbarrels"
 			x: 5.5d
-			y: 2.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["37FE44D4EED11E54"]
-			icon: "botania:manasteel_ingot"
-			id: "2769EAE37F820CF3"
-			rewards: [{ count: 8, id: "64E3B2D383E61277", item: "botania:manasteel_ingot", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "150BF9C4D5ECA84A", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "6D152286BB2D488B", item: "odd:steel_coin", type: "item" }]
-			title: "8 Manasteel Ingots"
-			x: 6.5d
-			y: 2.0d
-		}
-		{
-			can_repeat: true
-			dependencies: ["2F86E15872470748"]
-			icon: "bloodmagic:blankrune"
-			id: "1A0C730C498B5EFA"
-			rewards: [{ count: 4, id: "6583B16185283039", item: "bloodmagic:blankrune", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 4L, id: "62A15F60834A4016", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "3D7BE2155E9A8D58", item: "odd:bronze_coin", type: "item" }]
-			title: "4 Blank Runes"
-			x: 7.5d
 			y: 2.0d
 		}
 		{

@@ -4,9 +4,11 @@ Every entry is (item, amount, title). Its price comes from prices.py. A buy ques
 after the first quest that asks for the item, so the shop only sells what the player has
 made before. To sell something new, some quest must ask for it.
 
-The products of the unusual crafts are not for sale: machine casings and hulls, frames,
-mechanisms, runes, slates, latex and charged certus. Their materials are cheap, so the
-shop would be easier than automating them (docs/ROADMAP.md, section 3, rule 2).
+What an unusual craft makes is not for sale: machine casings and hulls, frames,
+mechanisms, runes, slates, blank runes, manasteel, livingrock, livingwood, latex, Lychee's
+diamonds and charged certus. Their materials are cheap, so the shop would be easier than
+automating them (docs/ROADMAP.md, section 3, rule 2). An item that only contains one of
+them, such as a circuit, may be sold.
 """
 from types import SimpleNamespace
 
@@ -61,9 +63,6 @@ SHOP = [
             ("gtceu:raw_aluminium", 16, "Raw Aluminium"),
             ("gtceu:raw_realgar", 8, "Raw Realgar"),
             ("gtceu:raw_sphalerite", 8, "Raw Sphalerite"),
-            ("minecraft:diamond", 2, "Diamonds"),
-            ("botania:livingrock", 32, "Livingrock"),
-            ("botania:livingwood_log", 16, "Livingwood Logs"),
         ],
         "Components": [
             ("gtceu:tin_single_cable", 16, "Tin Cables"),
@@ -71,8 +70,6 @@ SHOP = [
             ("gtceu:lv_electric_motor", 2, "LV Electric Motors"),
             ("gtceu:cupronickel_coil_block", 4, "Cupronickel Coils"),
             ("gtceu:powderbarrel", 4, "Powderbarrels"),
-            ("botania:manasteel_ingot", 8, "Manasteel Ingots"),
-            ("bloodmagic:blankrune", 4, "Blank Runes"),
         ],
         "Quality of Life": [
             ("toms_storage:ts.crafting_terminal", 1, "Crafting Terminal"),

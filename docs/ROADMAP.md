@@ -603,8 +603,10 @@ has not made. The shop chapters are linear, because in FTB Quests' default flexi
 mode a player can pay for a quest that is still locked. The rewards are plain items
 and not commands, so buying needs no operator rights, and a team gets each one once.
 
-The products of the unusual crafts are not for sale. Their materials are cheap, so a
-machine hull or a rune from the shop would be easier than automating it.
+What an unusual craft makes is not for sale, such as hulls, mechanisms, runes, slates,
+manasteel, livingrock and Lychee's diamonds. Their materials are cheap, so buying them
+would be easier than automating them, against rule 2 in section 3. An item that only
+contains one of them, such as a circuit, can be for sale.
 
 **Balance.** Because coins can be crafted, a coin's value is the material cost
 of minting it, and every price follows from that:

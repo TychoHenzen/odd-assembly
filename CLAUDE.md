@@ -43,6 +43,11 @@ changes the design, update the roadmap in the same commit.
   chapter modules in `scripts/quests/chapters/`. `scripts/quests/quest_data.py`
   documents what a quest can hold. The generator overwrites every quest file, and
   it writes nothing and exits with 1 when it finds a problem.
+  - `scripts/quests/shop.py` lists what the shop sells, and `scripts/quests/values.py`
+    holds the value of each raw material.
+  - Prices and coin rewards also come from the exported recipes and
+    `MasterCoinList.json`. After a recipe or coin change, boot the server first and
+    then run the generator.
 - `python scripts/test_checks.py` tests these tools without a server.
 - `scripts\deploy-prism.ps1` builds the Prism Launcher playtest instance.
 
