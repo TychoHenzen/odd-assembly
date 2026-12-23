@@ -19,7 +19,7 @@
 		}
 		{
 			dependencies: ["653EA47C0524C208"]
-			description: ["Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every circuit board from MV on takes a slate."]
+			description: ["Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every circuit board from MV on is pressed from a slate."]
 			id: "29E2387F2DD13C30"
 			rewards: [{ count: 8, id: "43EB35EB6DACDAB0", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "23C8F9D864FC7A1F", item: "bloodmagic:blankslate", type: "item" }]
@@ -39,7 +39,7 @@
 		}
 		{
 			dependencies: ["29E2387F2DD13C30"]
-			description: ["Phenolic circuit boards need blank slates. A slate makes one board by hand and two boards in a chemical reactor. An MV electronic circuit therefore costs 1000 or 500 life essence, and an MV integrated circuit costs half of that, because one board makes two." "" "A pipe or a hopper puts stone into the altar, and a pipe with a filter for blank slates takes them out. Let the altar take one stone at a time." "" "Your own blood is enough for the first boards. Before you make circuits in bulk, build the Well of Suffering, which gives 500 life essence for each zombie. Tick this quest when slates come out without you."]
+			description: ["Phenolic circuit boards need blank slates. An assembler presses one slate, wood pulp and glue into two bare boards. An MV electronic circuit therefore costs 500 life essence, and an MV integrated circuit costs half of that, because one board makes two." "" "A pipe or a hopper puts stone into the altar, and a pipe with a filter for blank slates takes them out. Let the altar take one stone at a time." "" "Your own blood is enough for the first boards. Before you make circuits in bulk, build the Well of Suffering, which gives 500 life essence for each zombie. Tick this quest when slates come out without you."]
 			id: "1210C8D32EFA60DE"
 			tasks: [{ id: "29AC258B33364A5D", type: "checkmark" }]
 			title: "Automate the Slates"

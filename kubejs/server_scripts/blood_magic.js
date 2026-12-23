@@ -24,22 +24,28 @@ ServerEvents.recipes(event => {
     D: 'bloodmagic:ritualdiviner'
   }).id('bloodmagic:ritual_diviner_1')
 
-  // Every phenolic board takes blood. A blank slate costs 1000 life essence. A slate by hand
-  // makes one board, and a slate in a chemical reactor makes two.
+  // Every phenolic board takes blood. A blank slate costs 1000 life essence, and the assembler
+  // presses one slate into two bare boards, twice what GregTech's own recipe makes from wood
+  // pulp and glue. The bare board comes from no other recipe, so no hand route is left.
+  // ASSUMPTION: no circuit configuration, so the recipe needs only what the issue lists.
+  event.remove({ output: 'gtceu:phenolic_circuit_board' })
+  event.recipes.gtceu.assembler('odd:phenolic_board')
+    .itemInputs('2x #forge:dusts/wood', 'bloodmagic:blankslate')
+    .inputFluids('gtceu:glue 100')
+    .itemOutputs('2x gtceu:phenolic_circuit_board')
+    .duration(300)
+    .EUt(30)
+  // The printed board takes GregTech's own amounts and no slate. Removing every recipe for it
+  // leaves one etching recipe for each etchant and reactor, so the amounts stay in one place.
   event.remove({ output: 'gtceu:phenolic_printed_circuit_board' })
-  event.shaped('gtceu:phenolic_printed_circuit_board', ['WWW', 'WBW', 'WSW'], {
-    W: 'gtceu:silver_single_wire',
-    B: 'gtceu:phenolic_circuit_board',
-    S: 'bloodmagic:blankslate'
-  }).id('odd:blood_magic/phenolic_printed_circuit_board')
-  const etchants = { iron_iii_chloride: 200, sodium_persulfate: 400 }
+  const etchants = { iron_iii_chloride: 100, sodium_persulfate: 200 }
   Object.keys(etchants).forEach(fluid => {
     ;['chemical_reactor', 'large_chemical_reactor'].forEach(machine => {
       event.recipes.gtceu[machine](`odd:phenolic_printed_circuit_board_${fluid}`)
-        .itemInputs('2x gtceu:phenolic_circuit_board', '8x #forge:foils/silver', 'bloodmagic:blankslate')
+        .itemInputs('gtceu:phenolic_circuit_board', '4x #forge:foils/silver')
         .inputFluids(`gtceu:${fluid} ${etchants[fluid]}`)
-        .itemOutputs('2x gtceu:phenolic_printed_circuit_board')
-        .duration(600)
+        .itemOutputs('gtceu:phenolic_printed_circuit_board')
+        .duration(300)
         .EUt(30)
     })
   })

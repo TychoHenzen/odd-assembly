@@ -3,6 +3,7 @@
 Usage: python scripts/test_checks.py
 """
 import contextlib
+import importlib
 import io
 import json
 import os
@@ -339,6 +340,30 @@ class ReferenceTest(unittest.TestCase):
                           'tasks: [{ id: "8000000000000000", item: "a:dirt", type: "item" }\n'
                           '{ fluid: "a:no", type: "fluid" }] }] }')
         self.assertEqual(len(list(quest_problems({"q": data}, fake_exports()))), 4)
+
+    def test_the_assembler_presses_the_slate_into_the_bare_phenolic_board(self):
+        script = open(os.path.join(HERE, "..", "kubejs", "server_scripts", "blood_magic.js"), encoding="utf-8").read()
+        assembler = script[script.index("gtceu.assembler('odd:phenolic_board')"):script.index("event.remove({ output: 'gtceu:phenolic_printed")]
+        for part in ("2x #forge:dusts/wood", "'bloodmagic:blankslate'", "'gtceu:glue 100'", "'2x gtceu:phenolic_circuit_board'"):
+            self.assertIn(part, assembler)
+        etching = script[script.index("event.remove({ output: 'gtceu:phenolic_printed"):script.index("A heart valve")]
+        self.assertNotIn("blankslate", etching)
+        self.assertNotIn("event.shaped", etching)
+        for part in ("iron_iii_chloride: 100", "sodium_persulfate: 200", "'4x #forge:foils/silver'",
+                     "'gtceu:phenolic_printed_circuit_board'"):
+            self.assertIn(part, etching)
+
+    def test_the_quests_put_the_slate_in_the_bare_board(self):
+        for key, name in (("mv", "good_circuit"), ("blood", "slate_line"), ("lv", "chem")):
+            module = importlib.import_module(f"chapters.{key}")
+            text = " ".join(next(q for q in module.QUESTS if q["key"] == name)["text"])
+            self.assertNotIn("by hand", text)
+            self.assertNotIn("your hands", text)
+            if key != "lv":
+                self.assertIn("assembler", text)
+                self.assertIn("two", text)
+            else:
+                self.assertIn("reactor takes none", text)
 
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):

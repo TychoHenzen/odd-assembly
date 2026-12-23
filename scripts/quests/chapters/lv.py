@@ -67,8 +67,9 @@ QUESTS = [
          choice=[reward("gtceu:heatproof_machine_casing", 4), reward("odd:cupronickel_winding", 12),
                  reward("odd:unfired_firebricks", 16)]),
     quest("chem", "LV Chemical Reactor", 10, 1.5, item("gtceu:lv_chemical_reactor"), after=["assembler"],
-          text=["Plastics, acids and etchants start here. The reactor makes the boards of good circuits from one blank "
-                "slate for two, where your hands need a whole slate for each.",
+          text=["Plastics, acids and etchants start here. The reactor etches a bare phenolic board with silver foil and "
+                "an etchant into a printed board. The slate went into the bare board in the assembler, so the "
+                "reactor takes none.",
                 "Build two. One of them will be busy with polyethylene for the rest of the tier."]),
     quest("sifter", "LV Sifter", 6, 3, item("gtceu:lv_sifter"), after=["power"],
           text=["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed "
