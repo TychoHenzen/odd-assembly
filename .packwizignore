@@ -7,3 +7,9 @@ README.md
 *.zip
 docs/
 CLAUDE.md
+.github/
+.archon/
+.dod-guard/
+.quality-guard.json
+ruff.toml
+.ruff_cache/
