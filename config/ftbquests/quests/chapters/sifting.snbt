@@ -9,6 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["45B7DBB79C7E801D"]
 			description: ["Sift gravel with a flint mesh for iron pieces. Four pieces make one raw iron, which you can smelt."]
 			id: "152D448528E262BF"
 			rewards: [{ count: 7, id: "0671E89667DB95A1", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -18,6 +19,7 @@
 			y: 2.25d
 		}
 		{
+			dependencies: ["45B7DBB79C7E801D"]
 			description: ["Copper pieces come from gravel. Crushed granite gives raw tetrahedrite, which is a copper ore too."]
 			id: "259208427B5DFCE2"
 			rewards: [{ count: 7, id: "3424E937A31F43A7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -27,6 +29,7 @@
 			y: 0.75d
 		}
 		{
+			dependencies: ["45B7DBB79C7E801D"]
 			description: ["Tin pieces come from gravel. Crushed granite gives raw cassiterite, which is a tin ore."]
 			id: "64DF2CB346FB445E"
 			rewards: [{ id: "782D69EA32411C24", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -76,6 +79,7 @@
 			y: 3.75d
 		}
 		{
+			dependencies: ["478DC5469F94A757"]
 			description: ["Sieving fills chests quickly. A drawer needs only wood and holds a large amount of one item. Any kind of wood works."]
 			id: "360D6108353546B3"
 			rewards: [{ id: "080B04EF39DB9F27", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -85,14 +89,14 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["360D6108353546B3" "152D448528E262BF"]
+			dependencies: ["360D6108353546B3" "1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
 			description: ["Place the inventory connector against your chests and drawers, and the terminal on the connector. The terminal shows everything they hold in one list. Cables reach storage that is further away."]
 			id: "5BDDA830E972FF55"
 			rewards: [{ count: 9, id: "434719C9F54BDB82", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "6AD4A4BB09CA488F", item: "toms_storage:ts.storage_terminal", type: "item" } { id: "77AD3B90A19191F8", item: "toms_storage:ts.inventory_connector", type: "item" }]
 			title: "Storage Terminal"
-			x: 2.0d
-			y: 1.5d
+			x: 6.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["6C18B08476F5D493"]
@@ -105,7 +109,7 @@
 			y: 5.25d
 		}
 		{
-			dependencies: ["6276BDDE85D1C53B"]
+			dependencies: ["6276BDDE85D1C53B" "27B19F2890AF9F74"]
 			description: ["Sand, dust, crushed andesite, crushed diorite, crushed granite, crushed netherrack and crushed end stone can be compressed and sifted in the same way."]
 			id: "380AE4EF417A48CD"
 			rewards: [{ count: 9, id: "176E85E63F6B4D89", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -121,8 +125,8 @@
 			rewards: [{ count: 2, id: "303149EEB4426624", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1C968C0DE605ACD0", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "3B3762FE6F18639D", item: "minecraft:redstone", type: "item" } { count: 4L, id: "38C2CA3F1C414BC7", item: "gtceu:raw_sulfur", type: "item" }]
 			title: "Redstone and Sulfur"
-			x: 6.0d
-			y: 2.25d
+			x: 4.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["6C18B08476F5D493"]
@@ -145,7 +149,7 @@
 			y: 0.75d
 		}
 		{
-			dependencies: ["6C18B08476F5D493"]
+			dependencies: ["66A17F27DEF397F7"]
 			description: ["A diamond mesh nearly doubles most metals. It is also the only way to sift platinum, which comes from crushed diorite."]
 			id: "7B7C08CB8F181D94"
 			rewards: [{ id: "5FA30BF9866F00ED", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4FB2C7F66BE82399", item: "odd:steel_coin", team_reward: true, type: "item" }]
