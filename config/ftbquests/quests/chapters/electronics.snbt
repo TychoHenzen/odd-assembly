@@ -142,8 +142,8 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA"]
-			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
+			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "33AB2F16A9D911C1"]
+			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up. It takes an electric piston, and a piston takes a forged plunger from a smithing table." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
 			id: "2B4259BC6FA98434"
 			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"

@@ -80,6 +80,13 @@ def stale_sources(exports):
                     yield os.path.relpath(path, ROOT)
 
 
+def station_findings(exports, reach, quest_keys):
+    """Returns (gates, problems) of the four vanilla stations, from the recipes that the boot exported."""
+    crafts = factory_demand(*prices.cheapest(exports, reach))[1]
+    gates = station_gates(reach.rules, reach.kinds, quest_keys)
+    return gates, station_problems(gates, reach.kinds, crafts)
+
+
 def check(exports, reach):
     allowed = read_allowlist()
     used = set()
@@ -92,10 +99,9 @@ def check(exports, reach):
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
     quest_keys = {key for _, _, key in quest_tasks(quests)}
-    crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     problems += [(text, None) for text in coil_problems(reach.rules)]
-    gates = station_gates(reach.rules, reach.kinds, quest_keys)
-    problems += [(text, None) for text in station_problems(gates, reach.kinds, crafts)]
+    gates, station_trouble = station_findings(exports, reach, quest_keys)
+    problems += [(text, None) for text in station_trouble]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 
