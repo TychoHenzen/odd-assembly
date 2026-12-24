@@ -5,6 +5,8 @@ A line joins the centres of two quests. layout.py builds its rules on these test
 """
 
 EPSILON = 1e-9
+# A line is drawn about a tenth of a unit wide, so one that clears an icon by less than that touches it.
+LINE_CLEARANCE = 0.1
 
 
 def drawn_size(quest):
@@ -18,8 +20,8 @@ def covers(first, second):
 
 
 def passes_under(start, end, quest):
-    """True when the line from start to end touches the square of the quest."""
-    half = drawn_size(quest) / 2
+    """True when the line from start to end touches the square of the quest, or comes within LINE_CLEARANCE of it."""
+    half = drawn_size(quest) / 2 + LINE_CLEARANCE
     low, high = 0.0, 1.0
     for origin, step, centre in ((start["x"], end["x"] - start["x"], quest["x"]),
                                  (start["y"], end["y"] - start["y"], quest["y"])):

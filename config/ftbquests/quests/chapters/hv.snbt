@@ -1,0 +1,85 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hv"
+	group: "55BB643D9357B238"
+	icon: "gtceu:hv_machine_hull"
+	id: "344CDFC156790F28"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
+			description: ["The first release ended with a factory that makes MV machines. HV goes on from there, and every HV machine starts as a hull." "" "A hull takes an HV casing, which is eight stainless steel plates around a wrench, two polyethylene plates, a stainless steel plate and two gold cables. Make a few at once, because the polarizer, the forming press and the assembler below all take one."]
+			id: "170AAE7D05D29AB9"
+			rewards: [{ id: "6D9AC8C846482B2D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "0A5FDFD3764C4258", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "1AB862148B81C45F", item: "gtceu:hv_machine_hull", type: "item" }]
+			title: "HV Machine Hull"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["148CF903A222AD9E"]
+			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines."]
+			id: "4C4CB97483A98CC7"
+			rewards: [{ count: 2, id: "143654CE9E56465B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "5B86DA815DD3A9A5", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 16L, id: "0F34C36F534951B8", item: "gtceu:stainless_steel_ingot", type: "item" }]
+			title: "Stainless Steel"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4C4CB97483A98CC7" "445AA35D082E50A5"]
+			description: ["An HV motor takes a magnetic steel rod, two stainless steel rods, four double electrum wires and two double silver cables. Pistons, pumps, arms and conveyors all hide one, so make them in batches." "" "The magnetic rod still comes from your storm farm or your Tesla coil until the polarizer below can make it."]
+			id: "710B7921E3B55A6B"
+			rewards: [{ count: 7, id: "4C9A5F432A4CD215", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "252A6DC9449E6B38", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "284C5B9EC957D899", item: "gtceu:hv_electric_motor", type: "item" }]
+			title: "HV Motor"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["170AAE7D05D29AB9"]
+			description: ["The polarizer magnetizes steel rods, at 480 EU per tick, in any weather and as fast as you can feed it. Steel is too hard for a smaller one, so this is the first machine that frees you from storms and coils." "" "It also charges certus quartz without a thunderstorm. Put a gem in and take a charged crystal out, which is all that the fluix and the logic cores wait for. One machine for each of the two jobs lets both run at once."]
+			id: "3F918AC981225C81"
+			rewards: [{ id: "73F42987BD26D4D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "5CA8D7CDCDCA35CE", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "48083C35812EA0A0", item: "gtceu:hv_polarizer", type: "item" }]
+			title: "HV Polarizer"
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
+			description: ["The forming press of this tier runs at 480 EU per tick, and it is the only one that can press the coin of HV. Its piston is the part that takes a motor." "" "Keep the coin mold in its slot. The press never uses the mold up."]
+			id: "4D8FE9AB7EA02656"
+			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "74827B5732EC00DD", item: "gtceu:hv_forming_press", type: "item" }]
+			title: "HV Forming Press"
+			x: 7.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
+			description: ["It takes two conveyor modules and two robot arms, and every one of them is built around HV motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per tick, and so it cannot be an MV one." "" "Most HV parts have an assembler recipe that saves material, the same as at MV."]
+			id: "00823EB9D6991B7F"
+			rewards: [{ count: 8, id: "5C8E27268173303E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "38701ABFCC1A8B9B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "528F94F3A5A711C9", item: "gtceu:hv_assembler", type: "item" }]
+			title: "HV Assembler"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4D8FE9AB7EA02656"]
+			description: ["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten aluminium coins are worth one of these, and an ATM changes one for the other, so a coin costs about what the aluminium behind it costs." "" "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens once you have made the item yourself."]
+			id: "735F961825C32F87"
+			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "2B30F38E86FACDC6", item: "odd:stainless_steel_coin", type: "item" }]
+			title: "Stainless Steel Coin"
+			x: 9.0d
+			y: 1.5d
+		}
+	]
+	title: "7. High Voltage"
+}
