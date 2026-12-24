@@ -509,6 +509,9 @@ their tier.
   Autocrafting works by putting pattern providers next to GregTech machines' ordinary
   input buses. A void world has no meteorites, so a mixer makes sky stone dust and a
   forming press makes the processor presses.
+  Every pattern provider takes an AE2 facade (any block's) in the middle of its recipe,
+  so the facade craft is a gate that a factory meets once per automated machine. A molecular
+  assembler makes facades without a player.
 - **HV:** 16k cells, Applied Flux and ExtendedAE basics, such as the extended pattern
   provider. A polarizer charges certus quartz.
 - **EV:** 64k cells, the assembler matrix, singularities, and GregTech's own ME input and
@@ -600,6 +603,8 @@ because of the limits on size and loading.
   developed wafers, doped junctions, heart valves, charged certus, an MV emitter and MV
   sensors. The 5x5 table makes four of them at once. It must not take the MV field
   generator, whose superconductor needs an HV blast furnace.
+- A wall takes one GregTech facade cover (any block's) in the middle of 8 polished
+  deepslate and makes 8 walls, so a room asks for 4 covers.
 - A room is 26 walls and one block in a miniaturization field, with an anchor as the
   catalyst. Copper, iron, gold, aluminium, diamond and netherite blocks set the size.
 - **Loading is solved.** No room is larger than its chunk, and a turtle with a chunk

@@ -162,6 +162,22 @@ ServerEvents.recipes(event => {
   table('ae2:drive', ['AAFAA', 'AGPGA', 'FCHCF', 'AGPGA', 'AAFAA'],
     Object.assign({ A: { tag: 'forge:plates/aluminium' }, G: { item: 'ae2:fluix_glass_cable' } }, shared))
 
+  // A facade is a thin cover that wears the look of a block, and every pattern provider takes one
+  // in the middle, where the mod leaves a gap. A plain item matches a stack with any NBT, so a
+  // facade of any block counts. The cable form of the provider still converts to the block form,
+  // because its own recipe stays.
+  // check_pack: recipes
+  const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'
+  // check_pack: end
+  event.remove({ id: providerRecipe })
+  event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'], {
+    a: '#forge:ingots/iron',
+    b: 'minecraft:crafting_table',
+    c: 'ae2:annihilation_core',
+    d: 'ae2:formation_core',
+    f: 'ae2:facade'
+  }).id(providerRecipe)
+
   // An addon's part takes a circuit of its tier where the mod asks for a cheap AE2 part.
   const logic = 'ae2:logic_processor'
   const engineering = 'ae2:engineering_processor'

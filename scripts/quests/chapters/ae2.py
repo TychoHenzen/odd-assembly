@@ -1,4 +1,4 @@
-from quest_data import check, item, quest
+from quest_data import check, gate, item, quest
 
 TITLE = "6. ME Network"
 ICON = "ae2:controller"
@@ -90,13 +90,21 @@ QUESTS = [
                 "into the pattern encoding terminal.",
                 "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed "
                 "circuits and presses out of a processing pattern, because they stay in the machine."]),
+    gate("facades", "Facades", 12, -3, item("ae2:facade", 4), after=["patterns"],
+         text=["A facade is a thin cover that looks like a block. Put a block in the middle of a crafting grid and a cable "
+               "anchor on each of its four sides, and you get four facades that wear that block's look.",
+               "Every pattern provider takes one in the middle of its recipe, and a factory runs one provider for each "
+               "machine it feeds, so you will make them by the dozen. A molecular assembler makes them without you: encode "
+               "a crafting pattern with the block and the four anchors, and let a pattern provider next to the assembler "
+               "hand them over.",
+               "A facade clipped onto a cable hides the cable behind that block's look."]),
     quest("assembler", "Molecular Assembler", 14, -1.5, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
-          after=["patterns", "cpu"],
+          after=["patterns", "cpu", "facades"],
           text=["A molecular assembler next to a pattern provider makes everything that a crafting table can make.",
                 "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. "
                 "Let an exporting bus stock their supply chests and a storage bus watch what comes out."]),
     quest("autocraft", "Autocraft with GregTech", 14, 0, item("ae2:pattern_provider", 4),
-          after=["patterns", "cpu"],
+          after=["patterns", "cpu", "facades"],
           text=["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes "
                 "the ingredients of its processing patterns in.",
                 "The result has to come back into the network. Let the machine eject into the provider, or put an "

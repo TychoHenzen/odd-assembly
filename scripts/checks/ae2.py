@@ -16,6 +16,10 @@ ACTIONS = [
       for kind, with_item in (("item", "minecraft:hopper"), ("fluid", "minecraft:bucket"),
                               ("redstone", "minecraft:redstone"), ("light", "minecraft:torch"),
                               ("fe", "ae2:energy_acceptor"))),
+    # A block in the middle of the grid and a cable anchor on each of its four sides. The mod's
+    # recipe takes any block, so one stands for all of them. ASSUMPTION: cobblestone is the
+    # block, because every skyblock player has it.
+    ("making AE2 facades", ["minecraft:cobblestone", "4 ae2:cable_anchor"], ["4 ae2:facade"]),
 ]
 
 
@@ -45,7 +49,7 @@ ADAPTERS = {
     "advanced_ae:reaction": reaction,
 }
 IGNORED = {
-    "ae2:facade",  # Changes the look of a cable facade.
+    "ae2:facade",  # Its action above reads it, because the recipe has no JSON.
     "ae2:matter_cannon",  # Says how hard each kind of ammunition hits.
     "ae2:entropy",  # The entropy manipulator changes blocks that a player has already.
     "ae2wtlib:combine", "ae2wtlib:upgrade",  # Put terminals together that are made already.

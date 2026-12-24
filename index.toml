@@ -22,7 +22,7 @@ hash = "a4b16ab042405378caf6e70d844bba7839cdf95e97b9d56018e2a12fde268ffe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "4b717908d1079395d0f4d7500efebb1440df8ef602d6ac3d748132b5222a808d"
+hash = "d7c7f78dc19ca8b938c1cb9fa7d9f2af2754707ab9a93b0c9ae6b7f64be774fb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -58,7 +58,7 @@ hash = "8e1837f67933091f196e0bec58073fd5e7f0f7250cc548d8ddc9142543512f4c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "930ad8df81c123899483ec7814b55f47538a85b2129464fdfaaf2400f4f86d76"
+hash = "02ad4acbc9bf72e70a11400556ca965b3f71626ede613094a59e16f5f321aff0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
@@ -306,7 +306,7 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "3db4964d03801742f3a2dc0fd5e7b4ac2f87518b052a1c02d820eba8ae868296"
+hash = "39314c12a3e1ba8bf612db27735619da09cb866b8294ed6f93f6e4eb085b4fb6"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
@@ -322,7 +322,7 @@ hash = "20cd1e480768121a44c43f61747604c6ba9cd5682c66761b87a7869eddb5c4cd"
 
 [[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
-hash = "556cb7329e8f686db3795b16d723eca74b27a129f0449687f7d28c7ed18abcb8"
+hash = "a1bfe3852c5c1e3e06ce5ea0f8cb6b26770af547861d8bc46af545fa9df9b5e0"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"

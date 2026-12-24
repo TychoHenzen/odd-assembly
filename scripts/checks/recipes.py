@@ -201,7 +201,9 @@ IGNORED = {
         "tippedarrow")),
     *("computercraft:" + name for name in (
         "clear_colour", "colour", "disk", "printout", "pocket_computer_upgrade", "turtle_upgrade")),
-    "functionalstorage:framed_recipe", "gtceu:crafting_facade_cover", "gtceu:crafting_tool_head_replace",
+    "functionalstorage:framed_recipe", "gtceu:crafting_tool_head_replace",
+    # Has no JSON to read, so the action "making GregTech facade covers" in world.py stands for it.
+    "gtceu:crafting_facade_cover",
     # They copy or color tickets, and carry a wallet's coins over into a better wallet.
     # ASSUMPTION: no quest or recipe asks for a ticket or for a wallet above leather.
     *("lightmanscurrency:" + name for name in ("crafting_wallet_upgrade", "ticket", "ticket_master", "coupon")),

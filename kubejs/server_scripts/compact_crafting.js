@@ -35,6 +35,18 @@ ServerEvents.recipes(event => {
   // A chicken of wool, which gives a spawn egg.
   event.remove({ id: 'compactcrafting:chicken' })
 
+  // A wall takes one GregTech facade cover in the middle of its ring of polished deepslate. A
+  // plain item matches a stack with any NBT, so a cover of any block counts. Eight walls still
+  // come out, which makes the cover a part of every room: 26 walls take 4 covers.
+  // check_pack: recipes
+  const wallRecipe = 'compactmachines:wall'
+  // check_pack: end
+  event.remove({ id: wallRecipe })
+  event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'], {
+    D: 'minecraft:polished_deepslate',
+    F: 'gtceu:facade_cover'
+  }).id(wallRecipe)
+
   // Every way to make an MV hull takes one frame.
   event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })
   event.shaped('gtceu:mv_machine_hull', ['PLP', 'CHC', ' F '], {
