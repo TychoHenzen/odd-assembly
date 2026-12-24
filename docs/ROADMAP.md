@@ -714,6 +714,17 @@ manasteel, livingrock and Lychee's diamonds. Their materials are cheap, so buyin
 would be easier than automating them, against rule 2 in section 3. An item that only
 contains one of them, such as a circuit, can be for sale.
 
+Each page sells every raw material and crafting part that a quest asks for, such as sticky
+resin, MV emitters and MV sensors, unless a reason keeps it out: coins, because buying coins
+with coins makes money from nothing, hot ingots, which cool into the plain ingot that the shop
+sells, what the electronics chapter makes from wafers and junctions, and the unusual crafts
+above. GregTech machines and multiblock parts are no goods either, because each holds a hull,
+which a factory must make by the dozen (section 3, rule 2). `scripts/quests/goods.py` says what
+counts as a raw material or a part and lists the reasons, and the generator fails for a quest
+whose good no page sells and no reason keeps out. Tools, storage and other handy blocks, such as
+Create's mixer and basin, stay a hand-picked list that does not grow. An item sold earlier stays on
+its page, and a new item goes to the page of the earliest tier at which the player can make it.
+
 **Balance.** Because coins can be crafted, a coin's value is the material cost
 of minting it, and every price follows from that:
 

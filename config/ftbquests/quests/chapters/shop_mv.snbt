@@ -11,7 +11,7 @@
 	quests: [
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:raw_cobaltite"
+			icon: "minecraft:iron_pickaxe"
 			id: "6F7FE9E19920D5CE"
 			tasks: [{ id: "47AFCF4DB76E6C89", type: "checkmark" }]
 			title: "Raw Materials"
@@ -74,8 +74,41 @@
 			y: 0.0d
 		}
 		{
+			can_repeat: true
+			dependencies: ["0396EC8DC606F009"]
+			icon: "gtceu:raw_garnierite"
+			id: "3A6C277885FB53B6"
+			rewards: [{ count: 8, id: "4B0C7C63B230FE61", item: "gtceu:raw_garnierite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "30CB6C61AD993E9B", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "4E3B4F2D2B6F8BCB", item: "odd:steel_coin", type: "item" }]
+			title: "8 Raw Garnierite"
+			x: 6.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["6AAC25865FD50C4F"]
+			icon: "gtceu:raw_chromite"
+			id: "3D26C1B001A86995"
+			rewards: [{ count: 8, id: "2BBAB898F9CB77AC", item: "gtceu:raw_chromite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "4AFC19F35796C432", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "778882ED8288DE88", item: "odd:steel_coin", type: "item" }]
+			title: "8 Raw Chromite"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["671364ED4F8BFB2B"]
+			icon: "ae2:fluix_crystal"
+			id: "4E930FAAD88C4CDB"
+			rewards: [{ count: 16, id: "0627C1BEB818ABC5", item: "ae2:fluix_crystal", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "2BDF35BB20DD90DE", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "6A7CD56B936B9D96", item: "odd:steel_coin", type: "item" }]
+			title: "16 Fluix Crystals"
+			x: 8.5d
+			y: 0.0d
+		}
+		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:aluminium_ingot"
+			icon: "minecraft:comparator"
 			id: "5403BB72F1F07AEE"
 			tasks: [{ id: "75E49579C606DCEC", type: "checkmark" }]
 			title: "Components"
@@ -160,13 +193,90 @@
 			y: 2.0d
 		}
 		{
+			can_repeat: true
+			dependencies: ["50B9FBFE10B36CAA"]
+			icon: "gtceu:mv_emitter"
+			id: "6426A67DEE7187C3"
+			rewards: [{ count: 2, id: "3EA04273D75AB8B2", item: "gtceu:mv_emitter", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "38450F8445ED9852", item: "odd:aluminium_coin", type: "item" }]
+			title: "2 MV Emitters"
+			x: 8.5d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["139D07D96365D992"]
+			icon: "gtceu:mv_sensor"
+			id: "4ED7B68512D4BAF7"
+			rewards: [{ count: 2, id: "6BB7FEE4BB00F176", item: "gtceu:mv_sensor", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "4AFB0BA8A9FF504C", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "02DD50438F8EE180", item: "odd:steel_coin", type: "item" }]
+			title: "2 MV Sensors"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["41D659A53020B9E7"]
+			icon: "gtceu:mv_electric_pump"
+			id: "22E5826DD9749ADA"
+			rewards: [{ count: 2, id: "018A869A58919789", item: "gtceu:mv_electric_pump", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "62D583C83163BDD4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "595E2E14B3CF3CB3", item: "odd:steel_coin", type: "item" }]
+			title: "2 MV Electric Pumps"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["68B88FD6F949E5A5"]
+			icon: "gtceu:good_integrated_circuit"
+			id: "3C970653A67732AA"
+			rewards: [{ count: 2, id: "15D3C833C3507B71", item: "gtceu:good_integrated_circuit", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "385ACA5CA4DA4E2D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "6511F3BF3040CB90", item: "odd:steel_coin", type: "item" }]
+			title: "2 Good Integrated Circuits"
+			x: 3.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["53F9B1F2A490070D"]
+			icon: "gtceu:polyethylene_plate"
+			id: "60A411DB1516244B"
+			rewards: [{ count: 8, id: "394F627651688B0A", item: "gtceu:polyethylene_plate", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "73135FCED9DCC33A", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "7974609A020819A7", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Polyethylene Sheets"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["77371A35CCF7E4D3"]
+			icon: "gtceu:kanthal_ingot"
+			id: "1A199B4BA633DF9B"
+			rewards: [{ count: 8, id: "1369FCE7ED61F648", item: "gtceu:kanthal_ingot", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "4EF41177CD69E2EE", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "5F2F4A89611537D2", item: "odd:steel_coin", type: "item" }]
+			title: "8 Kanthal Ingots"
+			x: 5.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["51BCA23914951914"]
+			icon: "gtceu:magnetic_steel_rod"
+			id: "454872B997C1BD8F"
+			rewards: [{ count: 8, id: "71F12C349827E8B5", item: "gtceu:magnetic_steel_rod", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "3AFC3BD4EFCE2FF5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "72B2B7D308A05887", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Magnetic Steel Rods"
+			x: 6.5d
+			y: 3.0d
+		}
+		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "functionalstorage:netherite_upgrade"
+			icon: "minecraft:lantern"
 			id: "26A392852EC2C744"
 			tasks: [{ id: "7FAD2C9560BE671B", type: "checkmark" }]
 			title: "Quality of Life"
 			x: 0.0d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -177,7 +287,7 @@
 			tasks: [{ consume_items: true, count: 5L, id: "659CA8E1EE6F1B4E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "27F7FD2195A950D5", item: "odd:steel_coin", type: "item" }]
 			title: "Netherite Drawer Upgrade"
 			x: 1.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -188,7 +298,7 @@
 			tasks: [{ consume_items: true, count: 5L, id: "20097CFA16AF257D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "35A0B32A49E5BD67", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Wireless Terminal"
 			x: 2.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -199,7 +309,7 @@
 			tasks: [{ consume_items: true, count: 22L, id: "39EFD4535831D985", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "79F026B9FB09E5B4", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Auto Table"
 			x: 3.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -210,7 +320,7 @@
 			tasks: [{ consume_items: true, count: 2L, id: "01D7DEC7249E8F4E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "25B2D11E46885482", item: "odd:steel_coin", type: "item" }]
 			title: "1k Storage Cell"
 			x: 4.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -221,7 +331,7 @@
 			tasks: [{ consume_items: true, count: 9L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "0BC26B46B4EFEEE8", item: "odd:steel_coin", type: "item" }]
 			title: "4k Storage Cell"
 			x: 5.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -232,7 +342,7 @@
 			tasks: [{ consume_items: true, count: 7L, id: "3489278BF6589D63", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "3CC51D5CB3821C14", item: "odd:steel_coin", type: "item" }]
 			title: "16 Blank Patterns"
 			x: 6.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -243,7 +353,7 @@
 			tasks: [{ consume_items: true, count: 4L, id: "6F393820027AAEBA", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "537BE4D3F5878021", item: "odd:steel_coin", type: "item" }]
 			title: "Co-Processor"
 			x: 7.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -254,7 +364,7 @@
 			tasks: [{ consume_items: true, count: 12L, id: "0B0972244F0F1525", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "4272A75A4A5E2745", item: "odd:steel_coin", type: "item" }]
 			title: "ME Requester"
 			x: 8.5d
-			y: 4.0d
+			y: 5.0d
 		}
 		{
 			can_repeat: true
@@ -265,7 +375,7 @@
 			tasks: [{ consume_items: true, id: "05069A273FD2BE58", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "3C46CDA3680D177A", item: "odd:steel_coin", type: "item" }]
 			title: "Network Analyser"
 			x: 1.5d
-			y: 5.0d
+			y: 6.0d
 		}
 	]
 	title: "Shop: Medium Voltage"
