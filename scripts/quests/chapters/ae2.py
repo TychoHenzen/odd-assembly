@@ -7,8 +7,8 @@ GROUP = "milestone1"
 QUESTS = [
     quest("certus", "Certus Quartz", 0, 0, item("gtceu:certus_quartz_gem", 32),
           after=["mv/mv_hull"],
-          text=["Applied Energistics 2 stores everything you own in one network and crafts for you. Certus quartz is its "
-                "main material.",
+          text=["Applied Energistics 2 stores everything you own in one network and crafts for you. Certus quartz "
+                "is its main material.",
                 "Crushed diorite gives raw certus quartz with an iron mesh or better. A furnace turns each raw piece "
                 "into two gems."]),
     quest("charged", "Charged by Lightning", 2, 0, item("ae2:charged_certus_quartz_crystal", 16),
@@ -17,8 +17,8 @@ QUESTS = [
                 "throw 16 gems on the ground right next to the rod.",
                 "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks "
                 "away, because lightning hurts and starts fires. Build the place out of stone.",
-                "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. At HV a "
-                "polarizer does this without one."]),
+                "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. "
+                "At HV a polarizer does this without one."]),
     quest("charged_turtle", "Automate the Lightning", 2, -1.5, [item("minecraft:lightning_rod"), item("computercraft:turtle_normal")],
           after=["charged", "miniature/turtle"],
           text=["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three "

@@ -477,7 +477,8 @@ class ReferenceTest(unittest.TestCase):
         script = server_scripts()["ae2.js"]
         self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
         self.assertIn("event.remove({ id: providerRecipe })", script)
-        table = self.shaped_recipe(script, "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],", "providerRecipe")
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        table = self.shaped_recipe(script, head, "providerRecipe")
         for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
                                 ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
                                 ("f", "ae2:facade")):
@@ -488,7 +489,8 @@ class ReferenceTest(unittest.TestCase):
         script = server_scripts()["compact_crafting.js"]
         self.assertIn("const wallRecipe = 'compactmachines:wall'", script)
         self.assertIn("event.remove({ id: wallRecipe })", script)
-        table = self.shaped_recipe(script, "event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'],", "wallRecipe")
+        head = "event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'],"
+        table = self.shaped_recipe(script, head, "wallRecipe")
         self.assertIn("D: 'minecraft:polished_deepslate'", table)
         self.assertIn("F: 'gtceu:facade_cover'", table)
 
