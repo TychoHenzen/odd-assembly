@@ -37,7 +37,8 @@ QUESTS = [
                 "its sides. Give it a filter and it sends only what matches.",
                 "Use it where one belt carries a mix, such as steel plates and small gears for a line of "
                 "deployers. The tunnel puts each item on the belt that wants it, so no chest sits in the way."]),
-    quest("arm", "Mechanical Arm", 6, 2, item("create:mechanical_arm"), after=["tunnel", "steam/precision", "steam/crafters"],
+    quest("arm", "Mechanical Arm", 6, 2, item("create:mechanical_arm"),
+          after=["tunnel", "steam/precision", "steam/crafters"],
           text=["An arm lifts items from one block with an inventory and drops them into another, as far as "
                 "its reach goes. Point it at its input and its outputs with the wrench, then pick the order "
                 "in which it serves them.",

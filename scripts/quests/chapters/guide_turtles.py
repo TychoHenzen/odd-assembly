@@ -16,9 +16,9 @@ QUESTS = [
                 "the pack need no such turtle. The tend program wants a pickaxe, and the blast program wants an "
                 "advanced turtle, because an explosion destroys a normal one."]),
     quest("edit", "Read and Change a Program", 2, 0, check(), after=["tools"],
-          text=["Type edit and the name of a program, such as edit latex, and the turtle shows its text. The "
-                "pack's programs lie in a folder that nobody can save to, so to change one, copy it first with "
-                "copy rom/programs/turtle/latex.lua mylatex, and edit the copy.",
+          text=["Type edit and the path of a program, such as edit rom/programs/turtle/latex.lua, and the turtle "
+                "shows its text. The pack's programs lie in a folder that nobody can save to, so to change one, "
+                "copy it first with copy rom/programs/turtle/latex.lua mylatex, and edit the copy.",
                 "Each program starts with a comment that tells you what it does and how to set up the chest "
                 "and the turtle. Read it before you build anything, because the layout has to fit exactly.",
                 "To start a program again after a restart, type edit startup and write the command into it, "
@@ -44,6 +44,7 @@ QUESTS = [
                 "Thunderstorm in Crafting in the World, and Automate the Lightning in 6. ME Network.",
                 "runes fills the runic altar: Automate the Runes, in Botania.",
                 "latex empties the tree taps: Automate the Latex, in 3. Steam Age.",
-                "Type a name alone and the program tells you how to use it. Tick this quest when you know "
-                "where each one belongs."]),
+                "Type field, tend, dip, blast, strike or runes alone and the program tells you how to use it. "
+                "Certus, diamonds, frames and latex start work at once, so set up the turtle before you type "
+                "them. Tick this quest when you know where each one belongs."]),
 ]
