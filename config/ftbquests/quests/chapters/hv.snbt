@@ -71,6 +71,18 @@
 			y: 1.5d
 		}
 		{
+			dependencies: ["170AAE7D05D29AB9"]
+			description: ["The ore factory is a 3 by 3 by 3 cube of clean stainless steel casing around a stainless steel gearbox, with the controller in the middle of the front. Its controller takes an HV hull, two HV motors, an HV circuit, two stainless steel plates and three stainless steel gears. Put at least 14 casings in the cube and swap the rest for an item input bus, an item output bus, a maintenance hatch and one or two HV energy hatches. An energy hatch below HV cannot start it." "" "It grinds a compressed crushed stone from the sieving line into raw ore. Compressed granite gives raw ilmenite for titanium, and compressed end stone gives raw scheelite and raw tungstate for tungsten, which nothing else in the pack gives. Compressed diorite gives raw certus quartz in bulk, which the AE2 stage of this tier needs." "" "Keep it fed with a pattern provider on the input bus, or with a conveyor from the sifting line that crushes and compresses stone, and take the ore from the output bus with a hopper or an export bus. This quest wants raw ilmenite and raw scheelite, so run granite and end stone."]
+			id: "156BEEF18DB127EA"
+			rewards: [{ count: 2, id: "49C4EA910AF4D3BC", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "54775CE88DD407BE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "5DB7FAF018D3080B", item: "gtceu:raw_ilmenite", type: "item" } { id: "077F3787DE725920", item: "gtceu:raw_scheelite", type: "item" }]
+			title: "Ore Factory"
+			x: 7.0d
+			y: 4.5d
+		}
+		{
 			dependencies: ["4D8FE9AB7EA02656"]
 			description: ["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten aluminium coins are worth one of these, and an ATM changes one for the other, so a coin costs about what the aluminium behind it costs." "" "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens once you have made the item yourself."]
 			id: "735F961825C32F87"

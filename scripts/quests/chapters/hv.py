@@ -45,6 +45,20 @@ QUESTS = [
                 "motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per "
                 "tick, and so it cannot be an MV one.",
                 "Most HV parts have an assembler recipe that saves material, the same as at MV."]),
+    gate("ore_factory", "Ore Factory", 7, 4.5,
+         [item("gtceu:raw_ilmenite"), item("gtceu:raw_scheelite")], after=["hv_hull"],
+         text=["The ore factory is a 3 by 3 by 3 cube of clean stainless steel casing around a stainless steel "
+               "gearbox, with the controller in the middle of the front. Its controller takes an HV hull, two HV "
+               "motors, an HV circuit, two stainless steel plates and three stainless steel gears. Put at least "
+               "14 casings in the cube and swap the rest for an item input bus, an item output bus, a "
+               "maintenance hatch and one or two HV energy hatches. An energy hatch below HV cannot start it.",
+               "It grinds a compressed crushed stone from the sieving line into raw ore. Compressed granite gives "
+               "raw ilmenite for titanium, and compressed end stone gives raw scheelite and raw tungstate for "
+               "tungsten, which nothing else in the pack gives. Compressed diorite gives raw certus quartz in "
+               "bulk, which the AE2 stage of this tier needs.",
+               "Keep it fed with a pattern provider on the input bus, or with a conveyor from the sifting line "
+               "that crushes and compresses stone, and take the ore from the output bus with a hopper or an "
+               "export bus. This quest wants raw ilmenite and raw scheelite, so run granite and end stone."]),
     quest("stainless_coin", "Stainless Steel Coin", 9, 1.5, item("odd:stainless_steel_coin", 2),
           after=["hv_press"],
           text=["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten "

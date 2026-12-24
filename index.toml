@@ -38,7 +38,7 @@ hash = "d77648f80388b48bd1d3eaeaf6bd5dc8cbcb9ca24c4ca077b2e3a7ba911b69dc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "e35a8bbfeb49a6ebd57ea59528edb60e1cecddaa93bff51bc6c6af515b4b3d1c"
+hash = "1ab3deb8c2c91a55cc88f9569b2bc3e8438736731f16d95169cdcb7add8a290d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -373,6 +373,10 @@ file = "kubejs/server_scripts/materials.js"
 hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
+file = "kubejs/server_scripts/ore_factory.js"
+hash = "612cefefa79a741f433bb50d67b121b3b7d53f7de4578be73e62feaae937dcd0"
+
+[[files]]
 file = "kubejs/server_scripts/sifting.js"
 hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
@@ -395,6 +399,10 @@ hash = "343e62551c22d279518e920022a6f5e08f16f4005e3959cefdf1cbe42201d1bb"
 [[files]]
 file = "kubejs/startup_scripts/machine_slots.js"
 hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
+
+[[files]]
+file = "kubejs/startup_scripts/ore_factory.js"
+hash = "0b66066c0b2eaca7dd143a87b582ed0aadeb40ab310c878459a5ab7bda9fdc59"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
