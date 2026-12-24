@@ -15,14 +15,14 @@ QUESTS = [
                "them are, the 25 cells fill themselves."],
          choice=[reward("compactcrafting:field_projector", 4), reward("odd:wiring_harness", 4), reward("computercraft:turtle_advanced", 2)]),
     gate("facade_covers", "Facade Covers", -2, 2, item("gtceu:facade_cover", 4), after=["anchor"],
-         text=["A facade cover looks like a block. Put an iron plate and any full block in a crafting grid, and you get six "
-               "covers that wear that block's look.",
-               "Each 8 walls take one, so a room asks for four. A molecular assembler or Create's mechanical crafters make "
-               "them without you.",
+         text=["A facade cover looks like a block. Put an iron plate and any full block in a crafting grid, and "
+               "you get six covers that wear that block's look.",
+               "Each 8 walls take one, so a room asks for four. A molecular assembler or Create's mechanical "
+               "crafters make them without you.",
                "A facade cover put on the side of a GregTech machine makes that side look like the block."]),
     quest("walls", "Compact Machine Walls", 0, 2, item("compactmachines:wall", 26), after=["anchor", "facade_covers"],
-          text="Eight blocks of polished deepslate and one facade cover make eight walls. The orechid is not the only use "
-               "for deepslate."),
+          text="Eight blocks of polished deepslate and one facade cover make eight walls. The orechid is not the "
+               "only use for deepslate."),
     gate("first_room", "A Room in a Box", 2, 0, [item("compactmachines:machine_tiny"), item("compactmachines:personal_shrinking_device")],
          after=["anchor", "walls"],
          text=["A field of 26 walls around one block, with a pocket anchor thrown in, shrinks into a compact machine. The "

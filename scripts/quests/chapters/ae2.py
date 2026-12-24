@@ -91,12 +91,12 @@ QUESTS = [
                 "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed "
                 "circuits and presses out of a processing pattern, because they stay in the machine."]),
     gate("facades", "Facades", 12, -3, item("ae2:facade", 4), after=["patterns"],
-         text=["A facade is a thin cover that looks like a block. Put a block in the middle of a crafting grid and a cable "
-               "anchor on each of its four sides, and you get four facades that wear that block's look.",
-               "Every pattern provider takes one in the middle of its recipe, and a factory runs one provider for each "
-               "machine it feeds, so you will make them by the dozen. A molecular assembler makes them without you: encode "
-               "a crafting pattern with the block and the four anchors, and let a pattern provider next to the assembler "
-               "hand them over.",
+         text=["A facade is a thin cover that looks like a block. Put a block in the middle of a crafting grid "
+               "and a cable anchor on each of its four sides, and you get four facades that wear that block's look.",
+               "Every pattern provider takes one in the middle of its recipe, and a factory runs one provider for "
+               "each machine it feeds, so you will make them by the dozen. A molecular assembler makes them "
+               "without you: encode a crafting pattern with the block and the four anchors, and let a pattern "
+               "provider next to the assembler hand them over.",
                "A facade clipped onto a cable hides the cable behind that block's look."]),
     quest("assembler", "Molecular Assembler", 14, -1.5, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
           after=["patterns", "cpu", "facades"],

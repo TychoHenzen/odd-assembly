@@ -35,9 +35,8 @@ ServerEvents.recipes(event => {
   // A chicken of wool, which gives a spawn egg.
   event.remove({ id: 'compactcrafting:chicken' })
 
-  // A wall takes one GregTech facade cover in the middle of its ring of polished deepslate. A
-  // plain item matches a stack with any NBT, so a cover of any block counts. Eight walls still
-  // come out, which makes the cover a part of every room: 26 walls take 4 covers.
+  // A wall takes a facade cover of any block (an item matches any NBT), so
+  // 26 walls take 4 covers and the cover is a part of every room.
   // check_pack: recipes
   const wallRecipe = 'compactmachines:wall'
   // check_pack: end
