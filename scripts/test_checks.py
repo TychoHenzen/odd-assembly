@@ -147,7 +147,8 @@ class AdapterTest(unittest.TestCase):
             "type": "compactcrafting:miniaturization", "recipeSize": 3, "catalyst": {"id": "a:pearl"},
             "layers": [{"type": "compactcrafting:filled", "component": "W"},
                        {"type": "compactcrafting:hollow", "wall": "W"},
-                       {"type": "compactcrafting:mixed", "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
+                       {"type": "compactcrafting:mixed",
+                        "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
             "components": {"W": {"type": "compactcrafting:block", "block": "a:wall"},
                            "X": {"type": "compactcrafting:block", "block": "a:core"}},
             "outputs": [{"id": "a:box", "Count": 2}]})
@@ -167,8 +168,10 @@ class AdapterTest(unittest.TestCase):
     def test_random_drops_count_by_their_odds(self):
         recipe = {"type": "lychee:block_crushing", "post": {
             "type": "random", "rolls": {"min": 1, "max": 2}, "entries": [
-                {"type": "drop_item", "item": "a:iron", "weight": 3}, {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
-        exports = types.SimpleNamespace(items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
+                {"type": "drop_item", "item": "a:iron", "weight": 3},
+                {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
+        exports = types.SimpleNamespace(
+            items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
         lost = lychee.missed(recipe, Reader(exports))
         self.assertAlmostEqual(lost["a:iron"], 1 - 1.5 * 0.75)
         self.assertAlmostEqual(lost["a:tin"], 1 - 1.5 * 0.25)
@@ -612,7 +615,7 @@ class ReferenceTest(unittest.TestCase):
             self.assertIn(found[0]["title"], words, program)
             self.assertIn(owner.TITLE, words, program)
 
-    def test_the_storage_guide_opens_after_the_drawers_and_names_the_four_tables(self):
+    def test_the_storage_guide_opens_after_the_drawers_and_asks_for_the_upgrades_and_filters(self):
         module, quests = self.guide("storage")
         self.assertEqual((module.TITLE, quests["compacting"]["after"][0]), ("Storage and Tables", "sifting/drawers"))
         self.assertLessEqual({"functionalstorage:compacting_drawer", "functionalstorage:void_upgrade",
@@ -621,6 +624,9 @@ class ReferenceTest(unittest.TestCase):
                               "toms_storage:ts.item_filter", "toms_storage:ts.level_emitter"},
                              set(self.asked(quests)))
         self.assertIn("flint", " ".join(quests["void"]["text"]))
+
+    def test_the_storage_guide_names_the_four_tables_and_the_quests_for_the_big_ones(self):
+        _, quests = self.guide("storage")
         from chapters import odd2
         words = " ".join(quests["tables"]["text"])
         titles = {entry["key"]: entry["title"] for entry in odd2.QUESTS}
@@ -628,10 +634,14 @@ class ReferenceTest(unittest.TestCase):
             self.assertRegex(words, rf"The {table} table, \dx\d, belongs to {tier}\.")
         for key in ("extended", "advanced_table"):
             self.assertIn(titles[key], words)
+
+    def test_the_storage_guide_asks_for_nothing_that_the_main_line_asks_for(self):
+        _, quests = self.guide("storage")
         # The main line quests keep the drawers, upgrades and tables that this guide does not repeat.
-        main = {task["item"] for key in ("steam", "sifting", "lv", "mv", "odd2")
-                for entry in importlib.import_module(f"chapters.{key}").QUESTS for task in entry["tasks"]
-                if task["type"] == "item"}
+        main = set()
+        for key in ("steam", "sifting", "lv", "mv", "odd2"):
+            module = importlib.import_module(f"chapters.{key}")
+            main |= set(self.asked({entry["key"]: entry for entry in module.QUESTS}))
         self.assertEqual(set(self.asked(quests)) & main, set())
 
     def test_the_quests_that_exist_keep_their_chapter_and_their_key_so_progress_stays(self):
