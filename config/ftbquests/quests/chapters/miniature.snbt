@@ -9,6 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["1D6BBF4E789C2DC9" "66A17F27DEF397F7" "2DEC5088A9E3E903"]
 			description: ["Four field projectors that face each other create a miniaturization field. Blocks in the field and a catalyst thrown into it are compressed into something new." "" "For the smallest field, choose the middle block of the field first. Then put a projector four blocks away from it on each of the four sides, all at the same height, and let them all face the middle. The field is three blocks wide, long and high." "" "Heating coils, machine frames, the core of every MV machine and the rooms at the end of the tier all come out of such a field. The layouts differ, and the field stays the same."]
 			id: "3B941812265610CB"
 			rewards: [{ count: 5, id: "1002F380A876F59A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6217CC3E3906641F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -42,7 +43,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["2C5D1E14708A6D76"]
+			dependencies: ["2C5D1E14708A6D76" "1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
 			description: ["Turtles place blocks, drop items and use tools, so they can run most odd crafts of this pack. Each one takes a precision mechanism." "" "This pack adds seven programs to every turtle. The program field builds fields, tend looks after kilns and crystals, dip works a pool, blast and strike use explosions and lightning, runes fills the runic altar and latex empties the tree taps. Type the name alone and most of them tell you how to use them." "" "They are plain text files that you can read and copy. A program that does two of these jobs in turn is yours to write." "" "Turtles burn coal to move. The programs take it from the supply chest."]
 			id: "7CEE3C7926847FDA"
 			rewards: [{ id: "2AB731F1782F0C2F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "0FA4534369B651E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -120,7 +121,7 @@
 			y: 8.0d
 		}
 		{
-			dependencies: ["0D74A2ED54DA457A" "62A2532A310B1993" "29E2387F2DD13C30"]
+			dependencies: ["0D74A2ED54DA457A" "62A2532A310B1993" "29E2387F2DD13C30" "094BF50B397569E0" "221C0EA82BB617C3"]
 			description: ["For chemical reactors, electrolyzers, centrifuges, mixers, autoclaves and pumps." "" "Ten fluid tanks and eight mana glass hold the liquid, solid steel casings hold the pressure, and a blank slate wakes the core up. Glass becomes mana glass in a mana pool."]
 			id: "6D274176DE8899D8"
 			rewards: [{ count: 4, id: "1564131ACBAC4DEC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1893D6325FB35013", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -152,7 +153,7 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["662B0D0CEC994868" "6CED13200B9D3FDB"]
+			dependencies: ["0546D23282BC6B5C"]
 			description: ["Kanthal is iron, aluminium and chromium. The electric blast furnace needs two MV energy hatches for it." "" "The ingots come out hot, and a chemical bath is the slow way to cool them. Throw them into a pool of water instead. Each takes eight seconds, and the steam takes the pool with it after about eight ingots." "" "The sieve gives chromium only inside rubies, which you split in an electrolyzer. An orechid grows chromite, which holds much more of it."]
 			id: "77371A35CCF7E4D3"
 			rewards: [{ id: "08BC7E819F383FE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "20550C7E0C92EB71", item: "odd:steel_coin", team_reward: true, type: "item" }]

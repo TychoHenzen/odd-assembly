@@ -19,7 +19,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["0C6D97BDC072028A"]
+			dependencies: ["0C6D97BDC072028A" "4579AB2E12C9ABB5"]
 			description: ["Lightning charges certus quartz. Put a lightning rod under the open sky, wait for a thunderstorm and throw 16 gems on the ground right next to the rod." "" "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks away, because lightning hurts and starts fires. Build the place out of stone." "" "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. At HV a polarizer does this without one."]
 			id: "58C98B926297F2C6"
 			rewards: [{ id: "67C241BD46AD30CD", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "3DFA72B25DFFE9AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -49,7 +49,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["4361E93458372BDB"]
+			dependencies: ["6CED13200B9D3FDB" "41D659A53020B9E7" "56CAAC1CF43609E3"]
 			description: ["No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and glowstone dust, and a compressor turns it into sky stone. Smelt that for smooth sky stone."]
 			id: "701AB3F6E90B720E"
 			rewards: [{ count: 5, id: "7251EE26AC0A19D2", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -59,7 +59,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0C6D97BDC072028A" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "62B9DBF5A7206C47"]
+			dependencies: ["77371A35CCF7E4D3"]
 			description: ["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A press is four steel plates and one plate of silicon, gold, diamond or certus quartz." "" "The same machine then prints with them. The press stays in its slot, so one forming press for each kind of print can run forever."]
 			id: "37D7A6C9639EC6FC"
 			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -69,7 +69,7 @@
 			y: 6.0d
 		}
 		{
-			dependencies: ["37D7A6C9639EC6FC" "4E04E8E9E5E420F4" "38C380486D2C79A1"]
+			dependencies: ["37D7A6C9639EC6FC"]
 			description: ["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer from your lithography. An MV assembler then joins a print, a printed silicon and redstone dust with some liquid soldering alloy." "" "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light pool were built for, and it shows at once whether they are large enough." "" "Every part of the network takes processors, so give them their own small line of machines."]
 			id: "1E8BF1C1E27E19CA"
 			rewards: [{ count: 2, id: "2A656A2E888E1AD7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "0667E4B3D4F3DAED", item: "odd:steel_coin", team_reward: true, type: "item" }]

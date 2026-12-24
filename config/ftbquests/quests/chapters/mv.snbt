@@ -16,8 +16,8 @@
 			shape: "gear"
 			tasks: [{ count: 16L, id: "43ABA807F442B725", item: "gtceu:aluminium_ingot", type: "item" }]
 			title: "Aluminium"
-			x: 0.0d
-			y: 8.25d
+			x: -2.0d
+			y: 5.5d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -28,8 +28,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "1A55EB5969F8D998", item: "odd:smoked_sawdust", type: "item" }]
 			title: "Smoked Sawdust"
-			x: 2.0d
-			y: 6.0d
+			x: 1.75d
+			y: 4.75d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -40,8 +40,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "2134D9F6C38A28E4", item: "odd:tempered_rod", type: "item" }]
 			title: "Tempered Rod"
-			x: 0.5d
-			y: 9.5d
+			x: 0.25d
+			y: 8.5d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -52,18 +52,18 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "2D4907DAA81B41B8", item: "odd:forged_plunger", type: "item" }]
 			title: "Forged Plunger"
-			x: 1.0d
-			y: 4.5d
+			x: 1.25d
+			y: 2.25d
 		}
 		{
-			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "4010C6916AF87441"]
+			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "4010C6916AF87441"]
 			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, wood pulp and glue into two bare boards. One slate makes two boards." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
 			id: "6CED13200B9D3FDB"
 			rewards: [{ count: 3, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
 			x: 4.0d
-			y: 5.25d
+			y: 4.75d
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281"]
@@ -73,7 +73,7 @@
 			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" }]
 			title: "MV Machine Casing"
 			x: 2.0d
-			y: 7.5d
+			y: 7.0d
 		}
 		{
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
@@ -84,8 +84,8 @@
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
 			title: "MV Machine Hull"
-			x: 4.0d
-			y: 7.5d
+			x: 3.75d
+			y: 7.75d
 		}
 		{
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
@@ -94,18 +94,19 @@
 			rewards: [{ count: 6, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "65FDD7B03D7EDCDE", item: "gtceu:mv_emitter", type: "item" }]
 			title: "MV Emitter"
-			x: 8.0d
-			y: 0.0d
+			x: 12.0d
+			y: 0.25d
 		}
 		{
-			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
+			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB" "6D61973EBE95925A"]
 			description: ["The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."]
+			hide_dependency_lines: true
 			id: "139D07D96365D992"
 			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0523B90BD56ED505", item: "gtceu:mv_sensor", type: "item" }]
 			title: "MV Sensor"
-			x: 14.0d
-			y: 3.75d
+			x: 12.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "445AA35D082E50A5" "3142E144DBAF3E30"]
@@ -114,8 +115,8 @@
 			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "24FCEB84FB977264", item: "gtceu:mv_electric_motor", type: "item" }]
 			title: "MV Motor"
-			x: 6.0d
-			y: 10.0d
+			x: 4.0d
+			y: 9.5d
 		}
 		{
 			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C"]
@@ -124,8 +125,8 @@
 			rewards: [{ count: 2, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "184784BC3973DA52", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B4A5DF148FFAB24", item: "gtceu:mv_electric_pump", type: "item" }]
 			title: "MV Pump"
-			x: 10.0d
-			y: 11.25d
+			x: 6.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "33AB2F16A9D911C1"]
@@ -138,7 +139,7 @@
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]
 			title: "MV Assembler"
 			x: 8.0d
-			y: 3.0d
+			y: 4.75d
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1"]
@@ -147,21 +148,21 @@
 			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "24718ED370C2CF4F", item: "gtceu:mv_steam_turbine", type: "item" }]
 			title: "MV Power"
-			x: 8.0d
-			y: 8.25d
+			x: 6.0d
+			y: 8.5d
 		}
 		{
-			dependencies: ["0B2EED99251D0B43"]
+			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4"]
 			description: ["Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, such as kanthal. Everything else runs faster."]
 			id: "0546D23282BC6B5C"
 			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "7FE1828F893AF395", item: "gtceu:mv_energy_input_hatch", type: "item" }]
 			title: "A Stronger Furnace"
 			x: 10.0d
-			y: 8.25d
+			y: 5.5d
 		}
 		{
-			dependencies: ["4E04E8E9E5E420F4" "50B9FBFE10B36CAA" "491586A3CF023D93"]
+			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
 			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -169,8 +170,8 @@
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
 			title: "MV Circuit Assembler"
-			x: 18.0d
-			y: 2.25d
+			x: 16.0d
+			y: 3.25d
 		}
 		{
 			dependencies: ["73AF8118DCB8E5A4"]
@@ -179,8 +180,8 @@
 			rewards: [{ id: "72F93E86AC50E1C6", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "38D185E265177548", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "7385F4D7A4481F92", item: "gtceu:basic_integrated_circuit", type: "item" } { id: "5C81B84517F0748A", item: "gtceu:lv_circuit_assembler", type: "item" }]
 			title: "Integrated Circuit"
-			x: 16.0d
-			y: 3.75d
+			x: 14.0d
+			y: 4.75d
 		}
 		{
 			dependencies: ["491586A3CF023D93" "7D6CC6AA4B84784F"]
@@ -193,7 +194,7 @@
 			tasks: [{ id: "73303435E87451A9", type: "checkmark" } { count: 16L, id: "24D7E19D6F6AB0BF", item: "gtceu:good_integrated_circuit", type: "item" }]
 			title: "The Circuit Plant"
 			x: 18.0d
-			y: 4.5d
+			y: 4.75d
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "41D659A53020B9E7" "6D274176DE8899D8"]
@@ -203,18 +204,18 @@
 			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02CD53747BF08B08", item: "gtceu:mv_chemical_reactor", type: "item" }]
 			title: "MV Chemical Reactor"
-			x: 12.0d
-			y: 6.75d
+			x: 10.0d
+			y: 7.75d
 		}
 		{
-			dependencies: ["5A8165C499D82609"]
+			dependencies: ["56CAAC1CF43609E3" "6CED13200B9D3FDB"]
 			description: ["Ethylene and oxygen in a chemical reactor. Ethylene comes from ethanol, which wood tar and plants give, or from oil." "" "The fluid insulates hulls and diodes, and the sheets go into pipes and casings. This is where the pack changes from smithing to chemistry."]
 			id: "53F9B1F2A490070D"
 			rewards: [{ count: 9, id: "7339410F5F564FAF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "707D479BCFBD18CD", item: "gtceu:polyethylene_plate", type: "item" }]
 			title: "Polyethylene"
-			x: 0.0d
-			y: 11.25d
+			x: 6.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "491586A3CF023D93" "734ED3DF5668075F" "029E2A0CE0A24B69" "139D07D96365D992" "1682F88C6E864AEF" "7DAB33A04FA2BCE3"]
@@ -224,48 +225,49 @@
 			size: 2.0d
 			tasks: [{ id: "2272D1BDC8848400", type: "checkmark" }]
 			title: "Milestone 1 Complete"
-			x: 18.0d
-			y: 8.25d
+			x: 16.0d
+			y: 7.75d
 		}
 		{
-			dependencies: ["734ED3DF5668075F"]
+			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
 			rewards: [{ count: 4, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
-			x: 14.0d
-			y: 6.0d
+			x: 12.0d
+			y: 4.75d
 		}
 		{
+			dependencies: ["6C18B08476F5D493"]
 			description: ["Crushed diorite gives cobaltite and vanadium magnetite with an iron mesh or better. An orechid finds them too."]
 			id: "32F02DF7150F7504"
 			rewards: [{ count: 4, id: "5BE3180863466652", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "6160BBA6D7AC503B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "47ECC03DCC6CE28C", item: "gtceu:raw_cobaltite", type: "item" } { count: 4L, id: "725298B1B3383C10", item: "gtceu:raw_vanadium_magnetite", type: "item" }]
 			title: "Ores for MV"
-			x: 2.0d
-			y: 10.5d
+			x: -2.0d
+			y: 13.0d
 		}
 		{
-			dependencies: ["32F02DF7150F7504"]
+			dependencies: ["32F02DF7150F7504" "7B7C08CB8F181D94" "27B19F2890AF9F74"]
 			description: ["In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, because the pieces are rare."]
 			id: "037AF0878D881476"
 			rewards: [{ id: "5BB8E1373240766D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "7F3B2D847B7F69AD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "510A995FA7FA66C0", item: "gtceu:raw_platinum", type: "item" }]
 			title: "Platinum"
-			x: 4.0d
-			y: 11.25d
+			x: 0.0d
+			y: 13.75d
 		}
 		{
-			dependencies: ["6CED13200B9D3FDB"]
+			dependencies: ["6CED13200B9D3FDB" "6D61973EBE95925A" "629D418B0CB05AB5" "5BDDA830E972FF55"]
 			description: ["The last drawer upgrade and the long range wireless terminal need aluminium plates and MV circuits here."]
 			id: "4FE360D091049B59"
 			optional: true
 			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "54655B210863EFBE", item: "functionalstorage:netherite_upgrade", type: "item" } { id: "1643739D02035FD7", item: "toms_storage:ts.adv_wireless_terminal", type: "item" }]
 			title: "Advanced Storage"
-			x: 6.0d
-			y: 0.0d
+			x: 5.75d
+			y: 1.0d
 		}
 	]
 	title: "5. Medium Voltage"

@@ -6,6 +6,7 @@ GROUP = "magic"
 
 QUESTS = [
     quest("fertilizer", "Floral Fertilizer", 0, 3, item("botania:fertilizer", 4),
+          after=["island/logs"],
           text="Mystical flowers do not grow on an island in the void by themselves. Use floral fertilizer on grass "
                "and flowers of random colors appear. It is made of bone meal and any four dyes."),
     quest("apothecary", "Petal Apothecary", 2, 2.25, item("botania:apothecary_default"), after=["fertilizer"],
@@ -17,19 +18,19 @@ QUESTS = [
           [item("botania:livingrock", 16), item("botania:livingwood_log", 8)], after=["pure_daisy"],
           text="Put stone and logs around the pure daisy. Stone turns into livingrock and logs turn into livingwood. "
                "Almost everything in Botania is made of these two."),
-    quest("wand", "Wand of the Forest", 8, 2.25, item("botania:twig_wand"), after=["living"],
+    quest("wand", "Wand of the Forest", 8, 3.75, item("botania:twig_wand"), after=["living"],
           text="Use the wand to point mana spreaders, to see how much mana a block holds and to start the runic "
                "altar."),
     quest("endoflame", "Endoflame", 8, 0, item("botania:endoflame", 2), after=["living"],
           text="Endoflames burn coal and charcoal that lies on the ground near them and make mana from it. Plant them "
                "close to a mana spreader."),
     quest("mana_pool", "Mana Pool", 10, 1.5, [item("botania:mana_spreader"), item("botania:mana_pool")],
-          after=["living"],
+          after=["living", "island/flint_mesh"],
           text="A spreader takes mana from the flowers around it and shoots it at whatever you point it at. Point it "
                "at a mana pool to store the mana."),
-    quest("infusion", "Mana Infusion", 12, 1.5,
+    quest("infusion", "Mana Infusion", 12, 1.25,
           [item("botania:manasteel_ingot", 8), item("botania:mana_pearl"), item("botania:mana_diamond")],
-          after=["mana_pool"],
+          after=["mana_pool", "odd2/diamonds", "endoflame", "wand"],
           text="Throw iron, ender pearls and diamonds into a pool that holds enough mana."),
     quest("runic_altar", "Runic Altar", 14, 2.25, item("botania:runic_altar"), after=["infusion"],
           text="Throw the ingredients on the altar and point a mana spreader at it. When the altar has enough mana, "
@@ -37,7 +38,7 @@ QUESTS = [
     quest("elemental_runes", "Elemental Runes", 16, 1.5,
           [item("botania:rune_water"), item("botania:rune_fire"), item("botania:rune_earth"),
            item("botania:rune_air")],
-          after=["runic_altar"],
+          after=["runic_altar", "lv/power"],
           text=["The runes of water, fire, earth and air are the first ones, and the later runes are made of them.",
                 "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a "
                 "rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]),

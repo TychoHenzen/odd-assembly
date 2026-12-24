@@ -166,6 +166,16 @@ source for each tier's key materials.
 | IV | Naquadah, europium, rare earths | Void miner tier 2 |
 | LuV and up | Trinium, neutronium precursors, rare fluids | Void miner tier 3 and fluid drilling in other dimensions |
 
+**The HV ore factory** is a KubeJS GregTech multiblock (`kubejs/startup_scripts/ore_factory.js`, recipes in
+`kubejs/server_scripts/ore_factory.js`). It is a 3 by 3 by 3 cube of clean stainless steel casing around a
+stainless steel gearbox, with item input and output buses, a maintenance hatch and an energy hatch. Its recipes
+cost 480 EU per tick, so it needs an HV energy hatch. One compressed crushed stone gives the raw ores of that
+stone in 20 seconds: granite gives ilmenite (titanium) and magnetite, end stone gives scheelite and tungstate
+(tungsten, which nothing else in the pack gives), and diorite gives certus quartz in bulk and quartzite. The
+amounts are a first guess for the playtest. The controller takes an HV hull, two HV motors, an HV circuit,
+two stainless steel plates and three stainless steel gears. It adds no sieve drop and no compressed block, and
+sieves, the sifter and the orechid give what they gave before. Its quest is in the HV chapter.
+
 The sieve tables are in `kubejs/server_scripts/sifting.js`. Each mesh keeps the
 drops of the weaker meshes and adds its own:
 
@@ -399,7 +409,8 @@ Each Create mechanic has its own job:
 - **Sequenced assembly** makes one mechanism per tier: the precision mechanism at
   steam, `odd:lv_mechanism`, `odd:mv_mechanism` and so on up to `odd:uv_mechanism`.
   The deployer inputs are that tier's small gear, small spring and cable, on that tier's
-  plate. LV goes through the line once and MV twice. Each tier's robot arm and conveyor
+  plate. LV goes through the line once, MV twice and HV three times. GregTech has no
+  stainless steel small spring, so HV takes the small steel spring. Each tier's robot arm and conveyor
   module needs its mechanism, for example `gtceu:hv_robot_arm`. In the robot arm it takes
   the place of one cable, which it contains. The precision mechanism goes into CC:
   Tweaked turtles, which ties Create to the turtle theme from the start.
@@ -407,7 +418,9 @@ Each Create mechanic has its own job:
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
   needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
   MV fills a 6x6 grid and gives three casings for 24 aluminium plates. The grid grows
-  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. This differs from
+  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a
+  7x7 grid with 32 stainless steel plates and four tempered rivets (see superheated mixing)
+  and gives four casings, so a casing line runs a blaze burner, a mixer and a crafter array. This differs from
   Extended Crafting, whose tables make one-off controllers (section 7.2),
   because casings are needed in bulk.
 - **Fan processing** gives Create-only intermediate steps. Washing GregTech's
@@ -415,7 +428,8 @@ Each Create mechanic has its own job:
   sand into soul sand.
 - **Superheated mixing** in a basin over a blaze burner fed with blaze cake
   makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
-  picked when that tier is built.
+  picked when that tier is built. HV makes tempered rivets from four stainless steel bolts
+  and one blaze powder (four rivets), and a basin over a plain burner does nothing with them.
 - **Contraptions** with mechanical saws and harvesters run the jungle and
   sapling farms that the latex chain and the sieves depend on.
 - **Item vaults** are the pack's large chests (section 10).
@@ -744,6 +758,17 @@ manasteel, livingrock and Lychee's diamonds. Their materials are cheap, so buyin
 would be easier than automating them, against rule 2 in section 3. An item that only
 contains one of them, such as a circuit, can be for sale.
 
+Each page sells every raw material and crafting part that a quest asks for, such as sticky
+resin, MV emitters and MV sensors, unless a reason keeps it out: coins, because buying coins
+with coins makes money from nothing, hot ingots, which cool into the plain ingot that the shop
+sells, what the electronics chapter makes from wafers and junctions, and the unusual crafts
+above. GregTech machines and multiblock parts are no goods either, because each holds a hull,
+which a factory must make by the dozen (section 3, rule 2). `scripts/quests/goods.py` says what
+counts as a raw material or a part and lists the reasons, and the generator fails for a quest
+whose good no page sells and no reason keeps out. Tools, storage and other handy blocks, such as
+Create's mixer and basin, stay a hand-picked list that does not grow. An item sold earlier stays on
+its page, and a new item goes to the page of the earliest tier at which the player can make it.
+
 **Balance.** Because coins can be crafted, a coin's value is the material cost
 of minting it, and every price follows from that:
 
@@ -886,9 +911,16 @@ crafts made a single item once. This phase put them into the supply chains.
    them in bulk. This is done.
 3. Rebuild the quest book. Gates are gears, alternative routes are diamonds that join in an
    any-one-of quest, and automation challenges are hexagons. Each challenge names the problem, at
-   least two designs and how each one fails. This is done.
+   least two designs and how each one fails. Every quest opens after the quests whose items it cannot
+   be done without, in any chapter, and `check_pack.py` refuses a quest that does not. This is done.
 4. Test every turtle program and every craft in the world without a player. This is done, in the
    three groups of `scripts\test-turtles.ps1`.
+5. Give the big mods their own chapters, in the group "Mod Guides" right after the main line.
+   Botania, Blood Magic and AE2 had one. Create, the turtles of CC: Tweaked, and the storage mods
+   with Extended Crafting's tables (`guide_create`, `guide_turtles` and `guide_storage` in
+   `scripts/quests/chapters/`) now have one each. A guide teaches the parts of its mod that a
+   factory here uses and that no other chapter asks for, so it never asks for an item that a main
+   line quest asks for, and the quests that exist today keep their chapter and key. This is done.
 
 ### Phase 5 onward: one milestone per tier
 
@@ -896,8 +928,10 @@ Done for HV so far: the chapter `7. High Voltage` follows "Milestone 1 Complete"
 hull, motor, polarizer, forming press and assembler, and the stainless steel coin. The AE2
 chapter goes on with the 16k cell and the extended pattern provider, and the shop chapter
 "Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
-Its gates (the ore factory, the field cores, Create's HV parts, and Botania and Blood
-Magic in HV parts) each add their own quests to the chapter.
+Create's HV parts are in: the HV mechanism, tempered rivets and the HV casing each have a quest
+and a recipe. The ore factory is in too: it is the source of titanium, tungsten and certus quartz in bulk, and its
+quest asks for raw ilmenite and raw scheelite. The other gates (the field cores, and Botania and Blood Magic in HV
+parts) each add their own quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 

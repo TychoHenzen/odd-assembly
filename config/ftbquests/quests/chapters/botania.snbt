@@ -9,6 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["478DC5469F94A757"]
 			description: ["Mystical flowers do not grow on an island in the void by themselves. Use floral fertilizer on grass and flowers of random colors appear. It is made of bone meal and any four dyes."]
 			id: "0DE3AE4EC3AE29D9"
 			rewards: [{ count: 2, id: "3D8AC496334BBFA9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -55,7 +56,7 @@
 			tasks: [{ id: "6F0028872A5BCE8E", item: "botania:twig_wand", type: "item" }]
 			title: "Wand of the Forest"
 			x: 8.0d
-			y: 2.25d
+			y: 3.75d
 		}
 		{
 			dependencies: ["31220AADFCF89D59"]
@@ -68,7 +69,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["31220AADFCF89D59"]
+			dependencies: ["31220AADFCF89D59" "45B7DBB79C7E801D"]
 			description: ["A spreader takes mana from the flowers around it and shoots it at whatever you point it at. Point it at a mana pool to store the mana."]
 			id: "62A2532A310B1993"
 			rewards: [{ count: 6, id: "16F2EB3C73CCB2AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -78,14 +79,14 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["62A2532A310B1993"]
+			dependencies: ["62A2532A310B1993" "66A17F27DEF397F7" "094BF50B397569E0" "221C0EA82BB617C3"]
 			description: ["Throw iron, ender pearls and diamonds into a pool that holds enough mana."]
 			id: "37FE44D4EED11E54"
 			rewards: [{ count: 5, id: "222F18D9DE895DF0", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4DD51A43C712FA69", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "4EFDA52CC352B855", item: "botania:manasteel_ingot", type: "item" } { id: "63D8F4C935878838", item: "botania:mana_pearl", type: "item" } { id: "1A4F839FAA2F1491", item: "botania:mana_diamond", type: "item" }]
 			title: "Mana Infusion"
 			x: 12.0d
-			y: 1.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["37FE44D4EED11E54"]
@@ -98,7 +99,7 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["2EEDF4E48BE441BF"]
+			dependencies: ["2EEDF4E48BE441BF" "63AAA4E5929974CF"]
 			description: ["The runes of water, fire, earth and air are the first ones, and the later runes are made of them." "" "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]
 			id: "086B9B6785323501"
 			rewards: [{ count: 2, id: "4A59815C13112D53", item: "odd:steel_coin", team_reward: true, type: "item" }]

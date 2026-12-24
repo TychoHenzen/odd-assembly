@@ -25,11 +25,12 @@ QUESTS = [
                "four dust on the fire, waits, collects the slugs and puts them back into the chest. A row of "
                "campfires with a turtle on each of them beats one fire. A turtle needs no fuel for this and works "
                "with no player near it. Rain does not put a campfire out, but water does."]),
-    quest("hull", "LV Machine Hull", 0, 3.75, item("gtceu:lv_machine_hull"), after=["insulator"], shape="gear",
-          text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters and two stone "
-               "insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run "
-               "while you do the rest."),
-    quest("cable", "Cables", 2, 1.5, item("gtceu:tin_single_cable", 16), after=["hull", "odd2/cables"],
+    quest("hull", "LV Machine Hull", 0, 3.75, item("gtceu:lv_machine_hull"),
+          after=["insulator", "cable"], shape="gear",
+          text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two "
+               "tin cables and two stone insulators from your chisel. You will build dozens, so let the wall of "
+               "crafters and the chisel run while you do the rest."),
+    quest("cable", "Cables", -2, 1.5, item("gtceu:tin_single_cable", 16), after=["odd2/cables"],
           text="Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so "
                "keep the generators close to the machines."),
     quest("motor", "Electric Motor", 2, 3.75, item("gtceu:lv_electric_motor", 2), after=["hull"],
@@ -38,13 +39,13 @@ QUESTS = [
                 "Pistons, pumps, conveyors and robot arms all contain motors. When something takes surprisingly many "
                 "of your cables, this is where they went."]),
     gate("circuit", "Basic Circuit", 2, 6, item("gtceu:basic_electronic_circuit", 2),
-         after=["hull", "electronics/tubes", "odd2/pools", "steam/latex_block", "slug"],
+         after=["hull", "electronics/tubes", "odd2/pools", "steam/rubber", "slug"],
          text=["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every "
                "machine from here on needs circuits.",
                "This is where the odd crafts of the steam age come together. If the tubes or the boards still need "
                "your hands, fix that before you build the fifth machine."]),
     quest("power", "LV Power", 4, 3.75, item("gtceu:lv_steam_turbine"),
-          after=["circuit", "motor", "cable"],
+          after=["circuit", "motor"],
           text=["A steam turbine turns steam from your boilers into LV electricity. It is the first machine to build, "
                 "because the others do nothing without it.",
                 "One amp of LV is 32 EU per tick. Small machines use a few of them, and the blast furnace at the "
@@ -109,8 +110,8 @@ QUESTS = [
                     "nothing."],
               choice=[reward("functionalstorage:gold_upgrade", 2), reward("exnihilosequentia:diamond_mesh", 1),
                       reward("create:item_vault", 6)]),
-    quest("crafting_terminal", "Crafting Terminal", 20, 1, item("toms_storage:ts.crafting_terminal"), after=["sifter"],
-          optional=True,
+    quest("crafting_terminal", "Crafting Terminal", 20, 1, item("toms_storage:ts.crafting_terminal"),
+          after=["sifter", "sifting/terminal"], optional=True,
           text="This terminal has a crafting grid that takes its ingredients straight from your storage."),
     quest("controller", "Storage Controller", 20, 3.75, item("functionalstorage:storage_controller"), after=["sifter"],
           optional=True,
@@ -123,12 +124,12 @@ QUESTS = [
                 "Power only flows this way in this pack. Nothing turns rotation back into electricity. One motor on "
                 "one amp of LV power is worth about 23 large water wheels, so build your Create factory on motors "
                 "from here on."]),
-    quest("aluminium_ore", "Aluminium Ore", 20, 5.25, item("gtceu:raw_aluminium", 16), after=["ebf"],
+    quest("aluminium_ore", "Aluminium Ore", 20, 5.25, item("gtceu:raw_aluminium", 16), after=["ebf", "sifting/rocks"],
           text="Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one "
                "raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more "
                "metal that way. An anvil on compressed andesite gives bauxite, which holds aluminium as well."),
     quest("diode_ores", "Gallium and Arsenic", 14, 8, [item("gtceu:raw_realgar", 4), item("gtceu:raw_sphalerite", 4)],
-          after=["assembler"],
+          after=["assembler", "sifting/rocks"],
           text=["The first diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives "
                 "arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in "
                 "an electrolyzer. Refined bauxite gives gallium too.",
