@@ -2,11 +2,11 @@
 // it, quest_book.js and quest_mouse.js into .run/client/kubejs/client_scripts
 // for one run and removes them, so they never ship (scripts/ is not packed).
 // Once the world has loaded it opens the quest book on six chapters and saves a
-// frame of each. One frame has the mouse over MV Assembler, which shows the lines
-// that the book hides. ODD_QUEST_FRAMES DONE or FAILED in client.log ends it.
+// frame of each. One frame has the mouse over MV Assembler, which shows the
+// lines that the book hides. ODD_QUEST_FRAMES DONE or FAILED in client.log
+// ends the run.
 
 const Quests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile');
-
 const SETTLE = 2500;    // ms that the book gets to lay out before a frame
 const WORLD_TICKS = 400, MAX_MS = 240000;
 const SHOTS = [
