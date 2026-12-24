@@ -11,8 +11,8 @@
 // Steam players get their coins from quests.
 // ASSUMPTION: the coins above stainless steel get their real numbers with the milestone of
 // their tier, because their metals are out of reach before that.
-// The stainless steel coin takes 14 plates, so that minting it costs what ten aluminium coins
-// cost (a plate is worth about 10, an aluminium coin about 14).
+// The stainless steel coin takes 14 plates, so that minting it costs what ten
+// aluminium coins cost (a plate is worth about 10, an aluminium coin about 14).
 const COIN_RECIPES = {
   bronze: [1, 4, 7],
   steel: [3, 2, 30],
