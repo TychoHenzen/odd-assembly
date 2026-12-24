@@ -17,7 +17,11 @@ ServerEvents.recipes(event => {
     I: 'odd:stone_insulator'
   }).id('odd:chisel/lv_machine_hull')
   event.recipes.gtceu.assembler('odd:lv_machine_hull')
-    .itemInputs('gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator')
+    .itemInputs(
+      'gtceu:lv_machine_casing',
+      '2x gtceu:tin_single_cable',
+      '2x odd:stone_insulator'
+    )
     .inputFluids('gtceu:polyethylene 288')
     .itemOutputs('gtceu:lv_machine_hull')
     .duration(50)

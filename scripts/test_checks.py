@@ -24,7 +24,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import coil, exports, factory, gates, lychee, rechiseled  # noqa: E402
+from checks import coil, exports, factory, gates, insulator, lychee, rechiseled  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
@@ -675,7 +675,9 @@ class GateTest(unittest.TestCase):
         self.assertIn("event.remove({ id: 'gtceu:shaped/lv_machine_hull' })", lv)
         self.assertIn("event.remove({ id: 'gtceu:assembler/hull_lv' })", lv)
         self.assertIn("['PLP', 'CHC', 'I I']", lv)
-        self.assertIn("'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'", lv)
+        # The assembler's inputs may wrap over lines, so compare them on one line.
+        self.assertIn("'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'",
+                      " ".join(lv.split()))
         self.assertIn("event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })", mv)
         self.assertIn("['PLP', 'CHC', 'IFI']", mv)
         self.assertIn("'2x odd:stone_insulator'", mv)
@@ -698,17 +700,17 @@ class GateTest(unittest.TestCase):
             "const made = 'odd:stone_insulator'",
         ]
         for text in makers:
-            self.assertEqual(len(rechiseled.stray_insulator_uses({"a.js": text})), 1, text)
+            self.assertEqual(len(insulator.stray_insulator_uses({"a.js": text})), 1, text)
         inputs = "// a stone_insulator\nevent.shaped('x', ['I'], {\n  I: 'odd:stone_insulator'\n})\n" \
                  "event.recipes.gtceu.assembler('x').itemInputs('a',\n  '2x odd:stone_insulator').itemOutputs('b')\n"
-        self.assertEqual(rechiseled.stray_insulator_uses({"a.js": inputs}), [])
-        self.assertEqual(rechiseled.stray_insulator_uses({"b.js": "a\nb\nevent.stonecutting('odd:stone_insulator')"}),
+        self.assertEqual(insulator.stray_insulator_uses({"a.js": inputs}), [])
+        self.assertEqual(insulator.stray_insulator_uses({"b.js": "a\nb\nevent.stonecutting('odd:stone_insulator')"}),
                          ["b.js:3: event.stonecutting('odd:stone_insulator')"])
 
     def test_only_a_chisel_makes_the_stone_insulator(self):
-        files = rechiseled.insulator_files()
+        files = insulator.insulator_files()
         self.assertIn("kubejs/server_scripts/chisel.js", files)
-        self.assertEqual(rechiseled.stray_insulator_uses(files), [])
+        self.assertEqual(insulator.stray_insulator_uses(files), [])
         groups = list(rechiseled.pack_groups())
         self.assertEqual(groups, [["minecraft:smooth_stone", "odd:stone_insulator"]])
         found = {(inputs[0], tuple(inputs[1:]), outputs[0]) for _, inputs, outputs in rechiseled.actions(groups)}

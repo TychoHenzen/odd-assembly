@@ -201,11 +201,20 @@ GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000
           "world": (world, "4032 4000 4095 4015")}
 
 
+def ground_entry(item, at, *rules):
+    """One thing the test must find on the ground, with the rules that follow
+    its position in GROUND."""
+    entry = {"item": item, "at": at}
+    for rule in rules:
+        entry.update(rule)
+    return entry
+
+
 def main(group, folder):
     build, area = GROUPS[group]
     sites = Sites()
     build(sites)
-    x0, z0, x1, z1 = area.split()
+    x0, z0, x1, _ = area.split()
     loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
     written = {
         "build": "\n".join(sites.commands),
@@ -220,8 +229,7 @@ def main(group, folder):
         with open(os.path.join(folder, name + ".mcfunction"), "w", newline="\n") as file:
             file.write(text + "\n")
     print(json.dumps({"turtles": sites.turtles, "chests": sites.chests,
-                      "ground": [{"item": item, "at": at, **(rules[0] if rules else {})}
-                                 for item, at, *rules in GROUND[group]]}))
+                      "ground": [ground_entry(*row) for row in GROUND[group]]}))
 
 
 if __name__ == "__main__":
