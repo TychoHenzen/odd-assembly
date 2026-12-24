@@ -17,7 +17,7 @@
 			subtitle: "No table, no machine"
 			tasks: [{ id: "6F59CB7732F08861", item: "allthecompressed:gravel_1x", type: "item" }]
 			title: "Crafting in the World"
-			x: -2.0d
+			x: -2.25d
 			y: 3.0d
 		}
 		{
@@ -262,7 +262,7 @@
 			tasks: [{ id: "439A90591B2D5460", item: "createaddition:tesla_coil", type: "item" } { count: 4L, id: "0D54CD821178F77D", item: "gtceu:magnetic_steel_rod", type: "item" }]
 			title: "Bring Your Own Lightning"
 			x: 4.0d
-			y: 11.25d
+			y: 11.0d
 		}
 		{
 			dependencies: ["51BCA23914951914" "55468A6C4BC4DB3E"]
@@ -275,7 +275,7 @@
 			tasks: [{ count: 32L, id: "6EB0E47E818B2681", item: "gtceu:magnetic_steel_rod", type: "item" }]
 			title: "A Supply of Magnets"
 			x: 6.0d
-			y: 11.25d
+			y: 11.0d
 		}
 		{
 			dependencies: ["51BCA23914951914" "67991DCD4EBCEEE2"]

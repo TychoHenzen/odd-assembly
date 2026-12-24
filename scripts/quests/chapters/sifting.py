@@ -46,7 +46,7 @@ QUESTS = [
           after=["compression", "rocks"],
           text="Sand, dust, crushed andesite, crushed diorite, crushed granite, crushed netherrack and crushed "
                "end stone can be compressed and sifted in the same way."),
-    quest("dust", "Redstone and Sulfur", 4, 0, [item("minecraft:redstone", 16), item("gtceu:raw_sulfur", 4)],
+    quest("dust", "Redstone and Sulfur", 3.75, 0, [item("minecraft:redstone", 16), item("gtceu:raw_sulfur", 4)],
           after=["iron_mesh"],
           text="Hammer sand into dust and sift the dust. It gives redstone, sulfur, lapis and nickel. An iron "
                "mesh adds glowstone and blaze powder."),

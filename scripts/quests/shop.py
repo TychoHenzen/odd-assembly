@@ -16,6 +16,10 @@ from quest_data import check, item, quest, reward
 
 GROUP = "shop"
 COLUMNS = 8
+# The highest coin that a price or a reward may use. A player holds no coin of a tier that they
+# have not reached, so only the HV shop and the HV chapter go above aluminium.
+MV_COIN = "odd:aluminium_coin"
+TOP_COIN = {"hv": "odd:stainless_steel_coin"}
 
 SHOP = [
     ("steam", "Shop: Steam Age", "odd:bronze_coin", {
@@ -109,6 +113,16 @@ SHOP = [
             ("ae2netanalyser:network_analyser", 1, "Network Analyser"),
         ],
     }),
+    ("hv", "Shop: High Voltage", "odd:stainless_steel_coin", {
+        "Components": [
+            ("gtceu:stainless_steel_ingot", 16, "Stainless Steel Ingots"),
+            ("gtceu:hv_electric_motor", 8, "HV Electric Motors"),
+        ],
+        "Quality of Life": [
+            ("ae2:item_storage_cell_16k", 1, "16k Storage Cell"),
+            ("expatternprovider:ex_pattern_provider", 4, "Extended Pattern Providers"),
+        ],
+    }),
 ]
 
 HELP = ("Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you "
@@ -138,7 +152,7 @@ def first_quests(modules):
 
 
 def build(modules, prices):
-    """Returns ({chapter key: chapter}, problems) for the shop."""
+    """Returns ({chapter key: chapter}, problems). An item that no quest asks for or that has no cost is left out."""
     first = first_quests(modules)
     chapters, problems = {}, []
     for key, title, icon, groups in SHOP:
@@ -155,7 +169,8 @@ def build(modules, prices):
                 quests.append(quest(
                     "buy_" + sold.replace(":", "_"), f"{count} {name}" if count > 1 else name,
                     1.5 + index % COLUMNS, y + index // COLUMNS,
-                    [item(coin, amount, consume=True) for coin, amount in prices.price(sold, count)],
+                    [item(coin, amount, consume=True)
+                     for coin, amount in prices.price(sold, count, TOP_COIN.get(key, MV_COIN))],
                     after=["/".join(first[sold])], rewards=reward(sold, count, team=True), icon=sold, repeat=True))
             y += (len(entries) - 1) // COLUMNS + 2
         # In a linear chapter nobody can pay for a quest that is still locked.
@@ -174,5 +189,6 @@ def add_rewards(modules, prices):
             problems += [f"{chapter}/{entry['key']}: {name} has no cost, so give its raw materials a value in values.py"
                          for name in unknown]
             if stacks and not unknown and not entry["repeat"]:
-                entry["rewards"] += [reward(coin, count, team=True) for coin, count in prices.reward(stacks)]
+                top = getattr(module, "COIN", MV_COIN)
+                entry["rewards"] += [reward(coin, count, team=True) for coin, count in prices.reward(stacks, top)]
     return problems

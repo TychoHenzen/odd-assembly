@@ -140,6 +140,17 @@
 			y: 3.75d
 		}
 		{
+			dependencies: ["6123BD32F7492BE4" "00823EB9D6991B7F"]
+			description: ["An HV assembler makes the storage component from three 4k components, a calculation processor and an HV circuit. A 16k cell holds four times as much as a 4k one, and it is the largest cell that this tier makes."]
+			hide_dependency_lines: true
+			id: "6597345445F9FDE8"
+			rewards: [{ count: 3, id: "380D3C128069F9D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "0B4474AD67882B14", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "10FBCD4E8AA581D5", item: "ae2:item_storage_cell_16k", type: "item" }]
+			title: "16k Storage Cell"
+			x: 15.0d
+			y: 9.75d
+		}
+		{
 			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F"]
 			description: ["A crafting CPU is a solid box of crafting units with at least one crafting storage. It runs one order at a time. A co-processor lets it send out more steps at once."]
 			id: "02929D693AD66F09"
@@ -212,6 +223,16 @@
 			title: "Teach the Network Patience"
 			x: 33.0d
 			y: 11.25d
+		}
+		{
+			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9"]
+			description: ["ExtendedAE's provider holds more patterns than the plain one, and it has more sides to push from. It takes a pattern provider, two capacity cards and an HV circuit." "" "One of these on a machine with many recipes replaces a row of plain providers, so give it the machine that has the most circuit settings."]
+			id: "2CDA6836B7FFDFFB"
+			rewards: [{ count: 6, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "47C79A2A8E6983BE", item: "expatternprovider:ex_pattern_provider", type: "item" }]
+			title: "Extended Pattern Provider"
+			x: 26.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]

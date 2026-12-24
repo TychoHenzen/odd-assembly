@@ -125,7 +125,7 @@
 			rewards: [{ count: 2, id: "303149EEB4426624", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1C968C0DE605ACD0", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "3B3762FE6F18639D", item: "minecraft:redstone", type: "item" } { count: 4L, id: "38C2CA3F1C414BC7", item: "gtceu:raw_sulfur", type: "item" }]
 			title: "Redstone and Sulfur"
-			x: 4.0d
+			x: 3.75d
 			y: 0.0d
 		}
 		{

@@ -118,7 +118,7 @@
 			tasks: [{ id: "794C81F4B56BA7CB", item: "gtceu:lp_steam_extractor", type: "item" }]
 			title: "Steam Extractor"
 			x: 14.0d
-			y: 5.25d
+			y: 5.0d
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "45B7DBB79C7E801D"]
@@ -157,7 +157,7 @@
 			rewards: [{ count: 4, id: "7DB0A3E41B1F2E4C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" } { count: 2L, id: "6F039247CD2641CF", item: "gtceu:rubber_plate", type: "item" }]
 			title: "Rubber"
-			x: 16.0d
+			x: 15.75d
 			y: 9.75d
 		}
 		{

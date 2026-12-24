@@ -86,7 +86,7 @@
 			tasks: [{ count: 8L, id: "4EFDA52CC352B855", item: "botania:manasteel_ingot", type: "item" } { id: "63D8F4C935878838", item: "botania:mana_pearl", type: "item" } { id: "1A4F839FAA2F1491", item: "botania:mana_diamond", type: "item" }]
 			title: "Mana Infusion"
 			x: 12.0d
-			y: 1.5d
+			y: 1.25d
 		}
 		{
 			dependencies: ["37FE44D4EED11E54"]

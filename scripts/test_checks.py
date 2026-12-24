@@ -33,6 +33,7 @@ from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E4
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
+from test_hv import HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
 def server_scripts():
@@ -562,6 +563,7 @@ class GeneratorTest(unittest.TestCase):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root)
         self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP
+        self.coin = shop.MV_COIN
         self.modules = {
             "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
                 quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
@@ -580,11 +582,13 @@ class GeneratorTest(unittest.TestCase):
         gen_quests.prices = types.SimpleNamespace(
             Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2}, coin_chain=lambda root: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
+        shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])
         self.addCleanup(self.restore)
 
     def restore(self):
         gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP = self.saved
+        shop.MV_COIN = self.coin
 
     def run_generator(self):
         real = os.listdir
@@ -736,6 +740,12 @@ class PriceTest(unittest.TestCase):
     def test_a_reward_is_a_quarter_of_the_value_rounded_down(self):
         self.assertEqual(self.prices.reward([("a:gem", 5)]), [("a:small", 8)])
         self.assertEqual(self.prices.reward([("a:gem", 1)]), [("a:small", 1)])
+
+    def test_a_price_and_a_reward_stay_below_the_top_coin(self):
+        # A player who has not reached the tier of a coin holds none of it.
+        self.assertEqual(self.prices.price("a:hull", 1, top="a:middle"), [("a:middle", 15), ("a:small", 2)])
+        self.assertEqual(self.prices.reward([("a:hull", 10)], top="a:middle"), [("a:middle", 25), ("a:small", 2)])
+        self.assertEqual(self.prices.reward([("a:hull", 10)]), [("a:big", 2), ("a:middle", 5)])
 
     def test_reports_a_coin_that_costs_too_much_to_mint(self):
         self.assertEqual(list(self.prices.problems()), [])
@@ -1040,6 +1050,8 @@ class ShopTest(unittest.TestCase):
         ])}
         self.prices = Prices({"a:small": 1, "a:gem": 7}, COINS)
         self.addCleanup(setattr, shop, "SHOP", shop.SHOP)
+        self.addCleanup(setattr, shop, "MV_COIN", shop.MV_COIN)
+        shop.MV_COIN = "a:small"
 
     def build(self, sold):
         shop.SHOP = [("lv", "Shop", "a:small", {"Raw Materials": [(sold, 2, "Gems")]})]
@@ -1059,6 +1071,16 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(shop.add_rewards(self.modules, self.prices), [])
         self.assertEqual([[reward["count"] for reward in entry["rewards"]] for entry in self.modules["one"].QUESTS],
                          [[7], [1], []])
+
+    def test_a_chapter_pays_no_coin_above_its_own_top_coin(self):
+        rich = Prices({"a:small": 1, "a:middle": 10, "a:big": 100, "a:gem": 700}, COINS)
+        self.assertEqual(shop.add_rewards(self.modules, rich), [])
+        early = self.modules["one"].QUESTS[1]
+        self.assertEqual(early["rewards"], [reward("a:small", 175, team=True)])
+        early["rewards"] = []
+        self.modules["one"].COIN = "a:big"
+        shop.add_rewards(self.modules, rich)
+        self.assertEqual(early["rewards"], [reward("a:big", 1, team=True), reward("a:middle", 7, team=True)])
 
 
 if __name__ == "__main__":

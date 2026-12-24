@@ -28,7 +28,7 @@ QUESTS = [
           after=["living", "island/flint_mesh"],
           text="A spreader takes mana from the flowers around it and shoots it at whatever you point it at. Point it "
                "at a mana pool to store the mana."),
-    quest("infusion", "Mana Infusion", 12, 1.5,
+    quest("infusion", "Mana Infusion", 12, 1.25,
           [item("botania:manasteel_ingot", 8), item("botania:mana_pearl"), item("botania:mana_diamond")],
           after=["mana_pool", "odd2/diamonds", "endoflame", "wand"],
           text="Throw iron, ender pearls and diamonds into a pool that holds enough mana."),

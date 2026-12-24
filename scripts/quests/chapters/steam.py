@@ -34,7 +34,7 @@ QUESTS = [
           text="It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."),
     quest("compressor", "Steam Compressor", 10, 4.5, item("gtceu:lp_steam_compressor"), after=["boiler", "sifting/dust"],
           text="It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."),
-    quest("extractor", "Steam Extractor", 14, 5.25, item("gtceu:lp_steam_extractor"), after=["pbf", "alloy"],
+    quest("extractor", "Steam Extractor", 14, 5,item("gtceu:lp_steam_extractor"), after=["pbf", "alloy"],
           text="It squeezes nearly three times as much rubber out of latex as a furnace does. Every cable that does not come from a pool profits from it."),
     quest("tap", "Tree Tap", 4, 8.25, item("treetap:tap"), after=["tools", "island/flint_mesh"],
           text=["Rubber starts as latex from jungle trees. Sifting dirt with a string mesh gives jungle saplings.",
@@ -46,7 +46,7 @@ QUESTS = [
     quest("latex_block", "Setting the Latex", 12, 13.5, item("odd:latex_block"), after=["latex"],
           text="Pour the latex into an Ex Nihilo barrel and add one tiny pile of sulfur dust, which you get by "
                "sifting dust. The latex sets into a block at once."),
-    quest("rubber", "Rubber", 16, 9.75, [item("gtceu:sticky_resin", 8), item("gtceu:rubber_plate", 2)],
+    quest("rubber", "Rubber", 15.75, 9.75,[item("gtceu:sticky_resin", 8), item("gtceu:rubber_plate", 2)],
           after=["extractor", "latex_block"],
           text=["A latex block crafts into four sticky resin, which you need for resistors.",
                 "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an "

@@ -6,7 +6,7 @@ GROUP = "odd"
 
 QUESTS = [
     # Anvils
-    quest("lychee", "Crafting in the World", -2, 3, item("allthecompressed:gravel_1x"), after=["island/logs"], shape="gear",
+    quest("lychee", "Crafting in the World", -2.25, 3,item("allthecompressed:gravel_1x"), after=["island/logs"], shape="gear",
           subtitle="No table, no machine",
           text=["Many parts of this pack are not made in any machine. Something falls, burns, soaks, drips or explodes, and "
                 "the block or item that was there becomes another one. This chapter collects these crafts.",
@@ -150,14 +150,14 @@ QUESTS = [
                 "destroys everything else that lies there.",
                 "The site is the same one that charges certus quartz, and the turtle program is strike steel. It is free, "
                 "and it depends on the weather. One storm can fill a chest, and then nothing happens for days."]),
-    route("tesla_steel", "Bring Your Own Lightning", 4, 11.25, [item("createaddition:tesla_coil"), item("gtceu:magnetic_steel_rod", 4)],
+    route("tesla_steel", "Bring Your Own Lightning", 4, 11,[item("createaddition:tesla_coil"), item("gtceu:magnetic_steel_rod", 4)],
           after=["storm_steel", "steam/crafters"],
           text=["The Tesla coil needs a magnetic steel rod in its recipe, and the first one comes from a storm. "
                 "Once you have it, a coil over a belt or a depot magnetizes steel rods for 8000 FE each, which is "
                 "2000 EU. Connect it to a GregTech cable.",
                 "It works in any weather and as fast as you can feed it, but it takes a lot of LV power. Start with one "
                 "coil and count your turbines before you build the second."]),
-    gate("magnet_supply", "A Supply of Magnets", 6, 11.25, item("gtceu:magnetic_steel_rod", 32), after=["storm_steel", "tesla_steel"],
+    gate("magnet_supply", "A Supply of Magnets", 6, 11,item("gtceu:magnetic_steel_rod", 32), after=["storm_steel", "tesla_steel"],
          any_of=True,
          text="Most MV machines have a motor or two, and pistons, pumps, arms and conveyors hide more of them. Set the "
               "supply up now, so that motors never hold you up."),

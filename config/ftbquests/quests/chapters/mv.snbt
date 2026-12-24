@@ -48,7 +48,7 @@
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
 			title: "MV Machine Hull"
-			x: 4.0d
+			x: 3.75d
 			y: 7.75d
 		}
 		{
@@ -183,7 +183,7 @@
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "491586A3CF023D93" "734ED3DF5668075F" "029E2A0CE0A24B69" "139D07D96365D992" "1682F88C6E864AEF" "7DAB33A04FA2BCE3"]
-			description: ["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an altar, and a factory inside a box." "" "This is the end of the first release. Later updates continue into HV."]
+			description: ["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an altar, and a factory inside a box." "" "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]
 			id: "148CF903A222AD9E"
 			shape: "gear"
 			size: 2.0d
@@ -230,7 +230,7 @@
 			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "54655B210863EFBE", item: "functionalstorage:netherite_upgrade", type: "item" } { id: "1643739D02035FD7", item: "toms_storage:ts.adv_wireless_terminal", type: "item" }]
 			title: "Advanced Storage"
-			x: 6.0d
+			x: 5.75d
 			y: 1.0d
 		}
 	]

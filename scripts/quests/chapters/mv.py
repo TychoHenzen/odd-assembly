@@ -22,7 +22,7 @@ QUESTS = [
                 "a second wall lets you make both casings at once.",
                 "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot "
                 "covers."]),
-    gate("mv_hull", "MV Machine Hull", 4, 7.75, item("gtceu:mv_machine_hull"),
+    gate("mv_hull", "MV Machine Hull", 3.75, 7.75,item("gtceu:mv_machine_hull"),
          after=["mv_casing", "miniature/first_craft"],
          text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "
                "the frames before you build many machines, and set a mechanical chisel to the insulator, because the "
@@ -87,7 +87,7 @@ QUESTS = [
           after=["ae2/autocraft", "integrated", "mv_chem", "mv_motor", "mv_sensor", "miniature/automate", "pocket/large_room"],
           text=["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an "
                 "altar, and a factory inside a box.",
-                "This is the end of the first release. Later updates continue into HV."]),
+                "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
     quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"), after=["mv_chem", "mv_assembler"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
@@ -101,7 +101,7 @@ QUESTS = [
     quest("platinum", "Platinum", 0, 13.75, item("gtceu:raw_platinum", 4), after=["mv_ores", "sifting/diamond_mesh", "sifting/rocks"],
           text="In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, "
                "because the pieces are rare."),
-    quest("mv_storage", "Advanced Storage", 6, 1,
+    quest("mv_storage", "Advanced Storage", 5.75, 1,
           [item("functionalstorage:netherite_upgrade"), item("toms_storage:ts.adv_wireless_terminal")],
           after=["good_circuit", "aluminium", "steam/steel_drawers", "sifting/terminal"], optional=True,
           text="The last drawer upgrade and the long range wireless terminal need aluminium plates and MV "
