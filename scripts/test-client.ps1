@@ -7,13 +7,20 @@
 #
 # With a world from scripts\test-server.ps1 the client also joins a copy of that world.
 # Exit code 0 means that the game got there without a crash.
+#
+# With -QuestFrames <folder> the run also takes four screenshots of the quest book from inside
+# the game, with the test-only script scripts\test-client\quest_frames.js, and copies them to the
+# folder. It needs the world of a test-server.ps1 boot. The script is in the client's
+# kubejs\client_scripts for this run only.
 
 param(
     [string]$PrismDir = (Join-Path $env:APPDATA 'PrismLauncher'),
     [string[]]$JvmArgs = @(),
     [int]$TimeoutSeconds = 420,
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
-    [int]$MaxMemoryMB = 4096
+    [int]$MaxMemoryMB = 4096,
+    # A folder for the quest book frames. Without it no frame is taken.
+    [string]$QuestFrames = ''
 )
 
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -97,6 +104,23 @@ if (-not (Test-Path $options)) {
     Write-Utf8NoBom $options "onboardAccessibility:false`nskipMultiplayerWarning:true`npauseOnLostFocus:false`nsoundCategory_master:0.0`n"
 }
 
+$frameScript = Join-Path $clientDir 'kubejs\client_scripts\odd_quest_frames.js'
+$frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
+if ($QuestFrames) {
+    if (-not $quickPlay) { throw '-QuestFrames needs the world of a test-server.ps1 boot' }
+    New-Item -ItemType Directory -Force $QuestFrames | Out-Null
+    New-Item -ItemType Directory -Force (Split-Path $frameScript) | Out-Null
+    Copy-Item (Join-Path $PSScriptRoot 'test-client\quest_frames.js') $frameScript
+    Remove-Item (Join-Path $clientDir 'screenshots\odd-frame-*.png') -ErrorAction SilentlyContinue
+    if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
+    # A window big enough for a whole chapter.
+    $quickPlay += ' --width 1600 --height 900'
+    # A readable gui scale and no tutorial toast over the book.
+    $kept = @(Get-Content $options | Where-Object { $_ -notmatch '^(guiScale|tutorialStep):' })
+    Write-Utf8NoBom $options ((($kept + @('guiScale:2', 'tutorialStep:none')) -join "`n") + "`n")
+    $goal = 'ODD_QUEST_FRAMES DONE'
+}
+
 $gameArgs = $forge.minecraftArguments
 $values = @{
     auth_player_name = 'OddTester'; version_name = $versions.Minecraft; game_directory = "`"$clientDir`""
@@ -123,7 +147,11 @@ try {
         Start-Sleep -Seconds 2
         if ($proc.HasExited) { $result = "FAIL: the game closed with exit code $($proc.ExitCode)"; break }
         if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { $result = 'FAIL: the game crashed'; break }
-        if ((Test-Path $logPath) -and (Select-String -Path $logPath -SimpleMatch $goal -Quiet)) {
+        if ($QuestFrames -and (Test-Path $frameLog) -and (Select-String -Path $frameLog -SimpleMatch 'ODD_QUEST_FRAMES FAILED' -Quiet)) {
+            $result = "FAIL: the frame script failed, see $frameLog"; break
+        }
+        $goalLog = if ($QuestFrames) { $frameLog } else { $logPath }
+        if ((Test-Path $goalLog) -and (Select-String -Path $goalLog -SimpleMatch $goal -Quiet)) {
             Start-Sleep -Seconds 10
             $crashed = $proc.HasExited -or @(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore
             $result = if ($crashed) { 'FAIL: the game crashed after it loaded' } else { "PASS: the client got to '$goal'" }
@@ -133,6 +161,13 @@ try {
 }
 finally {
     if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
+    Remove-Item $frameScript -Force -ErrorAction SilentlyContinue
+}
+if ($QuestFrames) {
+    $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
+    $frames | Copy-Item -Destination $QuestFrames
+    Write-Host "Copied $($frames.Count) frames to $QuestFrames"
+    if ($frames.Count -ne 4 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 4 frames" }
 }
 Write-Host "$result (after $([int]$watch.Elapsed.TotalSeconds) s). Logs: $logPath"
 if ($result -notlike 'PASS*') { exit 1 }
