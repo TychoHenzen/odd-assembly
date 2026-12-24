@@ -86,7 +86,7 @@
 			icon: "ae2:item_storage_cell_16k"
 			id: "6519C2770013E8A6"
 			rewards: [{ id: "4148A4B13825193C", item: "ae2:item_storage_cell_16k", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "106599F6ACA17632", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 4L, id: "1BD46B6E4BDD4E2F", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "106599F6ACA17632", item: "odd:stainless_steel_coin", type: "item" }]
 			title: "16k Storage Cell"
 			x: 1.5d
 			y: 4.0d
@@ -97,7 +97,7 @@
 			icon: "expatternprovider:ex_pattern_provider"
 			id: "75AD3F48F808383A"
 			rewards: [{ count: 4, id: "71646D9530838E7C", item: "expatternprovider:ex_pattern_provider", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "0069EF796F666BB1", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 7L, id: "26DD8A30AA023AB8", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "0069EF796F666BB1", item: "odd:stainless_steel_coin", type: "item" }]
 			title: "4 Extended Pattern Providers"
 			x: 2.5d
 			y: 4.0d

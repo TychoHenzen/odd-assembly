@@ -64,7 +64,7 @@
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
 			description: ["It takes two conveyor modules and two robot arms, and every one of them is built around HV motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per tick, and so it cannot be an MV one." "" "Most HV parts have an assembler recipe that saves material, the same as at MV."]
 			id: "00823EB9D6991B7F"
-			rewards: [{ count: 8, id: "5C8E27268173303E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "38701ABFCC1A8B9B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "5C8E27268173303E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "38701ABFCC1A8B9B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "528F94F3A5A711C9", item: "gtceu:hv_assembler", type: "item" }]
 			title: "HV Assembler"
 			x: 4.0d

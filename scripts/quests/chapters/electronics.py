@@ -27,9 +27,16 @@ QUESTS = [
               choice=[reward("create:deployer", 2), reward("create:brass_funnel", 4), reward("gtceu:vacuum_tube", 16)]),
 
     # Silicon
-    gate("crystal_bed", "Something to Grow On", 1.5, 0, item("odd:crystal_bed", 4), after=["mv/aluminium"],
+    gate("soil", "A Block of Soil", 1.5, -2, item("allthecompressed:dirt_2x"), after=["mv/aluminium"],
+         text=["A crystal bed rests on a block of 81 dirt, and your island holds 55. Only a barrel makes more: fill it "
+               "with leaves, saplings or flowers and it composts into dirt. Compress nine dirt into a block, nine of "
+               "those into the next.",
+               "To automate it, feed a barrel from a hopper under a sapling farm, and take the dirt out below. A "
+               "turtle that drops leaves into a barrel and picks up the dirt does the same. A bed takes a block, so "
+               "a dozen beds take a thousand dirt."]),
+    gate("crystal_bed", "Something to Grow On", 1.5, 0.25, item("odd:crystal_bed", 4), after=["mv/aluminium", "soil"],
          text=["Chips are cut from silicon boules, and a boule grows on a seed crystal. The seeds come from a crystal bed: "
-               "clay with silicon and quartzite dust pressed into it.",
+               "an assembler presses clay, silicon and quartzite dust and a block of soil into it.",
                "Put the bed below a stalactite: a block of water, a stone block under it, pointed dripstone under that, and "
                "the bed at least two blocks below the tip. Then wait."]),
     quest("seeds", "Silicon Seeds", 1.5, 2, item("odd:silicon_seed", 8), after=["crystal_bed"],
