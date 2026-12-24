@@ -41,7 +41,7 @@
 		}
 		{
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
-			description: ["Every MV hull takes an MV casing and a miniaturized frame. Build the turtle for the frames before you build many machines." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
+			description: ["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the insulator, because the hulls take dozens of them." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
 			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"

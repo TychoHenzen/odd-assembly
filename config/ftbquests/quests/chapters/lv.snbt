@@ -10,7 +10,19 @@
 	quests: [
 		{
 			dependencies: ["4D8DEA072823E281"]
-			description: ["Every LV machine starts with a hull, and every hull takes a casing from your mechanical crafters. You will build dozens, so let the wall of crafters run while you do the rest."]
+			description: ["Every LV and MV machine hull takes two stone insulators, one beside each cable, and only a chisel makes them. Craft a chisel from an iron ingot and a stick, smelt stone into smooth stone, then open the chisel on a block of smooth stone and pick the insulator. One block gives one insulator. The stonecutter and the saw do not make it." "" "To automate it, put an andesite casing and a chisel together into a mechanical chisel. Set its filter to the stone insulator, power it with a shaft, and drop smooth stone on it or feed it from a belt or a funnel. Without the filter it picks any variant, and the filter keeps it on the insulator. It chisels with no player near it. You need dozens by MV, because every MV hull takes two as well."]
+			id: "686738D917C90BCD"
+			rewards: [{ id: "46C8B24185A90C8E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "57131DAA02B23259", item: "odd:stone_insulator", type: "item" }]
+			title: "Stone Insulator"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["686738D917C90BCD"]
+			description: ["Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run while you do the rest."]
 			id: "72ADA77FDE9B23A8"
 			rewards: [{ id: "67CDD58637F3C67A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1F40AB1BC6652CCC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
@@ -87,7 +99,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["A furnace that needs no coal. It smelts everything a vanilla furnace does, but not the bricks from your kiln."]
 			id: "5700B20E29C3BB0F"
-			rewards: [{ count: 3, id: "5B2FED1491D09FC2", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "5B2FED1491D09FC2", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2B247CFB1B3FBD86", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1682EE688B7B2FB6", item: "gtceu:lv_electric_furnace", type: "item" }]
 			title: "LV Electric Furnace"
 			x: 6.0d
@@ -108,7 +120,7 @@
 			description: ["One ingot, one plate, no loss. An anvil is faster and loses every ninth ingot. The bender is also the way to foils, and boards and windings are covered in foil."]
 			id: "79B47D9E517F7BBE"
 			optional: true
-			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "60DD5B57183A5BD5", item: "gtceu:lv_bender", type: "item" }]
 			title: "LV Bender"
 			x: 8.0d

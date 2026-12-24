@@ -5,23 +5,33 @@ ICON = "gtceu:lv_machine_hull"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("hull", "LV Machine Hull", 0, 0, item("gtceu:lv_machine_hull"), after=["steam/lv_casing"], shape="gear",
-          text="Every LV machine starts with a hull, and every hull takes a casing from your mechanical crafters. You will "
-               "build dozens, so let the wall of crafters run while you do the rest."),
+    gate("insulator", "Stone Insulator", -2, 0, item("odd:stone_insulator", 2), after=["steam/lv_casing"],
+         text=["Every LV and MV machine hull takes two stone insulators, one beside each cable, and only a chisel "
+               "makes them. Craft a chisel from an iron ingot and a stick, smelt stone into smooth stone, then open "
+               "the chisel on a block of smooth stone and pick the insulator. One block gives one insulator. The "
+               "stonecutter and the saw do not make it.",
+               "To automate it, put an andesite casing and a chisel together into a mechanical chisel. Set its filter "
+               "to the stone insulator, power it with a shaft, and drop smooth stone on it or feed it from a belt or a "
+               "funnel. Without the filter it picks any variant, and the filter keeps it on the insulator. It chisels "
+               "with no player near it. You need dozens by MV, because every MV hull takes two as well."]),
+    quest("hull", "LV Machine Hull", 0, 0, item("gtceu:lv_machine_hull"), after=["insulator"], shape="gear",
+          text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters and two stone "
+               "insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run "
+               "while you do the rest."),
     quest("cable", "Cables", 2, -1.5, item("gtceu:tin_single_cable", 16), after=["hull", "odd2/cables"],
-          text="Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so keep "
-               "the generators close to the machines."),
+          text="Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so "
+               "keep the generators close to the machines."),
     quest("motor", "Electric Motor", 2, 1.5, item("gtceu:lv_electric_motor", 2), after=["hull"],
-          text=["A magnetic iron rod in a coil of copper wire. Rub an iron rod with redstone for the first few, and let a "
-                "polarizer do it later.",
-                "Pistons, pumps, conveyors and robot arms all contain motors. When something takes surprisingly many of "
-                "your cables, this is where they went."]),
+          text=["A magnetic iron rod in a coil of copper wire. Rub an iron rod with redstone for the first few, and "
+                "let a polarizer do it later.",
+                "Pistons, pumps, conveyors and robot arms all contain motors. When something takes surprisingly many "
+                "of your cables, this is where they went."]),
     gate("circuit", "Basic Circuit", 2, 0, item("gtceu:basic_electronic_circuit", 2),
          after=["hull", "electronics/tubes", "odd2/pools", "steam/latex_block"],
-         text=["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every machine "
-               "from here on needs circuits.",
-               "This is where the odd crafts of the steam age come together. If the tubes or the boards still need your "
-               "hands, fix that before you build the fifth machine."]),
+         text=["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every "
+               "machine from here on needs circuits.",
+               "This is where the odd crafts of the steam age come together. If the tubes or the boards still need "
+               "your hands, fix that before you build the fifth machine."]),
     quest("power", "LV Power", 4, 0, item("gtceu:lv_steam_turbine"),
           after=["circuit", "motor", "cable"],
           text=["A steam turbine turns steam from your boilers into LV electricity. It is the first machine to build, "
@@ -29,41 +39,42 @@ QUESTS = [
                 "One amp of LV is 32 EU per tick. Small machines use a few of them, and the blast furnace at the "
                 "end of this tier wants four times that. Plan a place where more turbines fit."]),
     quest("lv_macerator", "LV Macerator", 6, -3, item("gtceu:lv_macerator"), after=["power"],
-          text="It works faster than steam and also takes machines apart: a machine that you no longer need becomes dust "
-               "of all its metals. Nothing you build by mistake is lost."),
+          text="It works faster than steam and also takes machines apart: a machine that you no longer need becomes "
+               "dust of all its metals. Nothing you build by mistake is lost."),
     quest("ore_line", "Twice the Metal", 8, -3, [item("gtceu:lv_ore_washer"), item("gtceu:lv_centrifuge")],
           after=["lv_macerator"], shape="hexagon", optional=True,
-          text=["An ore becomes crushed ore, purified ore, purified dust and pure dust. Each step adds a byproduct, and "
-                "some metals come from nowhere else.",
+          text=["An ore becomes crushed ore, purified ore, purified dust and pure dust. Each step adds a byproduct, "
+                "and some metals come from nowhere else.",
                 "There are several ways to start: raw ore in a macerator, stones under an anvil, or a sifter. There "
                 "are two ways to wash: a washer keeps up with anything, and an encased fan adds nuggets.",
-                "Problem: a single jammed byproduct stops the whole line. Give every machine an output that can never fill "
-                "up, such as a drawer with a void upgrade."]),
+                "Problem: a single jammed byproduct stops the whole line. Give every machine an output that can never "
+                "fill up, such as a drawer with a void upgrade."]),
     quest("lv_furnace", "LV Electric Furnace", 6, -1.5, item("gtceu:lv_electric_furnace"), after=["power"],
           text="A furnace that needs no coal. It smelts everything a vanilla furnace does, but not the bricks from "
                "your kiln."),
     quest("wiremill", "LV Wiremill", 6, 1.5, item("gtceu:lv_wiremill"), after=["power"],
-          text="By hand, one ingot makes one wire. The wiremill makes two, and it is the only good source of the fine wire "
-               "that resistors and motors want."),
+          text="By hand, one ingot makes one wire. The wiremill makes two, and it is the only good source of the fine "
+               "wire that resistors and motors want."),
     quest("bender", "LV Bender", 8, 1.5, item("gtceu:lv_bender"), after=["power"], optional=True,
-          text="One ingot, one plate, no loss. An anvil is faster and loses every ninth ingot. The bender is also the way "
-               "to foils, and boards and windings are covered in foil."),
+          text="One ingot, one plate, no loss. An anvil is faster and loses every ninth ingot. The bender is also the "
+               "way to foils, and boards and windings are covered in foil."),
     gate("assembler", "LV Assembler", 8, 0, item("gtceu:lv_assembler"),
          after=["power", "steam/lv_mechanism"],
          text=["The assembler makes better circuits and most machine parts. Its two robot arms and two conveyor "
                "modules take one LV mechanism each.",
-               "It is the first machine that a pattern or a pipe can feed with six things at once. Give it a programmed "
-               "circuit when two recipes share their ingredients."]),
-    quest("coils", "Cupronickel Coils", 10, -3, item("gtceu:cupronickel_coil_block", 16), after=["miniature/coil_field"],
-          text=["The electric blast furnace takes sixteen coils, and they only come from a miniaturization field. Three "
-                "fields give eighteen.",
-                "That is 36 windings of cupronickel wire and bronze foil, 24 frame boxes and nine blocks of firebricks. "
-                "The two spare coils go into your first thermal cores."]),
+               "It is the first machine that a pattern or a pipe can feed with six things at once. Give it a "
+               "programmed circuit when two recipes share their ingredients."]),
+    quest("coils", "Cupronickel Coils", 10, -3, item("gtceu:cupronickel_coil_block", 16),
+          after=["miniature/coil_field"],
+          text=["The electric blast furnace takes sixteen coils, and they only come from a miniaturization field. "
+                "Three fields give eighteen.",
+                "That is 36 windings of cupronickel wire and bronze foil, 24 frame boxes and nine blocks of "
+                "firebricks. The two spare coils go into your first thermal cores."]),
     gate("ebf", "Electric Blast Furnace", 10, -1.5, item("gtceu:electric_blast_furnace"), after=["assembler", "coils"],
-         text=["It smelts aluminium, which every MV machine is made of. The controller sits on eleven or more heatproof "
-               "casings with two rings of coils above them.",
-               "Aluminium needs 120 EU per tick, so give the furnace two LV energy hatches with two amps each. A muffler "
-               "and a maintenance hatch belong to it as well."],
+         text=["It smelts aluminium, which every MV machine is made of. The controller sits on eleven or more "
+               "heatproof casings with two rings of coils above them.",
+               "Aluminium needs 120 EU per tick, so give the furnace two LV energy hatches with two amps each. A "
+               "muffler and a maintenance hatch belong to it as well."],
          choice=[reward("gtceu:heatproof_machine_casing", 4), reward("odd:cupronickel_winding", 12),
                  reward("odd:unfired_firebricks", 16)]),
     quest("chem", "LV Chemical Reactor", 10, 1.5, item("gtceu:lv_chemical_reactor"), after=["assembler"],
@@ -78,12 +89,13 @@ QUESTS = [
                 "gives better drops, just as it does in a sieve."]),
     challenge("endless_ore", "An Island That Feeds Itself", 8, 4.5, check(), after=["sifter", "crafting_terminal"],
               icon="allthecompressed:gravel_1x",
-              text=["Join the first links of the chain: a cobblestone generator, forge hammers that crush it into gravel, sand "
-                    "and dust, a packer or crafters that compress it, and sifters at the end.",
+              text=["Join the first links of the chain: a cobblestone generator, forge hammers that crush it into "
+                    "gravel, sand and dust, a packer or crafters that compress it, and sifters at the end.",
                     "Problem: one stream has to feed four sifters with different blocks. Take each block out where it "
                     "appears, and let only the rest go on to the next hammer.",
                     "Failure: a full drawer of flint stops the sifter that also finds your iron. Decide for every drop "
-                    "whether it is stored, used or destroyed. Tick this quest when raw iron rises while you do nothing."],
+                    "whether it is stored, used or destroyed. Tick this quest when raw iron rises while you do "
+                    "nothing."],
               choice=[reward("functionalstorage:gold_upgrade", 2), reward("exnihilosequentia:diamond_mesh", 1),
                       reward("create:item_vault", 6)]),
     quest("crafting_terminal", "Crafting Terminal", 6, 4.5, item("toms_storage:ts.crafting_terminal"), after=["sifter"],
@@ -111,10 +123,11 @@ QUESTS = [
                 "an electrolyzer. Refined bauxite gives gallium too.",
                 "The dust alone is no diode yet. It has to learn which way is forward, and a pool of mana teaches it, "
                 "four junctions from each pile."]),
-    quest("mint", "Mint Your Own Coins", 10, 4.5, [item("gtceu:lv_forming_press"), item("odd:coin_mold"), item("odd:steel_coin", 8)],
+    quest("mint", "Mint Your Own Coins", 10, 4.5,
+          [item("gtceu:lv_forming_press"), item("odd:coin_mold"), item("odd:steel_coin", 8)],
           after=["assembler"], optional=True,
-          text=["Shape an empty mold with a file to get a coin mold. A forming press with this mold turns bronze plates "
-                "into bronze coins and steel plates into steel coins. The mold is not used up.",
-                "Each tier has its own coin, made of its own metal in a forming press of its own voltage. All coins cost "
-                "about the same for their worth, so mint the metal that you have too much of."]),
+          text=["Shape an empty mold with a file to get a coin mold. A forming press with this mold turns bronze "
+                "plates into bronze coins and steel plates into steel coins. The mold is not used up.",
+                "Each tier has its own coin, made of its own metal in a forming press of its own voltage. All coins "
+                "cost about the same for their worth, so mint the metal that you have too much of."]),
 ]

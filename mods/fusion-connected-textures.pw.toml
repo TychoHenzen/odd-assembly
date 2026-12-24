@@ -1,0 +1,13 @@
+name = "Fusion (Connected Textures)"
+filename = "fusion-1.3.18.1-forge-mc1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5cbbe26231ef051fdd90992357a841e592a5dcb8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10557449
+project-id = 854949

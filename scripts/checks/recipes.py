@@ -9,13 +9,13 @@ fit `machine`, for example:
 """
 from collections import Counter
 
-from . import ae2, blood_magic, botania, create, lychee
+from . import ae2, blood_magic, botania, create, lychee, rechiseled
 from .adapter import crafting, grid, machine
 from .rules import Slot, need
 
 # Mods with several recipe types have a module each. It holds their ADAPTERS, the types
 # they IGNORE, and the ACTIONS that need no recipe.
-MODULES = (create, botania, blood_magic, lychee, ae2)
+MODULES = (create, botania, blood_magic, lychee, ae2, rechiseled)
 
 
 def stonecutting(recipe, context):
