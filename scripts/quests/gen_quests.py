@@ -24,6 +24,7 @@ import chapters as book  # noqa: E402
 import prices  # noqa: E402
 import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
+from layout import layout_problems  # noqa: E402
 from quest_data import SHAPES  # noqa: E402
 
 
@@ -206,17 +207,6 @@ def quest_problems(where, quest, exports):
             yield f"{where}: has a count or amount below 1"
 
 
-def overlap_problems(modules):
-    """Two quests on one spot hide each other in the book."""
-    for key, module in modules.items():
-        spots = {}
-        for quest in module.QUESTS:
-            near = [name for (x, y), name in spots.items() if abs(x - quest["x"]) < 1 and abs(y - quest["y"]) < 1]
-            if near:
-                yield f"{key}/{quest['key']}: covers {near[0]}"
-            spots[quest["x"], quest["y"]] = quest["key"]
-
-
 def find_problems(modules, exports):
     problems = []
     groups = {key for key, _ in book.GROUPS}
@@ -240,7 +230,7 @@ def find_problems(modules, exports):
         graph[chapter, name] = [dependency(chapter, other) for other in quest["after"]]
         problems += [f"{chapter}/{name}: unknown dependency {'/'.join(other)}"
                      for other in graph[chapter, name] if other not in quests]
-    problems += overlap_problems(modules)
+    problems += layout_problems(modules)
     looping = find_cycle(graph)
     if looping:
         problems.append(f"{'/'.join(looping)}: depends on itself")

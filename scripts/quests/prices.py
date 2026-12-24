@@ -14,22 +14,28 @@ MARKUP = 1.5
 REWARD_SHARE = 0.25
 # Minting a coin may cost at most this much more than the cheapest way to the same money.
 MINT_SPREAD = 1.15
-# Milestone 1 ends at MV, so nothing that needs HV power may set a price.
+# Nothing that needs HV power may set the price of what a player can make at MV, because a
+# recipe of a later tier must never change what an MV shop or an MV quest pays.
 TOO_LATE = ["@power:3"]
+# Items that only HV can make get their price from recipes up to HV power.
+TOO_LATE_HV = ["@power:4"]
 
 
-def cheapest(exports, reach):
+def cheapest(exports, reach, banned=TOO_LATE):
     """Returns ({item: cost of one}, {item: name of its cheapest recipe}, the priced recipes)
-    for all that milestone 1 can make."""
-    solver = Solver(reach.rules, world.START, TOO_LATE, unlikely=world.NEVER_FOUND.fullmatch)
+    for all that a player can make without the power tiers in banned."""
+    solver = Solver(reach.rules, world.START, banned, unlikely=world.NEVER_FOUND.fullmatch)
     priced = list(costs.priced_rules(reach.rules, exports.recipes, reach.read, solver.reaches))
     return (*costs.costs(values.RAW, priced), priced)
 
 
 def item_costs(exports):
-    """Returns {item: cost of one in raw materials} for all that milestone 1 can make."""
+    """Returns {item: cost of one in raw materials} for all that a player can make up to HV.
+    An item that exists at MV keeps its MV cost, and only an item that needs HV takes its cost
+    from the HV recipes."""
     exports.load_recipes()
-    return cheapest(exports, Reach(exports))[0]
+    reach = Reach(exports)
+    return {**cheapest(exports, reach, TOO_LATE_HV)[0], **cheapest(exports, reach)[0]}
 
 
 def coin_chain(root):
@@ -62,21 +68,24 @@ class Prices:
         """The cost of [(item, count)] in raw materials."""
         return sum(self.cost[item] * count for item, count in stacks)
 
-    def price(self, item, count):
-        return self._coins(self.value([(item, count)]) * MARKUP, up=True)
+    def price(self, item, count, top=None):
+        """The coins for count of item, none of them above the coin top, or any coin when top
+        is None. A player holds no coin of a tier that they have not reached yet."""
+        return self._coins(self.value([(item, count)]) * MARKUP, True, top)
 
-    def reward(self, stacks):
-        return self._coins(self.value(stacks) * REWARD_SHARE, up=False)
+    def reward(self, stacks, top=None):
+        return self._coins(self.value(stacks) * REWARD_SHARE, False, top)
 
-    def _coins(self, value, up):
+    def _coins(self, value, up, top):
         """At least one coin, in at most two kinds of coins so that a price is easy to pay."""
+        coins = self.coins if top is None else self.coins[:[coin for coin, _ in self.coins].index(top) + 1]
         amount = max(value / self.unit, 1)
-        fitting = [index for index, (_, worth) in enumerate(self.coins) if worth <= amount]
-        smallest = self.coins[max(fitting[-1] - 1, 0)][1]
+        fitting = [index for index, (_, worth) in enumerate(coins) if worth <= amount]
+        smallest = coins[max(fitting[-1] - 1, 0)][1]
         # The small difference keeps a price of exactly 3 coins from becoming 4.
         amount = int(-(-(amount - 1e-9) // smallest) if up else (amount + 1e-9) // smallest) * smallest
         stacks = []
-        for coin, worth in reversed(self.coins):
+        for coin, worth in reversed(coins):
             if amount >= worth:
                 stacks.append((coin, int(amount // worth)))
                 amount %= worth

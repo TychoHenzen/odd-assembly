@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:aluminium_coin"
 	id: "3710ADBADD206BCE"
-	order_index: 14
+	order_index: 15
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [

@@ -2,6 +2,13 @@
 
 A chapter module sets TITLE, ICON and QUESTS, and may set GROUP to a key from
 GROUPS in chapters/__init__.py. Its file name is the chapter's key.
+
+A chapter reads from left to right, so a quest has a larger x than the quests it needs. A
+chapter that sets DIRECTION = "down" reads from top to bottom, with a larger y instead. The
+generator also refuses overlapping icons, a line under a quest and two shown lines that
+cross. layout.py holds the rules. A quest with hide_lines=True shows the lines to its
+prerequisites only when the player points at it, which is the one way to keep a chapter whose
+prerequisites cannot all be drawn without a crossing.
 """
 
 
@@ -48,7 +55,8 @@ def quest(key, title, x, y, tasks, text=(), after=(), rewards=(), icon=None,
     A repeat quest can be done again, after cooldown seconds. A hidden quest stays
     out of sight until its dependencies are done. An optional quest does not count for the
     completion of its chapter. choice lists rewards of which the player picks one.
-    hide_lines=True leaves out the lines to the quests before it.
+    hide_lines=True leaves out the lines to the quests before it until the player points at the
+    quest. Use it only where those lines cannot be drawn without crossing others.
 
     The key and the order of tasks and rewards decide the IDs, which hold every
     player's progress. Keep keys as they are, and add new tasks at the end.

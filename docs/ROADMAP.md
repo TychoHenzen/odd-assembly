@@ -759,10 +759,15 @@ of minting it, and every price follows from that:
    starting at 25 percent, so quests give a head start without paying for
    the next tier. The smallest reward is one bronze coin.
 5. An ATM changes every coin into the others, so money is worth what the cheapest
-   coin costs to mint. The generator fails when minting another tier's coin costs
+   coin costs to mint. The stainless steel coin takes 14 stainless steel plates in an HV
+   forming press, which is what ten aluminium coins cost. The generator fails when minting another tier's coin costs
    over 15 percent more than that.
 6. Lightman's own coin mint, chocolate coins, coin loot, villager trades and starting
    coins are all off, so quests and presses are the only sources of coins.
+7. A tier's price never changes when a later tier adds recipes. An item that a player can make
+   up to MV keeps its MV cost, and only an item that needs HV power takes its cost from the
+   HV recipes. The shops and quests before HV pay no coin above aluminium, because a player
+   holds no stainless steel coin yet.
 
 **The generator.** `scripts/quests/values.py` holds the value of each raw material, and
 `scripts/checks/costs.py` works out every other cost from the exported recipes, with
@@ -886,6 +891,13 @@ crafts made a single item once. This phase put them into the supply chains.
    three groups of `scripts\test-turtles.ps1`.
 
 ### Phase 5 onward: one milestone per tier
+
+Done for HV so far: the chapter `7. High Voltage` follows "Milestone 1 Complete", with stainless steel, the HV
+hull, motor, polarizer, forming press and assembler, and the stainless steel coin. The AE2
+chapter goes on with the 16k cell and the extended pattern provider, and the shop chapter
+"Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
+Its gates (the ore factory, the field cores, Create's HV parts, and Botania and Blood
+Magic in HV parts) each add their own quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 

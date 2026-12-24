@@ -20,6 +20,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
 import gen_fields  # noqa: E402
 import gen_quests  # noqa: E402
+import layout  # noqa: E402
 import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
@@ -31,7 +32,8 @@ from checks.references import References, quest_problems  # noqa: E402
 from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
-from quest_data import check, command, fluid, item, quest, reward  # noqa: E402
+from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
+from test_hv import HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
 def server_scripts():
@@ -562,6 +564,7 @@ class GeneratorTest(unittest.TestCase):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root)
         self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP
+        self.coin = shop.MV_COIN
         self.modules = {
             "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
                 quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
@@ -580,11 +583,13 @@ class GeneratorTest(unittest.TestCase):
         gen_quests.prices = types.SimpleNamespace(
             Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2}, coin_chain=lambda root: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
+        shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])
         self.addCleanup(self.restore)
 
     def restore(self):
         gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP = self.saved
+        shop.MV_COIN = self.coin
 
     def run_generator(self):
         real = os.listdir
@@ -652,6 +657,50 @@ class GeneratorTest(unittest.TestCase):
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
 
+    def test_refuses_a_layout_that_breaks_a_rule(self):
+        quests = self.modules["one"].QUESTS
+        for bad, text, direction in (
+                (gate("big", "Big", 0, 1.2, check(), text="T"), "one/big: covers start at drawn size", "right"),
+                (quest("far", "Far", 4, 0, check(), after=["start"], text="T"),
+                 "one/far: the line from start runs under other", "right"),
+                (quest("back", "Back", -3, 0, check(), after=["one/start"], text="T"),
+                 "one/back: stands left of or level with start", "right"),
+                (quest("up", "Up", 5, -2, check(), after=["start"], text="T"),
+                 "one/up: stands above or level with start", "down")):
+            with self.subTest(text):
+                self.modules["one"].QUESTS = quests + [bad]
+                self.modules["one"].DIRECTION = direction
+                code, output = self.run_generator()
+                self.assertEqual(code, 1)
+                self.assertIn(text, output)
+                self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+
+    def test_refuses_lines_that_cross_unless_the_book_hides_them(self):
+        crossing = [quest("a", "A", 0, 4, check(), text="T"), quest("b", "B", 0, 6, check(), text="T"),
+                    quest("c", "C", 4, 6, check(), after=["a"], text="T"),
+                    quest("d", "D", 4, 4, check(), after=["b"], text="T")]
+        self.modules["one"].QUESTS += crossing
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn("one/", output)
+        self.assertIn("the line from a crosses the line from b to d", output)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+        # The lines into a quest that hides them do not count, but the quest keeps its prerequisite.
+        crossing[3]["hide_lines"] = True
+        self.assertEqual(self.run_generator()[0], 0)
+        self.assertEqual(self.read("chapters/one.snbt")["quests"][-1]["hide_dependency_lines"], True)
+
+    def test_lines_that_meet_in_a_quest_do_not_cross(self):
+        self.modules["one"].QUESTS += [quest("a", "A", 4, 2, check(), after=["start"], text="T"),
+                                       quest("b", "B", 4, -2, check(), after=["start"], text="T")]
+        self.assertEqual(self.run_generator()[0], 0)
+
+    def test_the_real_chapters_keep_the_layout_rules(self):
+        book = importlib.import_module("chapters")
+        modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
+        self.assertEqual(list(layout.layout_problems(modules)), [])
+        self.assertEqual(modules["electronics"].DIRECTION, "down")
+
 
 class CostTest(unittest.TestCase):
     def test_takes_the_cheapest_recipe(self):
@@ -692,6 +741,12 @@ class PriceTest(unittest.TestCase):
     def test_a_reward_is_a_quarter_of_the_value_rounded_down(self):
         self.assertEqual(self.prices.reward([("a:gem", 5)]), [("a:small", 8)])
         self.assertEqual(self.prices.reward([("a:gem", 1)]), [("a:small", 1)])
+
+    def test_a_price_and_a_reward_stay_below_the_top_coin(self):
+        # A player who has not reached the tier of a coin holds none of it.
+        self.assertEqual(self.prices.price("a:hull", 1, top="a:middle"), [("a:middle", 15), ("a:small", 2)])
+        self.assertEqual(self.prices.reward([("a:hull", 10)], top="a:middle"), [("a:middle", 25), ("a:small", 2)])
+        self.assertEqual(self.prices.reward([("a:hull", 10)]), [("a:big", 2), ("a:middle", 5)])
 
     def test_reports_a_coin_that_costs_too_much_to_mint(self):
         self.assertEqual(list(self.prices.problems()), [])
@@ -963,6 +1018,8 @@ class ShopTest(unittest.TestCase):
         ])}
         self.prices = Prices({"a:small": 1, "a:gem": 7}, COINS)
         self.addCleanup(setattr, shop, "SHOP", shop.SHOP)
+        self.addCleanup(setattr, shop, "MV_COIN", shop.MV_COIN)
+        shop.MV_COIN = "a:small"
 
     def build(self, sold):
         shop.SHOP = [("lv", "Shop", "a:small", {"Raw Materials": [(sold, 2, "Gems")]})]
@@ -982,6 +1039,16 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(shop.add_rewards(self.modules, self.prices), [])
         self.assertEqual([[reward["count"] for reward in entry["rewards"]] for entry in self.modules["one"].QUESTS],
                          [[7], [1], []])
+
+    def test_a_chapter_pays_no_coin_above_its_own_top_coin(self):
+        rich = Prices({"a:small": 1, "a:middle": 10, "a:big": 100, "a:gem": 700}, COINS)
+        self.assertEqual(shop.add_rewards(self.modules, rich), [])
+        early = self.modules["one"].QUESTS[1]
+        self.assertEqual(early["rewards"], [reward("a:small", 175, team=True)])
+        early["rewards"] = []
+        self.modules["one"].COIN = "a:big"
+        shop.add_rewards(self.modules, rich)
+        self.assertEqual(early["rewards"], [reward("a:big", 1, team=True), reward("a:middle", 7, team=True)])
 
 
 if __name__ == "__main__":

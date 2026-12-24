@@ -5,10 +5,10 @@ ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("aluminium", "Aluminium", 0, 0, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
+    quest("aluminium", "Aluminium", 0, 8.25, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
           text="The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes "
                "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
-    gate("smoke", "Smoked Sawdust", 0, -3.5, item("odd:smoked_sawdust", 16), after=["aluminium"],
+    gate("smoke", "Smoked Sawdust", 2, 6, item("odd:smoked_sawdust", 16), after=["aluminium"],
          text=["The phenolic board of every good circuit takes sawdust that a smoker has cured: two for every pair "
                "of boards. Put wood dust and fuel into a smoker. It is quick, five seconds for each dust. Plain wood "
                "dust no longer goes into the board.",
@@ -16,7 +16,7 @@ QUESTS = [
                "second hopper below the smoker, with a chest below that for the smoked dust, and feed fuel from a "
                "hopper at the side. It needs no player near it. A row of smokers beside one belt of hoppers keeps up "
                "with a circuit line."]),
-    gate("temper", "Tempered Rod", 0, 1.5, item("odd:tempered_rod", 16), after=["aluminium"],
+    gate("temper", "Tempered Rod", 0.5, 9.5, item("odd:tempered_rod", 16), after=["aluminium"],
          text=["Every MV motor takes one aluminium rod that a blast furnace tempered. A blast furnace is a furnace "
                "with five iron ingots and three smooth stone around it. Put an aluminium rod and fuel into it and "
                "take out the tempered rod after five seconds. A plain furnace does not do it, and neither does the "
@@ -24,7 +24,7 @@ QUESTS = [
                "To automate it, put a hopper on top of the blast furnace with a chest of aluminium rods on it, a "
                "second hopper below with a chest for the tempered rods, and fuel from a hopper at the side. Motors "
                "go into pistons, pumps, conveyors and robot arms, so this line runs all the time."]),
-    gate("plunger", "Forged Plunger", 0, 3, item("odd:forged_plunger", 16), after=["aluminium"],
+    gate("plunger", "Forged Plunger", 1, 4.5, item("odd:forged_plunger", 16), after=["aluminium"],
          text=["Every MV electric piston takes a plunger from a smithing table. Put a steel bolt in the left slot, "
                "an aluminium rod in the middle and an aluminium plate on the right. A smithing table is two iron "
                "ingots and four planks. A plain crafting table cannot do it.",
@@ -32,13 +32,13 @@ QUESTS = [
                "smithing pattern in the pattern encoding terminal and put the pattern into a molecular assembler on "
                "your ME network. The assembler forges plungers from the bolts, rods and plates in the network with "
                "no player near it."]),
-    quest("good_circuit", "Good Circuit", 2, -3.5, item("gtceu:good_electronic_circuit", 2),
+    quest("good_circuit", "Good Circuit", 4, 5.25, item("gtceu:good_electronic_circuit", 2),
           after=["blood/slate", "lv/assembler", "electronics/diodes", "smoke"],
           text=["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, "
                 "wood pulp and glue into two bare boards. One slate makes two boards.",
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
                 "assembler for one circuit."]),
-    quest("mv_casing", "MV Machine Casing", 2, -1.5, item("gtceu:mv_machine_casing", 3),
+    quest("mv_casing", "MV Machine Casing", 2, 7.5, item("gtceu:mv_machine_casing", 3),
           after=["aluminium", "steam/lv_casing"],
           text=["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight "
                 "steel rods and four brass casings, and gives three casings.",
@@ -46,52 +46,52 @@ QUESTS = [
                 "a second wall lets you make both casings at once.",
                 "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot "
                 "covers."]),
-    gate("mv_hull", "MV Machine Hull", 2, 0, item("gtceu:mv_machine_hull"),
+    gate("mv_hull", "MV Machine Hull", 4, 7.5, item("gtceu:mv_machine_hull"),
          after=["mv_casing", "miniature/first_craft"],
          text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "
                "the frames before you build many machines, and set a mechanical chisel to the insulator, because the "
                "hulls take dozens of them.",
                "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls "
                "go into each field of cores. The chapter Miniaturization goes on from here."]),
-    quest("mv_emitter", "MV Emitter", 5, -3.5, item("gtceu:mv_emitter"),
+    quest("mv_emitter", "MV Emitter", 8, 0, item("gtceu:mv_emitter"),
           after=["botania/elemental_runes", "good_circuit"],
           text="An assembler makes the emitter, and an LV assembler is enough. It takes a rune of fire and a rune of "
                "air."),
-    quest("mv_sensor", "MV Sensor", 5, -5, item("gtceu:mv_sensor"),
+    quest("mv_sensor", "MV Sensor", 14, 3.75, item("gtceu:mv_sensor"),
           after=["botania/elemental_runes", "good_circuit"],
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."),
-    quest("mv_motor", "MV Motor", 2, 1.5, item("gtceu:mv_electric_motor", 2),
+    quest("mv_motor", "MV Motor", 6, 10, item("gtceu:mv_electric_motor", 2),
           after=["aluminium", "odd2/magnet_supply", "temper"],
           text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
                "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
-    quest("mv_pump", "MV Pump", 2, 3, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve"],
+    quest("mv_pump", "MV Pump", 10, 11.25, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve"],
           text="An MV pump beats with two heart valves from the blood altar. Chemical reactors, mixers, centrifuges and ore "
                "washers take pumps, and so does the drilling rig."),
-    gate("mv_assembler", "MV Assembler", 4, 0, item("gtceu:mv_assembler"),
+    gate("mv_assembler", "MV Assembler", 8, 3, item("gtceu:mv_assembler"), hide_lines=True,
          after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "plunger"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you "
                "craft anything by hand from here on."]),
-    quest("mv_power", "MV Power", 4, -1.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
+    quest("mv_power", "MV Power", 8, 8.25, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
           text=["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good "
                 "enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that "
                 "has too little power loses its progress, so watch the first long recipes."]),
-    quest("ebf_mv", "A Stronger Furnace", 7.5, -1.5, item("gtceu:mv_energy_input_hatch", 2), after=["mv_power"],
+    quest("ebf_mv", "A Stronger Furnace", 10, 8.25, item("gtceu:mv_energy_input_hatch", 2), after=["mv_power"],
           text="Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, "
                "such as kanthal. Everything else runs faster."),
-    quest("mv_circuit_assembler", "MV Circuit Assembler", 6, 0, item("gtceu:mv_circuit_assembler"), shape="gear", size=1.25,
+    quest("mv_circuit_assembler", "MV Circuit Assembler", 18, 2.25, item("gtceu:mv_circuit_assembler"), shape="gear", size=1.25,
           after=["mv_assembler", "mv_emitter", "integrated"],
           text=["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit "
                 "assembler makes them from your first chips, so nothing forbids it.",
                 "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each "
                 "phenolic board, and so from half a slate."]),
-    quest("integrated", "Integrated Circuit", 8, 0, [item("gtceu:basic_integrated_circuit", 4), item("gtceu:lv_circuit_assembler")],
+    quest("integrated", "Integrated Circuit", 16, 3.75, [item("gtceu:basic_integrated_circuit", 4), item("gtceu:lv_circuit_assembler")],
           after=["electronics/chips"],
           text=["A chip replaces a handful of tubes, and one chip makes two basic circuits. One wafer cuts into eight chips, one "
                 "boule into sixteen wafers, and eight seeds grow one boule.",
                 "So 256 circuits hang on four crystals that grew under a dripping stalactite."]),
-    challenge("circuit_plant", "The Circuit Plant", 8, 1.5, [check(), item("gtceu:good_integrated_circuit", 16)],
+    challenge("circuit_plant", "The Circuit Plant", 18, 4.5, [check(), item("gtceu:good_integrated_circuit", 16)],
               after=["integrated", "electronics/litho_line"], icon="gtceu:good_integrated_circuit",
               text=["Join the lines: wafers from the light pool, slates from the altar, junctions from the mana pool, cable "
                     "from the latex pool.",
@@ -100,32 +100,32 @@ QUESTS = [
                     "Failure: a network that orders all circuits at once drains every buffer, and then the slowest line "
                     "decides. Keep a stock and refill it, instead of ordering when you need them."],
               choice=[reward("ae2:logic_processor", 8), reward("odd:developed_wafer", 8), reward("bloodmagic:blankslate", 16)]),
-    quest("mv_chem", "MV Chemical Reactor", 4, 1.5, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"],
+    quest("mv_chem", "MV Chemical Reactor", 12, 6.75, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"], hide_lines=True,
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
                "saves half of the glue in hulls and three quarters of the gallium in junction diodes."),
-    quest("polyethylene", "Polyethylene", 6, 1.5, item("gtceu:polyethylene_plate", 8), after=["lv/chem"],
+    quest("polyethylene", "Polyethylene", 0, 11.25, item("gtceu:polyethylene_plate", 8), after=["lv/chem"],
           text=["Ethylene and oxygen in a chemical reactor. Ethylene comes from ethanol, which wood tar and plants give, or "
                 "from oil.",
                 "The fluid insulates hulls and diodes, and the sheets go into pipes and casings. This is where the "
                 "pack changes from smithing to chemistry."]),
-    quest("milestone", "Milestone 1 Complete", 10, 0, check(), shape="gear", size=2, hide_lines=True,
+    quest("milestone", "Milestone 1 Complete", 18, 8.25, check(), shape="gear", size=2,
           after=["ae2/autocraft", "integrated", "mv_chem", "mv_motor", "mv_sensor", "miniature/automate", "pocket/large_room"],
           text=["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an "
                 "altar, and a factory inside a box.",
-                "This is the end of the first release. Later updates continue into HV."]),
-    quest("drilling_rig", "Oil from the Void", 4, 3, item("gtceu:mv_fluid_drilling_rig"), after=["mv_chem"],
+                "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
+    quest("drilling_rig", "Oil from the Void", 14, 6, item("gtceu:mv_fluid_drilling_rig"), after=["mv_chem"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
                 "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. "
                 "If yours holds natural gas, build the rig 128 blocks further on.",
                 "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]),
-    quest("mv_ores", "Ores for MV", 0, 4.5, [item("gtceu:raw_cobaltite", 4), item("gtceu:raw_vanadium_magnetite", 4)],
+    quest("mv_ores", "Ores for MV", 2, 10.5, [item("gtceu:raw_cobaltite", 4), item("gtceu:raw_vanadium_magnetite", 4)],
           text="Crushed diorite gives cobaltite and vanadium magnetite with an iron mesh or better. An orechid finds them "
                "too."),
-    quest("platinum", "Platinum", 2, 4.5, item("gtceu:raw_platinum", 4), after=["mv_ores"],
+    quest("platinum", "Platinum", 4, 11.25, item("gtceu:raw_platinum", 4), after=["mv_ores"],
           text="In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, "
                "because the pieces are rare."),
-    quest("mv_storage", "Advanced Storage", 2, -5,
+    quest("mv_storage", "Advanced Storage", 6, 0,
           [item("functionalstorage:netherite_upgrade"), item("toms_storage:ts.adv_wireless_terminal")],
           after=["good_circuit"], optional=True,
           text="The last drawer upgrade and the long range wireless terminal need aluminium plates and MV "

@@ -15,7 +15,7 @@
 			tasks: [{ count: 4L, id: "20518BA2EAF18378", item: "botania:fertilizer", type: "item" }]
 			title: "Floral Fertilizer"
 			x: 0.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["0DE3AE4EC3AE29D9"]
@@ -25,7 +25,7 @@
 			tasks: [{ id: "7CA6147DF2DC8CFC", item: "botania:apothecary_default", type: "item" }]
 			title: "Petal Apothecary"
 			x: 2.0d
-			y: 0.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["1D8F0FF0D4514BE9"]
@@ -35,7 +35,7 @@
 			tasks: [{ id: "4B630E5601D38066", item: "botania:pure_daisy", type: "item" }]
 			title: "Pure Daisy"
 			x: 4.0d
-			y: 0.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["7C2774BFB92079A6"]
@@ -45,7 +45,7 @@
 			tasks: [{ count: 16L, id: "1BAECE84D18C998B", item: "botania:livingrock", type: "item" } { count: 8L, id: "20232746C7ABD42F", item: "botania:livingwood_log", type: "item" }]
 			title: "Living Stone and Wood"
 			x: 6.0d
-			y: 0.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["31220AADFCF89D59"]
@@ -54,8 +54,8 @@
 			rewards: [{ count: 5, id: "574A2D48D6DBACCF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "6F0028872A5BCE8E", item: "botania:twig_wand", type: "item" }]
 			title: "Wand of the Forest"
-			x: 6.0d
-			y: -1.5d
+			x: 8.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["31220AADFCF89D59"]
@@ -65,7 +65,7 @@
 			tasks: [{ count: 2L, id: "68F48C048D67E7DB", item: "botania:endoflame", type: "item" }]
 			title: "Endoflame"
 			x: 8.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["31220AADFCF89D59"]
@@ -74,8 +74,8 @@
 			rewards: [{ count: 6, id: "16F2EB3C73CCB2AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3967C466B2C2A949", item: "botania:mana_spreader", type: "item" } { id: "1BA4CCEA62EA9056", item: "botania:mana_pool", type: "item" }]
 			title: "Mana Pool"
-			x: 8.0d
-			y: 0.0d
+			x: 10.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["62A2532A310B1993"]
@@ -84,8 +84,8 @@
 			rewards: [{ count: 5, id: "222F18D9DE895DF0", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4DD51A43C712FA69", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "4EFDA52CC352B855", item: "botania:manasteel_ingot", type: "item" } { id: "63D8F4C935878838", item: "botania:mana_pearl", type: "item" } { id: "1A4F839FAA2F1491", item: "botania:mana_diamond", type: "item" }]
 			title: "Mana Infusion"
-			x: 10.0d
-			y: 0.0d
+			x: 12.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["37FE44D4EED11E54"]
@@ -94,8 +94,8 @@
 			rewards: [{ id: "5FE9F2D176850AD6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4A7686A9F066AC6E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "28D6D250B819769A", item: "botania:runic_altar", type: "item" }]
 			title: "Runic Altar"
-			x: 12.0d
-			y: 0.0d
+			x: 14.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["2EEDF4E48BE441BF"]
@@ -104,8 +104,8 @@
 			rewards: [{ count: 2, id: "4A59815C13112D53", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1AD1E4289482AC11", item: "botania:rune_water", type: "item" } { id: "7F1C7AD381C92AEA", item: "botania:rune_fire", type: "item" } { id: "1203956CB97EE091", item: "botania:rune_earth", type: "item" } { id: "2CEA3A82C51F30F8", item: "botania:rune_air", type: "item" }]
 			title: "Elemental Runes"
-			x: 14.0d
-			y: 0.0d
+			x: 16.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["086B9B6785323501" "7CEE3C7926847FDA"]
@@ -113,8 +113,8 @@
 			id: "6130F0CE0D0BD231"
 			tasks: [{ id: "346FF1BB2CB99FEB", type: "checkmark" }]
 			title: "Automate the Runes"
-			x: 16.0d
-			y: 0.0d
+			x: 18.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["086B9B6785323501"]
@@ -125,8 +125,8 @@
 			shape: "diamond"
 			tasks: [{ id: "62E83277C8766A47", item: "botania:orechid", type: "item" } { count: 4L, id: "176575EECD80B3DC", item: "gtceu:raw_garnierite", type: "item" }]
 			title: "Ore from Mana"
-			x: 16.0d
-			y: -1.5d
+			x: 18.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0396EC8DC606F009" "7CEE3C7926847FDA"]
@@ -138,8 +138,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "33C933F127F65B8C", type: "checkmark" } { count: 8L, id: "75B078078A56DD6E", item: "gtceu:raw_chromite", type: "item" }]
 			title: "A Quarry of One Flower"
-			x: 18.0d
-			y: -1.5d
+			x: 20.0d
+			y: 0.0d
 		}
 	]
 	title: "Botania"
