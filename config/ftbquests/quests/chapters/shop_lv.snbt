@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:steel_coin"
 	id: "0BCFF6669C65FB52"
-	order_index: 14
+	order_index: 17
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [

@@ -8,6 +8,7 @@ name in CHAPTERS, which also sets the order of the chapters in the book.
 GROUPS = [
     ("milestone1", "The Main Line: Island to MV"),
     ("milestone2", "The Main Line: High Voltage"),
+    ("guides", "Mod Guides"),
     ("odd", "Odd Crafting"),
     ("magic", "Magic for Engineers"),
     ("shop", "Shop"),
@@ -27,6 +28,9 @@ CHAPTERS = [
     "botania",
     "blood",
     "hv",
+    "guide_create",
+    "guide_turtles",
+    "guide_storage",
 ]
 
 BOOK_ICON = "compactcrafting:field_projector"

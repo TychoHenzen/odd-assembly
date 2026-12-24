@@ -1,0 +1,51 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_turtles"
+	group: "3C304D7725174FD3"
+	icon: "computercraft:turtle_advanced"
+	id: "44DF3CF9B260A36E"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7CEE3C7926847FDA" "66A17F27DEF397F7"]
+			description: ["A turtle does only what its hands can do, and you give it hands in a crafting grid. Put the turtle and a diamond pickaxe next to each other, and it comes out as a turtle with a pickaxe, which digs. An axe, a shovel and a hoe work the same way." "" "A crafting table in the grid gives a turtle that can craft in its own slots. The programs of the pack need no such turtle. The tend program wants a pickaxe, and the blast program wants an advanced turtle, because an explosion destroys a normal one."]
+			id: "721F3370B113A978"
+			rewards: [{ count: 5, id: "656FF1ADE81FDB55", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "31AE2EC30F921100", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "676DA119FC95762A", item: "minecraft:diamond_pickaxe", type: "item" }]
+			title: "Tools and Tables for a Turtle"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["721F3370B113A978"]
+			description: ["Type edit and the name of a program, such as edit latex, and the turtle shows its text. The pack's programs lie in a folder that nobody can save to, so to change one, copy it first with copy rom/programs/turtle/latex.lua mylatex, and edit the copy." "" "Each program starts with a comment that tells you what it does and how to set up the chest and the turtle. Read it before you build anything, because the layout has to fit exactly." "" "To start a program again after a restart, type edit startup and write the command into it, such as shell.run(\"latex\"). Tick this quest when you have changed a copy of a program."]
+			id: "38A16642A336D210"
+			tasks: [{ id: "419CC34C48416130", type: "checkmark" }]
+			title: "Read and Change a Program"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38A16642A336D210"]
+			description: ["Put a disk drive next to a turtle and a floppy disk in the drive, and the disk shows as a folder called disk. Type copy mylatex disk/mylatex to save the program on the disk." "" "Carry the disk to the next turtle, put it in a drive there and type copy disk/mylatex mylatex. The programs of the pack are on every turtle already, so a disk is for the ones you write yourself, such as a program that does two of the jobs in turn."]
+			id: "7324D3BA7203751E"
+			rewards: [{ count: 4, id: "6E550C6746799EB2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "70F28B0C5881D32A", item: "computercraft:disk_drive", type: "item" } { id: "50F63CBDE0362A9F", item: "computercraft:disk", type: "item" }]
+			title: "Copy a Program to Another Turtle"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7324D3BA7203751E" "7CEE3C7926847FDA"]
+			description: ["The pack adds seven programs to every turtle, and three short names for them. The quest that sets each one up is named here." "" "field builds a miniaturization field, and frames is short for field miniaturized_frame: Automated Miniaturization, in Miniaturization." "" "tend looks after a row of blocks: A Kiln That Runs Itself, in Crafting in the World, and The Crystal Cave, in Crystals, Light and Chips." "" "dip works a pool: Keep the Pool Full, in Crafting in the World." "" "blast makes diamonds and clad steel, and diamonds is short for blast diamonds: Blasting on Schedule and Automate the Diamonds, in Crafting in the World." "" "strike lets lightning charge a stack, and certus is short for strike certus: Harvest a Thunderstorm in Crafting in the World, and Automate the Lightning in 6. ME Network." "" "runes fills the runic altar: Automate the Runes, in Botania." "" "latex empties the tree taps: Automate the Latex, in 3. Steam Age." "" "Type a name alone and the program tells you how to use it. Tick this quest when you know where each one belongs."]
+			id: "280AD0AD7E995952"
+			tasks: [{ id: "0004B6EE12A16F53", type: "checkmark" }]
+			title: "Ten Programs, Ten Quests"
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "Turtles"
+}
