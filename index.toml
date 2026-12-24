@@ -330,7 +330,7 @@ hash = "c967cc2803ac4aa5daa042d939fc075abafdd440c04956713243755017e10a5e"
 
 [[files]]
 file = "kubejs/server_scripts/chisel.js"
-hash = "9cd7035f7c38c5c22eeee7b7ba4dfbb7ed0a69e9b76f5a457d5c4eb972a149ec"
+hash = "db82cd5574be367b46bb050cd2fc6cd6347e3e5ddd88e043ed4a66578e01e2ac"
 
 [[files]]
 file = "kubejs/server_scripts/coins.js"
