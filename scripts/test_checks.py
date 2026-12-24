@@ -784,9 +784,8 @@ def solve_coil(rules, drop):
     return Solver([entry for entry in rules if entry.name not in drop], dict.fromkeys(COIL_START, ENDLESS))
 
 
-def lost_by_a_ban(rules, start, banned, keys):
-    """The keys among `keys` that a player cannot reach once `banned` is banned."""
-    solver = Solver(rules, start, banned=[banned])
+def lost_by_a_ban(solver, keys):
+    """The keys among `keys` that a player cannot reach with this solver, which has a key banned."""
     return {key for key in keys if not solver.reaches(key)}
 
 
@@ -809,6 +808,11 @@ def book_entry(spec):
     number, title, keys, deps, more = BookQuest(*spec)
     tasks = [{"type": "item", "item": key} for key in keys]
     return {"id": number, "title": title, "tasks": tasks, "dependencies": list(deps), **more}
+
+
+def required_askers(askers, waited_for):
+    """The askers that a player cannot skip and that a quest waits for (`waited_for` holds their IDs)."""
+    return [other for other in askers if not other.optional and other.id in waited_for]
 
 
 def lines_behind(book, name):
@@ -960,7 +964,8 @@ class GateTest(unittest.TestCase):
         masks = essentials.essentials(solver, start, tracked)
         for banned in tracked:
             with self.subTest(banned):
-                self.assertEqual(held_by_masks(masks, tracked, banned), lost_by_a_ban(rules, start, banned, tracked))
+                lost = lost_by_a_ban(Solver(rules, start, banned=[banned]), tracked)
+                self.assertEqual(held_by_masks(masks, tracked, banned), lost)
 
     def book(self, *quests, shop=()):
         """Quest files as read_quests gives them. A quest is (id, title, [keys], [prerequisite IDs], extra fields)."""
@@ -1070,8 +1075,7 @@ class GateTest(unittest.TestCase):
         book, by_name = self.real_book()
         hull = by_name["4. Low Voltage / LV Machine Hull"]
         askers = [other for other in book.values() if "gtceu:tin_single_cable" in other.keys]
-        hull_waits_for = waits.waits_for(book)[hull.id]
-        self.assertTrue([other for other in askers if not other.optional and other.id in hull_waits_for])
+        self.assertTrue(required_askers(askers, waits.waits_for(book)[hull.id]))
         for other in askers:
             self.assertNotIn(hull.id, lines_behind(book, other.id), other.where)
 
