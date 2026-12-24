@@ -47,6 +47,11 @@ changes the design, update the roadmap in the same commit.
   chapter modules in `scripts/quests/chapters/`. `scripts/quests/quest_data.py`
   documents what a quest can hold. The generator overwrites every quest file, and
   it writes nothing and exits with 1 when it finds a problem.
+  - `scripts/quests/layout.py` holds the layout rules, which the generator enforces: no icons that cover
+    each other at drawn size, no line under a quest, no two shown lines that cross, and every quest after
+    the quests it needs (to the right, or below it when the chapter sets `DIRECTION = "down"`). A quest
+    with `hide_lines=True` hides its lines until the player points at it, so use that only where a crossing
+    cannot be avoided.
   - `scripts/quests/shop.py` lists what the shop sells, and `scripts/quests/values.py`
     holds the value of each raw material.
   - Prices and coin rewards also come from the exported recipes and

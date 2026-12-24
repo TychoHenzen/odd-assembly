@@ -19,6 +19,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
 import gen_fields  # noqa: E402
 import gen_quests  # noqa: E402
+import layout  # noqa: E402
 import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
@@ -30,7 +31,7 @@ from checks.references import References, quest_problems  # noqa: E402
 from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
-from quest_data import check, command, fluid, item, quest, reward  # noqa: E402
+from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 
 
 def server_scripts():
@@ -564,6 +565,50 @@ class GeneratorTest(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+
+    def test_refuses_a_layout_that_breaks_a_rule(self):
+        quests = self.modules["one"].QUESTS
+        for bad, text, direction in (
+                (gate("big", "Big", 0, 1.2, check(), text="T"), "one/big: covers start at drawn size", "right"),
+                (quest("far", "Far", 4, 0, check(), after=["start"], text="T"),
+                 "one/far: the line from start runs under other", "right"),
+                (quest("back", "Back", -3, 0, check(), after=["start"], text="T"),
+                 "one/back: stands left of or level with start", "right"),
+                (quest("up", "Up", 5, -2, check(), after=["start"], text="T"),
+                 "one/up: stands above or level with start", "down")):
+            with self.subTest(text):
+                self.modules["one"].QUESTS = quests + [bad]
+                self.modules["one"].DIRECTION = direction
+                code, output = self.run_generator()
+                self.assertEqual(code, 1)
+                self.assertIn(text, output)
+                self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+
+    def test_refuses_lines_that_cross_unless_the_book_hides_them(self):
+        crossing = [quest("a", "A", 0, 4, check(), text="T"), quest("b", "B", 0, 6, check(), text="T"),
+                    quest("c", "C", 4, 6, check(), after=["a"], text="T"),
+                    quest("d", "D", 4, 4, check(), after=["b"], text="T")]
+        self.modules["one"].QUESTS += crossing
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn("one/", output)
+        self.assertIn("the line from a crosses the line from b to d", output)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+        # The lines into a quest that hides them do not count, but the quest keeps its prerequisite.
+        crossing[3]["hide_lines"] = True
+        self.assertEqual(self.run_generator()[0], 0)
+        self.assertEqual(self.read("chapters/one.snbt")["quests"][-1]["hide_dependency_lines"], True)
+
+    def test_lines_that_meet_in_a_quest_do_not_cross(self):
+        self.modules["one"].QUESTS += [quest("a", "A", 4, 2, check(), after=["start"], text="T"),
+                                       quest("b", "B", 4, -2, check(), after=["start"], text="T")]
+        self.assertEqual(self.run_generator()[0], 0)
+
+    def test_the_real_chapters_keep_the_layout_rules(self):
+        book = importlib.import_module("chapters")
+        modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
+        self.assertEqual(list(layout.layout_problems(modules)), [])
+        self.assertEqual(modules["electronics"].DIRECTION, "down")
 
 
 class CostTest(unittest.TestCase):
