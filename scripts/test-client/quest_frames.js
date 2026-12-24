@@ -1,10 +1,9 @@
 // Test-only client script. scripts/test-client.ps1 -QuestFrames <folder> copies
 // it, quest_book.js and quest_mouse.js into .run/client/kubejs/client_scripts
 // for one run and removes them, so they never ship (scripts/ is not packed).
-// Once the world has loaded it opens the FTB Quests book on the Steam, MV, AE2, HV
-// and Shop: High Voltage chapters and saves a screenshot of each. It also moves the
-// game's mouse over MV Assembler and saves a frame with the lines that the book hides
-// until a quest is pointed at. ODD_QUEST_FRAMES DONE or FAILED in logs/kubejs/client.log ends it.
+// Once the world has loaded it opens the quest book on six chapters and saves a
+// frame of each. One frame has the mouse over MV Assembler, which shows the lines
+// that the book hides. ODD_QUEST_FRAMES DONE or FAILED in client.log ends it.
 
 const Quests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile');
 
@@ -14,7 +13,8 @@ const SHOTS = [
     {name: 'odd-frame-1-steam.png', chapter: 'steam'},
     {name: 'odd-frame-2-mv.png', chapter: 'mv'},
     {name: 'odd-frame-3-ae2.png', chapter: 'ae2'},
-    {name: 'odd-frame-4-mv-assembler-hover.png', chapter: 'mv', hover: 'MV Assembler'},
+    {name: 'odd-frame-4-mv-assembler-hover.png', chapter: 'mv',
+        hover: 'MV Assembler'},
     {name: 'odd-frame-5-hv.png', chapter: 'hv'},
     {name: 'odd-frame-6-shop-hv.png', chapter: 'shop_hv'},
 ];
