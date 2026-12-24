@@ -152,7 +152,7 @@ def first_quests(modules):
 
 
 def build(modules, prices):
-    """Returns ({chapter key: chapter}, problems) for the shop."""
+    """Returns ({chapter key: chapter}, problems). An item that no quest asks for or that has no cost is left out."""
     first = first_quests(modules)
     chapters, problems = {}, []
     for key, title, icon, groups in SHOP:

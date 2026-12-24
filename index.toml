@@ -38,7 +38,7 @@ hash = "d77648f80388b48bd1d3eaeaf6bd5dc8cbcb9ca24c4ca077b2e3a7ba911b69dc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "234cf19d22f006441dd245d09de859bcfe92d5f4aa4c7183183a0227335895d2"
+hash = "e35a8bbfeb49a6ebd57ea59528edb60e1cecddaa93bff51bc6c6af515b4b3d1c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -54,7 +54,7 @@ hash = "ea1fdd483406e0c1790d1bf0eeab3b0ac8235f3d5f231402ed57cacef06e89e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "2fbb60c8db8873fe0b3a4012462f3dfa208becd9fa3cb488f1ca353e27ff7316"
+hash = "5c7eba31e907df1034c36a9eba61dd5530ba537d3928d6c20c8b0ce0e445c27a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"

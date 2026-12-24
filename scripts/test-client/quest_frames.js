@@ -4,7 +4,8 @@
 // Once the world has loaded it opens the FTB Quests book on the Steam, MV and
 // AE2 chapters and saves a screenshot of each. Then it moves the game's mouse
 // over MV Assembler and saves a fourth frame with the lines that the book
-// hides until a quest is pointed at. All of it happens inside the game. The
+// hides until a quest is pointed at. Frames five and six show the HV chapter
+// and the High Voltage shop. All of it happens inside the game. The
 // line ODD_QUEST_FRAMES DONE or FAILED in logs/kubejs/client.log ends the run.
 
 const Quests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile');
@@ -17,6 +18,8 @@ const SHOTS = [
     {name: 'odd-frame-3-ae2.png', chapter: 'ae2'},
     {name: 'odd-frame-4-mv-assembler-hover.png', chapter: 'mv',
         hover: 'MV Assembler'},
+    {name: 'odd-frame-5-hv.png', chapter: 'hv'},
+    {name: 'odd-frame-6-shop-hv.png', chapter: 'shop_hv'},
 ];
 const state = {joined: 0, started: 0, index: 0, stage: 'open', since: 0,
     book: null, done: false};

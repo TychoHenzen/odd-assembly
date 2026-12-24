@@ -33,6 +33,7 @@ from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E4
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
+from test_hv import HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
 def server_scripts():
@@ -961,68 +962,6 @@ class ShopTest(unittest.TestCase):
         self.modules["one"].COIN = "a:big"
         shop.add_rewards(self.modules, rich)
         self.assertEqual(early["rewards"], [reward("a:big", 1, team=True), reward("a:middle", 7, team=True)])
-
-
-class HighVoltageTest(unittest.TestCase):
-    def setUp(self):
-        self.modules = {key: importlib.import_module(f"chapters.{key}") for key in ("mv", "ae2", "hv")}
-        self.hv = {entry["key"]: entry for entry in self.modules["hv"].QUESTS}
-
-    def needs(self, chapter, key):
-        entry = {entry["key"]: entry for entry in self.modules[chapter].QUESTS}[key]
-        return [task["item"] for task in entry["tasks"] if task["type"] == "item"]
-
-    def test_the_book_goes_on_after_milestone_1(self):
-        milestone = {entry["key"]: entry for entry in self.modules["mv"].QUESTS}["milestone"]
-        self.assertNotIn("end of the first release", " ".join(milestone["text"]))
-        first = self.modules["hv"].QUESTS[0]
-        self.assertEqual(self.needs("hv", first["key"]), ["gtceu:hv_machine_hull"])
-        self.assertIn("mv/milestone", first["after"])
-        self.assertEqual(self.modules["hv"].GROUP, "milestone2")
-        book = importlib.import_module("chapters")
-        self.assertIn(("milestone2", "The Main Line: High Voltage"), book.GROUPS)
-        self.assertIn("hv", book.CHAPTERS)
-
-    def test_the_chapter_covers_what_hv_changes(self):
-        self.assertEqual(self.needs("hv", "stainless"), ["gtceu:stainless_steel_ingot"])
-        self.assertEqual(self.needs("hv", "hv_polarizer"), ["gtceu:hv_polarizer"])
-        self.assertEqual(self.needs("hv", "stainless_coin"), ["odd:stainless_steel_coin"])
-        self.assertEqual(self.needs("ae2", "cell_16k"), ["ae2:item_storage_cell_16k"])
-        self.assertEqual(self.needs("ae2", "ex_provider"), ["expatternprovider:ex_pattern_provider"])
-        for entry in self.modules["hv"].QUESTS + self.modules["ae2"].QUESTS[-12:]:
-            self.assertTrue(entry["text"], entry["key"])
-
-    def test_a_dependency_leads_from_the_quest_whose_item_is_needed(self):
-        # The hull takes stainless plates, and the machines below take a hull. The coin takes the
-        # press that prints it, and the 16k component takes the HV assembler.
-        wanted = {("hv", "hv_hull"): "stainless", ("hv", "hv_polarizer"): "hv_hull",
-                  ("hv", "hv_press"): "hv_hull", ("hv", "hv_assembler"): "hv_hull",
-                  ("hv", "stainless_coin"): "hv_press", ("hv", "hv_motor"): "stainless",
-                  ("ae2", "cell_16k"): "hv/hv_assembler", ("ae2", "ex_provider"): "autocraft"}
-        for (chapter, key), before in wanted.items():
-            entry = {entry["key"]: entry for entry in self.modules[chapter].QUESTS}[key]
-            self.assertIn(before, entry["after"], f"{chapter}/{key}")
-        known = {name for name in self.hv} | {"mv/milestone", "odd2/magnet_supply"}
-        for entry in self.modules["hv"].QUESTS:
-            self.assertLessEqual(set(entry["after"]), known, entry["key"])
-
-    def test_the_new_chapters_have_no_overlap_and_the_shop_sells_for_stainless_coins(self):
-        chain = [("odd:bronze_coin", 1), ("odd:steel_coin", 10), ("odd:aluminium_coin", 100),
-                 ("odd:stainless_steel_coin", 1000)]
-        self.addCleanup(setattr, shop, "SHOP", shop.SHOP)
-        shop.SHOP = [row for row in shop.SHOP if row[0] == "hv"]
-        sold = [entry[0] for rows in shop.SHOP[0][3].values() for entry in rows]
-        cost = dict(chain) | dict.fromkeys(sold, 900)
-        # The shop opens after the first quest that asks for each item.
-        stalls, problems = shop.build(self.modules, Prices(cost, chain))
-        self.assertEqual(problems, [])
-        buys = [entry for entry in stalls["shop_hv"].QUESTS if entry["key"].startswith("buy_")]
-        self.assertEqual(len(buys), len(sold))
-        for entry in buys:
-            self.assertEqual(entry["tasks"][0]["item"], "odd:stainless_steel_coin", entry["key"])
-            self.assertEqual(len(entry["after"]), 1, entry["key"])
-        for key, chapter in (("hv", self.modules["hv"]), ("shop_hv", stalls["shop_hv"])):
-            self.assertEqual(list(layout.overlap_problems(key, chapter.QUESTS)), [], key)
 
 
 if __name__ == "__main__":
