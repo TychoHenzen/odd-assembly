@@ -30,7 +30,7 @@ from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import References, quest_problems, quest_tasks, read_quests  # noqa: E402
 from checks.solver import Solver  # noqa: E402
-from checks.stations import gate_lines, station_gates, station_problems  # noqa: E402
+from checks.stations import gate_lines, pack_without, station_gates, station_problems  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
@@ -83,7 +83,7 @@ def stale_sources(exports):
 def station_findings(exports, reach, quest_keys):
     """Returns (gates, problems) of the four vanilla stations, from the recipes that the boot exported."""
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
-    gates = station_gates(reach.rules, reach.kinds, quest_keys)
+    gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
     return gates, station_problems(gates, reach.kinds, crafts)
 
 

@@ -46,6 +46,16 @@ from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
+def world_sites():
+    """Loads scripts/test-turtles/sites.py and builds the sites of the world test. Returns (module, built)."""
+    spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+    sites = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sites)
+    built = sites.Sites()
+    sites.world(built)
+    return sites, built
+
+
 def server_scripts():
     """Maps the file name of each KubeJS server script to its text."""
     folder = os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts")
@@ -1058,11 +1068,7 @@ class GateTest(unittest.TestCase):
         self.assertIn("two stone insulators", " ".join(mv["mv_hull"]["text"]))
 
     def test_the_world_test_chisels_eight_smooth_stone_into_eight_insulators(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.world(built)
+        sites, built = world_sites()
         commands = "\n".join(built.commands)
         self.assertIn('rechiseledcreate:mechanical_chisel[facing=up', commands)
         self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
@@ -1075,10 +1081,10 @@ class GateTest(unittest.TestCase):
         kinds = {"odd:smoking/part": "minecraft:smoking", "odd:machine": "minecraft:crafting_shaped"}
         start = dict.fromkeys(("a:dust", "minecraft:smoker"), ENDLESS)
 
-        def solve(rules, drop):
+        def without(drop):
             return Solver([entry for entry in rules if entry.name not in drop], start)
 
-        gates = stations.station_gates(rules, kinds, {"a:machine"}, solve)
+        gates = stations.station_gates(without, kinds, {"a:machine"})
         found = stations.station_problems(gates, kinds, {"odd:smoking/part": 10})
         # The three stations that this tiny pack does not use are tolls, and the smoker is a gate.
         self.assertEqual(len(found), 6)
@@ -1092,10 +1098,10 @@ class GateTest(unittest.TestCase):
                  rule("bypass", ["a:dust"], "a:machine")]
         kinds = {"odd:smoking/part": "minecraft:smoking"}
 
-        def solve(rules, drop):
+        def without(drop):
             return Solver([entry for entry in rules if entry.name not in drop], {"a:dust": ENDLESS})
 
-        gates = stations.station_gates(rules, kinds, {"a:machine"}, solve)
+        gates = stations.station_gates(without, kinds, {"a:machine"})
         found = stations.station_problems(gates, kinds, {"odd:smoking/part": 9})
         self.assertIn("without the recipes of the smoker, a player still reaches every quest item", found)
         self.assertIn("the MV factory takes 9 crafts of the pack's own recipes on the smoker, fewer than 10", found)
@@ -1144,17 +1150,16 @@ class GateTest(unittest.TestCase):
         self.assertIn("temper", mv["mv_motor"]["after"])
         self.assertIn("plunger", mv["mv_assembler"]["after"])
 
-    def test_the_world_test_runs_a_smoker_a_blast_furnace_and_a_campfire_turtle(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.world(built)
+    def test_the_world_test_builds_a_smoker_a_blast_furnace_and_a_campfire_and_wants_their_parts(self):
+        built = world_sites()[1]
         commands = "\n".join(built.commands)
         for block in ("minecraft:smoker[", "minecraft:blast_furnace[", "minecraft:campfire[lit=true]"):
             self.assertIn(block, commands)
         wanted = {want["item"] for chest in built.chests for want in chest["wants"]}
         self.assertLessEqual({"odd:smoked_sawdust", "odd:tempered_rod", "odd:carbon_slug"}, wanted)
+
+    def test_the_world_test_runs_a_turtle_that_bakes_slugs_with_a_program_that_exists(self):
+        built = world_sites()[1]
         self.assertIn("bake 4", [job for turtle in built.turtles for job in turtle["jobs"]])
         self.assertTrue(os.path.isfile(os.path.join(os.path.dirname(HERE), "kubejs", "data", "computercraft", "lua",
                                                     "rom", "programs", "turtle", "bake.lua")))
