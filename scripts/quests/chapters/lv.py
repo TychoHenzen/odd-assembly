@@ -14,6 +14,17 @@ QUESTS = [
                "to the stone insulator, power it with a shaft, and drop smooth stone on it or feed it from a belt or a "
                "funnel. Without the filter it picks any variant, and the filter keeps it on the insulator. It chisels "
                "with no player near it. You need dozens by MV, because every MV hull takes two as well."]),
+    gate("slug", "Carbon Slug", 0, -3, item("odd:carbon_slug", 8), after=["hull"],
+         text=["Every resistor takes carbon that a campfire baked hard: one slug for every two resistors, or for "
+               "every four with annealed wire. Charcoal dust on a lit campfire turns into a slug after thirty "
+               "seconds, and a campfire holds four. Coal dust and carbon dust no longer make resistors. Right-click "
+               "the dust onto the fire and pick the slug up when it pops out. A circuit takes two resistors, so you "
+               "will bake well over a hundred.",
+               "To automate it, put a turtle on top of a lit campfire, with a solid block on each of the fire's "
+               "other four sides, and a chest of charcoal dust on top of the turtle. Type bake 64. The turtle puts "
+               "four dust on the fire, waits, collects the slugs and puts them back into the chest. A row of "
+               "campfires with a turtle on each of them beats one fire. A turtle needs no fuel for this and works "
+               "with no player near it. Rain does not put a campfire out, but water does."]),
     quest("hull", "LV Machine Hull", 0, 0, item("gtceu:lv_machine_hull"), after=["insulator"], shape="gear",
           text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters and two stone "
                "insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run "
@@ -27,7 +38,7 @@ QUESTS = [
                 "Pistons, pumps, conveyors and robot arms all contain motors. When something takes surprisingly many "
                 "of your cables, this is where they went."]),
     gate("circuit", "Basic Circuit", 2, 0, item("gtceu:basic_electronic_circuit", 2),
-         after=["hull", "electronics/tubes", "odd2/pools", "steam/latex_block"],
+         after=["hull", "electronics/tubes", "odd2/pools", "steam/latex_block", "slug"],
          text=["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every "
                "machine from here on needs circuits.",
                "This is where the odd crafts of the steam age come together. If the tubes or the boards still need "

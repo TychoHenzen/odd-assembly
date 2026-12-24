@@ -23,11 +23,12 @@ import prices  # noqa: E402
 from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
-from checks.factory import print_factory  # noqa: E402
+from checks.factory import factory_demand, print_factory  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import References, quest_problems, quest_tasks, read_quests  # noqa: E402
 from checks.solver import Solver  # noqa: E402
+from checks.stations import station_problems  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
@@ -88,7 +89,10 @@ def check(exports, reach):
     references.check_scripts(os.path.join(ROOT, "kubejs"))
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    quest_keys = {key for _, _, key in quest_tasks(quests)}
+    crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     problems += [(text, None) for text in coil_problems(reach.rules)]
+    problems += [(text, None) for text in station_problems(reach.rules, reach.kinds, quest_keys, crafts)]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 

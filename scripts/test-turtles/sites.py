@@ -111,6 +111,27 @@ def fields(sites):
         field_site(sites, 4040 + 16 * index, 4008, name)
 
 
+def station_site(sites, x, z):
+    """The three stations that a player can automate on the floor. A hopper feeds a smoker and a
+    blast furnace and a hopper below takes the part out, and a turtle on a lit campfire bakes
+    charcoal dust. Each one stands on its own from x to x + 8."""
+    for at, block, item, product in ((x, "smoker", "gtceu:wood_dust", "odd:smoked_sawdust"),
+                                     (x + 4, "blast_furnace", "gtceu:aluminium_rod", "odd:tempered_rod")):
+        sites.chest(at, 103, z, [(item, 4)])
+        sites.add(f"setblock {at} 102 {z} minecraft:hopper[facing=down]",
+                  f"setblock {at} 101 {z} minecraft:{block}[facing=south]",
+                  f"item replace block {at} 101 {z} container.1 with minecraft:coal 4",
+                  f"setblock {at} 100 {z} minecraft:hopper[facing=down]")
+        sites.chest(at, 99, z, [])
+        sites.expect(at, 99, z, (product, 4))
+    # Stone on the other four sides of the fire, so that a slug cannot pop out sideways.
+    sites.add(f"fill {x + 7} 100 {z - 1} {x + 9} 100 {z + 1} minecraft:stone",
+              f"setblock {x + 8} 100 {z} minecraft:campfire[lit=true]")
+    sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])
+    sites.turtle(x + 8, 101, z, ["bake 4"])
+    sites.expect(x + 8, 102, z, ("odd:carbon_slug", 4))
+
+
 def world(sites):
     sites.add("fill 4032 98 4000 4095 112 4015 minecraft:air", "kill @e[type=minecraft:item]",
               "fill 4032 99 4000 4095 99 4015 minecraft:stone", "gamerule randomTickSpeed 200",
@@ -158,6 +179,7 @@ def world(sites):
     sites.expect(4086, 100, 4007, ("gtceu:magnetic_steel_rod", 16))
     sites.add("schedule function odd_test:storm 22s")
     chisel_site(sites, 4092, 4011)
+    station_site(sites, 4034, 4012)
     room(sites)
 
 

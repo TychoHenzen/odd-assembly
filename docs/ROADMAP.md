@@ -141,8 +141,8 @@ crafting column, and section 5 explains the resource column.
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps, anvil cracking | Clamp kiln for all bricks, deployer line for vacuum tubes, latex pools for circuit boards, Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, stone insulators from a chisel in every hull, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
-| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
+| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, stone insulators from a chisel in every hull, carbon slugs from a campfire in every resistor, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
+| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, smoked sawdust, tempered rods and forged plungers from the smoker, blast furnace and smithing table, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
 | IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
@@ -558,6 +558,10 @@ after a recipe change.
 | Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
 | Developed wafers | 161 | Create spout and a lit stream, or two pools |
 | Silicon seeds | 80 (40 grown clusters) | `tend crystals` |
+| Carbon slugs baked on a campfire | 141 (one in every four resistors) | `bake` with a turtle on a campfire |
+| Smoked sawdust | 116 (two in every pair of phenolic boards) | Hoppers around a smoker |
+| Tempered rods | 186 (one in every MV motor) | Hoppers around a blast furnace |
+| Forged plungers | 50 (one in every MV piston) | A molecular assembler with a smithing pattern |
 
 Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
 runs. Until then each LV circuit takes two, and only a deployer line makes them.
@@ -587,6 +591,32 @@ of chiseling, and not the stone. A turtle cannot work the chisel's screen, so a 
 replace the mechanical chisel. The chisel's decorative variants stay free. Steam hulls are bricks and
 take no insulator. `scripts/test-turtles.ps1 -Group world` drops 8 smooth stone on a filtered
 mechanical chisel and expects exactly 8 insulators and nothing else.
+
+### 7.10 The vanilla stations
+
+The furnace, the crafting grid and the GregTech machines make everything that the blast furnace, the
+smoker, the campfire and the smithing table make, so a player could skip all four. Each of them now
+makes one part that goes into a part of every machine, and no other station makes it. The recipes
+are in `kubejs/server_scripts/stations.js`. Removing a station's whole recipe type still leaves
+the other three gates standing, and `scripts/checks/stations.py` proves each one after a boot: it takes
+away every recipe of the type, names the quest items that a player loses, and counts the factory's crafts
+of the pack's own recipes on that station, which must be at least ten (the bar of rule 2).
+
+| Tier | Station | Part | Where it goes | Hand route | Automation |
+|------|---------|------|---------------|------------|------------|
+| LV | Campfire | `odd:carbon_slug` | Every GregTech resistor, so every circuit. Coal dust and carbon dust no longer make one. | Charcoal dust on a lit campfire, four at a time, 30 seconds each | `bake`, a turtle on a lit campfire. The campfire is in the tag `computercraft:turtle_can_use`. |
+| MV | Smoker | `odd:smoked_sawdust` | 2 in every pair of phenolic boards, next to the blank slate | Wood dust and fuel in a smoker, 5 seconds each | A hopper above, a hopper below and a hopper at the side for fuel |
+| MV | Blast furnace | `odd:tempered_rod` | 1 in every MV electric motor, in place of one aluminium rod | An aluminium rod and fuel in a blast furnace, 5 seconds | The same hoppers as the smoker |
+| MV | Smithing table | `odd:forged_plunger` | 1 in every MV electric piston, in place of one aluminium rod | A steel bolt as the template, an aluminium rod and an aluminium plate | A molecular assembler with a smithing pattern, because a smithing table has no inventory |
+
+The campfire's slug is the LV gate, because a resistor is the first part that every circuit has
+in bulk. The other three sit at MV, which is the last tier that the pack has built. HV and later
+stations belong to the tier issues. A steel bolt takes the place of the smithing template, which no
+void world contains. The quest book has a gear-shaped gate quest for each station, in the LV and MV
+chapters, that teaches the hand route and the automation. `scripts/test-turtles.ps1 -Group world`
+runs a smoker and a blast furnace on hoppers with four items each, and a `bake` turtle on a
+campfire with four dust, and expects four of each part. The smithing table's automation has no test
+in the world, because it needs the ME network of the MV chapter.
 
 ## 8. Ores, unification and compression
 

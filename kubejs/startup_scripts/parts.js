@@ -1,5 +1,5 @@
 // The parts that the pack's own gates make (docs/ROADMAP.md, section 7). The recipes are in
-// server_scripts/compact_crafting.js and server_scripts/create.js.
+// server_scripts/compact_crafting.js, server_scripts/create.js and server_scripts/stations.js.
 StartupEvents.registry('item', event => {
   event.create('odd:miniaturized_frame')
     .displayName('Miniaturized Frame')
@@ -44,6 +44,13 @@ StartupEvents.registry('item', event => {
   part('doped_junction', 'Mana-Doped Junction')
   part('heart_valve', 'Heart Valve')
   part('pocket_anchor', 'Pocket Anchor')
+
+  // What a vanilla station makes (docs/ROADMAP.md, section 7.10). The recipes are in
+  // server_scripts/stations.js.
+  part('carbon_slug', 'Carbon Slug')
+  part('smoked_sawdust', 'Smoked Sawdust')
+  part('tempered_rod', 'Tempered Aluminium Rod')
+  part('forged_plunger', 'Forged Plunger')
 })
 
 StartupEvents.registry('fluid', event => {

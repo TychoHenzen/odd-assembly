@@ -4,7 +4,8 @@
 #
 #   -Group basic    frames, diamonds, runes, latex, certus, and a restart of a turtle
 #   -Group fields   one site for each kind of miniaturization field
-#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils, wafers, a mechanical chisel
+#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils, wafers, a mechanical chisel,
+#                   a smoker, a blast furnace and a campfire
 #
 # test-turtles/sites.py builds the sites of a group over the void. After that only the
 # turtles' chunk controllers keep the chunks loaded.
