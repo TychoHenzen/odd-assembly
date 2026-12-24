@@ -2,6 +2,7 @@
 
 Usage: python scripts/test_checks.py
 """
+import collections
 import contextlib
 import importlib
 import importlib.util
@@ -14,10 +15,12 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
+import check_pack  # noqa: E402
 import gen_fields  # noqa: E402
 import gen_quests  # noqa: E402
 import layout  # noqa: E402
@@ -25,7 +28,8 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import coil, exports, factory, gates, insulator, lychee, needs, rechiseled  # noqa: E402
+from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
+from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -911,7 +915,7 @@ class GateTest(unittest.TestCase):
         start = {"a:log": ENDLESS, "a:dust": ENDLESS, "a:seed": ENDLESS}
         solver = Solver(rules, start)
         tracked = {key: number for number, key in enumerate(sorted(solver.supply))}
-        masks = needs.essentials(rules, solver, start, tracked)
+        masks = essentials.essentials(solver, start, tracked)
         for banned in tracked:
             with self.subTest(banned):
                 lost = {key for key in tracked if not Solver(rules, start, banned=[banned]).reaches(key)}
@@ -933,7 +937,7 @@ class GateTest(unittest.TestCase):
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
                  rule("ingot", ["a:pieces"], "a:ingot")]
         start = {"a:log": ENDLESS, "a:dust": ENDLESS}
-        return list(needs.order_problems(files, Solver(rules, start), rules, start))
+        return list(needs.order_problems(files, Solver(rules, start), start))
 
     def test_a_quest_has_to_come_after_the_quest_that_asks_for_what_it_cannot_be_done_without(self):
         # E4: the line names the quest, the item and the quest it lacks.
@@ -946,6 +950,31 @@ class GateTest(unittest.TestCase):
         ingot = ("I", "Ingot", ["a:ingot"], ["P"])
         self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]), ingot)), [])
         self.assertEqual(len(self.order_problems(self.book(mesh, pieces, ingot))), 2)
+
+    def run_check(self, files):
+        """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text)."""
+        rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
+        pack = types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[])
+        reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
+        references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
+        stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
+                 "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
+                 "read_allowlist": mock.Mock(return_value={})}
+        printed = io.StringIO()
+        with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
+            with contextlib.redirect_stdout(printed):
+                return check_pack.check(pack, reach), printed.getvalue()
+
+    def test_check_pack_exits_1_and_names_the_quest_the_item_and_the_quest_it_lacks(self):
+        # E4 through check_pack.check: unhooking order_problems or losing its exit 1 fails this test.
+        mesh, pieces = ("M", "Flint Mesh", ["a:mesh"]), ("P", "Iron Pieces", ["a:pieces"])
+        code, text = self.run_check(self.book(mesh, pieces))
+        self.assertEqual(code, 1)
+        self.assertIn("the quest 1. One / Iron Pieces cannot be done without a:mesh, which 1. One / Flint Mesh "
+                      "asks for, and it does not come after that quest", text)
+        code, text = self.run_check(self.book(mesh, (*pieces, ["M"])))
+        self.assertEqual(code, 0)
+        self.assertIn("PASS: no problems", text)
 
     def test_an_optional_quest_is_never_the_quest_to_wait_for_but_can_be_the_one_that_waits(self):
         mesh = ("M", "Mesh", ["a:mesh"], [], {"optional": True})
@@ -963,7 +992,7 @@ class GateTest(unittest.TestCase):
         self.assertEqual(len(self.order_problems(self.book(*twins, ("P", "Pieces", ["a:pieces"])))), 1)
 
     def test_quests_that_need_each_other_in_a_loop_share_a_component(self):
-        found = needs.components({1: [2], 2: [3, 4], 3: [1], 4: []})
+        found = graph.components({1: [2], 2: [3, 4], 3: [1], 4: []})
         self.assertEqual(found[1], found[2])
         self.assertEqual(found[2], found[3])
         self.assertNotEqual(found[1], found[4])
@@ -982,7 +1011,7 @@ class GateTest(unittest.TestCase):
 
     def real_book(self):
         quests = read_quests(os.path.join(os.path.dirname(HERE), "config", "ftbquests"))
-        book = needs.read_book(quests)
+        book = questbook.read_book(quests)
         return book, {quest.where: quest for quest in book.values()}
 
     def test_the_first_sifting_quests_wait_for_the_flint_mesh(self):
@@ -997,14 +1026,14 @@ class GateTest(unittest.TestCase):
         book, by_name = self.real_book()
         self.assertIn("minecraft:anvil", by_name["Crafting in the World / Cracking Stones"].keys)
         self.assertIn(by_name["Crafting in the World / Cracking Stones"].id,
-                      needs.waits_for(book)[by_name["3. Steam Age / Steam Forge Hammer"].id])
+                      questbook.waits_for(book)[by_name["3. Steam Age / Steam Forge Hammer"].id])
 
     def test_the_lv_hull_comes_after_the_cables_and_no_cable_quest_after_the_hull(self):
         # E3
         book, by_name = self.real_book()
         hull = by_name["4. Low Voltage / LV Machine Hull"]
         askers = [other for other in book.values() if "gtceu:tin_single_cable" in other.keys]
-        self.assertTrue([other for other in askers if not other.optional and other.id in needs.waits_for(book)[hull.id]])
+        self.assertTrue([other for other in askers if not other.optional and other.id in questbook.waits_for(book)[hull.id]])
 
         def behind(name):
             """Every quest that name waits for along any line, even one that only a route opens."""

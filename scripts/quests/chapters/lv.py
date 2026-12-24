@@ -14,7 +14,8 @@ QUESTS = [
                "to the stone insulator, power it with a shaft, and drop smooth stone on it or feed it from a belt or a "
                "funnel. Without the filter it picks any variant, and the filter keeps it on the insulator. It chisels "
                "with no player near it. You need dozens by MV, because every MV hull takes two as well."]),
-    quest("hull", "LV Machine Hull", 0, 3.75, item("gtceu:lv_machine_hull"), after=["insulator", "cable"], shape="gear",
+    quest("hull", "LV Machine Hull", 0, 3.75, item("gtceu:lv_machine_hull"),
+          after=["insulator", "cable"], shape="gear",
           text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two tin cables "
                "and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the "
                "chisel run while you do the rest."),
@@ -98,8 +99,8 @@ QUESTS = [
                     "nothing."],
               choice=[reward("functionalstorage:gold_upgrade", 2), reward("exnihilosequentia:diamond_mesh", 1),
                       reward("create:item_vault", 6)]),
-    quest("crafting_terminal", "Crafting Terminal", 20, 1, item("toms_storage:ts.crafting_terminal"), after=["sifter", "sifting/terminal"],
-          optional=True,
+    quest("crafting_terminal", "Crafting Terminal", 20, 1, item("toms_storage:ts.crafting_terminal"),
+          after=["sifter", "sifting/terminal"], optional=True,
           text="This terminal has a crafting grid that takes its ingredients straight from your storage."),
     quest("controller", "Storage Controller", 20, 3.75, item("functionalstorage:storage_controller"), after=["sifter"],
           optional=True,

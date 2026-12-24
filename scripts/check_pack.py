@@ -112,7 +112,7 @@ def check(exports, reach):
             print_missing(solver, key)
             problems.append((f"the quest {chapter} / {title} needs {key}, which a player cannot reach", key))
 
-    problems += [(text, None) for text in order_problems(quests, solver, reach.rules, world.START)]
+    problems += [(text, None) for text in order_problems(quests, solver, world.START)]
 
     open_problems = []
     for text, name in problems:

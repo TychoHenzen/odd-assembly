@@ -7,7 +7,8 @@ DIRECTION = "down"  # this chapter reads from top to bottom, and the others from
 
 QUESTS = [
     # Vacuum tubes
-    gate("tubes", "Vacuum Tubes", 4.5, 14, item("gtceu:vacuum_tube", 8), after=["steam/saw_deployer", "steam/steel", "steam/alloy"],
+    gate("tubes", "Vacuum Tubes", 4.5, 14, item("gtceu:vacuum_tube", 8),
+         after=["steam/saw_deployer", "steam/steel", "steam/alloy"],
          subtitle="The first line you cannot skip",
          text=["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them.",
                "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press "

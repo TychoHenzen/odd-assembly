@@ -5,7 +5,8 @@ ICON = "compactcrafting:field_projector"
 GROUP = "odd"
 
 QUESTS = [
-    quest("projectors", "Field Projectors", 0, 5.25, item("compactcrafting:field_projector", 4), after=["steam/pbf", "odd2/diamonds", "steam/alloy"], shape="gear",
+    quest("projectors", "Field Projectors", 0, 5.25, item("compactcrafting:field_projector", 4),
+          after=["steam/pbf", "odd2/diamonds", "steam/alloy"], shape="gear",
           subtitle="Honey, I shrunk the factory",
           text=["Four field projectors that face each other create a miniaturization field. Blocks in the field and a "
                 "catalyst thrown into it are compressed into something new.",
@@ -29,7 +30,8 @@ QUESTS = [
                 "field is full. Then throw one ender pearl into the field and wait ten seconds.",
                 "Do it by hand once. After that you will want a turtle, because sixty MV machines take fifteen fields "
                 "and 390 frame boxes."]),
-    quest("turtle", "Turtle", 8, 0.75, item("computercraft:turtle_normal"), after=["steam/precision", "steam/pbf", "steam/alloy"], size=1.25,
+    quest("turtle", "Turtle", 8, 0.75, item("computercraft:turtle_normal"),
+          after=["steam/precision", "steam/pbf", "steam/alloy"], size=1.25,
           text=["Turtles place blocks, drop items and use tools, so they can run most odd crafts of this pack. Each one "
                 "takes a precision mechanism.",
                 "This pack adds seven programs to every turtle. The program field builds fields, tend looks after kilns and "
