@@ -14,7 +14,7 @@
 			tasks: [{ id: "12482AF4B415999C", type: "checkmark" }]
 			title: "Welcome to Odd Assembly"
 			x: 0.0d
-			y: 0.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["6E2F5E709C5C3DB4"]
@@ -23,8 +23,8 @@
 			id: "19BAF22643603DBF"
 			tasks: [{ id: "2BE08A44BD53EDE1", type: "checkmark" }]
 			title: "Coins and the Shop"
-			x: 0.0d
-			y: 1.5d
+			x: 2.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["19BAF22643603DBF"]
@@ -33,7 +33,7 @@
 			rewards: [{ id: "445D2D3385F14761", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "79C63F9DF8B764C3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1431326D4D84F24E", item: "lightmanscurrency:wallet_leather", type: "item" } { id: "4DEDB13F1435ED4B", item: "lightmanscurrency:atm", type: "item" }]
 			title: "Wallet and ATM"
-			x: 0.0d
+			x: 4.0d
 			y: 3.0d
 		}
 		{
@@ -44,7 +44,7 @@
 			tasks: [{ count: 8L, id: "2F52E412571B8B0B", item: "minecraft:oak_log", type: "item" }]
 			title: "Timber"
 			x: 2.0d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["478DC5469F94A757"]
@@ -54,7 +54,7 @@
 			tasks: [{ id: "77E49ED2A022B44B", item: "exnihilosequentia:wooden_crook", type: "item" }]
 			title: "Crook"
 			x: 4.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["478DC5469F94A757"]
@@ -63,8 +63,8 @@
 			rewards: [{ id: "5784D45388D19A59", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "707A111803E14E9B", item: "exnihilosequentia:oak_barrel", type: "item" }]
 			title: "Composting"
-			x: 4.0d
-			y: 0.0d
+			x: 6.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["478DC5469F94A757"]
@@ -73,8 +73,8 @@
 			rewards: [{ id: "49CC351178ADA32B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5A71A2E57144329E", item: "exnihilosequentia:wooden_hammer", type: "item" }]
 			title: "Hammer Time"
-			x: 4.0d
-			y: 1.5d
+			x: 6.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["07289247BC1D35B6" "29C19571C60D932E"]
@@ -83,8 +83,8 @@
 			rewards: [{ id: "6CFC49A3CCE69EF1", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5AFA538056AFA730", item: "exnihilosequentia:oak_sieve", type: "item" }]
 			title: "Sieve"
-			x: 6.0d
-			y: 0.0d
+			x: 8.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["02F4C586554696AA"]
@@ -93,8 +93,8 @@
 			rewards: [{ count: 6, id: "73804387E6E20EC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0AE142FC8D94EE59", item: "exnihilosequentia:string_mesh", type: "item" }]
 			title: "String Mesh"
-			x: 8.0d
-			y: -1.0d
+			x: 10.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["204B0FC72B052CA8"]
@@ -103,8 +103,8 @@
 			rewards: [{ id: "725A196038080C21", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "7B8ABF2D4AEE73F5", item: "exnihilosequentia:stone_pebble", type: "item" }]
 			title: "Pebbles to Stone"
-			x: 10.0d
-			y: -1.0d
+			x: 12.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["02294B5616213114"]
@@ -113,8 +113,8 @@
 			rewards: [{ count: 5, id: "1EE1E953EE35EAED", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4DD7DC871BEE8C3C", item: "exnihilosequentia:fired_crucible", type: "item" }]
 			title: "Crucible"
-			x: 12.0d
-			y: -1.0d
+			x: 14.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["204B0FC72B052CA8"]
@@ -123,8 +123,8 @@
 			rewards: [{ count: 8, id: "5945FE1294312651", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CC8C7AA82327874", item: "exnihilosequentia:flint_mesh", type: "item" }]
 			title: "Flint Mesh"
-			x: 10.0d
-			y: 1.0d
+			x: 12.0d
+			y: 0.75d
 		}
 	]
 	title: "1. The Island"

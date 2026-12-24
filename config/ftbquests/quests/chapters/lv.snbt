@@ -17,7 +17,7 @@
 			tasks: [{ id: "50E05B7225AED4FC", item: "gtceu:lv_machine_hull", type: "item" }]
 			title: "LV Machine Hull"
 			x: 0.0d
-			y: 0.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["72ADA77FDE9B23A8" "5F57267CE0B0C5A7"]
@@ -27,7 +27,7 @@
 			tasks: [{ count: 16L, id: "65A782861E417090", item: "gtceu:tin_single_cable", type: "item" }]
 			title: "Cables"
 			x: 2.0d
-			y: -1.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["72ADA77FDE9B23A8"]
@@ -37,7 +37,7 @@
 			tasks: [{ count: 2L, id: "166EF38B6764EC74", item: "gtceu:lv_electric_motor", type: "item" }]
 			title: "Electric Motor"
 			x: 2.0d
-			y: 1.5d
+			y: 3.75d
 		}
 		{
 			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "6DEFC3380299BBEE"]
@@ -49,7 +49,7 @@
 			tasks: [{ count: 2L, id: "6CDF11A80E3BA394", item: "gtceu:basic_electronic_circuit", type: "item" }]
 			title: "Basic Circuit"
 			x: 2.0d
-			y: 0.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["68DB62E81BBE6685" "105C91D7A815046F" "3206B628780B582C"]
@@ -59,7 +59,7 @@
 			tasks: [{ id: "151F2F70A3A1D0D3", item: "gtceu:lv_steam_turbine", type: "item" }]
 			title: "LV Power"
 			x: 4.0d
-			y: 0.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -68,8 +68,8 @@
 			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "79ED7001B7D45707", item: "gtceu:lv_macerator", type: "item" }]
 			title: "LV Macerator"
-			x: 6.0d
-			y: -3.0d
+			x: 8.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["18729FD68EF30A29"]
@@ -80,8 +80,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "6980F40C198B8BB9", item: "gtceu:lv_ore_washer", type: "item" } { id: "5D84995A82E250F0", item: "gtceu:lv_centrifuge", type: "item" }]
 			title: "Twice the Metal"
-			x: 8.0d
-			y: -3.0d
+			x: 10.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -90,8 +90,8 @@
 			rewards: [{ count: 3, id: "5B2FED1491D09FC2", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1682EE688B7B2FB6", item: "gtceu:lv_electric_furnace", type: "item" }]
 			title: "LV Electric Furnace"
-			x: 6.0d
-			y: -1.5d
+			x: 8.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -101,7 +101,7 @@
 			tasks: [{ id: "714F2403B8F74BD3", item: "gtceu:lv_wiremill", type: "item" }]
 			title: "LV Wiremill"
 			x: 6.0d
-			y: 1.5d
+			y: 8.25d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -111,8 +111,8 @@
 			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "60DD5B57183A5BD5", item: "gtceu:lv_bender", type: "item" }]
 			title: "LV Bender"
-			x: 8.0d
-			y: 1.5d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF" "4D5D35534587B254"]
@@ -123,8 +123,8 @@
 			size: 1.5d
 			tasks: [{ id: "79823B233399C2FB", item: "gtceu:lv_assembler", type: "item" }]
 			title: "LV Assembler"
-			x: 8.0d
-			y: 0.0d
+			x: 12.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["662B0D0CEC994868"]
@@ -133,8 +133,8 @@
 			rewards: [{ count: 3, id: "2763F2DEA055C996", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "6CF74A9B3B78A8DD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "6A21321C38226EDF", item: "gtceu:cupronickel_coil_block", type: "item" }]
 			title: "Cupronickel Coils"
-			x: 10.0d
-			y: -3.0d
+			x: 16.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61" "6F51146EC0C33085"]
@@ -145,8 +145,8 @@
 			size: 1.5d
 			tasks: [{ id: "2C08F1C71CC94BE3", item: "gtceu:electric_blast_furnace", type: "item" }]
 			title: "Electric Blast Furnace"
-			x: 10.0d
-			y: -1.5d
+			x: 18.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
@@ -155,8 +155,8 @@
 			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "533FA96956E743C0", item: "gtceu:lv_chemical_reactor", type: "item" }]
 			title: "LV Chemical Reactor"
-			x: 10.0d
-			y: 1.5d
+			x: 14.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -165,8 +165,8 @@
 			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "649C26FEF8AE4D51", item: "gtceu:lv_sifter", type: "item" }]
 			title: "LV Sifter"
-			x: 6.0d
-			y: 3.0d
+			x: 18.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["3AC68D892CBCAA69" "45383EFE04B63EB0"]
@@ -178,8 +178,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "4B16CAD80711011F", type: "checkmark" }]
 			title: "An Island That Feeds Itself"
-			x: 8.0d
-			y: 4.5d
+			x: 22.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["3AC68D892CBCAA69"]
@@ -189,8 +189,8 @@
 			rewards: [{ id: "17EB28F6477CEC41", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "4D84A1FF89F36738", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7EFB626DE7CA9DDD", item: "toms_storage:ts.crafting_terminal", type: "item" }]
 			title: "Crafting Terminal"
-			x: 6.0d
-			y: 4.5d
+			x: 20.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["3AC68D892CBCAA69"]
@@ -200,8 +200,8 @@
 			rewards: [{ count: 2, id: "78107F0111AEB3C6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "38F485AA54086299", item: "functionalstorage:storage_controller", type: "item" }]
 			title: "Storage Controller"
-			x: 8.0d
-			y: 3.0d
+			x: 20.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -210,8 +210,8 @@
 			rewards: [{ id: "76483A7974C339A4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4784F95EF1237613", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "45CD54BAE7077D1F", item: "createaddition:electric_motor", type: "item" }]
 			title: "Rotation from Electricity"
-			x: 4.0d
-			y: 3.0d
+			x: 6.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["06869B6A9C5A685E"]
@@ -220,8 +220,8 @@
 			rewards: [{ id: "13F961BCDBF3B105", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "581CF2225B80C706", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "14953D6955BC58DE", item: "gtceu:raw_aluminium", type: "item" }]
 			title: "Aluminium Ore"
-			x: 12.0d
-			y: -1.5d
+			x: 20.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
@@ -230,8 +230,8 @@
 			rewards: [{ count: 3, id: "0F576CB9FCDDADB0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "5EABC20B31548DDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "386E9E6787A1F6EE", item: "gtceu:raw_realgar", type: "item" } { count: 4L, id: "0346D150AD398719", item: "gtceu:raw_sphalerite", type: "item" }]
 			title: "Gallium and Arsenic"
-			x: 10.0d
-			y: 0.0d
+			x: 14.0d
+			y: 8.25d
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]
@@ -241,8 +241,8 @@
 			rewards: [{ count: 8, id: "215B7201F694F49C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "76AD82D63468B228", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B3C9E202F7CDE19", item: "gtceu:lv_forming_press", type: "item" } { id: "032813E037F06DC1", item: "odd:coin_mold", type: "item" } { count: 8L, id: "306DE5A84CDE65D6", item: "odd:steel_coin", type: "item" }]
 			title: "Mint Your Own Coins"
-			x: 10.0d
-			y: 4.5d
+			x: 16.0d
+			y: 7.5d
 		}
 	]
 	title: "4. Low Voltage"

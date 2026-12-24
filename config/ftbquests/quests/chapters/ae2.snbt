@@ -16,7 +16,7 @@
 			tasks: [{ count: 32L, id: "62F81206C5E2A9E4", item: "gtceu:certus_quartz_gem", type: "item" }]
 			title: "Certus Quartz"
 			x: 0.0d
-			y: 0.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["0C6D97BDC072028A"]
@@ -26,7 +26,7 @@
 			tasks: [{ count: 16L, id: "1660BED780E76113", item: "ae2:charged_certus_quartz_crystal", type: "item" }]
 			title: "Charged by Lightning"
 			x: 2.0d
-			y: 0.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["58C98B926297F2C6" "7CEE3C7926847FDA"]
@@ -35,8 +35,8 @@
 			rewards: [{ id: "0B268CAF89F1DDA8", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "4C9FC8DAA66E03B7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "67D2F285A800C377", item: "minecraft:lightning_rod", type: "item" } { id: "13A3202C246007A9", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Automate the Lightning"
-			x: 2.0d
-			y: -1.5d
+			x: 4.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["58C98B926297F2C6"]
@@ -45,8 +45,8 @@
 			rewards: [{ count: 2, id: "2131ED3050C97D09", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "729534B4BD2EABAF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "7520BF951891038E", item: "ae2:fluix_crystal", type: "item" }]
 			title: "Fluix Crystals"
-			x: 4.0d
-			y: 0.0d
+			x: 6.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["4361E93458372BDB"]
@@ -55,8 +55,8 @@
 			rewards: [{ count: 5, id: "7251EE26AC0A19D2", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "0AF1E47AB440CC91", item: "ae2:sky_dust", type: "item" } { count: 8L, id: "74CA5A104E5111DC", item: "ae2:sky_stone_block", type: "item" }]
 			title: "Sky Stone"
-			x: 2.0d
-			y: 1.5d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0C6D97BDC072028A" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "62B9DBF5A7206C47"]
@@ -66,7 +66,7 @@
 			tasks: [{ id: "61F6C72F20C093A4", item: "gtceu:mv_forming_press", type: "item" } { id: "26A0EA3F4BA91EC9", item: "ae2:silicon_press", type: "item" } { id: "5DB44A3ED3436735", item: "ae2:logic_processor_press", type: "item" } { id: "492D982A0D274A1B", item: "ae2:engineering_processor_press", type: "item" } { id: "6EFF8807DD428B6C", item: "ae2:calculation_processor_press", type: "item" }]
 			title: "Processor Presses"
 			x: 4.0d
-			y: 1.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["37D7A6C9639EC6FC" "4E04E8E9E5E420F4" "38C380486D2C79A1"]
@@ -76,7 +76,7 @@
 			tasks: [{ count: 4L, id: "40CB61A56D404B75", item: "ae2:logic_processor", type: "item" } { count: 4L, id: "0BD7B92002A318A8", item: "ae2:engineering_processor", type: "item" } { count: 4L, id: "2382AD10729BF54A", item: "ae2:calculation_processor", type: "item" }]
 			title: "Processors"
 			x: 6.0d
-			y: 1.5d
+			y: 6.75d
 		}
 		{
 			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "701AB3F6E90B720E" "62E8EA65021B70F1"]
@@ -86,17 +86,18 @@
 			tasks: [{ id: "7DF6D1226E74028E", item: "ae2:controller", type: "item" }]
 			title: "ME Controller"
 			x: 8.0d
-			y: 0.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "62E8EA65021B70F1"]
 			description: ["The drive holds ten storage cells. It is made in the advanced crafting table as well."]
+			hide_dependency_lines: true
 			id: "6F93BA517F8DC049"
 			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "650B8BD221CEF20C", item: "ae2:drive", type: "item" }]
 			title: "ME Drive"
 			x: 8.0d
-			y: 1.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["66523B4931953826"]
@@ -105,8 +106,8 @@
 			rewards: [{ id: "4B336E4025BC7987", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "365A6E5B0D45FA2A", item: "ae2:energy_acceptor", type: "item" }]
 			title: "Power the Network"
-			x: 8.0d
-			y: -1.5d
+			x: 10.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["6F93BA517F8DC049"]
@@ -116,7 +117,7 @@
 			tasks: [{ id: "44C6E0A021FD5415", item: "ae2:item_storage_cell_1k", type: "item" }]
 			title: "1k Storage Cell"
 			x: 10.0d
-			y: 1.5d
+			y: 7.5d
 		}
 		{
 			dependencies: ["3439BC1DB8C2B61F"]
@@ -126,7 +127,7 @@
 			tasks: [{ id: "416A6EAFEAAB2350", item: "ae2:item_storage_cell_4k", type: "item" }]
 			title: "4k Storage Cell"
 			x: 12.0d
-			y: 1.5d
+			y: 9.75d
 		}
 		{
 			dependencies: ["66523B4931953826" "6F93BA517F8DC049"]
@@ -136,7 +137,7 @@
 			tasks: [{ id: "1994917E715E2CDA", item: "ae2:crafting_terminal", type: "item" } { id: "579C3714AC365449", item: "ae2:storage_bus", type: "item" }]
 			title: "ME Terminal"
 			x: 10.0d
-			y: 0.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F"]
@@ -145,8 +146,8 @@
 			rewards: [{ id: "079C73D53FED1ECB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "4FE941478CBE302D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5C154A61B421CBDF", item: "ae2:1k_crafting_storage", type: "item" } { id: "53A222216DDD8ECA", item: "ae2:crafting_accelerator", type: "item" }]
 			title: "Crafting CPU"
-			x: 12.0d
-			y: 0.0d
+			x: 16.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["79E69FC3F80DD517"]
@@ -155,8 +156,8 @@
 			rewards: [{ id: "6668777C09C07B18", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "00C070911C947CEF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "383977F5DA666369", item: "ae2:pattern_encoding_terminal", type: "item" } { count: 8L, id: "2CB54C2B0F982A17", item: "ae2:blank_pattern", type: "item" }]
 			title: "Patterns"
-			x: 12.0d
-			y: -1.5d
+			x: 16.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09"]
@@ -165,8 +166,8 @@
 			rewards: [{ count: 4, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
 			title: "Molecular Assembler"
-			x: 14.0d
-			y: -1.5d
+			x: 18.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09"]
@@ -175,8 +176,8 @@
 			rewards: [{ count: 8, id: "46CD7107D5D55497", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "2AC3CFF2B0015AC8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6E64B6CA6FF5DF10", item: "ae2:pattern_provider", type: "item" }]
 			title: "Autocraft with GregTech"
-			x: 14.0d
-			y: 0.0d
+			x: 22.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "03E24B4F2DB96491"]
@@ -185,8 +186,8 @@
 			rewards: [{ count: 4, id: "2D4FB08CC93CAB31", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CB090C0969C8782", item: "applied_extended_crafting:table_advanced_pattern_provider", type: "item" }]
 			title: "Autocraft in the Big Table"
-			x: 16.0d
-			y: 0.0d
+			x: 24.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "1682F88C6E864AEF"]
@@ -197,8 +198,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "3E71D92F7D48121C", type: "checkmark" } { count: 2L, id: "40A1A59468A7B610", item: "ae2:level_emitter", type: "item" }]
 			title: "Teach the Network Patience"
-			x: 14.0d
-			y: 1.5d
+			x: 24.0d
+			y: 9.0d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]
@@ -207,8 +208,8 @@
 			rewards: [{ count: 2, id: "43731C05C94B27D2", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7B7F2091201B7700", item: "merequester:requester", type: "item" }]
 			title: "ME Requester"
-			x: 16.0d
-			y: -1.5d
+			x: 26.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]
@@ -217,8 +218,8 @@
 			rewards: [{ count: 2, id: "592360C97619E5BE", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D62954C2FFD3FC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5FCFF9ECAC51DCBB", item: "ae2netanalyser:network_analyser", type: "item" }]
 			title: "Find the Bottleneck"
-			x: 16.0d
-			y: 1.5d
+			x: 26.0d
+			y: 4.5d
 		}
 	]
 	title: "6. ME Network"
