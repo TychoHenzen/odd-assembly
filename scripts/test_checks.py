@@ -476,6 +476,7 @@ class GeneratorTest(unittest.TestCase):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root)
         self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP
+        self.coin = shop.MV_COIN
         self.modules = {
             "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
                 quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
@@ -494,11 +495,13 @@ class GeneratorTest(unittest.TestCase):
         gen_quests.prices = types.SimpleNamespace(
             Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2}, coin_chain=lambda root: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
+        shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])
         self.addCleanup(self.restore)
 
     def restore(self):
         gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP = self.saved
+        shop.MV_COIN = self.coin
 
     def run_generator(self):
         real = os.listdir
@@ -606,6 +609,12 @@ class PriceTest(unittest.TestCase):
     def test_a_reward_is_a_quarter_of_the_value_rounded_down(self):
         self.assertEqual(self.prices.reward([("a:gem", 5)]), [("a:small", 8)])
         self.assertEqual(self.prices.reward([("a:gem", 1)]), [("a:small", 1)])
+
+    def test_a_price_and_a_reward_stay_below_the_top_coin(self):
+        # A player who has not reached the tier of a coin holds none of it.
+        self.assertEqual(self.prices.price("a:hull", 1, top="a:middle"), [("a:middle", 15), ("a:small", 2)])
+        self.assertEqual(self.prices.reward([("a:hull", 10)], top="a:middle"), [("a:middle", 25), ("a:small", 2)])
+        self.assertEqual(self.prices.reward([("a:hull", 10)]), [("a:big", 2), ("a:middle", 5)])
 
     def test_reports_a_coin_that_costs_too_much_to_mint(self):
         self.assertEqual(list(self.prices.problems()), [])
@@ -791,6 +800,8 @@ class ShopTest(unittest.TestCase):
         ])}
         self.prices = Prices({"a:small": 1, "a:gem": 7}, COINS)
         self.addCleanup(setattr, shop, "SHOP", shop.SHOP)
+        self.addCleanup(setattr, shop, "MV_COIN", shop.MV_COIN)
+        shop.MV_COIN = "a:small"
 
     def build(self, sold):
         shop.SHOP = [("lv", "Shop", "a:small", {"Raw Materials": [(sold, 2, "Gems")]})]
@@ -810,6 +821,78 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(shop.add_rewards(self.modules, self.prices), [])
         self.assertEqual([[reward["count"] for reward in entry["rewards"]] for entry in self.modules["one"].QUESTS],
                          [[7], [1], []])
+
+    def test_a_chapter_pays_no_coin_above_its_own_top_coin(self):
+        rich = Prices({"a:small": 1, "a:middle": 10, "a:big": 100, "a:gem": 700}, COINS)
+        self.assertEqual(shop.add_rewards(self.modules, rich), [])
+        early = self.modules["one"].QUESTS[1]
+        self.assertEqual(early["rewards"], [reward("a:small", 175, team=True)])
+        early["rewards"] = []
+        self.modules["one"].COIN = "a:big"
+        shop.add_rewards(self.modules, rich)
+        self.assertEqual(early["rewards"], [reward("a:big", 1, team=True), reward("a:middle", 7, team=True)])
+
+
+class HighVoltageTest(unittest.TestCase):
+    def setUp(self):
+        self.modules = {key: importlib.import_module(f"chapters.{key}") for key in ("mv", "ae2", "hv")}
+        self.hv = {entry["key"]: entry for entry in self.modules["hv"].QUESTS}
+
+    def needs(self, chapter, key):
+        entry = {entry["key"]: entry for entry in self.modules[chapter].QUESTS}[key]
+        return [task["item"] for task in entry["tasks"] if task["type"] == "item"]
+
+    def test_the_book_goes_on_after_milestone_1(self):
+        milestone = {entry["key"]: entry for entry in self.modules["mv"].QUESTS}["milestone"]
+        self.assertNotIn("end of the first release", " ".join(milestone["text"]))
+        first = self.modules["hv"].QUESTS[0]
+        self.assertEqual(self.needs("hv", first["key"]), ["gtceu:hv_machine_hull"])
+        self.assertIn("mv/milestone", first["after"])
+        self.assertEqual(self.modules["hv"].GROUP, "milestone2")
+        book = importlib.import_module("chapters")
+        self.assertIn(("milestone2", "The Main Line: High Voltage"), book.GROUPS)
+        self.assertIn("hv", book.CHAPTERS)
+
+    def test_the_chapter_covers_what_hv_changes(self):
+        self.assertEqual(self.needs("hv", "stainless"), ["gtceu:stainless_steel_ingot"])
+        self.assertEqual(self.needs("hv", "hv_polarizer"), ["gtceu:hv_polarizer"])
+        self.assertEqual(self.needs("hv", "stainless_coin"), ["odd:stainless_steel_coin"])
+        self.assertEqual(self.needs("ae2", "cell_16k"), ["ae2:item_storage_cell_16k"])
+        self.assertEqual(self.needs("ae2", "ex_provider"), ["expatternprovider:ex_pattern_provider"])
+        for entry in self.modules["hv"].QUESTS + self.modules["ae2"].QUESTS[-12:]:
+            self.assertTrue(entry["text"], entry["key"])
+
+    def test_a_dependency_leads_from_the_quest_whose_item_is_needed(self):
+        # The hull takes stainless plates, and the machines below take a hull. The coin takes the
+        # press that prints it, and the 16k component takes the HV assembler.
+        wanted = {("hv", "hv_hull"): "stainless", ("hv", "hv_polarizer"): "hv_hull",
+                  ("hv", "hv_press"): "hv_hull", ("hv", "hv_assembler"): "hv_hull",
+                  ("hv", "stainless_coin"): "hv_press", ("hv", "hv_motor"): "stainless",
+                  ("ae2", "cell_16k"): "hv/hv_assembler", ("ae2", "ex_provider"): "autocraft"}
+        for (chapter, key), before in wanted.items():
+            entry = {entry["key"]: entry for entry in self.modules[chapter].QUESTS}[key]
+            self.assertIn(before, entry["after"], f"{chapter}/{key}")
+        known = {name for name in self.hv} | {"mv/milestone", "odd2/magnet_supply"}
+        for entry in self.modules["hv"].QUESTS:
+            self.assertLessEqual(set(entry["after"]), known, entry["key"])
+
+    def test_the_new_chapters_have_no_overlap_and_the_shop_sells_for_stainless_coins(self):
+        chain = [("odd:bronze_coin", 1), ("odd:steel_coin", 10), ("odd:aluminium_coin", 100),
+                 ("odd:stainless_steel_coin", 1000)]
+        self.addCleanup(setattr, shop, "SHOP", shop.SHOP)
+        shop.SHOP = [row for row in shop.SHOP if row[0] == "hv"]
+        sold = [entry[0] for rows in shop.SHOP[0][3].values() for entry in rows]
+        cost = dict(chain) | dict.fromkeys(sold, 900)
+        # The shop opens after the first quest that asks for each item.
+        stalls, problems = shop.build(self.modules, Prices(cost, chain))
+        self.assertEqual(problems, [])
+        buys = [entry for entry in stalls["shop_hv"].QUESTS if entry["key"].startswith("buy_")]
+        self.assertEqual(len(buys), len(sold))
+        for entry in buys:
+            self.assertEqual(entry["tasks"][0]["item"], "odd:stainless_steel_coin", entry["key"])
+            self.assertEqual(len(entry["after"]), 1, entry["key"])
+        for key, chapter in (("hv", self.modules["hv"]), ("shop_hv", stalls["shop_hv"])):
+            self.assertEqual(list(gen_quests.overlap_problems({key: chapter})), [], key)
 
 
 if __name__ == "__main__":

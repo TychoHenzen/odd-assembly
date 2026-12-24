@@ -9,13 +9,15 @@
 // Plates used, coins made, and the voltage tier of the forming press.
 // ASSUMPTION: the bronze coin runs at ULV power, because GregTech has no steam forming press.
 // Steam players get their coins from quests.
-// ASSUMPTION: the coins above aluminium get their real numbers with the milestone of their
-// tier, because their metals are out of reach before that.
+// ASSUMPTION: the coins above stainless steel get their real numbers with the milestone of
+// their tier, because their metals are out of reach before that.
+// The stainless steel coin takes 14 plates, so that minting it costs what ten aluminium coins
+// cost (a plate is worth about 10, an aluminium coin about 14).
 const COIN_RECIPES = {
   bronze: [1, 4, 7],
   steel: [3, 2, 30],
   aluminium: [4, 1, 120],
-  stainless_steel: [4, 1, 480],
+  stainless_steel: [14, 1, 480],
   titanium: [8, 1, 1920],
   tungsten_steel: [16, 1, 7680],
   rhodium_plated_palladium: [16, 1, 30720],
