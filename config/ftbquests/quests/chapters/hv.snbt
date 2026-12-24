@@ -17,8 +17,8 @@
 			size: 1.5d
 			tasks: [{ id: "1AB862148B81C45F", item: "gtceu:hv_machine_hull", type: "item" }]
 			title: "HV Machine Hull"
-			x: 0.0d
-			y: 0.0d
+			x: 2.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["148CF903A222AD9E"]
@@ -28,7 +28,7 @@
 			tasks: [{ count: 16L, id: "0F34C36F534951B8", item: "gtceu:stainless_steel_ingot", type: "item" }]
 			title: "Stainless Steel"
 			x: 0.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4C4CB97483A98CC7" "445AA35D082E50A5"]
@@ -38,7 +38,7 @@
 			tasks: [{ count: 2L, id: "284C5B9EC957D899", item: "gtceu:hv_electric_motor", type: "item" }]
 			title: "HV Motor"
 			x: 2.0d
-			y: -3.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["170AAE7D05D29AB9"]
@@ -47,8 +47,8 @@
 			rewards: [{ id: "73F42987BD26D4D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "5CA8D7CDCDCA35CE", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "48083C35812EA0A0", item: "gtceu:hv_polarizer", type: "item" }]
 			title: "HV Polarizer"
-			x: 2.0d
-			y: -1.5d
+			x: 4.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
@@ -57,8 +57,8 @@
 			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "74827B5732EC00DD", item: "gtceu:hv_forming_press", type: "item" }]
 			title: "HV Forming Press"
-			x: 2.0d
-			y: 0.0d
+			x: 6.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
@@ -67,8 +67,8 @@
 			rewards: [{ count: 8, id: "5C8E27268173303E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "38701ABFCC1A8B9B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "528F94F3A5A711C9", item: "gtceu:hv_assembler", type: "item" }]
 			title: "HV Assembler"
-			x: 2.0d
-			y: 1.5d
+			x: 4.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["4C4CB97483A98CC7" "4D8FE9AB7EA02656"]
@@ -77,8 +77,8 @@
 			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2B30F38E86FACDC6", item: "odd:stainless_steel_coin", type: "item" }]
 			title: "Stainless Steel Coin"
-			x: 4.0d
-			y: 0.0d
+			x: 8.0d
+			y: 0.75d
 		}
 	]
 	title: "7. High Voltage"

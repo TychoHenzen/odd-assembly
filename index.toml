@@ -22,47 +22,47 @@ hash = "95304f8fff28fca013714b07249ae6ea295259dc79db8ba9060945b30c9e6aef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "e238049d82b45f8ceaa09d96911a65fe482ccfedabe70cd6434057aff1473d7b"
+hash = "b7dc81b3ad45b07ac7ef1b74dbe46d9ed9e381711c6b12fe40a2c8aa78827a5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
-hash = "56b1934dab6db6dc443c27f715f6b4611c79dbc10a401942831a2ce8908ed4f3"
+hash = "dd0c39e09a494f4777b2c0bb519c230eb2783ee5f7495fcf9bc7be193d77d38e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "89f5945f65ae4933be67a7cbb6dce7d4a6aefc79e70c5ccf0062015ec47b973e"
+hash = "ed3a59a8e52bd3fc9eedf3dc163df14a54fff6ea0d2faa6dee013b0d2f4c5067"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "e68b684cb4cc81c065e8abd7548dc60ed3d59773c0c48844c24ab74d93c35a41"
+hash = "d77648f80388b48bd1d3eaeaf6bd5dc8cbcb9ca24c4ca077b2e3a7ba911b69dc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "522e38dd9b085e2db5883431dbea03b26fb212bf3f6f1c242b9f276d41a2ebda"
+hash = "234cf19d22f006441dd245d09de859bcfe92d5f4aa4c7183183a0227335895d2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
-hash = "d89b6dd45cfc2e8eb6b04ab9e406b614673470f8375572b6cd6fb6d31ffcc99c"
+hash = "9db3c0ccfdf9d66de416047d43cb472b511cfdc646621e6d9c094f2251cbbe0e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "c9dabf9d5c750f322a4bf0598ee7ccd0f8464b00949b2f1ef2ec89f93c3fdff5"
+hash = "0f545ce66465c6fd85d4e3484abca6fc08e2b97af2b5506213ed09daf988b723"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "8fee4620b801f2b853c101a7703b7a53a826533fe694ad7f2056cfd821736cbf"
+hash = "ea1fdd483406e0c1790d1bf0eeab3b0ac8235f3d5f231402ed57cacef06e89e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "bfed7e3c1ac58cec43519ba51758522017ec6df903e27c9429d47e2636e866ac"
+hash = "2fbb60c8db8873fe0b3a4012462f3dfa208becd9fa3cb488f1ca353e27ff7316"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "8e1837f67933091f196e0bec58073fd5e7f0f7250cc548d8ddc9142543512f4c"
+hash = "6fe10a49130a38db5770732fe9ccafb8543f1ff3c2f3d9f3a4e31a4bb1456e7a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "930ad8df81c123899483ec7814b55f47538a85b2129464fdfaaf2400f4f86d76"
+hash = "3c98dc1bc4cad4dd12196239e225642009422d1b3fbed8e9f378482290e03638"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
@@ -82,11 +82,11 @@ hash = "9e860cff14216f6ef77408619ea793bf6e4458aa52429f21c1017ce9c2c8ad68"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
-hash = "7b679623d2970b307b4b6a71bafdd56d5d0a710921ae4ecdb8eaee37f7cf51e3"
+hash = "b669e54e6dbc4925478d40b59495c1d00bad3e751524779d095978805f0acad3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "e5f53db96ea2fc0da94c2fce302098463190d2a44bd5807be96df2b8bad4b5d0"
+hash = "4725d0238a6c7236450fa742330240c1de9a754da52fda92522d024515adfe68"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -326,7 +326,7 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "3db4964d03801742f3a2dc0fd5e7b4ac2f87518b052a1c02d820eba8ae868296"
+hash = "bd8d6954da19e82eb649ce5ce03deff23f5aa451f39981612f436d678346e4ae"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
@@ -346,7 +346,7 @@ hash = "c4f81b4cc89907b90654fd76916d2e34b84b8bec47b6e442e48949c80ac375c1"
 
 [[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
-hash = "be69dfe688f7043b51b259867a85755a1c443a55302eb0bdb7f180b4d88b7729"
+hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"

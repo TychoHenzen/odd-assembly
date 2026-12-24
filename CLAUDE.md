@@ -47,6 +47,11 @@ changes the design, update the roadmap in the same commit.
   chapter modules in `scripts/quests/chapters/`. `scripts/quests/quest_data.py`
   documents what a quest can hold. The generator overwrites every quest file, and
   it writes nothing and exits with 1 when it finds a problem.
+  - `scripts/quests/layout.py` holds the layout rules, which the generator enforces: no icons that cover
+    each other at drawn size, no line under a quest, no two shown lines that cross, and every quest after
+    the quests it needs (to the right, or below it when the chapter sets `DIRECTION = "down"`). A quest
+    with `hide_lines=True` hides its lines until the player points at it, so use that only where a crossing
+    cannot be avoided.
   - `scripts/quests/shop.py` lists what the shop sells, and `scripts/quests/values.py`
     holds the value of each raw material.
   - Prices and coin rewards also come from the exported recipes and
@@ -60,6 +65,12 @@ changes the design, update the roadmap in the same commit.
 - `scripts\test-client.ps1` boots a real client in `.run/client` and joins a copy of the
   test world. Run it after every change to `mods/` and before every export, because a
   server boot does not show client crashes. It opens a game window for a few minutes.
+  - `-QuestFrames <folder>` also saves four screenshots of the FTB Quests book (Steam, MV and AE2,
+    and MV with the cursor over MV Assembler, which shows its hidden lines) and copies them to the
+    folder. Use it to judge a quest layout by eye, because `layout.py` only models the drawn size.
+    It needs the world of a `test-server.ps1` boot. The test-only scripts `scripts/test-client/quest_*.js`
+    do it all inside the game and are in `.run/client/kubejs/client_scripts` for that run only. Point the
+    folder at a scratch folder, never at the checkout.
 - `scripts\deploy-prism.ps1` builds the Prism Launcher playtest instance.
 
 ## Automated work

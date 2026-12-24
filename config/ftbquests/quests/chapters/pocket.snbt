@@ -19,16 +19,28 @@
 			tasks: [{ count: 4L, id: "005CE67E644D4C09", item: "odd:pocket_anchor", type: "item" }]
 			title: "The Pocket Anchor"
 			x: 0.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["4BDCB56CCC60A9E1"]
-			description: ["Eight blocks of polished deepslate make eight walls. The orechid is not the only use for deepslate."]
+			description: ["A facade cover looks like a block. Put an iron plate and any full block in a crafting grid, and you get six covers that wear that block's look." "" "Each 8 walls take one, so a room asks for four. A molecular assembler or Create's mechanical crafters make them without you." "" "A facade cover put on the side of a GregTech machine makes that side look like the block."]
+			id: "130C98E621572E40"
+			rewards: [{ id: "79278709C2BF89EB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "23677EF58029FF5E", item: "gtceu:facade_cover", type: "item" }]
+			title: "Facade Covers"
+			x: 1.0d
+			y: 0.75d
+		}
+		{
+			dependencies: ["4BDCB56CCC60A9E1" "130C98E621572E40"]
+			description: ["Eight blocks of polished deepslate and one facade cover make eight walls. The orechid is not the only use for deepslate."]
 			id: "73D682B3BB2FCCEE"
 			rewards: [{ id: "105489EA5ED21151", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3F75A816E0AECC21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 26L, id: "746624A940A0AAFB", item: "compactmachines:wall", type: "item" }]
 			title: "Compact Machine Walls"
-			x: 0.0d
+			x: 2.0d
 			y: 2.0d
 		}
 		{
@@ -40,8 +52,8 @@
 			size: 1.5d
 			tasks: [{ id: "648EB6C254B00DCC", item: "compactmachines:machine_tiny", type: "item" } { id: "4097DC2C56D0EC7B", item: "compactmachines:personal_shrinking_device", type: "item" }]
 			title: "A Room in a Box"
-			x: 2.0d
-			y: 0.0d
+			x: 4.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["2F4A8093F20E1403"]
@@ -50,8 +62,8 @@
 			rewards: [{ id: "62070A55CA0A7A71", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "16868637CD34FDA8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "6491C99F030607FA", item: "compactmachines:tunnel", type: "item" }]
 			title: "Tunnels"
-			x: 4.0d
-			y: -1.5d
+			x: 6.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["2F4A8093F20E1403" "252F0A1CC0101B8D"]
@@ -60,8 +72,8 @@
 			id: "36AC2475FBB38F84"
 			tasks: [{ id: "24E0BCC6B52C6B2C", type: "checkmark" }]
 			title: "Keep the Room Awake"
-			x: 4.0d
-			y: 0.0d
+			x: 6.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["2692CB3536AF1A32" "36AC2475FBB38F84"]
@@ -72,8 +84,8 @@
 			size: 1.5d
 			tasks: [{ id: "429AEA4AF2AA0FB5", item: "compactmachines:machine_large", type: "item" }]
 			title: "The Shrunken Workshop"
-			x: 6.0d
-			y: 0.0d
+			x: 8.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["7DAB33A04FA2BCE3" "1682F88C6E864AEF"]
@@ -85,8 +97,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "2C64C8FC6182C910", type: "checkmark" } { count: 16L, id: "0974FCBCDF3414C0", item: "odd:miniaturized_frame", type: "item" }]
 			title: "A Field in a Box in a Field"
-			x: 8.0d
-			y: 0.0d
+			x: 10.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["7DAB33A04FA2BCE3" "7D6CC6AA4B84784F"]
@@ -97,8 +109,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "65D762F83D352C68", type: "checkmark" }]
 			title: "The Night Shift"
-			x: 6.0d
-			y: 2.0d
+			x: 10.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["7DAB33A04FA2BCE3"]
@@ -108,8 +120,8 @@
 			rewards: [{ count: 5, id: "403259B99A35B4CD", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2EDC0B47DA0949A2", item: "compactmachines:machine_giant", type: "item" }]
 			title: "Room for More"
-			x: 8.0d
-			y: 2.0d
+			x: 10.0d
+			y: 3.0d
 		}
 	]
 	title: "Pocket Dimensions"

@@ -20,6 +20,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
 import gen_fields  # noqa: E402
 import gen_quests  # noqa: E402
+import layout  # noqa: E402
 import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
@@ -31,7 +32,7 @@ from checks.references import References, quest_problems  # noqa: E402
 from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
-from quest_data import check, command, fluid, item, quest, reward  # noqa: E402
+from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 
 
 def server_scripts():
@@ -464,6 +465,91 @@ class ReferenceTest(unittest.TestCase):
         supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
         self.assertEqual(supply["tasks"], [item("gtceu:magnetic_steel_rod", 32)])
 
+    @staticmethod
+    def shaped_recipe(script, head, id_name):
+        """Returns the ingredient table of the shaped recipe that opens with head and ends with .id(id_name)."""
+        found = re.search(re.escape(head) + r" \{(.*?)\}\)\.id\(" + id_name + r"\)", script, re.S)
+        if found is None:
+            raise AssertionError(f"the recipe {id_name} moved")
+        return found.group(1)
+
+    def test_a_pattern_provider_takes_a_facade(self):
+        # E1: the mod's own grid with the gap in the middle filled by a facade, and the old recipe removed first.
+        script = server_scripts()["ae2.js"]
+        self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
+        self.assertIn("event.remove({ id: providerRecipe })", script)
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        table = self.shaped_recipe(script, head, "providerRecipe")
+        for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
+                                ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
+                                ("f", "ae2:facade")):
+            self.assertIn(f"{key}: '{ingredient}'", table)
+
+    def test_a_wall_takes_a_facade_cover(self):
+        # E2: eight walls, a facade cover in the middle of the polished deepslate.
+        script = server_scripts()["compact_crafting.js"]
+        self.assertIn("const wallRecipe = 'compactmachines:wall'", script)
+        self.assertIn("event.remove({ id: wallRecipe })", script)
+        head = "event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'],"
+        table = self.shaped_recipe(script, head, "wallRecipe")
+        self.assertIn("D: 'minecraft:polished_deepslate'", table)
+        self.assertIn("F: 'gtceu:facade_cover'", table)
+
+    def test_the_facade_crafts_and_the_cable_form_of_the_provider_stay(self):
+        # Keeps: no script removes the facade crafts, so facades still come out of a grid, and the cable form of
+        # the provider still converts to the block form.
+        for name, script in server_scripts().items():
+            self.assertNotIn("pattern_providers_interface_alt", script, name)
+            for crafted in ("ae2:special/facade", "gtceu:crafting/facade_cover"):
+                self.assertNotIn(crafted, script, name)
+            for facade in ("ae2:facade'", "gtceu:facade_cover'"):
+                self.assertNotRegex(script, r"remove\(\{[^}]*" + re.escape(facade), name)
+
+    def test_only_the_provider_and_the_wall_take_a_facade_or_a_cover(self):
+        # Keeps: every MV machine recipe stays as it is, with its core and no new cover. Each facade item may
+        # appear once in all the server scripts, and the two tests above show that the one place is its recipe.
+        scripts = server_scripts()
+        for ingredient, owner in (("ae2:facade", "ae2.js"), ("gtceu:facade_cover", "compact_crafting.js")):
+            quoted = re.compile("['\"]" + re.escape(ingredient) + "['\"]")
+            seen = {name: len(quoted.findall(script)) for name, script in scripts.items()}
+            self.assertEqual({name: count for name, count in seen.items() if count}, {owner: 1}, ingredient)
+
+    def test_the_pack_check_knows_both_facade_crafts_and_needs_a_block_for_each(self):
+        from checks import ae2, recipes, world
+        actions = {name: (inputs, outputs) for name, inputs, outputs in [*ae2.ACTIONS, *world.ACTIONS]}
+        self.assertEqual(actions["making AE2 facades"],
+                         (["minecraft:cobblestone", "4 ae2:cable_anchor"], ["4 ae2:facade"]))
+        self.assertEqual(actions["making GregTech facade covers"],
+                         (["#forge:plates/iron", "minecraft:cobblestone"], ["6 gtceu:facade_cover"]))
+        # The two recipes have no JSON, so the actions stand in for them.
+        self.assertLessEqual({"ae2:facade", "gtceu:crafting_facade_cover"}, recipes.IGNORED)
+
+    def test_the_ae2_gear_quest_teaches_facades_and_gates_what_needs_them(self):
+        from chapters import ae2
+        quests = {entry["key"]: entry for entry in ae2.QUESTS}
+        facades = quests["facades"]
+        self.assertEqual((facades["shape"], facades["tasks"], facades["after"]),
+                         ("gear", [item("ae2:facade", 4)], ["patterns"]))
+        words = " ".join(facades["text"])
+        for part in ("cable anchor on each of its four sides", "pattern provider takes one", "molecular assembler",
+                     "hides the cable behind that block's look"):
+            self.assertIn(part, words)
+        for key in ("assembler", "autocraft"):
+            self.assertIn("facades", quests[key]["after"], key)
+
+    def test_the_pocket_gear_quest_teaches_facade_covers_and_gates_the_walls(self):
+        from chapters import pocket
+        quests = {entry["key"]: entry for entry in pocket.QUESTS}
+        covers = quests["facade_covers"]
+        self.assertEqual((covers["shape"], covers["tasks"], covers["after"]),
+                         ("gear", [item("gtceu:facade_cover", 4)], ["anchor"]))
+        words = " ".join(covers["text"])
+        for part in ("iron plate and any full block", "Each 8 walls take one", "molecular assembler",
+                     "mechanical crafters", "side of a GregTech machine"):
+            self.assertIn(part, words)
+        self.assertIn("facade_covers", quests["walls"]["after"])
+        self.assertIn("polished deepslate and one facade cover", " ".join(quests["walls"]["text"]))
+
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
             self.assertLess(int(gen_quests.qid("chapter", str(number)), 16), 2 ** 63)
@@ -568,6 +654,50 @@ class GeneratorTest(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+
+    def test_refuses_a_layout_that_breaks_a_rule(self):
+        quests = self.modules["one"].QUESTS
+        for bad, text, direction in (
+                (gate("big", "Big", 0, 1.2, check(), text="T"), "one/big: covers start at drawn size", "right"),
+                (quest("far", "Far", 4, 0, check(), after=["start"], text="T"),
+                 "one/far: the line from start runs under other", "right"),
+                (quest("back", "Back", -3, 0, check(), after=["one/start"], text="T"),
+                 "one/back: stands left of or level with start", "right"),
+                (quest("up", "Up", 5, -2, check(), after=["start"], text="T"),
+                 "one/up: stands above or level with start", "down")):
+            with self.subTest(text):
+                self.modules["one"].QUESTS = quests + [bad]
+                self.modules["one"].DIRECTION = direction
+                code, output = self.run_generator()
+                self.assertEqual(code, 1)
+                self.assertIn(text, output)
+                self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+
+    def test_refuses_lines_that_cross_unless_the_book_hides_them(self):
+        crossing = [quest("a", "A", 0, 4, check(), text="T"), quest("b", "B", 0, 6, check(), text="T"),
+                    quest("c", "C", 4, 6, check(), after=["a"], text="T"),
+                    quest("d", "D", 4, 4, check(), after=["b"], text="T")]
+        self.modules["one"].QUESTS += crossing
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn("one/", output)
+        self.assertIn("the line from a crosses the line from b to d", output)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+        # The lines into a quest that hides them do not count, but the quest keeps its prerequisite.
+        crossing[3]["hide_lines"] = True
+        self.assertEqual(self.run_generator()[0], 0)
+        self.assertEqual(self.read("chapters/one.snbt")["quests"][-1]["hide_dependency_lines"], True)
+
+    def test_lines_that_meet_in_a_quest_do_not_cross(self):
+        self.modules["one"].QUESTS += [quest("a", "A", 4, 2, check(), after=["start"], text="T"),
+                                       quest("b", "B", 4, -2, check(), after=["start"], text="T")]
+        self.assertEqual(self.run_generator()[0], 0)
+
+    def test_the_real_chapters_keep_the_layout_rules(self):
+        book = importlib.import_module("chapters")
+        modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
+        self.assertEqual(list(layout.layout_problems(modules)), [])
+        self.assertEqual(modules["electronics"].DIRECTION, "down")
 
 
 class CostTest(unittest.TestCase):
@@ -892,7 +1022,7 @@ class HighVoltageTest(unittest.TestCase):
             self.assertEqual(entry["tasks"][0]["item"], "odd:stainless_steel_coin", entry["key"])
             self.assertEqual(len(entry["after"]), 1, entry["key"])
         for key, chapter in (("hv", self.modules["hv"]), ("shop_hv", stalls["shop_hv"])):
-            self.assertEqual(list(gen_quests.overlap_problems({key: chapter})), [], key)
+            self.assertEqual(list(layout.overlap_problems(key, chapter.QUESTS)), [], key)
 
 
 if __name__ == "__main__":

@@ -35,6 +35,17 @@ ServerEvents.recipes(event => {
   // A chicken of wool, which gives a spawn egg.
   event.remove({ id: 'compactcrafting:chicken' })
 
+  // A wall takes a facade cover of any block (an item matches any NBT), so
+  // 26 walls take 4 covers and the cover is a part of every room.
+  // check_pack: recipes
+  const wallRecipe = 'compactmachines:wall'
+  // check_pack: end
+  event.remove({ id: wallRecipe })
+  event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'], {
+    D: 'minecraft:polished_deepslate',
+    F: 'gtceu:facade_cover'
+  }).id(wallRecipe)
+
   // Every way to make an MV hull takes one frame and two stone insulators
   // from a chisel (chisel.js).
   event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })

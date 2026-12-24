@@ -17,7 +17,7 @@
 			tasks: [{ count: 4L, id: "528CEFA9FB50B782", item: "compactcrafting:field_projector", type: "item" }]
 			title: "Field Projectors"
 			x: 0.0d
-			y: 0.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["3B941812265610CB" "68DB62E81BBE6685"]
@@ -28,8 +28,8 @@
 			size: 1.5d
 			tasks: [{ count: 12L, id: "5C55351C95EE3EE9", item: "odd:cupronickel_winding", type: "item" } { count: 6L, id: "62C36998EFCF439D", item: "gtceu:cupronickel_coil_block", type: "item" }]
 			title: "Shrinking a Coil"
-			x: 2.0d
-			y: -2.0d
+			x: 4.0d
+			y: 9.75d
 		}
 		{
 			dependencies: ["3B941812265610CB" "05FCCF8A0957FDD0"]
@@ -39,7 +39,7 @@
 			tasks: [{ count: 4L, id: "1BE7F7279450B0D2", item: "odd:miniaturized_frame", type: "item" }]
 			title: "Miniaturized Frame"
 			x: 2.0d
-			y: 0.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["2C5D1E14708A6D76"]
@@ -49,8 +49,8 @@
 			size: 1.25d
 			tasks: [{ id: "2974001D4C49A236", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Turtle"
-			x: 4.0d
-			y: -1.0d
+			x: 8.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["7CEE3C7926847FDA"]
@@ -59,8 +59,8 @@
 			rewards: [{ id: "330F3D6E7677594C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "5CC05DF256F260E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "639639F43C82BCC4", item: "advancedperipherals:chunk_controller", type: "item" }]
 			title: "Chunk Controller"
-			x: 6.0d
-			y: -2.0d
+			x: 10.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["7CEE3C7926847FDA" "6DB9A388B4EFF235"]
@@ -70,8 +70,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "61ABA875C2B5B501", type: "checkmark" } { id: "5E540F8F4B7FDE66", item: "compactcrafting:match_proxy", type: "item" }]
 			title: "Automated Miniaturization"
-			x: 6.0d
-			y: 0.0d
+			x: 12.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["1682F88C6E864AEF" "662B0D0CEC994868"]
@@ -83,8 +83,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "6F30DB351BFB31B0", type: "checkmark" }]
 			title: "One Field, Many Products"
-			x: 8.0d
-			y: 0.0d
+			x: 14.0d
+			y: 9.0d
 		}
 		{
 			dependencies: ["6DB9A388B4EFF235" "4361E93458372BDB" "45CD048570B7E035"]
@@ -96,8 +96,8 @@
 			subtitle: "Not every machine is alike"
 			tasks: [{ id: "54B13854EEF37999", type: "checkmark" }]
 			title: "Machine Cores"
-			x: 2.0d
-			y: 4.0d
+			x: 4.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "3F631616230EA548"]
@@ -106,8 +106,8 @@
 			rewards: [{ count: 7, id: "2DAFE7382B17EF80", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "7409966731C55AD9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6D2BF818041D417E", item: "odd:forge_core", type: "item" }]
 			title: "Forge Core"
-			x: 4.0d
-			y: 2.5d
+			x: 10.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "3F631616230EA548" "662B0D0CEC994868"]
@@ -116,8 +116,8 @@
 			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3DDD8DDFE5361739", item: "odd:thermal_core", type: "item" }]
 			title: "Thermal Core"
-			x: 4.0d
-			y: 4.0d
+			x: 6.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "62A2532A310B1993" "29E2387F2DD13C30"]
@@ -126,8 +126,8 @@
 			rewards: [{ count: 4, id: "1564131ACBAC4DEC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1893D6325FB35013", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "1BF9DA94087BD3F6", item: "odd:reaction_core", type: "item" }]
 			title: "Reaction Core"
-			x: 4.0d
-			y: 5.5d
+			x: 10.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "58C98B926297F2C6"]
@@ -136,8 +136,8 @@
 			rewards: [{ count: 5, id: "6FEE120B28D1B918", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "6FBD6093B0ABEDE5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3A3994E87BF029BB", item: "odd:logic_core", type: "item" }]
 			title: "Logic Core"
-			x: 4.0d
-			y: 7.0d
+			x: 8.0d
+			y: 6.75d
 		}
 		{
 			dependencies: ["62B9DBF5A7206C47" "2B0B6EFF8B0B9EA1" "6D274176DE8899D8" "008042C53A23E80F"]
@@ -148,8 +148,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "3828EA053B413366", item: "odd:forge_core", type: "item" } { count: 4L, id: "5275789B9E1F6D0E", item: "odd:thermal_core", type: "item" } { count: 4L, id: "2F804D1A3F9F70F1", item: "odd:reaction_core", type: "item" } { count: 4L, id: "13C84C923B1EACD7", item: "odd:logic_core", type: "item" }]
 			title: "Sixteen Machines"
-			x: 6.0d
-			y: 4.75d
+			x: 12.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["662B0D0CEC994868" "6CED13200B9D3FDB"]
@@ -158,8 +158,8 @@
 			rewards: [{ id: "08BC7E819F383FE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "20550C7E0C92EB71", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3455444E0E543327", item: "gtceu:hot_kanthal_ingot", type: "item" } { count: 8L, id: "268355E4C98AA91B", item: "gtceu:kanthal_ingot", type: "item" }]
 			title: "Kanthal"
-			x: 2.0d
-			y: -4.0d
+			x: 6.0d
+			y: 11.25d
 		}
 		{
 			dependencies: ["77371A35CCF7E4D3"]
@@ -170,8 +170,8 @@
 			size: 1.25d
 			tasks: [{ count: 12L, id: "3779024D1209B694", item: "odd:kanthal_winding", type: "item" } { count: 16L, id: "4AFBA2E5DB8DBD44", item: "gtceu:kanthal_coil_block", type: "item" }]
 			title: "Kanthal Coils"
-			x: 4.0d
-			y: -4.0d
+			x: 8.0d
+			y: 11.25d
 		}
 	]
 	title: "Miniaturization"

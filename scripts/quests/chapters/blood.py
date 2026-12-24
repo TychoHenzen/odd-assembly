@@ -5,19 +5,19 @@ ICON = "bloodmagic:altar"
 GROUP = "magic"
 
 QUESTS = [
-    quest("altar", "Blood Altar", 0, 0, [item("bloodmagic:altar"), item("bloodmagic:sacrificialdagger")],
+    quest("altar", "Blood Altar", 0, 3.75, [item("bloodmagic:altar"), item("bloodmagic:sacrificialdagger")],
           text="Stand next to the altar and use the knife. Each cut costs you health and puts life essence into the "
                "altar. Let your health grow back before you cut yourself again."),
-    quest("slate", "Blank Slate", 2, 0, item("bloodmagic:blankslate", 8), after=["altar"],
+    quest("slate", "Blank Slate", 6, 3.75, item("bloodmagic:blankslate", 8), after=["altar"],
           text="Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every "
                "circuit board from MV on is pressed from a slate."),
-    quest("heart_valve", "Heart Valve", 0, -1.5, item("odd:heart_valve", 2), after=["altar", "steam/rubber"],
+    quest("heart_valve", "Heart Valve", 2, 0.75, item("odd:heart_valve", 2), after=["altar", "steam/rubber"],
           text=["Lay a rubber ring in the altar and it begins to beat. Each valve takes 500 life essence, and every MV pump "
                 "has two of them.",
                 "Slates and valves want the same altar. It only holds one item at a time, so a pipe that brings stone and "
                 "rings in turn needs an answer to the question what comes out next. A second altar is the lazy answer, "
                 "and a good one."]),
-    quest("slate_line", "Automate the Slates", 0, 1.5, check(), after=["slate"],
+    quest("slate_line", "Automate the Slates", 10, 3, check(), after=["slate"],
           text=["Phenolic circuit boards need blank slates. An assembler presses one slate, wood pulp and glue into "
                 "two bare boards. An MV electronic circuit therefore costs 500 life essence, and an MV "
                 "integrated circuit costs half of that, because one board makes two.",
@@ -26,47 +26,47 @@ QUESTS = [
                 "Your own blood is enough for the first boards. Before you make circuits in bulk, build the Well of "
                 "Suffering, which gives 500 life essence for each zombie. Tick this quest when slates come out "
                 "without you."]),
-    quest("weak_orb", "Weak Blood Orb", 2, -1.5, item("bloodmagic:weakbloodorb"), after=["altar"],
+    quest("weak_orb", "Weak Blood Orb", 6, 1.5, item("bloodmagic:weakbloodorb"), after=["altar"],
           text="A diamond in the altar becomes an orb. The orb links you to your soul network, which stores life "
                "essence. Leave the orb in a filled altar to fill the network."),
-    quest("demon_will", "Demon Will", 2, 1.5, [item("bloodmagic:soulsnare", 4), item("bloodmagic:basemonstersoul")],
+    quest("demon_will", "Demon Will", 4, 5.25, [item("bloodmagic:soulsnare", 4), item("bloodmagic:basemonstersoul")],
           after=["altar"],
           text="String in the altar becomes a soul snare. Throw snares at a mob and then kill it, and it drops demon "
                "will."),
-    quest("hellfire_forge", "Hellfire Forge", 4, 1.5, [item("bloodmagic:soulforge"), item("bloodmagic:soulgempetty")],
+    quest("hellfire_forge", "Hellfire Forge", 8, 5.25, [item("bloodmagic:soulforge"), item("bloodmagic:soulgempetty")],
           after=["slate", "demon_will"],
           text="The forge crafts with demon will. Make a petty tartaric gem first, because it holds the will that you "
                "collect."),
-    quest("second_tier", "A Better Altar", 4, 0, item("bloodmagic:blankrune", 8), after=["slate", "weak_orb"],
+    quest("second_tier", "A Better Altar", 8, 1.5, item("bloodmagic:blankrune", 8), after=["slate", "weak_orb"],
           text="Put eight blood runes in a ring around the altar, one block lower. The altar is now tier 2 and makes "
                "reinforced slates and the apprentice blood orb."),
-    quest("apprentice_orb", "Apprentice Blood Orb", 6, 0,
+    quest("apprentice_orb", "Apprentice Blood Orb", 20, 2.25,
           [item("bloodmagic:apprenticebloodorb"), item("bloodmagic:reinforcedslate", 4)], after=["second_tier"],
           text="Reinforced slates come from blank ones in a tier 2 altar. The apprentice orb holds five times as much life "
                "essence as the weak one."),
-    quest("third_tier", "Tier Three", 8, 0, [item("bloodmagic:blankrune", 20), item("minecraft:glowstone", 4)],
+    quest("third_tier", "Tier Three", 26, 2.25, [item("bloodmagic:blankrune", 20), item("minecraft:glowstone", 4)],
           after=["apprentice_orb"],
           text="Twenty more runes and four pillars with glowstone on top make a tier 3 altar. The Sanguine Scientiem, "
                "the mod's guide book, shows where each block goes."),
-    quest("ritual_stones", "Ritual Stones", 10, 0,
+    quest("ritual_stones", "Ritual Stones", 28, 4.5,
           [item("bloodmagic:magicianbloodorb"), item("bloodmagic:masterritualstone"),
            item("bloodmagic:ritualstone", 36)],
           after=["third_tier"],
           text="A ritual is a pattern of ritual stones around one master ritual stone."),
-    quest("inscription", "Inscription Tools", 10, 1.5,
+    quest("inscription", "Inscription Tools", 28, 0,
           [item("bloodmagic:waterscribetool"), item("bloodmagic:firescribetool"), item("bloodmagic:earthscribetool"),
            item("bloodmagic:airscribetool"), item("bloodmagic:duskscribetool")],
           after=["third_tier"],
           text="Click a ritual stone with one of these tools to draw a rune on it. The tier 3 altar makes all five, "
                "and the dusk tool comes from a block of coal here. Ghast tears for the air tool come from soul sand "
                "in a sieve with a diamond mesh."),
-    quest("diviner", "Dusk Ritual Diviner", 12, 1.5, item("bloodmagic:ritualdivinerdusk"), after=["inscription"],
+    quest("diviner", "Dusk Ritual Diviner", 30, 0, item("bloodmagic:ritualdivinerdusk"), after=["inscription"],
           text="The diviner places ritual stones for you, with their runes on them. Choose a ritual with it and click "
                "the master ritual stone until every stone stands. It takes imbued slates here, which a tier 3 altar "
                "makes."),
-    quest("activation", "Activation Crystal", 10, -1.5, item("bloodmagic:activationcrystalweak"), after=["third_tier"],
+    quest("activation", "Activation Crystal", 28, 2.25, item("bloodmagic:activationcrystalweak"), after=["third_tier"],
           text="Craft a lava crystal and put it into the tier 3 altar. The crystal starts a ritual."),
-    quest("well", "Well of Suffering", 12, 0, check(), after=["ritual_stones", "inscription", "activation"],
+    quest("well", "Well of Suffering", 30, 2.25, check(), after=["ritual_stones", "inscription", "activation"],
           text=["This ritual hurts every mob near it and puts their life essence into a blood altar. Build it under a "
                 "dark platform where mobs spawn, with the altar close by. It needs 36 ritual stones with runes on "
                 "them, and the dusk ritual diviner sets them for you.",
