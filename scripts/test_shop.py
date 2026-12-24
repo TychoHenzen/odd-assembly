@@ -3,10 +3,10 @@
 test_checks.py imports ShopTest, so `python scripts/test_checks.py` runs these too.
 """
 import importlib
-import types
-import unittest
 import os
 import sys
+import types
+import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
@@ -20,39 +20,45 @@ from quest_data import check, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN  # noqa: E402
 
 COINS = [("a:small", 1), ("a:middle", 10), ("a:big", 100)]
-
-
 # What the four shop pages sold before the pages of #21 were completed, from the shop.py of that time.
 SOLD_BEFORE = {
     "steam": """
         exnihilosequentia:iron_pieces exnihilosequentia:copper_pieces exnihilosequentia:tin_pieces
         exnihilosequentia:lead_pieces exnihilosequentia:nickel_pieces exnihilosequentia:gold_pieces
-        exnihilosequentia:silver_pieces minecraft:redstone gtceu:raw_sulfur
-        exnihilosequentia:crushed_andesite exnihilosequentia:crushed_diorite
-        exnihilosequentia:crushed_granite allthecompressed:gravel_1x minecraft:oak_log gtceu:bronze_ingot
-        gtceu:steel_ingot gtceu:rubber_plate create:andesite_alloy create:brass_casing
-        create:mechanical_crafter create:mechanical_press create:deployer exnihilosequentia:iron_mesh
-        exnihilosequentia:diamond_mesh functionalstorage:oak_1 functionalstorage:copper_upgrade
-        functionalstorage:gold_upgrade functionalstorage:diamond_upgrade toms_storage:ts.storage_terminal
-        toms_storage:ts.inventory_connector create:item_vault treetap:tap""",
+        exnihilosequentia:silver_pieces minecraft:redstone gtceu:raw_sulfur exnihilosequentia:crushed_andesite
+        exnihilosequentia:crushed_diorite exnihilosequentia:crushed_granite allthecompressed:gravel_1x
+        minecraft:oak_log gtceu:bronze_ingot gtceu:steel_ingot gtceu:rubber_plate create:andesite_alloy
+        create:brass_casing create:mechanical_crafter create:mechanical_press create:deployer
+        exnihilosequentia:iron_mesh exnihilosequentia:diamond_mesh functionalstorage:oak_1
+        functionalstorage:copper_upgrade functionalstorage:gold_upgrade functionalstorage:diamond_upgrade
+        toms_storage:ts.storage_terminal toms_storage:ts.inventory_connector create:item_vault treetap:tap""",
     "lv": """
         gtceu:raw_aluminium gtceu:raw_realgar gtceu:raw_sphalerite gtceu:tin_single_cable
-        gtceu:basic_electronic_circuit gtceu:lv_electric_motor gtceu:powderbarrel
-        toms_storage:ts.crafting_terminal functionalstorage:storage_controller createaddition:electric_motor
-        computercraft:turtle_normal computercraft:turtle_advanced advancedperipherals:chunk_controller
-        extendedcrafting:basic_auto_table""",
+        gtceu:basic_electronic_circuit gtceu:lv_electric_motor gtceu:powderbarrel toms_storage:ts.crafting_terminal
+        functionalstorage:storage_controller createaddition:electric_motor computercraft:turtle_normal
+        computercraft:turtle_advanced advancedperipherals:chunk_controller extendedcrafting:basic_auto_table""",
     "mv": """
-        gtceu:raw_cobaltite gtceu:raw_vanadium_magnetite gtceu:raw_platinum gtceu:certus_quartz_gem
-        ae2:sky_dust gtceu:aluminium_ingot gtceu:good_electronic_circuit gtceu:basic_integrated_circuit
-        gtceu:mv_electric_motor ae2:logic_processor ae2:engineering_processor ae2:calculation_processor
-        functionalstorage:netherite_upgrade toms_storage:ts.adv_wireless_terminal
-        extendedcrafting:advanced_auto_table ae2:item_storage_cell_1k ae2:item_storage_cell_4k
-        ae2:blank_pattern ae2:crafting_accelerator merequester:requester ae2netanalyser:network_analyser""",
+        gtceu:raw_cobaltite gtceu:raw_vanadium_magnetite gtceu:raw_platinum gtceu:certus_quartz_gem ae2:sky_dust
+        gtceu:aluminium_ingot gtceu:good_electronic_circuit gtceu:basic_integrated_circuit gtceu:mv_electric_motor
+        ae2:logic_processor ae2:engineering_processor ae2:calculation_processor functionalstorage:netherite_upgrade
+        toms_storage:ts.adv_wireless_terminal extendedcrafting:advanced_auto_table ae2:item_storage_cell_1k
+        ae2:item_storage_cell_4k ae2:blank_pattern ae2:crafting_accelerator merequester:requester
+        ae2netanalyser:network_analyser""",
     "hv": """
         gtceu:stainless_steel_ingot gtceu:hv_electric_motor ae2:item_storage_cell_16k
         expatternprovider:ex_pattern_provider""",
 }
 SOLD_BEFORE = {page: set(text.split()) for page, text in SOLD_BEFORE.items()}
+
+
+# The chapters of the tiers after each page's own tier.
+LATER_TIERS = {"shop_steam": {"lv", "mv", "hv"}, "shop_lv": {"mv", "hv"}, "shop_mv": {"hv"}}
+
+
+def needed(quests, where):
+    """Returns (chapter, key) of every quest that the quest `where` needs, directly or not."""
+    direct = {layout.chapter_and_name(where[0], name) for name in quests[where]["after"]}
+    return direct.union(*(needed(quests, before) for before in direct))
 
 
 class ShopTest(unittest.TestCase):
@@ -139,39 +145,32 @@ class ShopTest(unittest.TestCase):
             self.assertTrue(goods.is_good(name), name)
             self.assertTrue(goods.reason_to_keep_out(name), name)
 
+    def test_each_page_has_a_heading_for_each_section(self):
+        _, stalls, _ = self.real_shop()
+        for key, stall in stalls.items():
+            headings = [entry for entry in stall.QUESTS if not entry["key"].startswith("buy_")]
+            self.assertEqual(len(headings), 2 + (key != "shop_hv"), key)
+
     def test_no_heading_shows_the_icon_of_a_buy_quest_on_its_page(self):
         _, stalls, problems = self.real_shop()
         self.assertEqual(problems, [])
         for key, stall in stalls.items():
-            headings = [entry for entry in stall.QUESTS if not entry["key"].startswith("buy_")]
-            self.assertEqual(len(headings), 2 + (key != "shop_hv"), key)
-            shown = {entry["icon"] for entry in self.buys(stall).values()}
-            self.assertFalse({entry["icon"] for entry in headings} & shown, key)
+            headings = {entry["icon"] for entry in stall.QUESTS if not entry["key"].startswith("buy_")}
+            self.assertFalse(headings & {entry["icon"] for entry in self.buys(stall).values()}, key)
 
     def test_the_generator_refuses_a_heading_icon_that_the_page_sells(self):
         self.addCleanup(setattr, shop, "HEADING_ICONS", shop.HEADING_ICONS)
         shop.HEADING_ICONS = dict(shop.HEADING_ICONS, **{"Raw Materials": "a:gem"})
         self.assertIn("the heading Raw Materials shows a:gem", self.build("a:gem")[1][0])
 
-    def needs(self, modules, where, seen=None):
-        """Returns the (chapter, key) of every quest that the quest `where` needs, directly or not."""
-        seen = set() if seen is None else seen
-        entry = {quest["key"]: quest for quest in modules[where[0]].QUESTS}[where[1]]
-        for name in entry["after"]:
-            before = tuple(name.split("/", 1)) if "/" in name else (where[0], name)
-            if before not in seen:
-                seen.add(before)
-                self.needs(modules, before, seen)
-        return seen
-
     def test_no_page_sells_what_a_quest_of_a_later_tier_unlocks(self):
         modules, stalls, _ = self.real_shop()
-        later = {"shop_steam": {"lv", "mv", "hv"}, "shop_lv": {"mv", "hv"}, "shop_mv": {"hv"}}
-        for page, chapters in later.items():
+        quests = {(chapter, entry["key"]): entry for chapter, module in modules.items() for entry in module.QUESTS}
+        for page, later in LATER_TIERS.items():
             for buy in self.buys(stalls[page]).values():
-                first = tuple(buy["after"][0].split("/"))
-                reached = {chapter for chapter, _ in self.needs(modules, first) | {first}}
-                self.assertFalse(reached & chapters, f"{page} sells {buy['key']}, which needs {reached & chapters}")
+                first = layout.chapter_and_name(page, buy["after"][0])
+                reached = {chapter for chapter, _ in needed(quests, first) | {first}}
+                self.assertFalse(reached & later, f"{page} sells {buy['key']}, which needs {reached & later}")
 
     def test_every_item_sold_before_stays_on_its_page_under_its_key(self):
         _, stalls, _ = self.real_shop()
