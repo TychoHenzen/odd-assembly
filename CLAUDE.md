@@ -68,9 +68,9 @@ changes the design, update the roadmap in the same commit.
 - `scripts\test-client.ps1` boots a real client in `.run/client` and joins a copy of the
   test world. Run it after every change to `mods/` and before every export, because a
   server boot does not show client crashes. It opens a game window for a few minutes.
-  - `-QuestFrames <folder>` also saves six screenshots of the FTB Quests book (Steam, MV and AE2,
-    MV with the cursor over MV Assembler, which shows its hidden lines, the HV chapter and Shop: High Voltage)
-    and copies them to the
+  - `-QuestFrames <folder>` also saves nine screenshots of the FTB Quests book (Steam, MV and AE2,
+    MV with the cursor over MV Assembler, which shows its hidden lines, the HV chapter and the Shop pages of
+    HV, Steam, LV and MV) and copies them to the
     folder. Use it to judge a quest layout by eye, because `layout.py` only models the drawn size.
     It needs the world of a `test-server.ps1` boot. The test-only scripts `scripts/test-client/quest_*.js`
     do it all inside the game and are in `.run/client/kubejs/client_scripts` for that run only. Point the

@@ -11,7 +11,7 @@
 	quests: [
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:raw_aluminium"
+			icon: "minecraft:iron_pickaxe"
 			id: "1191BD5D7BC3426F"
 			tasks: [{ id: "21D47ED078F0A4C4", type: "checkmark" }]
 			title: "Raw Materials"
@@ -53,7 +53,7 @@
 		}
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:tin_single_cable"
+			icon: "minecraft:comparator"
 			id: "4DB9208066F091F7"
 			tasks: [{ id: "77E8DF553EDFAFDF", type: "checkmark" }]
 			title: "Components"
@@ -106,7 +106,7 @@
 		}
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "toms_storage:ts.crafting_terminal"
+			icon: "minecraft:lantern"
 			id: "0FD7071738582292"
 			tasks: [{ id: "0D2EC8D8A8890209", type: "checkmark" }]
 			title: "Quality of Life"
