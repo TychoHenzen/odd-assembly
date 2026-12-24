@@ -860,6 +860,12 @@ crafts made a single item once. This phase put them into the supply chains.
    be done without, in any chapter, and `check_pack.py` refuses a quest that does not. This is done.
 4. Test every turtle program and every craft in the world without a player. This is done, in the
    three groups of `scripts\test-turtles.ps1`.
+5. Give the big mods their own chapters, in the group "Mod Guides" right after the main line.
+   Botania, Blood Magic and AE2 had one. Create, the turtles of CC: Tweaked, and the storage mods
+   with Extended Crafting's tables (`guide_create`, `guide_turtles` and `guide_storage` in
+   `scripts/quests/chapters/`) now have one each. A guide teaches the parts of its mod that a
+   factory here uses and that no other chapter asks for, so it never asks for an item that a main
+   line quest asks for, and the quests that exist today keep their chapter and key. This is done.
 
 ### Phase 5 onward: one milestone per tier
 
