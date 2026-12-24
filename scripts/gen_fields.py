@@ -21,6 +21,9 @@ COIL = (("BWB", "WFW", "BWB"), ("W-W", "-F-", "W-W"), ("BWB", "WFW", "BWB"))
 # Four hulls around a wiring harness. The lid, floor, corners and posts tell the cores apart.
 CORE = (("CLC", "LLL", "CLC"), ("PHP", "HXH", "PHP"), ("CLC", "LLL", "CLC"))
 SHELL = (("WWW", "WWW", "WWW"), ("WWW", "WXW", "WWW"), ("WWW", "WWW", "WWW"))
+# The HV core: manasteel blocks round a hull at the top and the bottom, and HV hulls, HV casings and a
+# wiring harness in the middle layer.
+FIELD_CORE = (("MMM", "MHM", "MMM"), ("HEH", "EXE", "HEH"), ("MMM", "MHM", "MMM"))
 HULL, HARNESS = "gtceu:mv_machine_hull", "odd:wiring_harness"
 
 
@@ -33,6 +36,13 @@ def coil(metal, frame, catalyst):
 def core(name, lid, corner, post, catalyst):
     return {"layers": CORE, "ticks": 400, "catalyst": catalyst, "output": (f"odd:{name}_core", 4),
             "blocks": {"H": HULL, "X": HARNESS, "L": lid, "C": corner, "P": post}}
+
+
+def field_core():
+    """Four field cores from a casing of manasteel blocks around six HV hulls, four HV casings and a harness."""
+    return {"layers": FIELD_CORE, "ticks": 400, "catalyst": "odd:field_catalyst", "output": ("odd:field_core", 4),
+            "blocks": {"M": "botania:manasteel_block", "H": "gtceu:hv_machine_hull", "E": "gtceu:hv_machine_casing",
+                       "X": HARNESS}}
 
 
 def room(size, heart):
@@ -54,6 +64,7 @@ FIELDS = {
                           "bloodmagic:blankslate"),
     "logic_core": core("logic", "minecraft:redstone_block", "ae2:quartz_glass", "computercraft:computer_normal",
                        "ae2:charged_certus_quartz_crystal"),
+    "field_core": field_core(),
     "machine_tiny": room("tiny", "minecraft:copper_block"),
     "machine_small": room("small", "minecraft:iron_block"),
     "machine_normal": room("normal", "minecraft:gold_block"),

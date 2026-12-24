@@ -54,4 +54,21 @@ ServerEvents.recipes(event => {
     E: { item: 'gtceu:mv_emitter' },
     S: { item: 'gtceu:mv_sensor' }
   })
+
+  // Combination crafting (section 7.2). The crafting core takes the item on top of it and the
+  // items on the pedestals around it, and uses Forge Energy up while it works. A GregTech
+  // energy converter beside the core makes that energy from a cable (an MV one of 1 amp gives
+  // 512 FE per tick, the rate below). The first product is the
+  // catalyst of the HV field core's field: a manasteel ingot on the core, and a pearl of
+  // Botania's mana and a reinforced slate of Blood Magic on the pedestals.
+  // ASSUMPTION: 51200 FE at 512 FE per tick (100 ticks of work) is a starting value, which a
+  // playtest settles.
+  event.custom({
+    type: 'extendedcrafting:combination',
+    input: { item: 'botania:manasteel_ingot' },
+    ingredients: [{ item: 'botania:mana_pearl' }, { item: 'bloodmagic:reinforcedslate' }],
+    result: { item: 'odd:field_catalyst' },
+    powerCost: 51200,
+    powerRate: 512
+  }).id('odd:extended_crafting/field_catalyst')
 })

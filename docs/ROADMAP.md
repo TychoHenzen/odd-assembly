@@ -273,6 +273,7 @@ writes the recipes and the module that the turtle program reads.
 | MV | `logic_core` | 4 MV hulls, harness, 10 redstone blocks, 8 quartz glass, 4 computers, charged certus | 4 cores | Assemblers, engravers, scanners |
 | MV | `kanthal_coil` | 12 kanthal windings, 8 aluminium frame boxes, 3 firebricks, copper ingot | 6 coils | A better blast furnace |
 | MV | `machine_tiny` to `machine_maximum` | 26 walls, a block that sets the size, pocket anchor | 1 room | Compact Machines (section 9) |
+| HV | `field_core` | 16 manasteel blocks, 6 HV hulls, 4 HV casings, harness, field catalyst | 4 cores | Every field generator from HV up |
 
 `MV_CORES` in `compact_crafting.js` says which core each MV machine takes. Hatches, buses,
 buffers, transformers and AE2's blocks keep the plain hull, because players need them by
@@ -280,7 +281,11 @@ the dozen.
 
 - **HV:** an `odd:field_core` goes into every field generator from HV up
   (`gtceu:hv_field_generator` and higher), because a field generator should
-  come from a field.
+  come from a field. `field_generators.js` adds one core to the assembler and assembly
+  line recipe of each tier, and removes the hand recipes, which have no cell left for it.
+  `scripts/checks/field_core.py` fails `check_pack.py` when a recipe of such a machine
+  takes no core. The catalyst of the field is the `odd:field_catalyst` of section 7.2. The
+  values of both fields (amounts, times) are starting values that a playtest settles.
 - **EV:** recipes grow to 5x5x5 with several layers, so the turtle program has
   to place layers in order.
 - **LuV and up:** 7x7x7 recipes make quantum parts, such as an ingredient of
@@ -310,7 +315,11 @@ recipes, which made diamonds from glass or iron and would bypass section 7.3.
   core field, and the pocket anchor of section 9. With 25 cells they do not fit a molecular
   assembler, so they need an auto table or Applied Extended Crafting's assembler.
 - **HV:** combination crafting on the pedestal altar fuses Botania and Blood
-  Magic materials into hybrid items, starting with the field core's catalyst.
+  Magic materials into hybrid items, starting with the field core's catalyst. A manasteel
+  ingot on the crafting core, and a mana pearl and a reinforced slate on its pedestals, give
+  one `odd:field_catalyst`. The core runs on 51200 Forge Energy at 512 per tick, which an
+  MV energy converter of one amp makes from a GregTech cable. Hoppers feed the core and the
+  pedestals, so the craft automates. Other combination recipes are later slices.
 - **EV:** the Elite 7x7 table makes the GregTech assembly line controller
   (`gtceu:assembly_line`) and the cleanroom (`gtceu:cleanroom`).
 - **IV:** the Ender Crafter makes timed recipes for AE2 storage components.
@@ -717,8 +726,9 @@ contains one of them, such as a circuit, can be for sale.
 Each page sells every raw material and crafting part that a quest asks for, such as sticky
 resin, MV emitters and MV sensors, unless a reason keeps it out: coins, because buying coins
 with coins makes money from nothing, hot ingots, which cool into the plain ingot that the shop
-sells, what the electronics chapter makes from wafers and junctions, and the unusual crafts
-above. GregTech machines and multiblock parts are no goods either, because each holds a hull,
+sells, what the electronics chapter makes from wafers and junctions, the unusual crafts
+above, and the field generators of HV and above, because each takes a field core, and buying one
+would skip the field. GregTech machines and multiblock parts are no goods either, because each holds a hull,
 which a factory must make by the dozen (section 3, rule 2). `scripts/quests/goods.py` says what
 counts as a raw material or a part and lists the reasons, and the generator fails for a quest
 whose good no page sells and no reason keeps out. Tools, storage and other handy blocks, such as
@@ -884,8 +894,11 @@ Done for HV so far: the chapter `7. High Voltage` follows "Milestone 1 Complete"
 hull, motor, polarizer, forming press and assembler, and the stainless steel coin. The AE2
 chapter goes on with the 16k cell and the extended pattern provider, and the shop chapter
 "Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
-Its gates (the ore factory, the field cores, Create's HV parts, and Botania and Blood
-Magic in HV parts) each add their own quests to the chapter.
+The field core is done as well: the field catalyst from combination crafting, the field
+`field_core` (`field field_core` on a turtle), the core in every field generator from HV up,
+and the quests for the catalyst, the core and the HV field generator. The other gates (the
+ore factory, Create's HV parts, and Botania and Blood Magic in HV parts) each add their own
+quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 

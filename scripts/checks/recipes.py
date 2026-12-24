@@ -149,6 +149,19 @@ def with_alternators(*stations):
     return adapt
 
 
+def combination(recipe, context):
+    """The crafting core fuses its input with the items on the pedestals around it.
+
+    It runs on Forge Energy, which a GregTech energy converter makes from a cable, so power
+    still flows only from GregTech into the other mod. The recipe's rate of 512 FE per tick is
+    what an MV converter of 1 amp gives, which is why the converter and MV power are needed.
+    """
+    stations = [need("extendedcrafting:crafting_core"), need("extendedcrafting:pedestal"),
+                need("gtceu:mv_1a_energy_converter"), need("@power:2")]
+    cells = [recipe["input"], *recipe["ingredients"]]
+    yield stations + [context.read.slot(cell) for cell in cells], [context.read.output(recipe["result"])]
+
+
 ADAPTERS = {
     "minecraft:crafting_shaped": crafting,
     "minecraft:crafting_shapeless": crafting,
@@ -181,6 +194,7 @@ ADAPTERS = {
     "compactcrafting:miniaturization": miniaturization,
     "functionalstorage:custom_compacting": compacting,
     "treetap:tap_extract": tapping,
+    "extendedcrafting:combination": combination,
     "extendedcrafting:shaped_table": extended_table,
     "extendedcrafting:shapeless_table": extended_table,
     "extendedcrafting:shaped_ender_crafter": with_alternators(

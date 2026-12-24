@@ -6,8 +6,8 @@ GROUP = "milestone2"
 # The rewards of this chapter may use the stainless steel coin, which no earlier chapter pays.
 COIN = "odd:stainless_steel_coin"
 
-# This is the first slice of the tier. The slices that add gates (the ore factory, the field
-# cores, Create's HV parts, Botania and Blood Magic in HV parts) put their quests here as well.
+# The first slice of the tier, and the slice of the field cores. The slices that add the other gates
+# (the ore factory, Create's HV parts, Botania and Blood Magic in HV parts) put their quests here as well.
 QUESTS = [
     gate("hv_hull", "HV Machine Hull", 2, 3, item("gtceu:hv_machine_hull"),
          after=["stainless", "mv/milestone"],
@@ -52,4 +52,29 @@ QUESTS = [
                 "about what the aluminium behind it costs.",
                 "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens "
                 "once you have made the item yourself."]),
+    quest("field_catalyst", "Field Catalyst", 3, 6, item("odd:field_catalyst", 4),
+          after=["hv_hull", "botania/infusion", "blood/apprentice_orb"],
+          text=["Combination crafting is the first craft that fuses a Botania and a Blood Magic material. Build a "
+                "crafting core, put pedestals around it, and lay a manasteel ingot on the core. A mana pearl and a "
+                "reinforced slate go on two pedestals. The core fuses the three into one field catalyst.",
+                "The core uses 51200 Forge Energy, 512 per tick. An MV energy converter of one amp next to it makes "
+                "that from the EU of a GregTech cable. To automate it, point a hopper into the core and one into "
+                "each pedestal, and put a third hopper under the core to carry the catalyst away. Each catalyst "
+                "starts one field, so one set of the three items makes four cores."]),
+    gate("field_core", "Field Core", 5, 6, item("odd:field_core", 4), after=["field_catalyst"],
+         subtitle="A field generator should come from a field",
+         text=["Manasteel blocks make the casing of a 3x3x3 field, and its middle holds six HV hulls, four HV "
+               "casings and a wiring harness. Throw a field catalyst into the field. It shrinks and drops four "
+               "field cores.",
+               "Make the catalysts without a player too: hoppers that point into the crafting core and into each "
+               "of its pedestals keep them stocked, and a hopper under the core carries the catalyst away.",
+               "A turtle runs this field like the cores of MV. Put the blocks and the catalysts in its chest and "
+               "type field field_core. Add a number, as in field field_core 5, to stop after five fields. The "
+               "turtle builds the layout itself and picks up the cores, with no player online."]),
+    quest("hv_field_generator", "HV Field Generator", 7, 4, item("gtceu:hv_field_generator"),
+          after=["field_core", "hv_assembler"], hide_lines=True,
+          text=["Every field generator from HV up takes one field core, and an assembler makes it. The EV "
+                "generator and every one above it take a core too, so a factory needs dozens of them, and the "
+                "field of the quest before this one is what to automate first.",
+                "No crafting grid has a cell left for the core, so the hand recipes are gone."]),
 ]

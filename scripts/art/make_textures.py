@@ -118,6 +118,8 @@ SYMBOLS = {
     "thermal": ((236, 78, 44), ("...x....", "..xx..x.", ".xxx.xx.", ".xoxxxx.", "xxooxoxx", "xooooox.", ".xoooxx.", "..xxxx..")),
     "reaction": ((74, 206, 150), ("..xxxx..", "...--...", "...--...", "..x..x..", ".xooo.x.", ".xoooox.", "xoooooox", ".xxxxxx.")),
     "logic": ((90, 160, 250), ("x.x..x.x", ".xxxxxx.", "xx-oo-xx", ".xoxxox.", ".xoxxox.", "xx-oo-xx", ".xxxxxx.", "x.x..x.x")),
+    # The field core of HV: a manasteel blue ring around a lit middle.
+    "field": ((86, 170, 255), ("..xxxx..", ".x....x.", "x..oo..x", "x.oxxo.x", "x.oxxo.x", "x..oo..x", ".x....x.", "..xxxx..")),
 }
 
 
@@ -174,6 +176,17 @@ def valve():
     return image
 
 
+def catalyst():
+    """The field catalyst: a lit blue diamond inside a dark one, with a violet point at each tip."""
+    image, draw = canvas()
+    draw.polygon(((8, 1), (14, 8), (8, 14), (2, 8)), fill=(36, 44, 76), outline=(88, 160, 230))
+    draw.polygon(((8, 4), (11, 8), (8, 11), (5, 8)), fill=(96, 190, 255), outline=(190, 235, 255))
+    draw.point((8, 8), fill=(255, 255, 255))
+    for x, y in ((8, 0), (15, 8), (8, 15), (0, 8)):
+        draw.point((x, y), fill=(150, 90, 200))
+    return image
+
+
 def anchor():
     image, draw = canvas()
     draw.rectangle((2, 2, 13, 13), outline=(96, 220, 200))
@@ -198,7 +211,7 @@ def main():
         block[f"{name}_core"] = core(accent, symbol)
     item = {
         "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False), "developed_wafer": wafer((88, 96, 134), True),
-        "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
+        "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(), "field_catalyst": catalyst(),
     }
     for folder, images in (("block", block), ("item", item)):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
