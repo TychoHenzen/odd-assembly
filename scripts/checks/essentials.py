@@ -8,10 +8,6 @@ def reachable(slot, solver):
     return [option for option in slot.options if solver.reaches(option)]
 
 
-def made_keys(rule):
-    return [key for key, _ in rule.outputs]
-
-
 def used_keys(rule):
     return {option for slot in rule[0] for option in slot}
 
@@ -22,7 +18,7 @@ def usable_rules(solver):
     for rule in solver.rules:
         slots = [reachable(slot, solver) for slot in rule.slots]
         if all(slots):
-            found.append((slots, made_keys(rule)))
+            found.append((slots, [key for key, _ in rule.outputs]))
     return found
 
 
@@ -38,12 +34,11 @@ def index_by(usable, pick):
 class Essentials:
     """Maps every reachable key to a bit set (an int) of the tracked keys that it cannot be made without.
 
-    `tracked` maps a key to its bit number. A key needs itself, so banning it takes it away. A key
-    needs a tracked key when every rule that makes it is dead without that key, a rule is dead when
-    one of its slots is, and a slot is dead when all of its options are. A start key that a player
-    holds from the first minute needs only itself. It repeats downward from "everything", which
-    gives the answer that a ban of each tracked key in turn would, without solving a hundred times.
-    The amounts that the solver tracks are left out, because they only matter for a few finite supplies.
+    `tracked` maps a key to its bit number. A key needs itself, and a tracked key when every rule that
+    makes it is dead without that key. A rule is dead when one of its slots is, and a slot is dead when
+    all of its options are. A start key needs only itself. It repeats downward from "everything", which
+    gives what a ban of each tracked key in turn would, without solving a hundred times. The amounts
+    that the solver tracks are left out, because they only matter for a few finite supplies.
     """
 
     def __init__(self, solver, start, tracked):
