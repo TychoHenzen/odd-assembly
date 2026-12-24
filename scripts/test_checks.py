@@ -1082,7 +1082,7 @@ class ShopTest(unittest.TestCase):
         self.assertIn("the heading Raw Materials shows a:gem", self.build("a:gem")[1][0])
 
     def chapters_needed(self, quests, page, buy):
-        """Returns the chapters of the quests that a buy quest of `page` needs, with its own."""
+        """Returns the chapter of the first quest that a buy quest opens after, and of every quest before it."""
         first = layout.chapter_and_name(page, buy["after"][0])
         return {chapter for chapter, _ in needed(quests, first) | {first}}
 

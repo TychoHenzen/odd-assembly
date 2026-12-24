@@ -188,7 +188,7 @@ def sold_items():
 
 
 def asked_items(modules):
-    """Returns (chapter, quest, item) for each item task of each quest."""
+    """Returns one (chapter, quest, item) row for each item that a quest asks for, so callers need no nested loop."""
     return [(chapter, entry, task["item"]) for chapter, module in modules.items() for entry in module.QUESTS
             for task in entry["tasks"] if task["type"] == "item"]
 
@@ -266,7 +266,7 @@ class Page:
         return quests
 
     def build(self, groups):
-        """Returns (quests, problems) of the page."""
+        """Returns (quests, problems). The heading problems come last, after the ones of the entries."""
         quests = [found for group, entries in groups.items() for found in self.section(group, entries)]
         return quests, self.problems + heading_problems(self.key, groups)
 
