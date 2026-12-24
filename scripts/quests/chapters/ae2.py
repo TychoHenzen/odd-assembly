@@ -1,4 +1,4 @@
-from quest_data import check, item, quest
+from quest_data import check, gate, item, quest
 
 TITLE = "6. ME Network"
 ICON = "ae2:controller"
@@ -7,8 +7,8 @@ GROUP = "milestone1"
 QUESTS = [
     quest("certus", "Certus Quartz", 0, 0, item("gtceu:certus_quartz_gem", 32),
           after=["mv/mv_hull"],
-          text=["Applied Energistics 2 stores everything you own in one network and crafts for you. Certus quartz is its "
-                "main material.",
+          text=["Applied Energistics 2 stores everything you own in one network and crafts for you. Certus quartz "
+                "is its main material.",
                 "Crushed diorite gives raw certus quartz with an iron mesh or better. A furnace turns each raw piece "
                 "into two gems."]),
     quest("charged", "Charged by Lightning", 2, 0, item("ae2:charged_certus_quartz_crystal", 16),
@@ -17,8 +17,8 @@ QUESTS = [
                 "throw 16 gems on the ground right next to the rod.",
                 "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks "
                 "away, because lightning hurts and starts fires. Build the place out of stone.",
-                "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. At HV a "
-                "polarizer does this without one."]),
+                "Every field of logic cores takes one crystal as well, so your first MV assembler waits for a storm. "
+                "At HV a polarizer does this without one."]),
     quest("charged_turtle", "Automate the Lightning", 2, -1.5, [item("minecraft:lightning_rod"), item("computercraft:turtle_normal")],
           after=["charged", "miniature/turtle"],
           text=["Put the rod in front of a turtle, on the same height. Put stone below the rod and on its other three "
@@ -90,13 +90,21 @@ QUESTS = [
                 "into the pattern encoding terminal.",
                 "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed "
                 "circuits and presses out of a processing pattern, because they stay in the machine."]),
+    gate("facades", "Facades", 12, -3, item("ae2:facade", 4), after=["patterns"],
+         text=["A facade is a thin cover that looks like a block. Put a block in the middle of a crafting grid "
+               "and a cable anchor on each of its four sides, and you get four facades that wear that block's look.",
+               "Every pattern provider takes one in the middle of its recipe, and a factory runs one provider for "
+               "each machine it feeds, so you will make them by the dozen. A molecular assembler makes them "
+               "without you: encode a crafting pattern with the block and the four anchors, and let a pattern "
+               "provider next to the assembler hand them over.",
+               "A facade clipped onto a cable hides the cable behind that block's look."]),
     quest("assembler", "Molecular Assembler", 14, -1.5, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
-          after=["patterns", "cpu"],
+          after=["patterns", "cpu", "facades"],
           text=["A molecular assembler next to a pattern provider makes everything that a crafting table can make.",
                 "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. "
                 "Let an exporting bus stock their supply chests and a storage bus watch what comes out."]),
     quest("autocraft", "Autocraft with GregTech", 14, 0, item("ae2:pattern_provider", 4),
-          after=["patterns", "cpu"],
+          after=["patterns", "cpu", "facades"],
           text=["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes "
                 "the ingredients of its processing patterns in.",
                 "The result has to come back into the network. Let the machine eject into the provider, or put an "

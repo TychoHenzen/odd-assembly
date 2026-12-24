@@ -464,6 +464,91 @@ class ReferenceTest(unittest.TestCase):
         supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
         self.assertEqual(supply["tasks"], [item("gtceu:magnetic_steel_rod", 32)])
 
+    @staticmethod
+    def shaped_recipe(script, head, id_name):
+        """Returns the ingredient table of the shaped recipe that opens with head and ends with .id(id_name)."""
+        found = re.search(re.escape(head) + r" \{(.*?)\}\)\.id\(" + id_name + r"\)", script, re.S)
+        if found is None:
+            raise AssertionError(f"the recipe {id_name} moved")
+        return found.group(1)
+
+    def test_a_pattern_provider_takes_a_facade(self):
+        # E1: the mod's own grid with the gap in the middle filled by a facade, and the old recipe removed first.
+        script = server_scripts()["ae2.js"]
+        self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
+        self.assertIn("event.remove({ id: providerRecipe })", script)
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        table = self.shaped_recipe(script, head, "providerRecipe")
+        for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
+                                ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
+                                ("f", "ae2:facade")):
+            self.assertIn(f"{key}: '{ingredient}'", table)
+
+    def test_a_wall_takes_a_facade_cover(self):
+        # E2: eight walls, a facade cover in the middle of the polished deepslate.
+        script = server_scripts()["compact_crafting.js"]
+        self.assertIn("const wallRecipe = 'compactmachines:wall'", script)
+        self.assertIn("event.remove({ id: wallRecipe })", script)
+        head = "event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'],"
+        table = self.shaped_recipe(script, head, "wallRecipe")
+        self.assertIn("D: 'minecraft:polished_deepslate'", table)
+        self.assertIn("F: 'gtceu:facade_cover'", table)
+
+    def test_the_facade_crafts_and_the_cable_form_of_the_provider_stay(self):
+        # Keeps: no script removes the facade crafts, so facades still come out of a grid, and the cable form of
+        # the provider still converts to the block form.
+        for name, script in server_scripts().items():
+            self.assertNotIn("pattern_providers_interface_alt", script, name)
+            for crafted in ("ae2:special/facade", "gtceu:crafting/facade_cover"):
+                self.assertNotIn(crafted, script, name)
+            for facade in ("ae2:facade'", "gtceu:facade_cover'"):
+                self.assertNotRegex(script, r"remove\(\{[^}]*" + re.escape(facade), name)
+
+    def test_only_the_provider_and_the_wall_take_a_facade_or_a_cover(self):
+        # Keeps: every MV machine recipe stays as it is, with its core and no new cover. Each facade item may
+        # appear once in all the server scripts, and the two tests above show that the one place is its recipe.
+        scripts = server_scripts()
+        for ingredient, owner in (("ae2:facade", "ae2.js"), ("gtceu:facade_cover", "compact_crafting.js")):
+            quoted = re.compile("['\"]" + re.escape(ingredient) + "['\"]")
+            seen = {name: len(quoted.findall(script)) for name, script in scripts.items()}
+            self.assertEqual({name: count for name, count in seen.items() if count}, {owner: 1}, ingredient)
+
+    def test_the_pack_check_knows_both_facade_crafts_and_needs_a_block_for_each(self):
+        from checks import ae2, recipes, world
+        actions = {name: (inputs, outputs) for name, inputs, outputs in [*ae2.ACTIONS, *world.ACTIONS]}
+        self.assertEqual(actions["making AE2 facades"],
+                         (["minecraft:cobblestone", "4 ae2:cable_anchor"], ["4 ae2:facade"]))
+        self.assertEqual(actions["making GregTech facade covers"],
+                         (["#forge:plates/iron", "minecraft:cobblestone"], ["6 gtceu:facade_cover"]))
+        # The two recipes have no JSON, so the actions stand in for them.
+        self.assertLessEqual({"ae2:facade", "gtceu:crafting_facade_cover"}, recipes.IGNORED)
+
+    def test_the_ae2_gear_quest_teaches_facades_and_gates_what_needs_them(self):
+        from chapters import ae2
+        quests = {entry["key"]: entry for entry in ae2.QUESTS}
+        facades = quests["facades"]
+        self.assertEqual((facades["shape"], facades["tasks"], facades["after"]),
+                         ("gear", [item("ae2:facade", 4)], ["patterns"]))
+        words = " ".join(facades["text"])
+        for part in ("cable anchor on each of its four sides", "pattern provider takes one", "molecular assembler",
+                     "hides the cable behind that block's look"):
+            self.assertIn(part, words)
+        for key in ("assembler", "autocraft"):
+            self.assertIn("facades", quests[key]["after"], key)
+
+    def test_the_pocket_gear_quest_teaches_facade_covers_and_gates_the_walls(self):
+        from chapters import pocket
+        quests = {entry["key"]: entry for entry in pocket.QUESTS}
+        covers = quests["facade_covers"]
+        self.assertEqual((covers["shape"], covers["tasks"], covers["after"]),
+                         ("gear", [item("gtceu:facade_cover", 4)], ["anchor"]))
+        words = " ".join(covers["text"])
+        for part in ("iron plate and any full block", "Each 8 walls take one", "molecular assembler",
+                     "mechanical crafters", "side of a GregTech machine"):
+            self.assertIn(part, words)
+        self.assertIn("facade_covers", quests["walls"]["after"])
+        self.assertIn("polished deepslate and one facade cover", " ".join(quests["walls"]["text"]))
+
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
             self.assertLess(int(gen_quests.qid("chapter", str(number)), 16), 2 ** 63)
