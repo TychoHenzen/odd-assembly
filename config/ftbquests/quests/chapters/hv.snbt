@@ -9,15 +9,15 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
-			description: ["The first release ended with a factory that makes MV machines. HV goes on from there, and every HV machine starts as a hull." "" "A hull takes an HV casing, which is eight stainless steel plates around a wrench, two polyethylene plates, a stainless steel plate and two gold cables. Make a few at once, because the polarizer, the forming press and the assembler below all take one."]
+			dependencies: ["4C4CB97483A98CC7" "76F76CA9FFCCC137" "148CF903A222AD9E"]
+			description: ["The first release ended with a factory that makes MV machines. HV goes on from there, and every HV machine starts as a hull." "" "A hull takes an HV casing from the quest before this one, two polyethylene plates, a stainless steel plate and two gold cables. Make a few at once, because the polarizer, the forming press and the assembler below all take one."]
 			id: "170AAE7D05D29AB9"
 			rewards: [{ id: "6D9AC8C846482B2D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "0A5FDFD3764C4258", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "1AB862148B81C45F", item: "gtceu:hv_machine_hull", type: "item" }]
 			title: "HV Machine Hull"
-			x: 2.0d
+			x: 5.5d
 			y: 3.0d
 		}
 		{
@@ -37,38 +37,72 @@
 			rewards: [{ count: 7, id: "4C9A5F432A4CD215", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "252A6DC9449E6B38", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "284C5B9EC957D899", item: "gtceu:hv_electric_motor", type: "item" }]
 			title: "HV Motor"
-			x: 2.0d
+			x: 5.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["170AAE7D05D29AB9"]
 			description: ["The polarizer magnetizes steel rods, at 480 EU per tick, in any weather and as fast as you can feed it. Steel is too hard for a smaller one, so this is the first machine that frees you from storms and coils." "" "It also charges certus quartz without a thunderstorm. Put a gem in and take a charged crystal out, which is all that the fluix and the logic cores wait for. One machine for each of the two jobs lets both run at once."]
 			id: "3F918AC981225C81"
-			rewards: [{ id: "73F42987BD26D4D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "5CA8D7CDCDCA35CE", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "73F42987BD26D4D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "5CA8D7CDCDCA35CE", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "48083C35812EA0A0", item: "gtceu:hv_polarizer", type: "item" }]
 			title: "HV Polarizer"
-			x: 4.0d
+			x: 7.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
 			description: ["The forming press of this tier runs at 480 EU per tick, and it is the only one that can press the coin of HV. Its piston is the part that takes a motor." "" "Keep the coin mold in its slot. The press never uses the mold up."]
 			id: "4D8FE9AB7EA02656"
-			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "74827B5732EC00DD", item: "gtceu:hv_forming_press", type: "item" }]
 			title: "HV Forming Press"
-			x: 7.0d
+			x: 10.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
+			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "3E5AB71FA5DB5760"]
 			description: ["It takes two conveyor modules and two robot arms, and every one of them is built around HV motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per tick, and so it cannot be an MV one." "" "Most HV parts have an assembler recipe that saves material, the same as at MV."]
 			id: "00823EB9D6991B7F"
-			rewards: [{ count: 8, id: "5C8E27268173303E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "38701ABFCC1A8B9B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5C8E27268173303E", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { id: "38701ABFCC1A8B9B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "528F94F3A5A711C9", item: "gtceu:hv_assembler", type: "item" }]
 			title: "HV Assembler"
-			x: 4.0d
+			x: 7.5d
 			y: 1.5d
+		}
+		{
+			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
+			description: ["Every HV robot arm and every HV conveyor module takes one HV mechanism, and in the arm it takes the place of one gold cable. The assembler below needs both parts." "" "Start with a stainless steel plate. Deployers add a small stainless steel gear, a small steel spring (GregTech has no stainless one) and a gold cable, and then a press closes it. The part goes through all of this three times, one more than at MV." "" "To automate it, take the line of three deployers and a press from the MV mechanism. Put a pattern provider next to the first deployer's belt so that it hands out plates, let the belt bring the part back to the first deployer until it has been round three times, and let a funnel with a filter take the finished mechanisms off."]
+			id: "3E5AB71FA5DB5760"
+			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "46BFE4215D5047F4", item: "odd:hv_mechanism", type: "item" }]
+			title: "HV Mechanism"
+			x: 5.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4C4CB97483A98CC7" "4C2591E6F904E16D"]
+			description: ["Put four stainless steel bolts and one blaze powder into a basin over a blaze burner that burns blaze cake, and run a mechanical mixer on it. Four tempered rivets come out. A burner that only burns plain fuel is not hot enough, and the mixer then does nothing with them." "" "This is the first part that needs a superheated basin. Feed the basin from a belt or a pattern provider, keep the burner supplied with blaze cake, and let a funnel take the rivets out. The next quest uses them."]
+			id: "1AB24F5430D0B5AB"
+			rewards: [{ count: 2, id: "42A158EA151186CB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6E3621D81ACBEAA2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 8L, id: "7BB34460DF5C1BF4", item: "odd:tempered_rivets", type: "item" }]
+			title: "Tempered Rivets"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1AB24F5430D0B5AB"]
+			description: ["GregTech no longer presses the HV casing. Lay out a 7x7 grid of mechanical crafters, fill it with 32 stainless steel plates and four tempered rivets as the recipe viewer shows, and take four casings from the crafter at the end." "" "A crafter array needs belts into its cells, so feed it from a pattern provider or a belt for the plates and another for the rivets, and let a third belt carry the casings away. A casing line thus takes a blaze burner, a mixer and a crafter array together, and the rivets must keep up with the plates."]
+			id: "76F76CA9FFCCC137"
+			rewards: [{ count: 6, id: "210FEE330606D7BC", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "6DCAF459818927A7", item: "gtceu:hv_machine_casing", type: "item" }]
+			title: "HV Machine Casing"
+			x: 3.5d
+			y: 4.5d
 		}
 		{
 			dependencies: ["4D8FE9AB7EA02656"]
@@ -77,7 +111,7 @@
 			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2B30F38E86FACDC6", item: "odd:stainless_steel_coin", type: "item" }]
 			title: "Stainless Steel Coin"
-			x: 9.0d
+			x: 12.5d
 			y: 1.5d
 		}
 	]
