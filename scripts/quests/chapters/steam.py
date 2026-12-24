@@ -30,9 +30,11 @@ QUESTS = [
           text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
     quest("alloy", "Steam Alloy Smelter", 12, 5.25, item("gtceu:lp_steam_alloy_smelter"), after=["odd2/plate_anvil"],
           text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
-    quest("forge_hammer", "Steam Forge Hammer", 10, 11.25, item("gtceu:lp_steam_forge_hammer"), after=["odd2/ore_anvil"],
+    quest("forge_hammer", "Steam Forge Hammer", 10, 11.25, item("gtceu:lp_steam_forge_hammer"),
+          after=["odd2/ore_anvil"],
           text="It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."),
-    quest("compressor", "Steam Compressor", 10, 4.5, item("gtceu:lp_steam_compressor"), after=["boiler", "sifting/dust"],
+    quest("compressor", "Steam Compressor", 10, 4.5, item("gtceu:lp_steam_compressor"),
+          after=["boiler", "sifting/dust"],
           text="It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."),
     quest("extractor", "Steam Extractor", 14, 5,item("gtceu:lp_steam_extractor"), after=["pbf", "alloy"],
           text="It squeezes nearly three times as much rubber out of latex as a furnace does. Every cable that does not come from a pool profits from it."),
@@ -62,7 +64,8 @@ QUESTS = [
                 "Open the turtle and type latex. It needs no fuel, and it waits until the bucket is full. To start the "
                 "program again after a restart, type edit startup and write shell.run(\"latex\") into the file.",
                 "Tick this quest when your turtle works."]),
-    quest("andesite_alloy", "Andesite Alloy", 2, 12, item("create:andesite_alloy", 16), after=["tools", "island/string_mesh"],
+    quest("andesite_alloy", "Andesite Alloy", 2, 12, item("create:andesite_alloy", 16),
+          after=["tools", "island/string_mesh"],
           text="Create builds its machines from andesite alloy, which takes andesite and iron or zinc nuggets. "
                "Create runs on rotation, not on steam or electricity."),
     quest("water_wheel", "Water Wheel", 4, 14.25, item("create:water_wheel"), after=["andesite_alloy"],
@@ -112,7 +115,8 @@ QUESTS = [
                 "and it needs all of that five times. Now and then the part breaks and you get scrap.",
                 "To automate it, set three deployers above a belt, one for each item. Let the belt run in a loop, and "
                 "let a funnel with a filter take the finished mechanisms off."]),
-    quest("lv_mechanism", "LV Mechanism", 20, 7.5, item("odd:lv_mechanism", 4), after=["precision", "rubber", "steel", "lv/cable"],
+    quest("lv_mechanism", "LV Mechanism", 20, 7.5, item("odd:lv_mechanism", 4),
+          after=["precision", "rubber", "steel", "lv/cable"],
           text=["Every LV robot arm and every LV conveyor module needs one of these, so your first assembler takes "
                 "four.",
                 "Start with a steel plate. Deployers add a small steel gear, a small steel spring and a tin cable, and "

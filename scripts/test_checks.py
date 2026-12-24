@@ -15,6 +15,7 @@ import sys
 import tempfile
 import types
 import unittest
+from typing import NamedTuple
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -783,6 +784,47 @@ def solve_coil(rules, drop):
     return Solver([entry for entry in rules if entry.name not in drop], dict.fromkeys(COIL_START, ENDLESS))
 
 
+def lost_by_a_ban(rules, start, banned, keys):
+    """The keys among `keys` that a player cannot reach once `banned` is banned."""
+    solver = Solver(rules, start, banned=[banned])
+    return {key for key in keys if not solver.reaches(key)}
+
+
+def held_by_masks(masks, tracked, banned):
+    """The keys whose essentials mask holds `banned`."""
+    return {key for key in tracked if masks[key] >> tracked[banned] & 1}
+
+
+class BookQuest(NamedTuple):
+    """One quest of a test book: its ID, title, the items it asks for, the IDs it needs and extra fields."""
+    number: str
+    title: str
+    keys: list
+    deps: tuple = ()
+    more: dict = types.MappingProxyType({})
+
+
+def book_entry(spec):
+    """The quest as read_quests gives it, from a tuple that BookQuest takes."""
+    number, title, keys, deps, more = BookQuest(*spec)
+    tasks = [{"type": "item", "item": key} for key in keys]
+    return {"id": number, "title": title, "tasks": tasks, "dependencies": list(deps), **more}
+
+
+def lines_behind(book, name):
+    """Every quest that `name` waits for along any line, even one that only a route opens."""
+    found, todo = set(), [name]
+    while todo:
+        new = set(book[todo.pop()].after) - found
+        found |= new
+        todo.extend(new)
+    return found
+
+
+PIECES_WITHOUT_MESH = ("the quest 1. One / Iron Pieces cannot be done without a:mesh, which 1. One / Flint Mesh "
+                       "asks for, and it does not come after that quest")
+
+
 class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
@@ -918,20 +960,16 @@ class GateTest(unittest.TestCase):
         masks = essentials.essentials(solver, start, tracked)
         for banned in tracked:
             with self.subTest(banned):
-                lost = {key for key in tracked if not Solver(rules, start, banned=[banned]).reaches(key)}
-                self.assertEqual({key for key in tracked if masks[key] >> tracked[banned] & 1}, lost)
+                self.assertEqual(held_by_masks(masks, tracked, banned), lost_by_a_ban(rules, start, banned, tracked))
 
     def book(self, *quests, shop=()):
         """Quest files as read_quests gives them. A quest is (id, title, [keys], [prerequisite IDs], extra fields)."""
-        def entry(number, title, keys, deps=(), **more):
-            return {"id": number, "title": title, "tasks": [{"type": "item", "item": key} for key in keys],
-                    "dependencies": list(deps), **more}
-        return {"quests/chapter_groups.snbt": {"chapter_groups": [{"id": "G", "title": "Main"}, {"id": "S", "title": "Shop"}]},
-                "quests/chapters/one.snbt": {"filename": "one", "id": "C1", "title": "1. One", "group": "G", "order_index": 0,
-                                             "quests": [entry(*quest[:4], **quest[4]) if len(quest) > 4 else entry(*quest)
-                                                        for quest in quests]},
-                "quests/chapters/shop.snbt": {"filename": "shop", "id": "C2", "title": "Shop", "group": "S", "order_index": 1,
-                                              "quests": [entry(*quest) for quest in shop]}}
+        groups = [{"id": "G", "title": "Main"}, {"id": "S", "title": "Shop"}]
+        one = {"filename": "one", "id": "C1", "title": "1. One", "group": "G", "order_index": 0}
+        shop_chapter = {"filename": "shop", "id": "C2", "title": "Shop", "group": "S", "order_index": 1}
+        return {"quests/chapter_groups.snbt": {"chapter_groups": groups},
+                "quests/chapters/one.snbt": {**one, "quests": [book_entry(spec) for spec in quests]},
+                "quests/chapters/shop.snbt": {**shop_chapter, "quests": [book_entry(spec) for spec in shop]}}
 
     def order_problems(self, files):
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
@@ -943,9 +981,7 @@ class GateTest(unittest.TestCase):
         # E4: the line names the quest, the item and the quest it lacks.
         mesh, pieces = ("M", "Flint Mesh", ["a:mesh"]), ("P", "Iron Pieces", ["a:pieces"])
         self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]))), [])
-        found = self.order_problems(self.book(mesh, pieces))
-        self.assertEqual(found, ["the quest 1. One / Iron Pieces cannot be done without a:mesh, which 1. One / Flint Mesh "
-                                 "asks for, and it does not come after that quest"])
+        self.assertEqual(self.order_problems(self.book(mesh, pieces)), [PIECES_WITHOUT_MESH])
         # Behind another quest also counts, and the first thing of the chain has no prerequisite.
         ingot = ("I", "Ingot", ["a:ingot"], ["P"])
         self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]), ingot)), [])
@@ -970,8 +1006,7 @@ class GateTest(unittest.TestCase):
         mesh, pieces = ("M", "Flint Mesh", ["a:mesh"]), ("P", "Iron Pieces", ["a:pieces"])
         code, text = self.run_check(self.book(mesh, pieces))
         self.assertEqual(code, 1)
-        self.assertIn("the quest 1. One / Iron Pieces cannot be done without a:mesh, which 1. One / Flint Mesh "
-                      "asks for, and it does not come after that quest", text)
+        self.assertIn(PIECES_WITHOUT_MESH, text)
         code, text = self.run_check(self.book(mesh, (*pieces, ["M"])))
         self.assertEqual(code, 0)
         self.assertIn("PASS: no problems", text)
@@ -980,7 +1015,8 @@ class GateTest(unittest.TestCase):
         mesh = ("M", "Mesh", ["a:mesh"], [], {"optional": True})
         self.assertEqual(self.order_problems(self.book(mesh, ("P", "Pieces", ["a:pieces"]))), [])
         # An optional quest can still be the one that waits.
-        self.assertEqual(self.order_problems(self.book(("M", "Mesh", ["a:mesh"]), ("P", "Pieces", ["a:pieces"], [], {"optional": True}))),
+        waiting = self.book(("M", "Mesh", ["a:mesh"]), ("P", "Pieces", ["a:pieces"], [], {"optional": True}))
+        self.assertEqual(self.order_problems(waiting),
                          ["the quest 1. One / Pieces cannot be done without a:mesh, which 1. One / Mesh asks for, "
                           "and it does not come after that quest"])
 
@@ -1001,13 +1037,14 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.order_problems(self.book(("P", "Both", ["a:pieces", "a:mesh"]))), [])
 
     def test_a_quest_that_opens_with_one_of_several_routes_only_waits_for_what_all_routes_wait_for(self):
-        mesh = ("M", "Mesh", ["a:mesh"])
+        mesh, route, other = ("M", "Mesh", ["a:mesh"]), ("R", "Route", ["a:dust"], ["M"]), ("S", "Other", ["a:dust"])
         either = ("E", "Either", ["a:pieces"], ["R", "S"], {"dependency_requirement": "one_completed"})
-        self.assertEqual(len(self.order_problems(self.book(mesh, ("R", "Route", ["a:dust"], ["M"]), ("S", "Other", ["a:dust"]), either))), 1)
-        self.assertEqual(self.order_problems(self.book(mesh, ("R", "Route", ["a:dust"], ["M"]), ("S", "Other", ["a:dust"], ["M"]), either)), [])
+        self.assertEqual(len(self.order_problems(self.book(mesh, route, other, either))), 1)
+        self.assertEqual(self.order_problems(self.book(mesh, route, (*other, ["M"]), either)), [])
 
     def test_the_shop_chapters_are_left_out(self):
-        self.assertEqual(self.order_problems(self.book(("M", "Mesh", ["a:mesh"]), shop=[("B", "Buy", ["a:pieces"])])), [])
+        files = self.book(("M", "Mesh", ["a:mesh"]), shop=[("B", "Buy", ["a:pieces"])])
+        self.assertEqual(self.order_problems(files), [])
 
     def real_book(self):
         quests = read_quests(os.path.join(os.path.dirname(HERE), "config", "ftbquests"))
@@ -1033,20 +1070,10 @@ class GateTest(unittest.TestCase):
         book, by_name = self.real_book()
         hull = by_name["4. Low Voltage / LV Machine Hull"]
         askers = [other for other in book.values() if "gtceu:tin_single_cable" in other.keys]
-        self.assertTrue([other for other in askers if not other.optional and other.id in waits.waits_for(book)[hull.id]])
-
-        def behind(name):
-            """Every quest that name waits for along any line, even one that only a route opens."""
-            found, todo = set(), [name]
-            while todo:
-                for other in book[todo.pop()].after:
-                    if other not in found:
-                        found.add(other)
-                        todo.append(other)
-            return found
-
+        hull_waits_for = waits.waits_for(book)[hull.id]
+        self.assertTrue([other for other in askers if not other.optional and other.id in hull_waits_for])
         for other in askers:
-            self.assertNotIn(hull.id, behind(other.id), other.where)
+            self.assertNotIn(hull.id, lines_behind(book, other.id), other.where)
 
 
 class FactoryTest(unittest.TestCase):

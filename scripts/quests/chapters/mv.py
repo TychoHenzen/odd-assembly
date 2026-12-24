@@ -35,7 +35,8 @@ QUESTS = [
                "air."),
     quest("mv_sensor", "MV Sensor", 12, 7, item("gtceu:mv_sensor"),
           after=["botania/elemental_runes", "good_circuit", "aluminium"],
-          text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.", hide_lines=True),
+          text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
+          hide_lines=True),
     quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply"],
           text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
                "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
@@ -52,7 +53,8 @@ QUESTS = [
                 "enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that "
                 "has too little power loses its progress, so watch the first long recipes."]),
-    quest("ebf_mv", "A Stronger Furnace", 10, 5.5, item("gtceu:mv_energy_input_hatch", 2), after=["mv_power", "electronics/engraver", "mv_assembler"],
+    quest("ebf_mv", "A Stronger Furnace", 10, 5.5, item("gtceu:mv_energy_input_hatch", 2),
+          after=["mv_power", "electronics/engraver", "mv_assembler"],
           text="Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, "
                "such as kanthal. Everything else runs faster."),
     quest("mv_circuit_assembler", "MV Circuit Assembler", 16, 3.25, item("gtceu:mv_circuit_assembler"), shape="gear", size=1.25,
@@ -78,7 +80,8 @@ QUESTS = [
     quest("mv_chem", "MV Chemical Reactor", 10, 7.75, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"], hide_lines=True,
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
                "saves half of the glue in hulls and three quarters of the gallium in junction diodes."),
-    quest("polyethylene", "Polyethylene", 6, 2.5, item("gtceu:polyethylene_plate", 8), after=["miniature/core_stock", "good_circuit"],
+    quest("polyethylene", "Polyethylene", 6, 2.5, item("gtceu:polyethylene_plate", 8),
+          after=["miniature/core_stock", "good_circuit"],
           text=["Ethylene and oxygen in a chemical reactor. Ethylene comes from ethanol, which wood tar and plants give, or "
                 "from oil.",
                 "The fluid insulates hulls and diodes, and the sheets go into pipes and casings. This is where the "
@@ -88,7 +91,8 @@ QUESTS = [
           text=["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an "
                 "altar, and a factory inside a box.",
                 "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
-    quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"), after=["mv_chem", "mv_assembler"],
+    quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"),
+          after=["mv_chem", "mv_assembler"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
                 "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. "
@@ -98,7 +102,8 @@ QUESTS = [
           after=["sifting/iron_mesh"],
           text="Crushed diorite gives cobaltite and vanadium magnetite with an iron mesh or better. An orechid finds them "
                "too."),
-    quest("platinum", "Platinum", 0, 13.75, item("gtceu:raw_platinum", 4), after=["mv_ores", "sifting/diamond_mesh", "sifting/rocks"],
+    quest("platinum", "Platinum", 0, 13.75, item("gtceu:raw_platinum", 4),
+          after=["mv_ores", "sifting/diamond_mesh", "sifting/rocks"],
           text="In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, "
                "because the pieces are rare."),
     quest("mv_storage", "Advanced Storage", 5.75, 1,

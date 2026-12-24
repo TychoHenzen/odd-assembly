@@ -6,7 +6,8 @@ GROUP = "odd"
 
 QUESTS = [
     # Anvils
-    quest("lychee", "Crafting in the World", -2.25, 3,item("allthecompressed:gravel_1x"), after=["island/logs"], shape="gear",
+    quest("lychee", "Crafting in the World", -2.25, 3, item("allthecompressed:gravel_1x"),
+          after=["island/logs"], shape="gear",
           subtitle="No table, no machine",
           text=["Many parts of this pack are not made in any machine. Something falls, burns, soaks, drips or explodes, and "
                 "the block or item that was there becomes another one. This chapter collects these crafts.",
@@ -73,7 +74,8 @@ QUESTS = [
                 "the program tend clay solves this for good."]),
 
     # Pools
-    gate("pools", "Pools", 8, 6.75, item("gtceu:resin_circuit_board", 4), after=["steam/latex", "diamonds", "steam/macerator"],
+    gate("pools", "Pools", 8, 6.75, item("gtceu:resin_circuit_board", 4),
+         after=["steam/latex", "diamonds", "steam/macerator"],
          subtitle="Everything starts by getting wet",
          text=["Pour a bucket of latex into a hole and throw wood plates in. Each plate soaks for two seconds and comes out "
                "as a resin circuit board. Every electronic circuit of LV starts here, and nothing else makes the board.",
