@@ -340,7 +340,7 @@ Each craft is a different automation problem. `kubejs/server_scripts/lychee.js` 
 | LV | A blast turns 2 coal blocks into a diamond | - | Exact amounts, blast-proof tools |
 | MV | A blast welds aluminium and steel into 3 clad steel | New item | The same, with two inputs |
 | MV | Lightning magnetizes steel rods and charges certus quartz | The MV polarizer for steel | Storms are rare |
-| MV | A Tesla coil magnetizes steel rods for 8000 FE | The MV polarizer for steel | Power |
+| MV | A Tesla coil magnetizes steel rods for 8000 FE, and its recipe takes one magnetic steel rod, so the first coil costs a storm | The MV polarizer for steel | Power |
 | MV | Dripstone grows crystals on a crystal bed | Gallium arsenide in the silicon boule | Slow, and needs a loaded chunk |
 | MV | A pool or a spout coats wafers, light in water develops them | Plain wafers in the laser engraver | Light, and telling wet from dry |
 | MV | Water quenches hot kanthal | - (next to the chemical bath) | The pool empties by chance |

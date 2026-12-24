@@ -141,18 +141,19 @@ QUESTS = [
 
     # Lightning
     quest("magnetic", "Steel That Points North", 0, 15, item("minecraft:lightning_rod"), after=["lychee", "lv/motor"],
-          subtitle="Two ways to a magnet",
+          subtitle="A storm first, then a coil",
           text=["Every MV motor takes a magnetic steel rod, and steel is too hard for a small polarizer. Only an HV polarizer "
-                "can do it. Before that you need a much stronger field, and there are two places to get one."]),
+                "can do it. Before that you need a much stronger field, and the first one comes from the sky."]),
     route("storm_steel", "Wait for the Storm", 2, 14.25, item("gtceu:magnetic_steel_rod", 16), after=["magnetic"],
           text=["Lightning in a lightning rod magnetizes steel rods that lie next to it, sixteen for each strike. It "
                 "destroys everything else that lies there.",
                 "The site is the same one that charges certus quartz, and the turtle program is strike steel. It is free, "
                 "and it depends on the weather. One storm can fill a chest, and then nothing happens for days."]),
     route("tesla_steel", "Bring Your Own Lightning", 2, 15.75, [item("createaddition:tesla_coil"), item("gtceu:magnetic_steel_rod", 4)],
-          after=["magnetic", "steam/crafters"],
-          text=["A Tesla coil over a belt or a depot does the same for 8000 FE each, which is 2000 EU. Connect it to a "
-                "GregTech cable.",
+          after=["storm_steel", "steam/crafters"],
+          text=["The Tesla coil needs a magnetic steel rod in its recipe, and the first one comes from a storm. "
+                "Once you have it, a coil over a belt or a depot magnetizes steel rods for 8000 FE each, which is "
+                "2000 EU. Connect it to a GregTech cable.",
                 "It works in any weather and as fast as you can feed it, but it takes a lot of LV power. Start with one "
                 "coil and count your turbines before you build the second."]),
     gate("magnet_supply", "A Supply of Magnets", 4, 15, item("gtceu:magnetic_steel_rod", 32), after=["storm_steel", "tesla_steel"],

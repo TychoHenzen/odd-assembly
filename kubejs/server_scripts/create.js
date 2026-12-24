@@ -4,6 +4,25 @@
 ServerEvents.recipes(event => {
   event.remove({ id: 'createaddition:mechanical_crafting/alternator' })
 
+  // The Tesla coil takes a magnetic steel rod in place of its andesite alloy.
+  // Before HV only lightning (and the coil itself) makes that rod, so the
+  // first coil costs a storm. That also puts the coil's recipe for charged
+  // certus quartz behind the storm. Everything else in the mod's recipe stays.
+  event.remove({ id: 'createaddition:mechanical_crafting/tesla_coil' })
+  event.custom({
+    type: 'create:mechanical_crafting',
+    pattern: ['SSS', ' A ', 'CBC', 'PEP'],
+    key: {
+      A: { item: 'gtceu:magnetic_steel_rod' },
+      C: { item: 'createaddition:capacitor' },
+      P: { tag: 'forge:plates/brass' },
+      B: { item: 'create:brass_casing' },
+      S: { item: 'createaddition:copper_spool' },
+      E: { item: 'create:electron_tube' }
+    },
+    result: { item: 'createaddition:tesla_coil' }
+  }).id('createaddition:mechanical_crafting/tesla_coil')
+
   // The vault is the pack's big chest of the steam age (section 10). A silo is an upright
   // vault, and one crafts into the other, so both cost the same.
   const barrel = '#forge:barrels/wooden'
