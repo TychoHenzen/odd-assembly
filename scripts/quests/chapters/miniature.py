@@ -5,7 +5,8 @@ ICON = "compactcrafting:field_projector"
 GROUP = "odd"
 
 QUESTS = [
-    quest("projectors", "Field Projectors", 0, 5.25, item("compactcrafting:field_projector", 4), shape="gear",
+    quest("projectors", "Field Projectors", 0, 5.25, item("compactcrafting:field_projector", 4),
+          after=["steam/pbf", "odd2/diamonds", "steam/alloy"], shape="gear",
           subtitle="Honey, I shrunk the factory",
           text=["Four field projectors that face each other create a miniaturization field. Blocks in the field and a "
                 "catalyst thrown into it are compressed into something new.",
@@ -29,7 +30,8 @@ QUESTS = [
                 "field is full. Then throw one ender pearl into the field and wait ten seconds.",
                 "Do it by hand once. After that you will want a turtle, because sixty MV machines take fifteen fields "
                 "and 390 frame boxes."]),
-    quest("turtle", "Turtle", 8, 0.75, item("computercraft:turtle_normal"), after=["steam/precision"], size=1.25,
+    quest("turtle", "Turtle", 8, 0.75, item("computercraft:turtle_normal"),
+          after=["steam/precision", "steam/pbf", "steam/alloy"], size=1.25,
           text=["Turtles place blocks, drop items and use tools, so they can run most odd crafts of this pack. Each one "
                 "takes a precision mechanism.",
                 "This pack adds seven programs to every turtle. The program field builds fields, tend looks after kilns and "
@@ -84,7 +86,7 @@ QUESTS = [
                 "It takes ten blocks of clad steel, eight of firebricks and four cupronickel coils, and blaze powder is the catalyst. A blast, a kiln "
                 "and another field all work for this one, so make it the last of the four that you automate."]),
     quest("reaction_core", "Reaction Core", 10, 3, item("odd:reaction_core", 4),
-          after=["cores", "botania/mana_pool", "blood/slate"],
+          after=["cores", "botania/mana_pool", "blood/slate", "botania/endoflame", "botania/wand"],
           text=["For chemical reactors, electrolyzers, centrifuges, mixers, autoclaves and pumps.",
                 "Ten fluid tanks and eight mana glass hold the liquid, solid steel casings hold the pressure, and a blank slate wakes "
                 "the core up. Glass becomes mana glass in a mana pool."]),
@@ -101,7 +103,7 @@ QUESTS = [
                "startup file has to look at."],
          choice=[reward("gtceu:good_electronic_circuit", 4), reward("odd:wiring_harness", 2), reward("odd:clad_steel", 16)]),
     quest("kanthal", "Kanthal", 6, 11.25, [item("gtceu:hot_kanthal_ingot"), item("gtceu:kanthal_ingot", 8)],
-          after=["coil_field", "mv/good_circuit"],
+          after=["mv/ebf_mv"],
           text=["Kanthal is iron, aluminium and chromium. The electric blast furnace needs two MV energy hatches for it.",
                 "The ingots come out hot, and a chemical bath is the slow way to cool them. Throw them into a pool of water "
                 "instead. Each takes eight seconds, and the steam takes the pool with it after about eight ingots.",

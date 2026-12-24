@@ -6,8 +6,7 @@ GROUP = "odd"
 
 QUESTS = [
     gate("anchor", "The Pocket Anchor", 0, 3, item("odd:pocket_anchor", 4),
-         after=["miniature/core_stock", "electronics/develop", "electronics/junction", "blood/heart_valve", "mv/mv_emitter",
-                "mv/mv_sensor", "ae2/charged", "odd2/advanced_table"],
+         after=["electronics/develop", "electronics/junction", "mv/mv_emitter", "mv/mv_sensor", "ae2/charged", "odd2/advanced_table"],
          subtitle="Everything you have built, in one item",
          text=["Four kinds of cores, developed wafers, doped junctions, heart valves, charged certus, and an emitter between "
                "two sensors. The advanced crafting table joins them into four anchors.",

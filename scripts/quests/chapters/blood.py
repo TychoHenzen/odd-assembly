@@ -6,6 +6,7 @@ GROUP = "magic"
 
 QUESTS = [
     quest("altar", "Blood Altar", 0, 3.75, [item("bloodmagic:altar"), item("bloodmagic:sacrificialdagger")],
+          after=["steam/pbf", "steam/alloy"],
           text="Stand next to the altar and use the knife. Each cut costs you health and puts life essence into the "
                "altar. Let your health grow back before you cut yourself again."),
     quest("slate", "Blank Slate", 6, 3.75, item("bloodmagic:blankslate", 8), after=["altar"],
@@ -26,7 +27,7 @@ QUESTS = [
                 "Your own blood is enough for the first boards. Before you make circuits in bulk, build the Well of "
                 "Suffering, which gives 500 life essence for each zombie. Tick this quest when slates come out "
                 "without you."]),
-    quest("weak_orb", "Weak Blood Orb", 6, 1.5, item("bloodmagic:weakbloodorb"), after=["altar"],
+    quest("weak_orb", "Weak Blood Orb", 6, 1.5, item("bloodmagic:weakbloodorb"), after=["altar", "odd2/diamonds"],
           text="A diamond in the altar becomes an orb. The orb links you to your soul network, which stores life "
                "essence. Leave the orb in a filled altar to fill the network."),
     quest("demon_will", "Demon Will", 4, 5.25, [item("bloodmagic:soulsnare", 4), item("bloodmagic:basemonstersoul")],
@@ -56,7 +57,7 @@ QUESTS = [
     quest("inscription", "Inscription Tools", 28, 0,
           [item("bloodmagic:waterscribetool"), item("bloodmagic:firescribetool"), item("bloodmagic:earthscribetool"),
            item("bloodmagic:airscribetool"), item("bloodmagic:duskscribetool")],
-          after=["third_tier"],
+          after=["third_tier", "sifting/diamond_mesh"],
           text="Click a ritual stone with one of these tools to draw a rune on it. The tier 3 altar makes all five, "
                "and the dusk tool comes from a block of coal here. Ghast tears for the air tool come from soul sand "
                "in a sieve with a diamond mesh."),

@@ -856,7 +856,8 @@ crafts made a single item once. This phase put them into the supply chains.
    them in bulk. This is done.
 3. Rebuild the quest book. Gates are gears, alternative routes are diamonds that join in an
    any-one-of quest, and automation challenges are hexagons. Each challenge names the problem, at
-   least two designs and how each one fails. This is done.
+   least two designs and how each one fails. Every quest opens after the quests whose items it cannot
+   be done without, in any chapter, and `check_pack.py` refuses a quest that does not. This is done.
 4. Test every turtle program and every craft in the world without a player. This is done, in the
    three groups of `scripts\test-turtles.ps1`.
 

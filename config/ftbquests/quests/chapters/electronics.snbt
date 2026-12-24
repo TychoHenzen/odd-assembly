@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["01B7796DA39E541F" "05FCCF8A0957FDD0"]
+			dependencies: ["01B7796DA39E541F" "05FCCF8A0957FDD0" "2DEC5088A9E3E903"]
 			description: ["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them." "" "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press closes the tube. Each glass tube gives two vacuum tubes." "" "You can do it with one deployer and your own hands on a depot. A single LV machine takes about four tubes, though, and there are many of them ahead."]
 			id: "6F0DFA5E2D54B552"
 			rewards: [{ count: 6, id: "626F019850EF2144", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -71,7 +71,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E"]
+			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7"]
 			description: ["The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."]
 			id: "3E8496B43588A048"
 			rewards: [{ count: 2, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -142,7 +142,7 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "029E2A0CE0A24B69" "008042C53A23E80F"]
+			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA"]
 			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
 			id: "2B4259BC6FA98434"
 			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -164,7 +164,7 @@
 			y: 16.0d
 		}
 		{
-			dependencies: ["1E11603893D736DF" "62A2532A310B1993"]
+			dependencies: ["1E11603893D736DF" "62A2532A310B1993" "094BF50B397569E0" "221C0EA82BB617C3"]
 			description: ["A diode is a crystal that lets current through one way, and mana is very good at telling a crystal what to do. Throw a small pile of gallium arsenide dust into a mana pool. It takes 4000 mana and gives four junctions, so mana makes the rare gallium go four times as far." "" "A silicon wafer makes diodes without any mana, and the Diodes quest says how. The junction is the way to start when you have only a little gallium."]
 			id: "43A2258819332165"
 			rewards: [{ count: 3, id: "21ECA5ACE53CB1B2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -186,7 +186,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["17716B4C4DF926BC" "094BF50B397569E0"]
+			dependencies: ["17716B4C4DF926BC"]
 			description: ["Problem: a pool hands out mana to anything that falls in, and takes in only what your flowers make." "" "A dropper over the pool and a hopper below it are enough for the items, because the pool changes them at once. Hold the dropper with a comparator, which reads how full the pool is." "" "Work out the flow. Thirty-two junctions are eight piles and take 32000 mana, and a rune takes 5200 for each craft. One pair of endoflames is no longer enough for both."]
 			icon: "botania:mana_pool"
 			id: "71FB950807C86580"
