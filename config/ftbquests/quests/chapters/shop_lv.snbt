@@ -11,7 +11,7 @@
 	quests: [
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:raw_aluminium"
+			icon: "minecraft:iron_pickaxe"
 			id: "1191BD5D7BC3426F"
 			tasks: [{ id: "21D47ED078F0A4C4", type: "checkmark" }]
 			title: "Raw Materials"
@@ -53,7 +53,7 @@
 		}
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:tin_single_cable"
+			icon: "minecraft:comparator"
 			id: "4DB9208066F091F7"
 			tasks: [{ id: "77E8DF553EDFAFDF", type: "checkmark" }]
 			title: "Components"
@@ -105,8 +105,19 @@
 			y: 2.0d
 		}
 		{
+			can_repeat: true
+			dependencies: ["77371A35CCF7E4D3"]
+			icon: "gtceu:kanthal_ingot"
+			id: "1801ED93B163F4A1"
+			rewards: [{ count: 8, id: "24B7A062AED3AAA8", item: "gtceu:kanthal_ingot", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "78E811815EA2866B", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "6E2E46D7DD9837AF", item: "odd:steel_coin", type: "item" }]
+			title: "8 Kanthal Ingots"
+			x: 5.5d
+			y: 2.0d
+		}
+		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "toms_storage:ts.crafting_terminal"
+			icon: "minecraft:chest"
 			id: "0FD7071738582292"
 			tasks: [{ id: "0D2EC8D8A8890209", type: "checkmark" }]
 			title: "Quality of Life"

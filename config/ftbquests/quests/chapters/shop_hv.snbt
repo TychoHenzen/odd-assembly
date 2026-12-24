@@ -11,7 +11,7 @@
 	quests: [
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:stainless_steel_ingot"
+			icon: "minecraft:comparator"
 			id: "28096FD5FBACC265"
 			tasks: [{ id: "4649419C60E7AE56", type: "checkmark" }]
 			title: "Components"
@@ -42,7 +42,7 @@
 		}
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "ae2:item_storage_cell_16k"
+			icon: "minecraft:chest"
 			id: "5C262AEB33B0DCFB"
 			tasks: [{ id: "178D32286B05D839", type: "checkmark" }]
 			title: "Quality of Life"

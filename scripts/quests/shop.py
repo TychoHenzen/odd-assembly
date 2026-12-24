@@ -6,12 +6,16 @@ made before. To sell something new, some quest must ask for it.
 
 What an unusual craft makes is not for sale: machine casings and hulls, frames,
 mechanisms, runes, slates, blank runes, manasteel, livingrock, livingwood, latex, Lychee's
-diamonds, clad steel, charged certus, coils, machine cores, wafers and junctions. Their materials are cheap, so the shop would be easier than
+diamonds, clad steel, charged certus, coils, machine cores, wafers and junctions. Their materials are
+cheap, so the shop would be easier than
 automating them (docs/ROADMAP.md, section 3, rule 2). An item that only contains one of
-them, such as a circuit, may be sold.
+them, such as a circuit, may be sold. goods.py says which items a quest asks for count as a raw material
+or a part, and so have to be sold unless a reason there keeps them out. Tools, storage and other handy
+blocks need no entry: the list of them below stays as it is.
 """
 from types import SimpleNamespace
 
+import goods
 from quest_data import check, item, quest, reward
 
 GROUP = "shop"
@@ -20,6 +24,9 @@ COLUMNS = 8
 # have not reached, so only the HV shop and the HV chapter go above aluminium.
 MV_COIN = "odd:aluminium_coin"
 TOP_COIN = {"hv": "odd:stainless_steel_coin"}
+# The icon of each section heading. A heading must not look like goods, so no page sells its icon.
+HEADING_ICONS = {"Raw Materials": "minecraft:iron_pickaxe", "Components": "minecraft:comparator",
+                 "Quality of Life": "minecraft:chest"}
 
 SHOP = [
     ("steam", "Shop: Steam Age", "odd:bronze_coin", {
@@ -38,6 +45,12 @@ SHOP = [
             ("exnihilosequentia:crushed_granite", 32, "Crushed Granite"),
             ("allthecompressed:gravel_1x", 8, "Compressed Gravel"),
             ("minecraft:oak_log", 32, "Oak Logs"),
+            ("gtceu:raw_tin", 8, "Raw Tin"),
+            ("gtceu:crushed_iron_ore", 16, "Crushed Iron Ore"),
+            ("gtceu:sticky_resin", 16, "Sticky Resin"),
+            ("allthecompressed:sand_1x", 8, "Compressed Sand"),
+            ("odd:compressed_dust", 8, "Compressed Dust"),
+            ("odd:compressed_crushed_granite", 8, "Compressed Crushed Granite"),
         ],
         "Components": [
             ("gtceu:bronze_ingot", 16, "Bronze Ingots"),
@@ -48,6 +61,9 @@ SHOP = [
             ("create:mechanical_crafter", 4, "Mechanical Crafters"),
             ("create:mechanical_press", 1, "Mechanical Press"),
             ("create:deployer", 1, "Deployer"),
+            ("gtceu:bronze_plate", 16, "Bronze Plates"),
+            ("gtceu:red_alloy_single_cable", 16, "Red Alloy Cables"),
+            ("gtceu:magnetic_steel_rod", 8, "Magnetic Steel Rods"),
         ],
         "Quality of Life": [
             ("exnihilosequentia:iron_mesh", 1, "Iron Mesh"),
@@ -73,6 +89,7 @@ SHOP = [
             ("gtceu:basic_electronic_circuit", 4, "Basic Electronic Circuits"),
             ("gtceu:lv_electric_motor", 2, "LV Electric Motors"),
             ("gtceu:powderbarrel", 4, "Powderbarrels"),
+            ("gtceu:kanthal_ingot", 8, "Kanthal Ingots"),
         ],
         "Quality of Life": [
             ("toms_storage:ts.crafting_terminal", 1, "Crafting Terminal"),
@@ -91,6 +108,9 @@ SHOP = [
             ("gtceu:raw_platinum", 4, "Raw Platinum"),
             ("gtceu:certus_quartz_gem", 32, "Certus Quartz"),
             ("ae2:sky_dust", 16, "Sky Stone Dust"),
+            ("gtceu:raw_garnierite", 8, "Raw Garnierite"),
+            ("gtceu:raw_chromite", 8, "Raw Chromite"),
+            ("ae2:fluix_crystal", 16, "Fluix Crystals"),
         ],
         "Components": [
             ("gtceu:aluminium_ingot", 16, "Aluminium Ingots"),
@@ -100,6 +120,11 @@ SHOP = [
             ("ae2:logic_processor", 4, "Logic Processors"),
             ("ae2:engineering_processor", 4, "Engineering Processors"),
             ("ae2:calculation_processor", 4, "Calculation Processors"),
+            ("gtceu:mv_emitter", 2, "MV Emitters"),
+            ("gtceu:mv_sensor", 2, "MV Sensors"),
+            ("gtceu:mv_electric_pump", 2, "MV Electric Pumps"),
+            ("gtceu:good_integrated_circuit", 2, "Good Integrated Circuits"),
+            ("gtceu:polyethylene_plate", 8, "Polyethylene Sheets"),
         ],
         "Quality of Life": [
             ("functionalstorage:netherite_upgrade", 1, "Netherite Drawer Upgrade"),
@@ -125,8 +150,9 @@ SHOP = [
     }),
 ]
 
-HELP = ("Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you "
-        "can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change.")
+HELP = ("Click a coin task to pay, then take your goods. A quest here opens when you have made the item "
+        "yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, "
+        "and an ATM gives change.")
 
 
 def first_quests(modules):
@@ -151,6 +177,17 @@ def first_quests(modules):
     return first
 
 
+def unsold_problems(modules):
+    """Returns one problem for each quest that asks for a raw material or a part that no shop page sells
+    and no reason in goods.py keeps out."""
+    sold = {name for _, _, _, groups in SHOP for entries in groups.values() for name, _, _ in entries}
+    return [f'{chapter}/{entry["key"]} ("{entry["title"]}"): asks for {task["item"]}, which no shop sells and no '
+            "reason in goods.py keeps out of the shop"
+            for chapter, module in modules.items() for entry in module.QUESTS for task in entry["tasks"]
+            if task["type"] == "item" and goods.is_good(task["item"]) and task["item"] not in sold
+            and not goods.reason_to_keep_out(task["item"])]
+
+
 def build(modules, prices):
     """Returns ({chapter key: chapter}, problems). An item that no quest asks for or that has no cost is left out."""
     first = first_quests(modules)
@@ -159,7 +196,7 @@ def build(modules, prices):
         quests, y = [], 0
         for group, entries in groups.items():
             heading = group.lower().replace(" ", "_")
-            quests.append(quest(heading, group, 0, y, check(), text=HELP, icon=entries[0][0]))
+            quests.append(quest(heading, group, 0, y, check(), text=HELP, icon=HEADING_ICONS[group]))
             for index, (sold, count, name) in enumerate(entries):
                 missing = [what for what, known in (("no quest asks for it", first), ("it has no cost", prices.cost))
                            if sold not in known]
@@ -173,6 +210,9 @@ def build(modules, prices):
                      for coin, amount in prices.price(sold, count, TOP_COIN.get(key, MV_COIN))],
                     after=["/".join(first[sold])], rewards=reward(sold, count, team=True), icon=sold, repeat=True))
             y += (len(entries) - 1) // COLUMNS + 2
+        sold_here = {sold for entries in groups.values() for sold, _, _ in entries}
+        problems += [f"shop {key}: the heading {group} shows {HEADING_ICONS[group]}, which the page sells"
+                     for group in groups if HEADING_ICONS[group] in sold_here]
         # In a linear chapter nobody can pay for a quest that is still locked.
         chapters[f"shop_{key}"] = SimpleNamespace(TITLE=title, ICON=icon, GROUP=GROUP, QUESTS=quests, LINEAR=True)
     return chapters, problems
