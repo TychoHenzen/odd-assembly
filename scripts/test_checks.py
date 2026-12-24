@@ -680,14 +680,35 @@ class GateTest(unittest.TestCase):
         self.assertIn("['PLP', 'CHC', 'IFI']", mv)
         self.assertIn("'2x odd:stone_insulator'", mv)
         # The casing and the frame stay in every hull.
-        for text, part in ((lv, "H: 'gtceu:lv_machine_casing'"), (mv, "H: 'gtceu:mv_machine_casing'"),
-                           (mv, "F: 'odd:miniaturized_frame'"), (mv, "`2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame'")):
+        parts = ((lv, "H: 'gtceu:lv_machine_casing'"), (mv, "H: 'gtceu:mv_machine_casing'"),
+                 (mv, "F: 'odd:miniaturized_frame'"),
+                 (mv, "`2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame'"))
+        for text, part in parts:
             self.assertIn(part, text)
 
+    def test_the_insulator_scan_sees_every_way_to_make_it_but_the_chisel(self):
+        makers = [
+            "event.shaped('odd:stone_insulator', ['A'], { A: 'x' })",
+            "event.stonecutting(\"odd:stone_insulator\", 'minecraft:stone')",
+            "event.recipes.create.cutting('odd:stone_insulator', 'minecraft:stone')",
+            "event.recipes.create.cutting(['odd:stone_insulator'], 'minecraft:stone')",
+            "event.recipes.gtceu.macerator('a').itemInputs('x').itemOutputs('a', 'odd:stone_insulator')",
+            "event.smelting(`odd:stone_insulator`, 'minecraft:stone')",
+            "event.custom({ type: 'x', result: { item: 'odd:stone_insulator' } })",
+            "const made = 'odd:stone_insulator'",
+        ]
+        for text in makers:
+            self.assertEqual(len(rechiseled.stray_insulator_uses({"a.js": text})), 1, text)
+        inputs = "// a stone_insulator\nevent.shaped('x', ['I'], {\n  I: 'odd:stone_insulator'\n})\n" \
+                 "event.recipes.gtceu.assembler('x').itemInputs('a',\n  '2x odd:stone_insulator').itemOutputs('b')\n"
+        self.assertEqual(rechiseled.stray_insulator_uses({"a.js": inputs}), [])
+        self.assertEqual(rechiseled.stray_insulator_uses({"b.js": "a\nb\nevent.stonecutting('odd:stone_insulator')"}),
+                         ["b.js:3: event.stonecutting('odd:stone_insulator')"])
+
     def test_only_a_chisel_makes_the_stone_insulator(self):
-        for name, text in server_scripts().items():
-            for line in re.findall(r"(?:shaped|shapeless|stonecutting|itemOutputs|outputItems|output)\(\s*'[^']*stone_insulator", text):
-                self.fail(f"{name} makes a stone insulator without a chisel: {line}")
+        files = rechiseled.insulator_files()
+        self.assertIn("kubejs/server_scripts/chisel.js", files)
+        self.assertEqual(rechiseled.stray_insulator_uses(files), [])
         groups = list(rechiseled.pack_groups())
         self.assertEqual(groups, [["minecraft:smooth_stone", "odd:stone_insulator"]])
         found = {(inputs[0], tuple(inputs[1:]), outputs[0]) for _, inputs, outputs in rechiseled.actions(groups)}

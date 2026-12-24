@@ -126,7 +126,7 @@ hash = "b5c10478cf72b2da9108a7b453f0659bcbbeb9b39bc0529e2568eda8216ab22b"
 
 [[files]]
 file = "kubejs/assets/odd/models/block/stone_insulator.json"
-hash = "bc9ac4211fc7d8254664141e561292f36140e6e9489dca23b06297cb0f5e58db"
+hash = "14fded5053fa7bcfb3e817e66829eb5b0f3b33fd4235d1584fb5c0e3c4ae449f"
 
 [[files]]
 file = "kubejs/assets/odd/textures/block/clad_steel.png"
