@@ -318,7 +318,7 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "39314c12a3e1ba8bf612db27735619da09cb866b8294ed6f93f6e4eb085b4fb6"
+hash = "bd8d6954da19e82eb649ce5ce03deff23f5aa451f39981612f436d678346e4ae"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
@@ -338,7 +338,7 @@ hash = "20cd1e480768121a44c43f61747604c6ba9cd5682c66761b87a7869eddb5c4cd"
 
 [[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
-hash = "e02eca8f5d6c99112d1fd561776cd67c5c905502720e99fe6a2f0485d3503195"
+hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
