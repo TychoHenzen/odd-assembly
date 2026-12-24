@@ -80,6 +80,10 @@ QUESTS = [
           after=["controller", "drive"],
           text="Put the terminal on a cable to see everything in the network. A storage bus on your drawer controller or "
                "on an item vault adds what is in there, so nothing has to move."),
+    quest("cell_16k", "16k Storage Cell", 12, 3, item("ae2:item_storage_cell_16k"),
+          after=["cell_4k", "hv/hv_assembler"],
+          text="An HV assembler makes the storage component from three 4k components, a calculation processor and an HV "
+               "circuit. A 16k cell holds four times as much as a 4k one, and it is the largest cell that this tier makes."),
     quest("cpu", "Crafting CPU", 12, 0, [item("ae2:1k_crafting_storage"), item("ae2:crafting_accelerator")],
           after=["terminal", "cell_1k"],
           text="A crafting CPU is a solid box of crafting units with at least one crafting storage. It runs one order at a "
@@ -119,6 +123,12 @@ QUESTS = [
                 "the next. Turn blocking mode on.",
                 "Failure: a pool that eats an unknown amount of latex fits in no pattern. Keep its fluid outside of the "
                 "order."]),
+    quest("ex_provider", "Extended Pattern Provider", 14, 3, item("expatternprovider:ex_pattern_provider"),
+          after=["autocraft", "hv/hv_hull"],
+          text=["ExtendedAE's provider holds more patterns than the plain one, and it has more sides to push from. It takes "
+                "a pattern provider, two capacity cards and an HV circuit.",
+                "One of these on a machine with many recipes replaces a row of plain providers, so give it the machine "
+                "that has the most circuit settings."]),
     quest("requester", "ME Requester", 16, -1.5, item("merequester:requester"),
           after=["autocraft"],
           text="The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders "

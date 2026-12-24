@@ -87,7 +87,8 @@ QUESTS = [
           after=["ae2/autocraft", "integrated", "mv_chem", "mv_motor", "mv_sensor", "miniature/automate", "pocket/large_room"],
           text=["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an "
                 "altar, and a factory inside a box.",
-                "This is the end of the first release. Later updates continue into HV."]),
+                "This is the end of the first stretch. The chapter High Voltage goes on from here, with stainless steel, "
+               "a polarizer that needs no storm and a new coin."]),
     quest("drilling_rig", "Oil from the Void", 4, 3, item("gtceu:mv_fluid_drilling_rig"), after=["mv_chem"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
