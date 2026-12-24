@@ -21,6 +21,8 @@ class Reach:
         self.rules = list(gregtech.setup)
         self.no_adapter = Counter()
         self.problems = []
+        # The recipe type of each recipe, so that a whole form of crafting can be taken out.
+        self.kind_of = {}
         self._bad_world_ids(exports)
         for name, inputs, outputs in [*ACTIONS, *world.fluid_container_actions(exports.buckets)]:
             self.rules.append(self.read.world_rule(name, inputs, outputs))
@@ -30,6 +32,7 @@ class Reach:
 
     def _add_recipe(self, recipe, gregtech, context):
         kind, name = recipe["type"], recipe["id"]
+        self.kind_of[name] = kind
         try:
             if kind in gregtech.types:
                 self.rules += gregtech.recipe_rules(name, recipe["json"])

@@ -5,6 +5,7 @@
     python scripts/check_pack.py --without ITEM ...  list what a player loses without these
     python scripts/check_pack.py --gates             list what uses each part of the pack, and ways around it
     python scripts/check_pack.py --factory           count the odd crafts behind an MV factory
+    python scripts/check_pack.py --form FORM         list the quest items that a player loses without a form of crafting
 
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
@@ -25,6 +26,7 @@ from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import print_factory  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, lost_quest_items  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -162,6 +164,18 @@ def without(exports, reach, keys):
     return 0
 
 
+def form_report(reach, form):
+    """Prints the quest items that a player cannot reach without the form. Returns 1 when there are none."""
+    quests = quest_tasks(read_quests(os.path.join(ROOT, "config", "ftbquests")))
+    lost = set(lost_quest_items(reach, form, lambda rules: Solver(rules, world.START, unlikely=world.NEVER_FOUND.fullmatch),
+                                [key for _, _, key in quests]))
+    print(f"Without {form}, a player loses {len(lost)} quest items:")
+    for chapter, title, key in quests:
+        if key in lost:
+            print(f"  {chapter} / {title}: {key}")
+    return 0 if lost else 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group()
@@ -169,6 +183,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
+    mode.add_argument("--form", choices=sorted({**FORMS, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
@@ -181,8 +196,10 @@ def main():
         return without(exports, reach, [find_key(name, exports) for name in options.without])
     if options.gates:
         return 1 if print_gates(reach.rules, solve(reach), exports.items) else 0
+    if options.form:
+        return form_report(reach, options.form)
     if options.factory:
-        print_factory(*prices.cheapest(exports, reach))
+        print_factory(*prices.cheapest(exports, reach), reach=reach)
         return 0
     return check(exports, reach)
 
