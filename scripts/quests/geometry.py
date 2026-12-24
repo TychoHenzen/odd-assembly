@@ -35,7 +35,7 @@ def passes_under(start, end, quest):
 def side(a, b, c):
     """The sign of the turn from a over b to c."""
     turn = (b["x"] - a["x"]) * (c["y"] - a["y"]) - (b["y"] - a["y"]) * (c["x"] - a["x"])
-    return 0 if abs(turn) < EPSILON else (1 if turn > 0 else -1)
+    return (turn > EPSILON) - (turn < -EPSILON)
 
 
 def inside(a, b, c):
@@ -44,13 +44,21 @@ def inside(a, b, c):
             and min(a["y"], b["y"]) - EPSILON <= c["y"] <= max(a["y"], b["y"]) + EPSILON)
 
 
+def on_line(line, point):
+    """True when the point lies on the line, which is a pair of quests, between them."""
+    return side(*line, point) == 0 and inside(*line, point)
+
+
+def separates(first, second):
+    """True when each line has the two ends of the other on its two sides."""
+    (a, b), (c, d) = first, second
+    return side(a, b, c) != side(a, b, d) and side(c, d, a) != side(c, d, b)
+
+
 def cross(first, second):
     """True when two lines, each given as a pair of quests, meet anywhere but in a shared quest."""
     (a, b), (c, d) = first, second
     if {a["key"], b["key"]} & {c["key"], d["key"]}:
         return False
-    one, two, three, four = side(a, b, c), side(a, b, d), side(c, d, a), side(c, d, b)
-    if one != two and three != four:
-        return True
-    return any((turn == 0 and inside(*ends, point))
-               for turn, ends, point in ((one, (a, b), c), (two, (a, b), d), (three, (c, d), a), (four, (c, d), b)))
+    return separates(first, second) or any(
+        on_line(line, point) for line, point in ((first, c), (first, d), (second, a), (second, b)))

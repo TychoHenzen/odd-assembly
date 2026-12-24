@@ -9,8 +9,8 @@
 # Exit code 0 means that the game got there without a crash.
 #
 # With -QuestFrames <folder> the run also takes four screenshots of the quest book from inside
-# the game, with the test-only script scripts\test-client\quest_frames.js, and copies them to the
-# folder. It needs the world of a test-server.ps1 boot. The script is in the client's
+# the game, with the test-only scripts scripts\test-client\quest_*.js, and copies them to the
+# folder. It needs the world of a test-server.ps1 boot. The scripts are in the client's
 # kubejs\client_scripts for this run only.
 
 param(
@@ -104,13 +104,14 @@ if (-not (Test-Path $options)) {
     Write-Utf8NoBom $options "onboardAccessibility:false`nskipMultiplayerWarning:true`npauseOnLostFocus:false`nsoundCategory_master:0.0`n"
 }
 
-$frameScript = Join-Path $clientDir 'kubejs\client_scripts\odd_quest_frames.js'
+$frameScripts = Join-Path $clientDir 'kubejs\client_scripts'
+$frameSources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'quest_*.js')
 $frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
 if ($QuestFrames) {
     if (-not $quickPlay) { throw '-QuestFrames needs the world of a test-server.ps1 boot' }
     New-Item -ItemType Directory -Force $QuestFrames | Out-Null
-    New-Item -ItemType Directory -Force (Split-Path $frameScript) | Out-Null
-    Copy-Item (Join-Path $PSScriptRoot 'test-client\quest_frames.js') $frameScript
+    New-Item -ItemType Directory -Force $frameScripts | Out-Null
+    $frameSources | Copy-Item -Destination $frameScripts
     Remove-Item (Join-Path $clientDir 'screenshots\odd-frame-*.png') -ErrorAction SilentlyContinue
     if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
     # A window big enough for a whole chapter.
@@ -147,7 +148,7 @@ try {
         Start-Sleep -Seconds 2
         if ($proc.HasExited) { $result = "FAIL: the game closed with exit code $($proc.ExitCode)"; break }
         if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { $result = 'FAIL: the game crashed'; break }
-        if ($QuestFrames -and (Test-Path $frameLog) -and (Select-String -Path $frameLog -SimpleMatch 'ODD_QUEST_FRAMES FAILED' -Quiet)) {
+        if ($QuestFrames -and (Test-Path $frameLog) -and (Select-String -Path $frameLog -Pattern 'ODD_QUEST_FRAMES FAILED|\[ERROR\]' -Quiet)) {
             $result = "FAIL: the frame script failed, see $frameLog"; break
         }
         $goalLog = if ($QuestFrames) { $frameLog } else { $logPath }
@@ -161,7 +162,7 @@ try {
 }
 finally {
     if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
-    Remove-Item $frameScript -Force -ErrorAction SilentlyContinue
+    $frameSources | ForEach-Object { Remove-Item (Join-Path $frameScripts $_.Name) -Force -ErrorAction SilentlyContinue }
 }
 if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)

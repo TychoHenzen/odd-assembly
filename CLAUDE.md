@@ -68,8 +68,8 @@ changes the design, update the roadmap in the same commit.
   - `-QuestFrames <folder>` also saves four screenshots of the FTB Quests book (Steam, MV and AE2,
     and MV with the cursor over MV Assembler, which shows its hidden lines) and copies them to the
     folder. Use it to judge a quest layout by eye, because `layout.py` only models the drawn size.
-    It needs the world of a `test-server.ps1` boot. The test-only script `scripts/test-client/quest_frames.js`
-    does it all inside the game and is in `.run/client/kubejs/client_scripts` for that run only. Point the
+    It needs the world of a `test-server.ps1` boot. The test-only scripts `scripts/test-client/quest_*.js`
+    do it all inside the game and are in `.run/client/kubejs/client_scripts` for that run only. Point the
     folder at a scratch folder, never at the checkout.
 - `scripts\deploy-prism.ps1` builds the Prism Launcher playtest instance.
 
