@@ -4,7 +4,7 @@
 #
 #   -Group basic    frames, diamonds, runes, latex, certus, and a restart of a turtle
 #   -Group fields   one site for each kind of miniaturization field
-#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils, wafers
+#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils, wafers, a mechanical chisel
 #
 # test-turtles/sites.py builds the sites of a group over the void. After that only the
 # turtles' chunk controllers keep the chunks loaded.
@@ -94,6 +94,15 @@ foreach ($spot in $plan.ground) {
     $lying = ($found | ForEach-Object { "$($_.Groups[2].Value) $($_.Groups[1].Value)" }) -join ', '
     Write-Host "  On the ground at $($spot.at): $lying"
     if (-not $found.Count) { $failures += "no $($spot.item) lies at $($spot.at)" }
+    if ($spot.total) {
+        $count = 0
+        $found | ForEach-Object { $count += [int]$_.Groups[2].Value }
+        if ($count -ne $spot.total) { $failures += "$count $($spot.item) lie at $($spot.at), wanted exactly $($spot.total)" }
+    }
+    if ($spot.only) {
+        $others = [regex]::Matches($part, 'id: "([^"]+)", Count: (\d+)b') | Where-Object { $_.Groups[1].Value -notmatch "^($($spot.item))$" }
+        if ($others) { $failures += "other items lie at $($spot.at): $(($others | ForEach-Object { $_.Value }) -join ', ')" }
+    }
 }
 
 if ($failures.Count -gt 0) {
