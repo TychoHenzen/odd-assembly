@@ -30,13 +30,29 @@ def lost_quest_items(rules, drop, quest_keys, solve=pack_solver):
     return [key for key in quest_keys if before.reaches(key) and not after.reaches(key)]
 
 
-def station_problems(rules, kinds, quest_keys, crafts, solve=pack_solver):
+def station_recipes(kinds, form):
+    """The recipe IDs of one station's type."""
+    return {name for name, found in kinds.items() if found == FORMS[form]}
+
+
+def station_gates(rules, kinds, quest_keys, solve=pack_solver):
+    """Maps each station to the quest items that a player loses without its recipes."""
+    return {form: lost_quest_items(rules, station_recipes(kinds, form), quest_keys, solve) for form in FORMS}
+
+
+def gate_lines(gates):
+    """One line per station that names a few of the quest items it gates, for the check's output."""
+    return [f"{form}: a player loses {len(lost)} quest items without its recipes, such as {', '.join(lost[:3])}"
+            for form, lost in gates.items() if lost]
+
+
+def station_problems(gates, kinds, crafts):
     """Lists every station that is no gate. crafts maps a recipe ID to the crafts that the factory takes."""
     problems = []
-    for form, kind in FORMS.items():
-        recipes = {name for name, found in kinds.items() if found == kind}
-        if not lost_quest_items(rules, recipes, quest_keys, solve):
+    for form, lost in gates.items():
+        if not lost:
             problems.append(f"without the recipes of the {form}, a player still reaches every quest item")
+        recipes = station_recipes(kinds, form)
         taken = sum(count for name, count in crafts.items() if name in recipes and name.startswith("odd:"))
         if taken < MIN_CRAFTS:
             problems.append(f"the MV factory takes {taken:.0f} crafts of the pack's own recipes on the {form}, "

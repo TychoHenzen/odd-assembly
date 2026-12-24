@@ -911,10 +911,14 @@ class GateTest(unittest.TestCase):
         def solve(rules, drop):
             return Solver([entry for entry in rules if entry.name not in drop], start)
 
-        found = stations.station_problems(rules, kinds, {"a:machine"}, {"odd:smoking/part": 10}, solve)
+        gates = stations.station_gates(rules, kinds, {"a:machine"}, solve)
+        found = stations.station_problems(gates, kinds, {"odd:smoking/part": 10})
         # The three stations that this tiny pack does not use are tolls, and the smoker is a gate.
         self.assertEqual(len(found), 6)
         self.assertEqual([text for text in found if "smoker" in text], [])
+        # The output names the quest item that the smoker gates, and no other station.
+        self.assertEqual(stations.gate_lines(gates),
+                         ["smoker: a player loses 1 quest items without its recipes, such as a:machine"])
 
     def test_a_station_with_a_way_around_it_or_a_few_crafts_is_a_toll(self):
         rules = [rule("odd:smoking/part", ["a:dust"], "odd:part"), rule("odd:machine", ["odd:part"], "a:machine"),
@@ -924,7 +928,8 @@ class GateTest(unittest.TestCase):
         def solve(rules, drop):
             return Solver([entry for entry in rules if entry.name not in drop], {"a:dust": ENDLESS})
 
-        found = stations.station_problems(rules, kinds, {"a:machine"}, {"odd:smoking/part": 9}, solve)
+        gates = stations.station_gates(rules, kinds, {"a:machine"}, solve)
+        found = stations.station_problems(gates, kinds, {"odd:smoking/part": 9})
         self.assertIn("without the recipes of the smoker, a player still reaches every quest item", found)
         self.assertIn("the MV factory takes 9 crafts of the pack's own recipes on the smoker, fewer than 10", found)
 

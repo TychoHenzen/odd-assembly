@@ -11,7 +11,7 @@ local odd = require("odd")
 local DUST, SLUG = "gtceu:charcoal_dust", "odd:carbon_slug"
 local SLOTS, SECONDS = 4, 31
 
-local items = tonumber(...)
+local items = tonumber((...))
 local done = 0
 while not items or done < items do
   local batch = math.min(SLOTS, items and items - done or SLOTS)
