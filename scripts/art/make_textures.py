@@ -184,6 +184,16 @@ def anchor():
     return image
 
 
+def rivets():
+    """Three tempered rivets, each a dome head on a short shank, heat-blued at the head."""
+    image, draw = canvas()
+    for x, y in ((3, 3), (9, 5), (5, 9)):
+        draw.rectangle((x + 1, y + 3, x + 2, y + 5), fill=(120, 124, 134))
+        draw.ellipse((x - 1, y - 1, x + 4, y + 3), fill=(70, 96, 170), outline=(34, 44, 90))
+        draw.point((x, y), fill=(190, 210, 255))
+    return image
+
+
 def main():
     block = {
         "unfired_coke_bricks": bricks((142, 108, 84), (104, 78, 62), 11),
@@ -199,6 +209,7 @@ def main():
     item = {
         "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False), "developed_wafer": wafer((88, 96, 134), True),
         "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
+        "tempered_rivets": rivets(),
     }
     for folder, images in (("block", block), ("item", item)):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)

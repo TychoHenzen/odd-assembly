@@ -26,6 +26,7 @@ StartupEvents.registry('item', event => {
   }
   mechanism('lv', 0xA0A0A8)
   mechanism('mv', 0x8CC8FF)
+  mechanism('hv', 0xE8D49A)
   // check_pack: ignore
   event.create('odd:incomplete_vacuum_tube', 'create:sequenced_assembly')
     .displayName('Incomplete Vacuum Tube')
@@ -44,6 +45,8 @@ StartupEvents.registry('item', event => {
   part('doped_junction', 'Mana-Doped Junction')
   part('heart_valve', 'Heart Valve')
   part('pocket_anchor', 'Pocket Anchor')
+  // Made in a superheated mixer. The HV machine casing takes them (server_scripts/create.js).
+  part('tempered_rivets', 'Tempered Rivets')
 })
 
 StartupEvents.registry('fluid', event => {
