@@ -25,10 +25,10 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import coil, exports, factory, gates, insulator, lychee, rechiseled  # noqa: E402
+from checks import coil, exports, factory, gates, insulator, lychee, needs, rechiseled  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
-from checks.references import References, quest_problems  # noqa: E402
+from checks.references import References, quest_problems, read_quests  # noqa: E402
 from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
@@ -872,7 +872,8 @@ class GateTest(unittest.TestCase):
         self.assertEqual(gate["shape"], "gear")
         self.assertEqual(gate["after"], ["steam/lv_casing"])
         self.assertIn('odd:stone_insulator', json.dumps(gate["tasks"]))
-        self.assertEqual(quests["hull"]["after"], ["insulator"])
+        # The hull takes tin cables, so the quest for the cables comes first (#19).
+        self.assertEqual(quests["hull"]["after"], ["insulator", "cable"])
         text = " ".join(gate["text"])
         for part in ("every LV and MV machine hull takes two", "chisel", "smooth stone", "mechanical chisel", "filter"):
             self.assertIn(part.lower(), text.lower())
@@ -890,6 +891,124 @@ class GateTest(unittest.TestCase):
         self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
+
+    def test_essentials_equal_what_a_ban_of_each_key_takes_away(self):
+        rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
+                 rule("ingot", ["a:pieces"], "a:ingot"), rule("ingot2", ["a:dust"], "a:ingot"),
+                 rule("plate", ["a:ingot"], "a:plate"), rule("machine", ["a:plate", "a:mesh"], "a:machine"),
+                 rule("grow", ["a:seed"], "a:crop"), rule("sow", ["a:crop"], "a:seed"),
+                 rule("fruit", ["a:crop", "a:ingot"], "a:fruit")]
+        start = {"a:log": ENDLESS, "a:dust": ENDLESS, "a:seed": ENDLESS}
+        solver = Solver(rules, start)
+        tracked = {key: number for number, key in enumerate(sorted(solver.supply))}
+        masks = needs.essentials(rules, solver, start, tracked)
+        for banned in tracked:
+            with self.subTest(banned):
+                lost = {key for key in tracked if not Solver(rules, start, banned=[banned]).reaches(key)}
+                self.assertEqual({key for key in tracked if masks[key] >> tracked[banned] & 1}, lost)
+
+    def book(self, *quests, shop=()):
+        """Quest files as read_quests gives them. A quest is (id, title, [keys], [prerequisite IDs], extra fields)."""
+        def entry(number, title, keys, deps=(), **more):
+            return {"id": number, "title": title, "tasks": [{"type": "item", "item": key} for key in keys],
+                    "dependencies": list(deps), **more}
+        return {"quests/chapter_groups.snbt": {"chapter_groups": [{"id": "G", "title": "Main"}, {"id": "S", "title": "Shop"}]},
+                "quests/chapters/one.snbt": {"filename": "one", "id": "C1", "title": "1. One", "group": "G", "order_index": 0,
+                                             "quests": [entry(*quest[:4], **quest[4]) if len(quest) > 4 else entry(*quest)
+                                                        for quest in quests]},
+                "quests/chapters/shop.snbt": {"filename": "shop", "id": "C2", "title": "Shop", "group": "S", "order_index": 1,
+                                              "quests": [entry(*quest) for quest in shop]}}
+
+    def order_problems(self, files):
+        rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
+                 rule("ingot", ["a:pieces"], "a:ingot")]
+        start = {"a:log": ENDLESS, "a:dust": ENDLESS}
+        return list(needs.order_problems(files, Solver(rules, start), rules, start))
+
+    def test_a_quest_has_to_come_after_the_quest_that_asks_for_what_it_cannot_be_done_without(self):
+        # E4: the line names the quest, the item and the quest it lacks.
+        mesh, pieces = ("M", "Flint Mesh", ["a:mesh"]), ("P", "Iron Pieces", ["a:pieces"])
+        self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]))), [])
+        found = self.order_problems(self.book(mesh, pieces))
+        self.assertEqual(found, ["the quest 1. One / Iron Pieces cannot be done without a:mesh, which 1. One / Flint Mesh "
+                                 "asks for, and it does not come after that quest"])
+        # Behind another quest also counts, and the first thing of the chain has no prerequisite.
+        ingot = ("I", "Ingot", ["a:ingot"], ["P"])
+        self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]), ingot)), [])
+        self.assertEqual(len(self.order_problems(self.book(mesh, pieces, ingot))), 2)
+
+    def test_an_optional_quest_is_never_the_quest_to_wait_for_but_can_be_the_one_that_waits(self):
+        mesh = ("M", "Mesh", ["a:mesh"], [], {"optional": True})
+        self.assertEqual(self.order_problems(self.book(mesh, ("P", "Pieces", ["a:pieces"]))), [])
+        # An optional quest can still be the one that waits.
+        self.assertEqual(self.order_problems(self.book(("M", "Mesh", ["a:mesh"]), ("P", "Pieces", ["a:pieces"], [], {"optional": True}))),
+                         ["the quest 1. One / Pieces cannot be done without a:mesh, which 1. One / Mesh asks for, "
+                          "and it does not come after that quest"])
+
+    def test_quests_that_ask_for_the_same_thing_do_not_wait_for_each_other(self):
+        # Each needs the thing that the other asks for, so one of them has to be first. A quest after either is fine.
+        twins = [("A", "First Mesh", ["a:mesh"]), ("B", "Second Mesh", ["a:mesh"])]
+        self.assertEqual(self.order_problems(self.book(*twins)), [])
+        self.assertEqual(self.order_problems(self.book(*twins, ("P", "Pieces", ["a:pieces"], ["B"]))), [])
+        self.assertEqual(len(self.order_problems(self.book(*twins, ("P", "Pieces", ["a:pieces"])))), 1)
+
+    def test_quests_that_need_each_other_in_a_loop_share_a_component(self):
+        found = needs.components({1: [2], 2: [3, 4], 3: [1], 4: []})
+        self.assertEqual(found[1], found[2])
+        self.assertEqual(found[2], found[3])
+        self.assertNotEqual(found[1], found[4])
+
+    def test_what_a_quest_asks_for_itself_is_not_something_it_waits_for(self):
+        self.assertEqual(self.order_problems(self.book(("P", "Both", ["a:pieces", "a:mesh"]))), [])
+
+    def test_a_quest_that_opens_with_one_of_several_routes_only_waits_for_what_all_routes_wait_for(self):
+        mesh = ("M", "Mesh", ["a:mesh"])
+        either = ("E", "Either", ["a:pieces"], ["R", "S"], {"dependency_requirement": "one_completed"})
+        self.assertEqual(len(self.order_problems(self.book(mesh, ("R", "Route", ["a:dust"], ["M"]), ("S", "Other", ["a:dust"]), either))), 1)
+        self.assertEqual(self.order_problems(self.book(mesh, ("R", "Route", ["a:dust"], ["M"]), ("S", "Other", ["a:dust"], ["M"]), either)), [])
+
+    def test_the_shop_chapters_are_left_out(self):
+        self.assertEqual(self.order_problems(self.book(("M", "Mesh", ["a:mesh"]), shop=[("B", "Buy", ["a:pieces"])])), [])
+
+    def real_book(self):
+        quests = read_quests(os.path.join(os.path.dirname(HERE), "config", "ftbquests"))
+        book = needs.read_book(quests)
+        return book, {quest.where: quest for quest in book.values()}
+
+    def test_the_first_sifting_quests_wait_for_the_flint_mesh(self):
+        # E1
+        book, by_name = self.real_book()
+        flint = by_name["1. The Island / Flint Mesh"].id
+        for title in ("Iron Pieces", "Copper Pieces", "Tin Pieces"):
+            self.assertIn(flint, by_name[f"2. Sifting for Metal / {title}"].after, title)
+
+    def test_the_steam_forge_hammer_waits_for_the_quest_that_asks_for_the_anvil(self):
+        # E2
+        book, by_name = self.real_book()
+        self.assertIn("minecraft:anvil", by_name["Crafting in the World / Cracking Stones"].keys)
+        self.assertIn(by_name["Crafting in the World / Cracking Stones"].id,
+                      needs.waits_for(book)[by_name["3. Steam Age / Steam Forge Hammer"].id])
+
+    def test_the_lv_hull_comes_after_the_cables_and_no_cable_quest_after_the_hull(self):
+        # E3
+        book, by_name = self.real_book()
+        hull = by_name["4. Low Voltage / LV Machine Hull"]
+        askers = [other for other in book.values() if "gtceu:tin_single_cable" in other.keys]
+        self.assertTrue([other for other in askers if not other.optional and other.id in needs.waits_for(book)[hull.id]])
+
+        def behind(name):
+            """Every quest that name waits for along any line, even one that only a route opens."""
+            found, todo = set(), [name]
+            while todo:
+                for other in book[todo.pop()].after:
+                    if other not in found:
+                        found.add(other)
+                        todo.append(other)
+            return found
+
+        for other in askers:
+            self.assertNotIn(hull.id, behind(other.id), other.where)
+
 
 class FactoryTest(unittest.TestCase):
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
