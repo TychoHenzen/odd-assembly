@@ -1,8 +1,9 @@
 """What the shop sells, and the generator of its chapters.
 
-What each page sells is in shop_stock.py. A buy quest opens after the first quest that asks
-for the item, so the shop only sells what the player has made before. To sell something new,
-some quest must ask for it.
+Every entry of SHOP is (item, amount, title). Its price comes from prices.py. A buy quest
+opens after the first quest that asks for the item, so the shop only sells what the player has
+made before. To sell something new, some quest must ask for it. An item that a page sold once
+keeps its page, and a new item goes to the page of the earliest tier at which a player can make it.
 
 What an unusual craft makes is not for sale: machine casings and hulls, frames,
 mechanisms, runes, slates, blank runes, manasteel, livingrock, livingwood, latex, Lychee's
@@ -11,14 +12,13 @@ cheap, so the shop would be easier than
 automating them (docs/ROADMAP.md, section 3, rule 2). An item that only contains one of
 them, such as a circuit, may be sold. goods.py says which items a quest asks for count as a raw material
 or a part, and so have to be sold unless a reason there keeps them out. Tools, storage and other handy
-blocks need no entry: the list of them in shop_stock.py stays as it is.
+blocks need no entry: the list of them in SHOP stays as it is.
 """
 from types import SimpleNamespace
 
 import goods
 import layout
 from quest_data import check, item, quest, reward
-from shop_stock import SHOP
 
 GROUP = "shop"
 COLUMNS = 8
@@ -32,6 +32,128 @@ TOP_COIN = {"hv": "odd:stainless_steel_coin"}
 HEADING_ICONS = {"Raw Materials": "minecraft:iron_pickaxe", "Components": "minecraft:comparator",
                  "Quality of Life": "minecraft:lantern"}
 
+
+SHOP = [
+    ("steam", "Shop: Steam Age", "odd:bronze_coin", {
+        "Raw Materials": [
+            ("exnihilosequentia:iron_pieces", 16, "Iron Pieces"),
+            ("exnihilosequentia:copper_pieces", 16, "Copper Pieces"),
+            ("exnihilosequentia:tin_pieces", 16, "Tin Pieces"),
+            ("exnihilosequentia:lead_pieces", 16, "Lead Pieces"),
+            ("exnihilosequentia:nickel_pieces", 16, "Nickel Pieces"),
+            ("exnihilosequentia:gold_pieces", 8, "Gold Pieces"),
+            ("exnihilosequentia:silver_pieces", 8, "Silver Pieces"),
+            ("minecraft:redstone", 16, "Redstone Dust"),
+            ("gtceu:raw_sulfur", 8, "Raw Sulfur"),
+            ("exnihilosequentia:crushed_andesite", 32, "Crushed Andesite"),
+            ("exnihilosequentia:crushed_diorite", 32, "Crushed Diorite"),
+            ("exnihilosequentia:crushed_granite", 32, "Crushed Granite"),
+            ("allthecompressed:gravel_1x", 8, "Compressed Gravel"),
+            ("minecraft:oak_log", 32, "Oak Logs"),
+            ("gtceu:raw_tin", 8, "Raw Tin"),
+            ("gtceu:crushed_iron_ore", 16, "Crushed Iron Ore"),
+            ("gtceu:sticky_resin", 16, "Sticky Resin"),
+            ("allthecompressed:sand_1x", 8, "Compressed Sand"),
+            ("odd:compressed_dust", 8, "Compressed Dust"),
+            ("odd:compressed_crushed_granite", 8, "Compressed Crushed Granite"),
+        ],
+        "Components": [
+            ("gtceu:bronze_ingot", 16, "Bronze Ingots"),
+            ("gtceu:steel_ingot", 16, "Steel Ingots"),
+            ("gtceu:rubber_plate", 8, "Rubber Sheets"),
+            ("create:andesite_alloy", 16, "Andesite Alloy"),
+            ("create:brass_casing", 4, "Brass Casings"),
+            ("create:mechanical_crafter", 4, "Mechanical Crafters"),
+            ("create:mechanical_press", 1, "Mechanical Press"),
+            ("create:deployer", 1, "Deployer"),
+            ("gtceu:bronze_plate", 16, "Bronze Plates"),
+            ("gtceu:red_alloy_single_cable", 16, "Red Alloy Cables"),
+        ],
+        "Quality of Life": [
+            ("exnihilosequentia:iron_mesh", 1, "Iron Mesh"),
+            ("exnihilosequentia:diamond_mesh", 1, "Diamond Mesh"),
+            ("functionalstorage:oak_1", 4, "Drawers"),
+            ("functionalstorage:copper_upgrade", 1, "Copper Drawer Upgrade"),
+            ("functionalstorage:gold_upgrade", 1, "Gold Drawer Upgrade"),
+            ("functionalstorage:diamond_upgrade", 1, "Diamond Drawer Upgrade"),
+            ("toms_storage:ts.storage_terminal", 1, "Storage Terminal"),
+            ("toms_storage:ts.inventory_connector", 1, "Inventory Connector"),
+            ("create:item_vault", 4, "Item Vaults"),
+            ("treetap:tap", 1, "Tree Tap"),
+        ],
+    }),
+    ("lv", "Shop: Low Voltage", "odd:steel_coin", {
+        "Raw Materials": [
+            ("gtceu:raw_aluminium", 16, "Raw Aluminium"),
+            ("gtceu:raw_realgar", 8, "Raw Realgar"),
+            ("gtceu:raw_sphalerite", 8, "Raw Sphalerite"),
+        ],
+        "Components": [
+            ("gtceu:tin_single_cable", 16, "Tin Cables"),
+            ("gtceu:basic_electronic_circuit", 4, "Basic Electronic Circuits"),
+            ("gtceu:lv_electric_motor", 2, "LV Electric Motors"),
+            ("gtceu:powderbarrel", 4, "Powderbarrels"),
+        ],
+        "Quality of Life": [
+            ("toms_storage:ts.crafting_terminal", 1, "Crafting Terminal"),
+            ("functionalstorage:storage_controller", 1, "Storage Controller"),
+            ("createaddition:electric_motor", 1, "Create Electric Motor"),
+            ("computercraft:turtle_normal", 1, "Turtle"),
+            ("computercraft:turtle_advanced", 1, "Advanced Turtle"),
+            ("advancedperipherals:chunk_controller", 1, "Chunk Controller"),
+            ("extendedcrafting:basic_auto_table", 1, "Basic Auto Table"),
+        ],
+    }),
+    ("mv", "Shop: Medium Voltage", "odd:aluminium_coin", {
+        "Raw Materials": [
+            ("gtceu:raw_cobaltite", 8, "Raw Cobaltite"),
+            ("gtceu:raw_vanadium_magnetite", 8, "Raw Vanadium Magnetite"),
+            ("gtceu:raw_platinum", 4, "Raw Platinum"),
+            ("gtceu:certus_quartz_gem", 32, "Certus Quartz"),
+            ("ae2:sky_dust", 16, "Sky Stone Dust"),
+            ("gtceu:raw_garnierite", 8, "Raw Garnierite"),
+            ("gtceu:raw_chromite", 8, "Raw Chromite"),
+            ("ae2:fluix_crystal", 16, "Fluix Crystals"),
+        ],
+        "Components": [
+            ("gtceu:aluminium_ingot", 16, "Aluminium Ingots"),
+            ("gtceu:good_electronic_circuit", 2, "Good Electronic Circuits"),
+            ("gtceu:basic_integrated_circuit", 4, "Basic Integrated Circuits"),
+            ("gtceu:mv_electric_motor", 2, "MV Electric Motors"),
+            ("ae2:logic_processor", 4, "Logic Processors"),
+            ("ae2:engineering_processor", 4, "Engineering Processors"),
+            ("ae2:calculation_processor", 4, "Calculation Processors"),
+            ("gtceu:mv_emitter", 2, "MV Emitters"),
+            ("gtceu:mv_sensor", 2, "MV Sensors"),
+            ("gtceu:mv_electric_pump", 2, "MV Electric Pumps"),
+            ("gtceu:good_integrated_circuit", 2, "Good Integrated Circuits"),
+            ("gtceu:polyethylene_plate", 8, "Polyethylene Sheets"),
+            ("gtceu:kanthal_ingot", 8, "Kanthal Ingots"),
+            ("gtceu:magnetic_steel_rod", 8, "Magnetic Steel Rods"),
+        ],
+        "Quality of Life": [
+            ("functionalstorage:netherite_upgrade", 1, "Netherite Drawer Upgrade"),
+            ("toms_storage:ts.adv_wireless_terminal", 1, "Advanced Wireless Terminal"),
+            ("extendedcrafting:advanced_auto_table", 1, "Advanced Auto Table"),
+            ("ae2:item_storage_cell_1k", 1, "1k Storage Cell"),
+            ("ae2:item_storage_cell_4k", 1, "4k Storage Cell"),
+            ("ae2:blank_pattern", 16, "Blank Patterns"),
+            ("ae2:crafting_accelerator", 1, "Co-Processor"),
+            ("merequester:requester", 1, "ME Requester"),
+            ("ae2netanalyser:network_analyser", 1, "Network Analyser"),
+        ],
+    }),
+    ("hv", "Shop: High Voltage", "odd:stainless_steel_coin", {
+        "Components": [
+            ("gtceu:stainless_steel_ingot", 16, "Stainless Steel Ingots"),
+            ("gtceu:hv_electric_motor", 8, "HV Electric Motors"),
+        ],
+        "Quality of Life": [
+            ("ae2:item_storage_cell_16k", 1, "16k Storage Cell"),
+            ("expatternprovider:ex_pattern_provider", 4, "Extended Pattern Providers"),
+        ],
+    }),
+]
 
 HELP = ("Click a coin task to pay, then take your goods. A quest here opens when you have made the item "
         "yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, "
@@ -65,11 +187,15 @@ def sold_items():
     return {name for _, _, _, groups in SHOP for entries in groups.values() for name, _, _ in entries}
 
 
+def asked_items(modules):
+    """Returns (chapter, quest, item) for each item task of each quest."""
+    return [(chapter, entry, task["item"]) for chapter, module in modules.items() for entry in module.QUESTS
+            for task in entry["tasks"] if task["type"] == "item"]
+
+
 def asked_goods(modules):
     """Returns (chapter, quest, item) for each raw material or part that a quest asks for."""
-    asked = [(chapter, entry, task["item"]) for chapter, module in modules.items() for entry in module.QUESTS
-             for task in entry["tasks"] if task["type"] == "item"]
-    return [found for found in asked if goods.is_good(found[2])]
+    return [found for found in asked_items(modules) if goods.is_good(found[2])]
 
 
 def unsold_problems(modules):
@@ -86,6 +212,12 @@ def heading_problems(key, groups):
     sold_here = {entry[0] for entries in groups.values() for entry in entries}
     return [f"shop {key}: the heading {group} shows {HEADING_ICONS[group]}, which the page sells"
             for group in groups if HEADING_ICONS[group] in sold_here]
+
+
+def label(count, name):
+    if count == 1:
+        return name
+    return f"{count} {name}"
 
 
 class Page:
@@ -112,15 +244,24 @@ class Page:
         sold, count, name = entry
         cost = [item(coin, amount, consume=True)
                 for coin, amount in self.prices.price(sold, count, TOP_COIN.get(self.key, MV_COIN))]
-        return quest("buy_" + sold.replace(":", "_"), f"{count} {name}" if count > 1 else name,
+        return quest("buy_" + sold.replace(":", "_"), label(count, name),
                      1.5 + index % COLUMNS, self.y + index // COLUMNS, cost,
                      after=["/".join(self.first[sold])], rewards=reward(sold, count, team=True), icon=sold, repeat=True)
 
+    def sellable(self, entries):
+        """Returns the (index, entry) pairs that the page can sell, and notes why it cannot sell the others."""
+        rows = []
+        for index, entry in enumerate(entries):
+            why = self.cannot_sell(entry[0])
+            if why:
+                self.problems.append(why)
+                continue
+            rows.append((index, entry))
+        return rows
+
     def section(self, group, entries):
         """Returns the quests of one section, and moves down below it."""
-        checked = [(index, entry, self.cannot_sell(entry[0])) for index, entry in enumerate(entries)]
-        self.problems += [why for _, _, why in checked if why]
-        quests = [self.heading(group)] + [self.buy(entry, index) for index, entry, why in checked if not why]
+        quests = [self.heading(group)] + [self.buy(entry, index) for index, entry in self.sellable(entries)]
         self.y += (len(entries) - 1) // COLUMNS + 2
         return quests
 
@@ -137,7 +278,7 @@ def build(modules, prices):
     for key, title, icon, groups in SHOP:
         quests, found = Page(key, first, prices).build(groups)
         problems += found
-        # In a linear chapter nobody can pay for a quest that is still locked.
+        # Linear, so that the book never offers a buy quest that is still locked.
         chapters[f"shop_{key}"] = SimpleNamespace(TITLE=title, ICON=icon, GROUP=GROUP, QUESTS=quests, LINEAR=True)
     return chapters, problems
 
