@@ -16,9 +16,9 @@ QUESTS = [
                "with no player near it. You need dozens by MV, because every MV hull takes two as well."]),
     quest("hull", "LV Machine Hull", 0, 3.75, item("gtceu:lv_machine_hull"),
           after=["insulator", "cable"], shape="gear",
-          text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two tin cables "
-               "and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the "
-               "chisel run while you do the rest."),
+          text="Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two "
+               "tin cables and two stone insulators from your chisel. You will build dozens, so let the wall of "
+               "crafters and the chisel run while you do the rest."),
     quest("cable", "Cables", -2, 1.5, item("gtceu:tin_single_cable", 16), after=["odd2/cables"],
           text="Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so "
                "keep the generators close to the machines."),

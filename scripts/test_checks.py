@@ -29,7 +29,7 @@ import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
 from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
-from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
+from checks import insulator, lychee, needs, questbook, rechiseled, waits  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -1026,14 +1026,14 @@ class GateTest(unittest.TestCase):
         book, by_name = self.real_book()
         self.assertIn("minecraft:anvil", by_name["Crafting in the World / Cracking Stones"].keys)
         self.assertIn(by_name["Crafting in the World / Cracking Stones"].id,
-                      questbook.waits_for(book)[by_name["3. Steam Age / Steam Forge Hammer"].id])
+                      waits.waits_for(book)[by_name["3. Steam Age / Steam Forge Hammer"].id])
 
     def test_the_lv_hull_comes_after_the_cables_and_no_cable_quest_after_the_hull(self):
         # E3
         book, by_name = self.real_book()
         hull = by_name["4. Low Voltage / LV Machine Hull"]
         askers = [other for other in book.values() if "gtceu:tin_single_cable" in other.keys]
-        self.assertTrue([other for other in askers if not other.optional and other.id in questbook.waits_for(book)[hull.id]])
+        self.assertTrue([other for other in askers if not other.optional and other.id in waits.waits_for(book)[hull.id]])
 
         def behind(name):
             """Every quest that name waits for along any line, even one that only a route opens."""

@@ -4,13 +4,25 @@ from functools import reduce
 from operator import and_
 
 
+def reachable(slot, solver):
+    return [option for option in slot.options if solver.reaches(option)]
+
+
+def made_keys(rule):
+    return [key for key, _ in rule.outputs]
+
+
+def used_keys(rule):
+    return {option for slot in rule[0] for option in slot}
+
+
 def usable_rules(solver):
     """Returns (slots, made keys) for each rule whose every slot has an option that a player can reach."""
     found = []
     for rule in solver.rules:
-        slots = [[option for option in slot.options if solver.reaches(option)] for slot in rule.slots]
+        slots = [reachable(slot, solver) for slot in rule.slots]
         if all(slots):
-            found.append((slots, [key for key, _ in rule.outputs]))
+            found.append((slots, made_keys(rule)))
     return found
 
 
@@ -39,11 +51,10 @@ class Essentials:
         self.everything = (1 << len(tracked)) - 1
         self.usable = usable_rules(solver)
         self.makers = index_by(self.usable, lambda rule: rule[1])
-        self.users = index_by(self.usable, lambda rule: {option for slot in rule[0] for option in slot})
+        self.users = index_by(self.usable, used_keys)
         self.masks = {key: self.everything for key in solver.supply}
-        self.held = {key for key in start if key in self.masks}
-        for key in self.held:
-            self.masks[key] = self.own(key)
+        self.held = set(start) & set(self.masks)
+        self.masks.update({key: self.own(key) for key in self.held})
 
     def own(self, key):
         if key not in self.tracked:

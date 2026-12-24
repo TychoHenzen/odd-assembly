@@ -17,20 +17,12 @@ from operator import or_
 
 from .essentials import essentials
 from .graph import components
-from .questbook import read_book, waits_for
+from .questbook import askers_of, read_book
+from .waits import waits_for
 
 
 def bits(keys, tracked):
     return reduce(or_, (1 << tracked[key] for key in keys if key in tracked), 0)
-
-
-def askers_of(book, tracked):
-    """Maps each tracked key to the IDs of the required quests that ask for it."""
-    found = {}
-    for quest in book.values():
-        for key in quest.wants(tracked):
-            found.setdefault(key, []).append(quest.id)
-    return found
 
 
 class Order:
