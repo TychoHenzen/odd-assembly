@@ -34,7 +34,7 @@ hash = "c77d2c433d218dfbeea0394cb6a06b3b1698500b40285f536755c421651aa86e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "c32fe957fb612ab50bda6ddd2bbfabb6c9407bf5cd15f8eacf3e029932fe91df"
+hash = "183bfa626909ddefc964aa49c5e0460e8f50caef8bf0611ef4157ff0ac28db01"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -58,7 +58,7 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "6996860884da96190c86381a852e574ddf47163db67b8fe8c6537504253d04e7"
+hash = "2913715a92209c54864d9404796c5c1d42c6d8fe09a8e21eb889d4b99ad1d2b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
@@ -66,7 +66,7 @@ hash = "040f28b8c57a055d8e2cb55d6adc16fd47d253da2f550b1a356100ee84e04df3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "605cf03a319024760f34d24789abe3e4643d898bdb42fc5b776a7306bd78a9f3"
+hash = "1472a12ce30f7829e3f3eb2d00fa1ca4e94452308a7add50447b470f95570f58"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -86,7 +86,7 @@ hash = "6c2ffd62bd04fc6a7187dbf037dcc456b6b4b6ddb98efd56405be136e65c4839"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "d38504257a2c8e9bc2cd2dd176fcf9b3bf1b376ccf8d0efd1e58f385bf4eb3b6"
+hash = "b0122a8e413b8aa33aa323161d49a1101d92fab67872f288a5cfec6c367cf4c6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -418,7 +418,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
-hash = "8fc4afc6bd06fd7585fae8f7b3102ae4cf04e323544e8baf2ba176ecf9dc5d8f"
+hash = "b09bb300bc6db22977ad32a2f8ef78fc43bb96d0110a6e30b2d03dae5c9a27ab"
 
 [[files]]
 file = "kubejs/server_scripts/storage.js"
@@ -450,7 +450,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "b3b32a034fcf8cae6cbb67de7339a600d8ccd411bee6c7aaf402fc95293b2108"
+hash = "e2af297f152afc00c9da74827510f2177782d03cf4e8e4ab6b9fe824373b894b"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
