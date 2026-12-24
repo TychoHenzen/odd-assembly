@@ -21,8 +21,8 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["686738D917C90BCD"]
-			description: ["Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run while you do the rest."]
+			dependencies: ["686738D917C90BCD" "3206B628780B582C"]
+			description: ["Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two tin cables and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run while you do the rest."]
 			id: "72ADA77FDE9B23A8"
 			rewards: [{ id: "67CDD58637F3C67A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "1F40AB1BC6652CCC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
@@ -32,13 +32,13 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["72ADA77FDE9B23A8" "5F57267CE0B0C5A7"]
+			dependencies: ["5F57267CE0B0C5A7"]
 			description: ["Tin cable carries LV power. Uninsulated wire hurts to touch. Every bit of cable loses some voltage, so keep the generators close to the machines."]
 			id: "3206B628780B582C"
 			rewards: [{ id: "118126F0343D9AD1", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3E3C3ACC71EDE403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "65A782861E417090", item: "gtceu:tin_single_cable", type: "item" }]
 			title: "Cables"
-			x: 2.0d
+			x: -2.0d
 			y: 1.5d
 		}
 		{
@@ -52,7 +52,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "6DEFC3380299BBEE"]
+			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "411D97FC69A9C887"]
 			description: ["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every machine from here on needs circuits." "" "This is where the odd crafts of the steam age come together. If the tubes or the boards still need your hands, fix that before you build the fifth machine."]
 			id: "68DB62E81BBE6685"
 			rewards: [{ id: "53ADF594BFFBF0C9", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -64,7 +64,7 @@
 			y: 6.0d
 		}
 		{
-			dependencies: ["68DB62E81BBE6685" "105C91D7A815046F" "3206B628780B582C"]
+			dependencies: ["68DB62E81BBE6685" "105C91D7A815046F"]
 			description: ["A steam turbine turns steam from your boilers into LV electricity. It is the first machine to build, because the others do nothing without it." "" "One amp of LV is 32 EU per tick. Small machines use a few of them, and the blast furnace at the end of this tier wants four times that. Plan a place where more turbines fit."]
 			id: "63AAA4E5929974CF"
 			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -194,7 +194,7 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["3AC68D892CBCAA69"]
+			dependencies: ["3AC68D892CBCAA69" "5BDDA830E972FF55"]
 			description: ["This terminal has a crafting grid that takes its ingredients straight from your storage."]
 			id: "45383EFE04B63EB0"
 			optional: true
@@ -226,7 +226,7 @@
 			y: 5.25d
 		}
 		{
-			dependencies: ["06869B6A9C5A685E"]
+			dependencies: ["06869B6A9C5A685E" "27B19F2890AF9F74"]
 			description: ["Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more metal that way. An anvil on compressed andesite gives bauxite, which holds aluminium as well."]
 			id: "4DAC9EF4570A7ED4"
 			rewards: [{ id: "13F961BCDBF3B105", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "581CF2225B80C706", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -236,7 +236,7 @@
 			y: 5.25d
 		}
 		{
-			dependencies: ["4D04E53CBEF0EF61"]
+			dependencies: ["4D04E53CBEF0EF61" "27B19F2890AF9F74"]
 			description: ["The first diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in an electrolyzer. Refined bauxite gives gallium too." "" "The dust alone is no diode yet. It has to learn which way is forward, and a pool of mana teaches it, four junctions from each pile."]
 			id: "1E11603893D736DF"
 			rewards: [{ count: 3, id: "0F576CB9FCDDADB0", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "5EABC20B31548DDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]

@@ -12,7 +12,7 @@ QUESTS = [
                 "Crushed diorite gives raw certus quartz with an iron mesh or better. A furnace turns each raw piece "
                 "into two gems."]),
     quest("charged", "Charged by Lightning", 2, 3.75, item("ae2:charged_certus_quartz_crystal", 16),
-          after=["certus"],
+          after=["certus", "odd2/magnetic"],
           text=["Lightning charges certus quartz. Put a lightning rod under the open sky, wait for a thunderstorm and "
                 "throw 16 gems on the ground right next to the rod.",
                 "One strike charges at most 16 gems and destroys all the others, so never throw more. Stay some blocks "
@@ -35,20 +35,20 @@ QUESTS = [
                 "A dropper over one block of water automates this. Put the three items into it in equal numbers, and let "
                 "a hopper below the water collect the crystals through a filter."]),
     quest("sky_stone", "Sky Stone", 6, 0, [item("ae2:sky_dust", 8), item("ae2:sky_stone_block", 8)],
-          after=["mv/mv_hull"],
+          after=["mv/good_circuit", "mv/mv_pump", "miniature/core_stock"],
           text="No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and "
                "glowstone dust, and a compressor turns it into sky stone. Smelt that for smooth sky stone."),
     quest("presses", "Processor Presses", 4, 6,
           [item("gtceu:mv_forming_press"), item("ae2:silicon_press"), item("ae2:logic_processor_press"),
            item("ae2:engineering_processor_press"), item("ae2:calculation_processor_press")],
-          after=["certus", "mv/good_circuit", "mv/mv_motor", "miniature/forge_core"],
+          after=["miniature/kanthal"],
           text=["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A "
                 "press is four steel plates and one plate of silicon, gold, diamond or certus quartz.",
                 "The same machine then prints with them. The press stays in its slot, so one forming press for each kind "
                 "of print can run forever."]),
     quest("processors", "Processors", 6, 6.75,
           [item("ae2:logic_processor", 4), item("ae2:engineering_processor", 4), item("ae2:calculation_processor", 4)],
-          after=["presses", "mv/mv_assembler", "electronics/develop"],
+          after=["presses"],
           text=["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer "
                 "from your lithography. An MV assembler then joins a print, a printed silicon and redstone dust with some "
                 "liquid soldering alloy.",

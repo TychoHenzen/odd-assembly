@@ -27,7 +27,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["19BAF22643603DBF"]
+			dependencies: ["19BAF22643603DBF" "1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
 			description: ["A wallet keeps your coins together, and an ATM changes them into larger or smaller ones. Take the coins out of the wallet before you pay in the shop."]
 			id: "7C44B2460887BC98"
 			rewards: [{ id: "445D2D3385F14761", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "79C63F9DF8B764C3", item: "odd:bronze_coin", team_reward: true, type: "item" }]

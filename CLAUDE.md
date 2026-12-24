@@ -30,6 +30,9 @@ changes the design, update the roadmap in the same commit.
   files exists and that a player can reach every item a quest asks for. It exits
   with 1 on a problem and prints the nearest missing ingredients. Run it before
   every commit that touches recipes or quests.
+  - It also refuses a quest that does not come after the quests whose items it cannot be done
+    without (`scripts/checks/needs.py`). The line names the quest, the item and the quest it lacks. Add
+    the missing quest to the `after` of the quest. The shop chapters are left out.
   - `--why <item>` prints one chain of recipes that leads to an item.
   - `--without <item>` lists everything a player loses when that item is banned.
     Use it to prove that a gate item really gates something.

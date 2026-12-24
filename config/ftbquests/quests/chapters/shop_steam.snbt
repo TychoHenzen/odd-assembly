@@ -152,7 +152,7 @@
 		}
 		{
 			can_repeat: true
-			dependencies: ["6276BDDE85D1C53B"]
+			dependencies: ["5408D9ED68E91279"]
 			icon: "allthecompressed:gravel_1x"
 			id: "362744D1E17BDF43"
 			rewards: [{ count: 8, id: "6D0B7012C823E31D", item: "allthecompressed:gravel_1x", team_reward: true, type: "item" }]

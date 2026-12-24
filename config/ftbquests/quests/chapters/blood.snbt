@@ -9,6 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
 			description: ["Stand next to the altar and use the knife. Each cut costs you health and puts life essence into the altar. Let your health grow back before you cut yourself again."]
 			id: "653EA47C0524C208"
 			rewards: [{ id: "24C55C8A08BD14AB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "05C2BA28F787CDF5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -47,7 +48,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["653EA47C0524C208"]
+			dependencies: ["653EA47C0524C208" "66A17F27DEF397F7"]
 			description: ["A diamond in the altar becomes an orb. The orb links you to your soul network, which stores life essence. Leave the orb in a filled altar to fill the network."]
 			id: "4D9D7B1574914D11"
 			rewards: [{ count: 2, id: "44D2A860C7DFF6FC", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -117,7 +118,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["62144FA904A77786"]
+			dependencies: ["62144FA904A77786" "7B7C08CB8F181D94"]
 			description: ["Click a ritual stone with one of these tools to draw a rune on it. The tier 3 altar makes all five, and the dusk tool comes from a block of coal here. Ghast tears for the air tool come from soul sand in a sieve with a diamond mesh."]
 			id: "06F60782D3B567BA"
 			rewards: [{ count: 4, id: "724C0F430A101B99", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "62C1CF3CE3523B78", item: "odd:bronze_coin", team_reward: true, type: "item" }]

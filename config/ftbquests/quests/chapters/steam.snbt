@@ -9,6 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["478DC5469F94A757"]
 			description: ["GregTech recipes need tools in the crafting grid: a hammer, a file, a wrench and a mortar."]
 			id: "697D232F3FF618E6"
 			rewards: [{ count: 5, id: "39CF342E2E973D20", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -18,7 +19,7 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["697D232F3FF618E6"]
+			dependencies: ["55CCC34ED781E6A4"]
 			description: ["Wrench machines to rotate them, set their output side or pick them up."]
 			id: "7B8ABA058CF1AABF"
 			rewards: [{ count: 4, id: "0E8ABDFB6C6C64CB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -60,17 +61,17 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["697D232F3FF618E6"]
+			dependencies: ["697D232F3FF618E6" "4BD03139D2942ABB"]
 			description: ["Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before adding water."]
 			id: "7EBF0F45DD8AC3F1"
 			rewards: [{ count: 9, id: "2FCE9471898CDAEC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "20B3697653C81F14", item: "gtceu:lp_steam_solid_boiler", type: "item" }]
 			title: "Steam Power"
 			x: 8.0d
-			y: 6.75d
+			y: 7.5d
 		}
 		{
-			dependencies: ["7EBF0F45DD8AC3F1"]
+			dependencies: ["55CCC34ED781E6A4"]
 			description: ["Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."]
 			id: "6EE834116B2BD019"
 			rewards: [{ count: 5, id: "495297B234705965", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "4E66B72E8DBB65C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -80,7 +81,7 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["7EBF0F45DD8AC3F1"]
+			dependencies: ["55CCC34ED781E6A4"]
 			description: ["Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."]
 			id: "2DEC5088A9E3E903"
 			rewards: [{ id: "621EA44CDCA60324", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "08A68391BF76AD15", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -90,7 +91,7 @@
 			y: 5.25d
 		}
 		{
-			dependencies: ["7EBF0F45DD8AC3F1"]
+			dependencies: ["671EB110CF0DC168"]
 			description: ["It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."]
 			id: "0E587362AC194314"
 			rewards: [{ count: 4, id: "7AE03CC018AED37A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "42E9D8F64346AD7E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -100,7 +101,7 @@
 			y: 11.25d
 		}
 		{
-			dependencies: ["7EBF0F45DD8AC3F1"]
+			dependencies: ["7EBF0F45DD8AC3F1" "26CBE480BBF08692"]
 			description: ["It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."]
 			id: "240396A5FEBC867D"
 			rewards: [{ id: "3D7DD7BC110B0E11", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6328B22E2DD07403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -110,17 +111,17 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["7EBF0F45DD8AC3F1"]
+			dependencies: ["1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
 			description: ["It squeezes nearly three times as much rubber out of latex as a furnace does. Every cable that does not come from a pool profits from it."]
 			id: "5213A6DA0C1CC557"
 			rewards: [{ id: "50FB2F6C54433E21", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "554831DD935663BB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "794C81F4B56BA7CB", item: "gtceu:lp_steam_extractor", type: "item" }]
 			title: "Steam Extractor"
-			x: 10.0d
-			y: 8.25d
+			x: 14.0d
+			y: 5.0d
 		}
 		{
-			dependencies: ["697D232F3FF618E6"]
+			dependencies: ["697D232F3FF618E6" "45B7DBB79C7E801D"]
 			description: ["Rubber starts as latex from jungle trees. Sifting dirt with a string mesh gives jungle saplings." "" "Put a tap on the side of a jungle log and click the tap with an empty bucket to hang the bucket under it. One log can hold four taps."]
 			id: "303CE45D9E91E17F"
 			rewards: [{ count: 4, id: "6C3430C61E1506FA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -156,7 +157,7 @@
 			rewards: [{ count: 4, id: "7DB0A3E41B1F2E4C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" } { count: 2L, id: "6F039247CD2641CF", item: "gtceu:rubber_plate", type: "item" }]
 			title: "Rubber"
-			x: 14.0d
+			x: 15.75d
 			y: 9.75d
 		}
 		{
@@ -169,7 +170,7 @@
 			y: 12.75d
 		}
 		{
-			dependencies: ["697D232F3FF618E6"]
+			dependencies: ["697D232F3FF618E6" "204B0FC72B052CA8"]
 			description: ["Create builds its machines from andesite alloy, which takes andesite and iron or zinc nuggets. Create runs on rotation, not on steam or electricity."]
 			id: "285A323A450307BC"
 			rewards: [{ count: 6, id: "38CCD62DABFA634E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -189,7 +190,7 @@
 			y: 14.25d
 		}
 		{
-			dependencies: ["062B6EADDBCF3508"]
+			dependencies: ["062B6EADDBCF3508" "55CCC34ED781E6A4"]
 			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."]
 			id: "2BD2E154F53FAA1B"
 			rewards: [{ id: "6DE0003146718931", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "66DB755489248841", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -209,7 +210,7 @@
 			y: 13.5d
 		}
 		{
-			dependencies: ["285A323A450307BC"]
+			dependencies: ["285A323A450307BC" "55CCC34ED781E6A4"]
 			description: ["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks long." "" "Connect Tom's inventory connector to a vault, and your storage terminal shows what it holds."]
 			id: "0E3178C15A0FE95F"
 			rewards: [{ id: "32223FD0BC471F53", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "64B175EDF1148FBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -271,7 +272,7 @@
 			y: 10.5d
 		}
 		{
-			dependencies: ["2C5D1E14708A6D76" "411D97FC69A9C887" "05FCCF8A0957FDD0"]
+			dependencies: ["2C5D1E14708A6D76" "411D97FC69A9C887" "05FCCF8A0957FDD0" "3206B628780B582C"]
 			description: ["Every LV robot arm and every LV conveyor module needs one of these, so your first assembler takes four." "" "Start with a steel plate. Deployers add a small steel gear, a small steel spring and a tin cable, and then a press finishes the part. It never breaks." "" "To automate it, set three deployers and a press in one line above a belt. Give each deployer its item with a funnel or a hopper, and put steel plates on the start of the belt. The part goes past each machine only once, so the belt needs no loop."]
 			id: "4D5D35534587B254"
 			rewards: [{ id: "696D58F1D55055B1", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "3EE11CC284276AC7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -283,6 +284,7 @@
 		{
 			dependencies: ["7EBF0F45DD8AC3F1" "05FCCF8A0957FDD0"]
 			description: ["Steel boilers make steam twice as fast."]
+			hide_dependency_lines: true
 			id: "484D82EC3C5938CB"
 			rewards: [{ id: "7100F8038F931ADA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "34F3F2C37E03DA4A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "164EEB62557AAC3F", item: "gtceu:hp_steam_solid_boiler", type: "item" }]

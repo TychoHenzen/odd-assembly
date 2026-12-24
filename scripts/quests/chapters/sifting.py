@@ -6,10 +6,13 @@ GROUP = "milestone1"
 
 QUESTS = [
     quest("iron", "Iron Pieces", 0, 2.25, item("exnihilosequentia:iron_pieces", 16),
+          after=["island/flint_mesh"],
           text="Sift gravel with a flint mesh for iron pieces. Four pieces make one raw iron, which you can smelt."),
     quest("copper", "Copper Pieces", 8, 0.75, item("exnihilosequentia:copper_pieces", 16),
+          after=["island/flint_mesh"],
           text="Copper pieces come from gravel. Crushed granite gives raw tetrahedrite, which is a copper ore too."),
     quest("tin", "Tin Pieces", 8, 2.25, item("exnihilosequentia:tin_pieces", 16),
+          after=["island/flint_mesh"],
           text="Tin pieces come from gravel. Crushed granite gives raw cassiterite, which is a tin ore."),
     quest("iron_mesh", "Iron Mesh", 2, 3.75, item("exnihilosequentia:iron_mesh"), after=["iron"],
           text="An iron mesh gives more metal and new drops, such as quartz and diamonds. It is also the first "
@@ -26,11 +29,12 @@ QUESTS = [
                 "Zinc pieces make raw sphalerite and uranium pieces make raw uraninite, because GregTech has "
                 "no raw ore of the pure metal."]),
     quest("drawers", "Drawers", 0, 0, item("functionalstorage:oak_1"),
+          after=["island/logs"],
           text="Sieving fills chests quickly. A drawer needs only wood and holds a large amount of one item. "
                "Any kind of wood works."),
-    quest("terminal", "Storage Terminal", 2, 1.5,
+    quest("terminal", "Storage Terminal", 6, -1.5,
           [item("toms_storage:ts.storage_terminal"), item("toms_storage:ts.inventory_connector")],
-          after=["drawers", "iron"],
+          after=["drawers", "steam/pbf", "steam/alloy"],
           text="Place the inventory connector against your chests and drawers, and the terminal on the "
                "connector. The terminal shows everything they hold in one list. Cables reach storage that is "
                "further away."),
@@ -39,10 +43,10 @@ QUESTS = [
                "times the drops from it, in a single sift. You lose a little material and save a lot of time."),
     quest("compressed_rest", "Compress Everything", 8, 4.5,
           [item("allthecompressed:sand_1x"), item("odd:compressed_dust"), item("odd:compressed_crushed_granite")],
-          after=["compression"],
+          after=["compression", "rocks"],
           text="Sand, dust, crushed andesite, crushed diorite, crushed granite, crushed netherrack and crushed "
                "end stone can be compressed and sifted in the same way."),
-    quest("dust", "Redstone and Sulfur", 6, 2.25, [item("minecraft:redstone", 16), item("gtceu:raw_sulfur", 4)],
+    quest("dust", "Redstone and Sulfur", 3.75, 0, [item("minecraft:redstone", 16), item("gtceu:raw_sulfur", 4)],
           after=["iron_mesh"],
           text="Hammer sand into dust and sift the dust. It gives redstone, sulfur, lapis and nickel. An iron "
                "mesh adds glowstone and blaze powder."),
@@ -58,7 +62,7 @@ QUESTS = [
                 "certus quartz and cobalt, and granite holds tin, copper and uranium.",
                 "Pebbles are a slow way to get these rocks. Two cobblestone and two nether quartz make two "
                 "diorite, and one diorite and one cobblestone make two andesite."]),
-    quest("diamond_mesh", "Diamond Mesh", 4, 6, item("exnihilosequentia:diamond_mesh"), after=["iron_mesh"],
+    quest("diamond_mesh", "Diamond Mesh", 4, 6, item("exnihilosequentia:diamond_mesh"), after=["odd2/diamonds"],
           text="A diamond mesh nearly doubles most metals. It is also the only way to sift platinum, which "
                "comes from crushed diorite."),
 ]
