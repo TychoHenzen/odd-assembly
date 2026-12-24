@@ -35,7 +35,7 @@ def script(kind, name):
 
 def ore_factory_rows():
     """Maps the stone of each ore factory row to the ores it gives, read from server_scripts/ore_factory.js."""
-    rows = re.findall(r"stone: '([^']+)', ores: \[([^\]]*)\]", script("server_scripts", "ore_factory.js"))
+    rows = re.findall(r"stone: '([^']+)',\s*ores: \[([^\]]*)\]", script("server_scripts", "ore_factory.js"))
     return {stone: [re.sub(r"^\d+x ", "", ore) for ore in re.findall(r"'([^']+)'", ores)] for stone, ores in rows}
 
 

@@ -386,7 +386,7 @@ hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
 file = "kubejs/server_scripts/ore_factory.js"
-hash = "612cefefa79a741f433bb50d67b121b3b7d53f7de4578be73e62feaae937dcd0"
+hash = "6a92a6cd021d2d4a15d2ca33c2d20b59036305c9466938cdc311d33ac85084de"
 
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
