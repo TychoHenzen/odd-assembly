@@ -409,7 +409,8 @@ Each Create mechanic has its own job:
 - **Sequenced assembly** makes one mechanism per tier: the precision mechanism at
   steam, `odd:lv_mechanism`, `odd:mv_mechanism` and so on up to `odd:uv_mechanism`.
   The deployer inputs are that tier's small gear, small spring and cable, on that tier's
-  plate. LV goes through the line once and MV twice. Each tier's robot arm and conveyor
+  plate. LV goes through the line once, MV twice and HV three times. GregTech has no
+  stainless steel small spring, so HV takes the small steel spring. Each tier's robot arm and conveyor
   module needs its mechanism, for example `gtceu:hv_robot_arm`. In the robot arm it takes
   the place of one cable, which it contains. The precision mechanism goes into CC:
   Tweaked turtles, which ties Create to the turtle theme from the start.
@@ -417,7 +418,9 @@ Each Create mechanic has its own job:
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
   needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
   MV fills a 6x6 grid and gives three casings for 24 aluminium plates. The grid grows
-  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. This differs from
+  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a
+  7x7 grid with 32 stainless steel plates and four tempered rivets (see superheated mixing)
+  and gives four casings, so a casing line runs a blaze burner, a mixer and a crafter array. This differs from
   Extended Crafting, whose tables make one-off controllers (section 7.2),
   because casings are needed in bulk.
 - **Fan processing** gives Create-only intermediate steps. Washing GregTech's
@@ -425,7 +428,8 @@ Each Create mechanic has its own job:
   sand into soul sand.
 - **Superheated mixing** in a basin over a blaze burner fed with blaze cake
   makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
-  picked when that tier is built.
+  picked when that tier is built. HV makes tempered rivets from four stainless steel bolts
+  and one blaze powder (four rivets), and a basin over a plain burner does nothing with them.
 - **Contraptions** with mechanical saws and harvesters run the jungle and
   sapling farms that the latex chain and the sieves depend on.
 - **Item vaults** are the pack's large chests (section 10).
@@ -894,9 +898,10 @@ Done for HV so far: the chapter `7. High Voltage` follows "Milestone 1 Complete"
 hull, motor, polarizer, forming press and assembler, and the stainless steel coin. The AE2
 chapter goes on with the 16k cell and the extended pattern provider, and the shop chapter
 "Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
-The ore factory is the second slice: it is the source of titanium, tungsten and certus quartz in bulk, and its
-quest asks for raw ilmenite and raw scheelite. Its other gates (the field cores, Create's HV parts, and Botania
-and Blood Magic in HV parts) each add their own quests to the chapter.
+Create's HV parts are in: the HV mechanism, tempered rivets and the HV casing each have a quest
+and a recipe. The ore factory is in too: it is the source of titanium, tungsten and certus quartz in bulk, and its
+quest asks for raw ilmenite and raw scheelite. The other gates (the field cores, and Botania and Blood Magic in HV
+parts) each add their own quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 
