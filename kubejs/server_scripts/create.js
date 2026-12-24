@@ -53,9 +53,9 @@ ServerEvents.recipes(event => {
   turtle('normal', 'iron')
   turtle('advanced', 'gold')
 
-  // One mechanism per voltage tier, made on a line of deployers with a press at its end. A
-  // later tier sends the part around the line more often. GregTech has no stainless steel small
-  // spring, so HV takes the steel one.
+  // One mechanism per voltage tier, made on a line of deployers with a press
+  // at its end. A later tier sends the part around the line more often.
+  // GregTech has no stainless steel small spring, so HV takes the steel one.
   const mechanism = (tier, metal, spring, cable, loops) => {
     const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
     const step = (type, held) => ({ type: type, ingredients: [incomplete].concat(held), results: [incomplete] })
@@ -159,45 +159,58 @@ ServerEvents.recipes(event => {
     R: { tag: 'forge:rods/iron' },
     C: { item: 'create:andesite_casing' }
   })
-  casing('mv', 3, ['PPPPPP', 'PPRRPP', 'PRCCRP', 'PRCCRP', 'PPRRPP', 'PPPPPP'], {
+  casing('mv', 3, [
+    'PPPPPP', 'PPRRPP', 'PRCCRP', 'PRCCRP', 'PPRRPP', 'PPPPPP'
+  ], {
     P: { tag: 'forge:plates/aluminium' },
     R: { tag: 'forge:rods/steel' },
     C: { item: 'create:brass_casing' }
   })
-  // HV also needs tempered rivets, which only a mixer over a superheated burner makes. A casing
-  // line therefore runs a blaze burner, a mixer and a crafter array together. Four casings take
-  // 32 plates, the same eight each as before.
-  casing('hv', 4, ['PPPPPPP', 'PR   RP', 'P PPP P', 'P P P P', 'P PPP P', 'PR   RP', 'PPPPPPP'], {
+  // HV also needs tempered rivets, which only a mixer over a superheated
+  // burner makes. A casing line therefore runs a blaze burner, a mixer and a
+  // crafter array together. Four casings take 32 plates, the same eight each
+  // as before.
+  casing('hv', 4, [
+    'PPPPPPP', 'PR   RP', 'P PPP P', 'P P P P', 'P PPP P', 'PR   RP', 'PPPPPPP'
+  ], {
     P: { tag: 'forge:plates/stainless_steel' },
     R: { item: 'odd:tempered_rivets' }
   })
 
-  // Superheated mixing makes one part per tier from HV on. The basin has to sit over a blaze
-  // burner that burns blaze cake. Over a burner that only burns fuel the recipe does nothing.
+  // Superheated mixing makes one part per tier from HV on. The basin has to
+  // sit over a blaze burner that burns blaze cake. Over a burner that only
+  // burns fuel the recipe does nothing.
   event.custom({
     type: 'create:mixing',
     heatRequirement: 'superheated',
     ingredients: [
-      { tag: 'forge:bolts/stainless_steel' }, { tag: 'forge:bolts/stainless_steel' },
-      { tag: 'forge:bolts/stainless_steel' }, { tag: 'forge:bolts/stainless_steel' },
+      { tag: 'forge:bolts/stainless_steel' },
+      { tag: 'forge:bolts/stainless_steel' },
+      { tag: 'forge:bolts/stainless_steel' },
+      { tag: 'forge:bolts/stainless_steel' },
       { item: 'minecraft:blaze_powder' }
     ],
     results: [{ item: 'odd:tempered_rivets', count: 4 }]
   }).id('odd:create/tempered_rivets')
 
-  // Washing GregTech's crushed ore in front of a fan. An ore washer gives the same purified
-  // ore, and the fan adds the nuggets. Create already turns sand into soul sand over soul
-  // fire.
+  // Washing GregTech's crushed ore in front of a fan. An ore washer gives the
+  // same purified ore, and the fan adds the nuggets. Create already turns sand
+  // into soul sand over soul fire.
   const washing = (ore, nugget) => event.custom({
     type: 'create:splashing',
     ingredients: [{ item: `gtceu:crushed_${ore}_ore` }],
-    results: [{ item: `gtceu:purified_${ore}_ore` }, { item: nugget, count: 2, chance: 0.5 }]
+    results: [
+      { item: `gtceu:purified_${ore}_ore` },
+      { item: nugget, count: 2, chance: 0.5 }
+    ]
   }).id(`odd:create/wash_crushed_${ore}`)
   washing('iron', 'minecraft:iron_nugget')
   washing('copper', 'gtceu:copper_nugget')
   washing('gold', 'minecraft:gold_nugget')
   washing('sphalerite', 'gtceu:zinc_nugget')
-  ;['tin', 'lead', 'nickel', 'silver'].forEach(metal => washing(metal, `gtceu:${metal}_nugget`))
+  ;['tin', 'lead', 'nickel', 'silver'].forEach(
+    metal => washing(metal, `gtceu:${metal}_nugget`)
+  )
 })
 
 // JEI and EMI both leave out what this tag holds.
