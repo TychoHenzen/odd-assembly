@@ -24,9 +24,11 @@ COLUMNS = 8
 # have not reached, so only the HV shop and the HV chapter go above aluminium.
 MV_COIN = "odd:aluminium_coin"
 TOP_COIN = {"hv": "odd:stainless_steel_coin"}
-# The icon of each section heading. A heading must not look like goods, so no page sells its icon.
+# The icon of each section heading. A heading must not look like goods, so no page sells its icon and none
+# looks like a thing that a page sells. The Steam page sells drawers and vaults, which look like a chest, so
+# a lantern heads Quality of Life (judged on the frames of test-client.ps1 -QuestFrames).
 HEADING_ICONS = {"Raw Materials": "minecraft:iron_pickaxe", "Components": "minecraft:comparator",
-                 "Quality of Life": "minecraft:chest"}
+                 "Quality of Life": "minecraft:lantern"}
 
 SHOP = [
     ("steam", "Shop: Steam Age", "odd:bronze_coin", {
@@ -63,7 +65,6 @@ SHOP = [
             ("create:deployer", 1, "Deployer"),
             ("gtceu:bronze_plate", 16, "Bronze Plates"),
             ("gtceu:red_alloy_single_cable", 16, "Red Alloy Cables"),
-            ("gtceu:magnetic_steel_rod", 8, "Magnetic Steel Rods"),
         ],
         "Quality of Life": [
             ("exnihilosequentia:iron_mesh", 1, "Iron Mesh"),
@@ -89,7 +90,6 @@ SHOP = [
             ("gtceu:basic_electronic_circuit", 4, "Basic Electronic Circuits"),
             ("gtceu:lv_electric_motor", 2, "LV Electric Motors"),
             ("gtceu:powderbarrel", 4, "Powderbarrels"),
-            ("gtceu:kanthal_ingot", 8, "Kanthal Ingots"),
         ],
         "Quality of Life": [
             ("toms_storage:ts.crafting_terminal", 1, "Crafting Terminal"),
@@ -125,6 +125,8 @@ SHOP = [
             ("gtceu:mv_electric_pump", 2, "MV Electric Pumps"),
             ("gtceu:good_integrated_circuit", 2, "Good Integrated Circuits"),
             ("gtceu:polyethylene_plate", 8, "Polyethylene Sheets"),
+            ("gtceu:kanthal_ingot", 8, "Kanthal Ingots"),
+            ("gtceu:magnetic_steel_rod", 8, "Magnetic Steel Rods"),
         ],
         "Quality of Life": [
             ("functionalstorage:netherite_upgrade", 1, "Netherite Drawer Upgrade"),
@@ -177,15 +179,63 @@ def first_quests(modules):
     return first
 
 
+def sold_items():
+    """Returns the set of items that some shop page sells."""
+    return {name for _, _, _, groups in SHOP for entries in groups.values() for name, _, _ in entries}
+
+
+def asked_goods(modules):
+    """Yields (chapter, quest, item) for each raw material or part that a quest asks for."""
+    for chapter, module in modules.items():
+        for entry in module.QUESTS:
+            for task in entry["tasks"]:
+                if task["type"] == "item" and goods.is_good(task["item"]):
+                    yield chapter, entry, task["item"]
+
+
 def unsold_problems(modules):
     """Returns one problem for each quest that asks for a raw material or a part that no shop page sells
     and no reason in goods.py keeps out."""
-    sold = {name for _, _, _, groups in SHOP for entries in groups.values() for name, _, _ in entries}
-    return [f'{chapter}/{entry["key"]} ("{entry["title"]}"): asks for {task["item"]}, which no shop sells and no '
+    sold = sold_items()
+    return [f'{chapter}/{entry["key"]} ("{entry["title"]}"): asks for {name}, which no shop sells and no '
             "reason in goods.py keeps out of the shop"
-            for chapter, module in modules.items() for entry in module.QUESTS for task in entry["tasks"]
-            if task["type"] == "item" and goods.is_good(task["item"]) and task["item"] not in sold
-            and not goods.reason_to_keep_out(task["item"])]
+            for chapter, entry, name in asked_goods(modules) if name not in sold and not goods.reason_to_keep_out(name)]
+
+
+def cannot_sell(key, sold, first, prices):
+    """Returns why a page cannot sell the item, or None."""
+    missing = [what for what, known in (("no quest asks for it", first), ("it has no cost", prices.cost))
+               if sold not in known]
+    return f"shop {key}: cannot sell {sold}, because {' and '.join(missing)}" if missing else None
+
+
+def buy_quest(key, entry, where, first, prices):
+    """Returns the buy quest of one entry, at column and row `where`."""
+    sold, count, name = entry
+    cost = prices.price(sold, count, TOP_COIN.get(key, MV_COIN))
+    return quest("buy_" + sold.replace(":", "_"), f"{count} {name}" if count > 1 else name, *where,
+                 [item(coin, amount, consume=True) for coin, amount in cost],
+                 after=["/".join(first[sold])], rewards=reward(sold, count, team=True), icon=sold, repeat=True)
+
+
+def page_quests(key, groups, first, prices):
+    """Returns (quests, problems) of one page: a heading for each group, then a buy quest for each entry that
+    can be sold."""
+    quests, problems, y = [], [], 0
+    for group, entries in groups.items():
+        heading = group.lower().replace(" ", "_")
+        quests.append(quest(heading, group, 0, y, check(), text=HELP, icon=HEADING_ICONS[group]))
+        for index, entry in enumerate(entries):
+            problem = cannot_sell(key, entry[0], first, prices)
+            if problem:
+                problems.append(problem)
+            else:
+                quests.append(buy_quest(key, entry, (1.5 + index % COLUMNS, y + index // COLUMNS), first, prices))
+        y += (len(entries) - 1) // COLUMNS + 2
+    sold_here = {entry[0] for entries in groups.values() for entry in entries}
+    problems += [f"shop {key}: the heading {group} shows {HEADING_ICONS[group]}, which the page sells"
+                 for group in groups if HEADING_ICONS[group] in sold_here]
+    return quests, problems
 
 
 def build(modules, prices):
@@ -193,26 +243,8 @@ def build(modules, prices):
     first = first_quests(modules)
     chapters, problems = {}, []
     for key, title, icon, groups in SHOP:
-        quests, y = [], 0
-        for group, entries in groups.items():
-            heading = group.lower().replace(" ", "_")
-            quests.append(quest(heading, group, 0, y, check(), text=HELP, icon=HEADING_ICONS[group]))
-            for index, (sold, count, name) in enumerate(entries):
-                missing = [what for what, known in (("no quest asks for it", first), ("it has no cost", prices.cost))
-                           if sold not in known]
-                if missing:
-                    problems.append(f"shop {key}: cannot sell {sold}, because {' and '.join(missing)}")
-                    continue
-                quests.append(quest(
-                    "buy_" + sold.replace(":", "_"), f"{count} {name}" if count > 1 else name,
-                    1.5 + index % COLUMNS, y + index // COLUMNS,
-                    [item(coin, amount, consume=True)
-                     for coin, amount in prices.price(sold, count, TOP_COIN.get(key, MV_COIN))],
-                    after=["/".join(first[sold])], rewards=reward(sold, count, team=True), icon=sold, repeat=True))
-            y += (len(entries) - 1) // COLUMNS + 2
-        sold_here = {sold for entries in groups.values() for sold, _, _ in entries}
-        problems += [f"shop {key}: the heading {group} shows {HEADING_ICONS[group]}, which the page sells"
-                     for group in groups if HEADING_ICONS[group] in sold_here]
+        quests, found = page_quests(key, groups, first, prices)
+        problems += found
         # In a linear chapter nobody can pay for a quest that is still locked.
         chapters[f"shop_{key}"] = SimpleNamespace(TITLE=title, ICON=icon, GROUP=GROUP, QUESTS=quests, LINEAR=True)
     return chapters, problems

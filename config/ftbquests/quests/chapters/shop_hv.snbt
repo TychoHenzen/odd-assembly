@@ -42,7 +42,7 @@
 		}
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "minecraft:chest"
+			icon: "minecraft:lantern"
 			id: "5C262AEB33B0DCFB"
 			tasks: [{ id: "178D32286B05D839", type: "checkmark" }]
 			title: "Quality of Life"

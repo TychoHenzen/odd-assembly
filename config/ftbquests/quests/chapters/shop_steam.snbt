@@ -358,19 +358,8 @@
 			y: 5.0d
 		}
 		{
-			can_repeat: true
-			dependencies: ["51BCA23914951914"]
-			icon: "gtceu:magnetic_steel_rod"
-			id: "7140745CBBC4D6F5"
-			rewards: [{ count: 8, id: "1E84C465E2DB62B5", item: "gtceu:magnetic_steel_rod", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 4L, id: "15CD91D028AA919B", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "1B672D712A51B111", item: "odd:bronze_coin", type: "item" }]
-			title: "8 Magnetic Steel Rods"
-			x: 3.5d
-			y: 5.0d
-		}
-		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "minecraft:chest"
+			icon: "minecraft:lantern"
 			id: "42456A01C0DC874D"
 			tasks: [{ id: "5E49EE1E46D0096A", type: "checkmark" }]
 			title: "Quality of Life"

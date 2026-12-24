@@ -1,23 +1,15 @@
-// Test-only client script. scripts/test-client.ps1 -QuestFrames <folder> copies
-// it, quest_book.js and quest_mouse.js into .run/client/kubejs/client_scripts
-// for one run and removes them, so they never ship (scripts/ is not packed).
-// Once the world has loaded it opens the quest book on six chapters and saves a
-// frame of each. One frame has the mouse over MV Assembler, which shows the
-// lines that the book hides. ODD_QUEST_FRAMES DONE or FAILED in client.log
-// ends the run.
+// Test-only client script. scripts/test-client.ps1 -QuestFrames <folder>
+// copies it, quest_book.js, quest_mouse.js and quest_shots.js into
+// .run/client/kubejs/client_scripts for one run and removes them, so they
+// never ship (scripts/ is not packed). Once the world has loaded it opens the
+// quest book on each chapter of quest_shots.js and saves a frame of each. A
+// frame can have the mouse over a quest, which shows the lines that the book
+// hides. ODD_QUEST_FRAMES DONE or FAILED in client.log ends the run.
 
 const Quests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile');
 const SETTLE = 2500;    // ms that the book gets to lay out before a frame
 const WORLD_TICKS = 400, MAX_MS = 240000;
-const SHOTS = [
-    {name: 'odd-frame-1-steam.png', chapter: 'steam'},
-    {name: 'odd-frame-2-mv.png', chapter: 'mv'},
-    {name: 'odd-frame-3-ae2.png', chapter: 'ae2'},
-    {name: 'odd-frame-4-mv-assembler-hover.png', chapter: 'mv',
-        hover: 'MV Assembler'},
-    {name: 'odd-frame-5-hv.png', chapter: 'hv'},
-    {name: 'odd-frame-6-shop-hv.png', chapter: 'shop_hv'},
-];
+const shots = () => global.oddShots;
 const state = {joined: 0, started: 0, index: 0, stage: 'open', since: 0,
     book: null, done: false};
 const book = () => global.oddBook;
@@ -72,7 +64,7 @@ const STAGES = {
     },
     saved: () => {
         if (!waited(1500)) return;
-        if (++state.index >= SHOTS.length) return finish('DONE');
+        if (++state.index >= shots().length) return finish('DONE');
         goTo('open');
     },
 };
@@ -94,7 +86,7 @@ function tick() {
     if (!ready()) return;
     state.started = state.started || Date.now();
     if (Date.now() - state.started > MAX_MS) return finish('FAILED timeout');
-    guarded(state.stage, SHOTS[state.index]);
+    guarded(state.stage, shots()[state.index]);
 }
 
 ClientEvents.tick(tick);

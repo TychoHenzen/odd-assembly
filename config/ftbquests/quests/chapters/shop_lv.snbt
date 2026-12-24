@@ -105,19 +105,8 @@
 			y: 2.0d
 		}
 		{
-			can_repeat: true
-			dependencies: ["77371A35CCF7E4D3"]
-			icon: "gtceu:kanthal_ingot"
-			id: "1801ED93B163F4A1"
-			rewards: [{ count: 8, id: "24B7A062AED3AAA8", item: "gtceu:kanthal_ingot", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "78E811815EA2866B", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "6E2E46D7DD9837AF", item: "odd:steel_coin", type: "item" }]
-			title: "8 Kanthal Ingots"
-			x: 5.5d
-			y: 2.0d
-		}
-		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "minecraft:chest"
+			icon: "minecraft:lantern"
 			id: "0FD7071738582292"
 			tasks: [{ id: "0D2EC8D8A8890209", type: "checkmark" }]
 			title: "Quality of Life"

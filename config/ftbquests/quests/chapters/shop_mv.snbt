@@ -248,8 +248,30 @@
 			y: 3.0d
 		}
 		{
+			can_repeat: true
+			dependencies: ["77371A35CCF7E4D3"]
+			icon: "gtceu:kanthal_ingot"
+			id: "1A199B4BA633DF9B"
+			rewards: [{ count: 8, id: "1369FCE7ED61F648", item: "gtceu:kanthal_ingot", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "4EF41177CD69E2EE", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "5F2F4A89611537D2", item: "odd:steel_coin", type: "item" }]
+			title: "8 Kanthal Ingots"
+			x: 5.5d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["51BCA23914951914"]
+			icon: "gtceu:magnetic_steel_rod"
+			id: "454872B997C1BD8F"
+			rewards: [{ count: 8, id: "71F12C349827E8B5", item: "gtceu:magnetic_steel_rod", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "3AFC3BD4EFCE2FF5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "72B2B7D308A05887", item: "odd:bronze_coin", type: "item" }]
+			title: "8 Magnetic Steel Rods"
+			x: 6.5d
+			y: 3.0d
+		}
+		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "minecraft:chest"
+			icon: "minecraft:lantern"
 			id: "26A392852EC2C744"
 			tasks: [{ id: "7FAD2C9560BE671B", type: "checkmark" }]
 			title: "Quality of Life"
