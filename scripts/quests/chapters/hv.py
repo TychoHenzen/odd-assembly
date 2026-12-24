@@ -6,8 +6,8 @@ GROUP = "milestone2"
 # The rewards of this chapter may use the stainless steel coin, which no earlier chapter pays.
 COIN = "odd:stainless_steel_coin"
 
-# This is the first slice of the tier plus Create's HV parts. The slices that add gates (the ore factory, the field
-# cores, Botania and Blood Magic in HV parts) put their quests here as well.
+# This is the first slice of the tier plus Create's HV parts and the ore factory. The slices that add gates (the
+# field cores, Botania and Blood Magic in HV parts) put their quests here as well.
 QUESTS = [
     gate("hv_hull", "HV Machine Hull", 5.5, 3, item("gtceu:hv_machine_hull"),
          after=["stainless", "hv_casing", "mv/milestone"],
@@ -72,6 +72,26 @@ QUESTS = [
                "plates and another for the rivets, and let a third belt carry the casings away. A casing line "
                "thus takes a blaze burner, a mixer and a crafter array together, and the rivets must keep up "
                "with the plates."]),
+    # The controller takes a hull and motors, and the stone comes from the sifting line, so the quest waits
+    # for all three. The press and the assembler already take both lines from the hull and the motor, so a
+    # third pair cannot avoid crossing them, and this quest hides its lines until the player points at it.
+    # The mechanism, the assembler and the press fill the rows between the hull and the motor, so the only place
+    # where both lines run clear of every quest is the end of the row, after the coin.
+    gate("ore_factory", "Ore Factory", 19, 1.5,
+         [item("gtceu:raw_ilmenite"), item("gtceu:raw_scheelite")],
+         after=["hv_hull", "hv_motor", "sifting/compressed_rest"], hide_lines=True,
+         text=["The ore factory is a 3 by 3 by 3 cube of clean stainless steel casing around a stainless steel "
+               "gearbox, with the controller in the middle of the front. Its controller takes an HV hull, two HV "
+               "motors, an HV circuit, two stainless steel plates and three stainless steel gears. Put at least "
+               "14 casings in the cube and swap the rest for an item input bus, an item output bus, a "
+               "maintenance hatch and one or two HV energy hatches. An energy hatch below HV cannot start it.",
+               "It grinds a compressed crushed stone from the sieving line into raw ore. Compressed granite gives "
+               "raw ilmenite for titanium, and compressed end stone gives raw scheelite and raw tungstate for "
+               "tungsten, which nothing else in the pack gives. Compressed diorite gives raw certus quartz in "
+               "bulk, which the AE2 stage of this tier needs.",
+               "Keep it fed with a pattern provider on the input bus, or with a conveyor from the sifting line "
+               "that crushes and compresses stone, and take the ore from the output bus with a hopper or an "
+               "export bus. This quest wants raw ilmenite and raw scheelite, so run granite and end stone."]),
     quest("stainless_coin", "Stainless Steel Coin", 12.5, 1.5, item("odd:stainless_steel_coin", 2),
           after=["hv_press"],
           text=["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten "

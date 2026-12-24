@@ -166,6 +166,16 @@ source for each tier's key materials.
 | IV | Naquadah, europium, rare earths | Void miner tier 2 |
 | LuV and up | Trinium, neutronium precursors, rare fluids | Void miner tier 3 and fluid drilling in other dimensions |
 
+**The HV ore factory** is a KubeJS GregTech multiblock (`kubejs/startup_scripts/ore_factory.js`, recipes in
+`kubejs/server_scripts/ore_factory.js`). It is a 3 by 3 by 3 cube of clean stainless steel casing around a
+stainless steel gearbox, with item input and output buses, a maintenance hatch and an energy hatch. Its recipes
+cost 480 EU per tick, so it needs an HV energy hatch. One compressed crushed stone gives the raw ores of that
+stone in 20 seconds: granite gives ilmenite (titanium) and magnetite, end stone gives scheelite and tungstate
+(tungsten, which nothing else in the pack gives), and diorite gives certus quartz in bulk and quartzite. The
+amounts are a first guess for the playtest. The controller takes an HV hull, two HV motors, an HV circuit,
+two stainless steel plates and three stainless steel gears. It adds no sieve drop and no compressed block, and
+sieves, the sifter and the orechid give what they gave before. Its quest is in the HV chapter.
+
 The sieve tables are in `kubejs/server_scripts/sifting.js`. Each mesh keeps the
 drops of the weaker meshes and adds its own:
 
@@ -889,8 +899,9 @@ hull, motor, polarizer, forming press and assembler, and the stainless steel coi
 chapter goes on with the 16k cell and the extended pattern provider, and the shop chapter
 "Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
 Create's HV parts are in: the HV mechanism, tempered rivets and the HV casing each have a quest
-and a recipe. The other gates (the ore factory, the field cores, and Botania and Blood
-Magic in HV parts) each add their own quests to the chapter.
+and a recipe. The ore factory is in too: it is the source of titanium, tungsten and certus quartz in bulk, and its
+quest asks for raw ilmenite and raw scheelite. The other gates (the field cores, and Botania and Blood Magic in HV
+parts) each add their own quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 
