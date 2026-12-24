@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:bronze_coin"
 	id: "237C2C55C3DE6E3E"
-	order_index: 13
+	order_index: 16
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [

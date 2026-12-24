@@ -1,0 +1,103 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_create"
+	group: "3C304D7725174FD3"
+	icon: "create:mechanical_arm"
+	id: "05FFDE7BDB2B0E5E"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["062B6EADDBCF3508"]
+			description: ["A gearbox sends rotation around a corner and out of its other sides, and the side opposite the input turns the other way. One water wheel can run two lines that point in different directions this way, without a long chain of cogwheels." "" "Wrench the gearbox to see where the shafts attach. It never slows or speeds the rotation. Large and small cogwheels do that."]
+			id: "2670ACED360F2259"
+			rewards: [{ count: 2, id: "07B123E86456ECB3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "4AD72C1AC5754EF7", item: "create:gearbox", type: "item" }]
+			title: "Gearbox"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2670ACED360F2259" "26CBE480BBF08692"]
+			description: ["A stressometer on a shaft shows how much stress the line has used and how much it can give. Water wheels, windmills and steam engines give little here, so read it before you add a machine to the line." "" "The wall of mechanical crafters for the LV casing takes 50 stress units for each RPM, and four water wheels run it at 8 RPM. A stressometer shows whether your line can carry it."]
+			id: "4284FD1576E6293A"
+			rewards: [{ count: 6, id: "6CE6FCC604864D9B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "296541C16EA972D8", item: "create:stressometer", type: "item" }]
+			title: "Stressometer"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["062B6EADDBCF3508"]
+			description: ["A belt joins two shafts or cogwheels and carries whatever lies on it. Stand a shaft at each end, click one with the belt, then the other, and the belt lays itself between them." "" "Most lines of this pack run on belts: deployers stand beside one and press the parts that pass. Precision mechanisms and LV mechanisms are made that way."]
+			id: "56BEAE04F83846D4"
+			rewards: [{ count: 9, id: "5DBE0A1A949377D5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 4L, id: "45AD3E272EFBB4BE", item: "create:belt_connector", type: "item" }]
+			title: "Mechanical Belt"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["56BEAE04F83846D4"]
+			description: ["A funnel puts items from a chest or a belt into the other one, and it takes only what its side faces. Set one beside a belt to lift the finished part into a chest, and one above a belt to feed it from a chest." "" "The quests for the fan and for the LV casing wall both end in a funnel: one puts the washed ore into a chest, and the others feed the crafters."]
+			id: "689DAC824B9E868B"
+			rewards: [{ id: "710939C2D51E8FAF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "49EC567C6B9E45BC", item: "create:andesite_funnel", type: "item" }]
+			title: "Andesite Funnel"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["689DAC824B9E868B" "45B7DBB79C7E801D" "26CBE480BBF08692"]
+			description: ["A brass tunnel sits over a belt, lets items go on and sends some of them to the belts at its sides. Give it a filter and it sends only what matches." "" "Use it where one belt carries a mix, such as steel plates and small gears for a line of deployers. The tunnel puts each item on the belt that wants it, so no chest sits in the way."]
+			id: "492598E78A6B6E95"
+			rewards: [{ id: "15C0B7E1F5B94708", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "05378EDEF7A197C1", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "1876B15B4BC72740", item: "create:brass_tunnel", type: "item" }]
+			title: "Brass Tunnel"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["492598E78A6B6E95" "2C5D1E14708A6D76" "21C950BFB3BE1AF5"]
+			description: ["An arm lifts items from one block with an inventory and drops them into another, as far as its reach goes. Point it at its input and its outputs with the wrench, then pick the order in which it serves them." "" "An arm needs a precision mechanism, which is why it waits for that quest. Put an arm between an item vault and a ring of deployers and presses, and one arm serves them all without a belt."]
+			id: "36AE3B2CA843C1C6"
+			rewards: [{ id: "6DD395BE9A4798B2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3E9E5791EB2A998F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "417D77251A450648", item: "create:mechanical_arm", type: "item" }]
+			title: "Mechanical Arm"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["062B6EADDBCF3508" "45B7DBB79C7E801D"]
+			description: ["A pump pushes fluid through pipes in the direction of the arrow on it. Pipes need no power, and a pipe next to a tank, a basin or a spout joins it." "" "The pack runs on fluids: latex for rubber, creosote for treated wood and the photoresist that the spout of the wafer line pours. A pump carries them from the tank where you make them to the machine that eats them, and a wrench on a pipe closes a side."]
+			id: "1DDFBA4AFF917500"
+			rewards: [{ count: 7, id: "0E8A4DDD80A72664", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "66030E7FEE6DEC88", item: "create:mechanical_pump", type: "item" } { count: 8L, id: "23E44C4E96148F99", item: "create:fluid_pipe", type: "item" }]
+			title: "Pump and Pipes"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["062B6EADDBCF3508"]
+			description: ["A bearing turns a whole group of blocks around itself. Super glue binds the blocks next to each other so that they move as one piece, and blocks that you do not glue stay behind." "" "A saw cuts whole trees when it moves on a contraption, as the saw quest of the Steam Age says, and a bearing is how you build that contraption."]
+			id: "7285490E846EE786"
+			rewards: [{ count: 6, id: "781F3C6C9D496C39", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "0C6262DAB8EAB635", item: "create:mechanical_bearing", type: "item" } { id: "5AF12A28353085FA", item: "create:super_glue", type: "item" }]
+			title: "Bearing and Super Glue"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7285490E846EE786"]
+			description: ["A drill breaks the block in front of it, again and again, while it turns. Standing still it breaks each block that a cobblestone generator makes. On a bearing it digs through rock." "" "That is the first link of the chain in \"An Island That Feeds Itself\": a drill at the cobblestone generator gives the forge hammers their stone without your arm."]
+			id: "1CD3278DF6804CAD"
+			rewards: [{ count: 3, id: "320839B305CF0B86", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "468D0CC8A67B5DF9", item: "create:mechanical_drill", type: "item" }]
+			title: "Mechanical Drill"
+			x: 2.0d
+			y: 6.0d
+		}
+	]
+	title: "Create"
+}

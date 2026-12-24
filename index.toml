@@ -18,7 +18,7 @@ hash = "97bbfea8c0542f9d49d1808ab222d50ab1a920a2f1275b30c732daf59f43908b"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "95304f8fff28fca013714b07249ae6ea295259dc79db8ba9060945b30c9e6aef"
+hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
@@ -35,6 +35,18 @@ hash = "c77d2c433d218dfbeea0394cb6a06b3b1698500b40285f536755c421651aa86e"
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
 hash = "184d263db5ece3e181621c917d94fea0842d1c5887cb9e998d6212e0513ef63e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/guide_create.snbt"
+hash = "41ed3f494368464cd6f33845a5512ece4e6ac93a26727cf4a677087d4b869d5a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/guide_storage.snbt"
+hash = "ca0515c51c7fcbcf19cfdb2dd803dd44884f22a01e4ef5625bd580cf6126b33f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/guide_turtles.snbt"
+hash = "17f38a4a0d3b9699705ba5b28f0417e05510dc4e7b82eac026a9ce3edc35a67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
@@ -66,19 +78,19 @@ hash = "730979111fa79828bb2801fc6aafb1933c45f76664566fb7f16bf392a2bcdc07"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
-hash = "49c7267f92b6a3838198ceb206613c913e28182181d8c82f42eac5d246ff6efb"
+hash = "04b80cc16666fd5567aeaf4a7ccd6ee8a9926856de6fbf686a82e1b2ce77ea94"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
-hash = "f8228240d7d2c03a3ad2f8684d333a60499a3d2d0cfece554003c9840ae9b8e7"
+hash = "6c2ffd62bd04fc6a7187dbf037dcc456b6b4b6ddb98efd56405be136e65c4839"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "794cdacf48cc88b71db554083f22b873f9485ab21b1f5d162e76fe1cab79cb59"
+hash = "0444aadd2adf429bee6dabc95095e3d60573592189ec7943344ce1d7f791d5f1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
-hash = "dcb0232c43af515a803011076f2d1994d940767d5236350335df1871a9cfd35f"
+hash = "aeed93231d11547abe4221378c4d64b8fb00ad9233358eb13da3fd5a0eaaf6be"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"

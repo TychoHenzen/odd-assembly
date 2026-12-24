@@ -147,7 +147,8 @@ class AdapterTest(unittest.TestCase):
             "type": "compactcrafting:miniaturization", "recipeSize": 3, "catalyst": {"id": "a:pearl"},
             "layers": [{"type": "compactcrafting:filled", "component": "W"},
                        {"type": "compactcrafting:hollow", "wall": "W"},
-                       {"type": "compactcrafting:mixed", "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
+                       {"type": "compactcrafting:mixed",
+                        "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
             "components": {"W": {"type": "compactcrafting:block", "block": "a:wall"},
                            "X": {"type": "compactcrafting:block", "block": "a:core"}},
             "outputs": [{"id": "a:box", "Count": 2}]})
@@ -167,8 +168,10 @@ class AdapterTest(unittest.TestCase):
     def test_random_drops_count_by_their_odds(self):
         recipe = {"type": "lychee:block_crushing", "post": {
             "type": "random", "rolls": {"min": 1, "max": 2}, "entries": [
-                {"type": "drop_item", "item": "a:iron", "weight": 3}, {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
-        exports = types.SimpleNamespace(items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
+                {"type": "drop_item", "item": "a:iron", "weight": 3},
+                {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
+        exports = types.SimpleNamespace(
+            items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
         lost = lychee.missed(recipe, Reader(exports))
         self.assertAlmostEqual(lost["a:iron"], 1 - 1.5 * 0.75)
         self.assertAlmostEqual(lost["a:tin"], 1 - 1.5 * 0.25)
@@ -557,6 +560,97 @@ class ReferenceTest(unittest.TestCase):
             self.assertIn(part, words)
         self.assertIn("facade_covers", quests["walls"]["after"])
         self.assertIn("polished deepslate and one facade cover", " ".join(quests["walls"]["text"]))
+
+    def guide(self, name):
+        """Returns the module of a mod guide chapter and its quests by key."""
+        module = importlib.import_module(f"chapters.guide_{name}")
+        return module, {entry["key"]: entry for entry in module.QUESTS}
+
+    def asked(self, quests):
+        return [task["item"] for entry in quests.values() for task in entry["tasks"] if task["type"] == "item"]
+
+    def test_the_create_guide_opens_after_the_water_wheel_and_teaches_nine_parts(self):
+        module, quests = self.guide("create")
+        book = importlib.import_module("chapters")
+        self.assertEqual((module.TITLE, module.GROUP), ("Create", "guides"))
+        self.assertEqual(book.GROUPS[book.GROUPS.index(("milestone2", "The Main Line: High Voltage")) + 1][0], "guides")
+        self.assertIn("guide_create", book.CHAPTERS)
+        steam_waits = {name for entry in quests.values() for name in entry["after"] if name.startswith("steam/")}
+        self.assertEqual(steam_waits, {"steam/water_wheel", "steam/precision", "steam/crafters"})
+        self.assertEqual(quests["gearbox"]["after"], ["steam/water_wheel"])
+        self.assertEqual(quests["belt"]["after"], ["steam/water_wheel"])
+        self.assertLessEqual({"create:gearbox", "create:stressometer", "create:belt_connector",
+                              "create:andesite_funnel", "create:brass_tunnel", "create:mechanical_arm",
+                              "create:mechanical_pump", "create:fluid_pipe", "create:mechanical_bearing",
+                              "create:super_glue", "create:mechanical_drill"}, set(self.asked(quests)))
+        for entry in quests.values():
+            self.assertTrue(entry["text"], entry["key"])
+
+    def test_the_create_guide_asks_for_nothing_the_steam_age_asks_for_and_waits_for_what_it_needs(self):
+        _, quests = self.guide("create")
+        from chapters import steam
+        self.assertEqual(set(self.asked(quests)) & set(self.asked({e["key"]: e for e in steam.QUESTS})), set())
+        # The arm is made from a precision mechanism and a brass casing, which the Steam Age asks for.
+        self.assertLessEqual({"steam/precision", "steam/crafters"}, set(quests["arm"]["after"]))
+
+    def test_the_turtle_guide_opens_after_the_turtle_and_names_ten_programs_with_their_quests(self):
+        module, quests = self.guide("turtles")
+        self.assertEqual((module.TITLE, quests["tools"]["after"][0]), ("Turtles", "miniature/turtle"))
+        self.assertEqual(self.asked(quests), ["minecraft:diamond_pickaxe", "computercraft:disk_drive",
+                                              "computercraft:disk"])
+        self.assertIn("edit", " ".join(quests["edit"]["text"]))
+        self.assertIn("disk/", " ".join(quests["disk"]["text"]))
+        words = " ".join(quests["programs"]["text"])
+        setups = {"field": ("miniature", "automate"), "frames": ("miniature", "automate"),
+                  "tend": ("odd2", "kiln_line"), "dip": ("odd2", "pool_line"), "blast": ("odd2", "clad_line"),
+                  "diamonds": ("odd2", "diamond_turtle"), "strike": ("odd2", "storm_farm"),
+                  "certus": ("ae2", "charged_turtle"), "runes": ("botania", "rune_turtle"),
+                  "latex": ("steam", "latex_turtle")}
+        self.assertEqual(len(setups), 10)
+        for program, (chapter, key) in setups.items():
+            owner = importlib.import_module(f"chapters.{chapter}")
+            found = [entry for entry in owner.QUESTS if entry["key"] == key]
+            self.assertEqual(len(found), 1, program)
+            self.assertRegex(words, rf"\b{program}\b")
+            self.assertIn(found[0]["title"], words, program)
+            self.assertIn(owner.TITLE, words, program)
+
+    def test_the_storage_guide_opens_after_the_drawers_and_asks_for_the_upgrades_and_filters(self):
+        module, quests = self.guide("storage")
+        self.assertEqual((module.TITLE, quests["compacting"]["after"][0]), ("Storage and Tables", "sifting/drawers"))
+        self.assertLessEqual({"functionalstorage:compacting_drawer", "functionalstorage:void_upgrade",
+                              "functionalstorage:pusher_upgrade", "functionalstorage:puller_upgrade",
+                              "functionalstorage:fluid_1", "toms_storage:ts.inventory_cable_connector_filtered",
+                              "toms_storage:ts.item_filter", "toms_storage:ts.level_emitter"},
+                             set(self.asked(quests)))
+        self.assertIn("flint", " ".join(quests["void"]["text"]))
+
+    def test_the_storage_guide_names_the_four_tables_and_the_quests_for_the_big_ones(self):
+        _, quests = self.guide("storage")
+        from chapters import odd2
+        words = " ".join(quests["tables"]["text"])
+        titles = {entry["key"]: entry["title"] for entry in odd2.QUESTS}
+        for tier, table in (("LV", "basic"), ("MV", "advanced"), ("EV", "elite"), ("LuV", "ultimate")):
+            self.assertRegex(words, rf"The {table} table, \dx\d, belongs to {tier}\.")
+        for key in ("extended", "advanced_table"):
+            self.assertIn(titles[key], words)
+
+    def test_the_storage_guide_asks_for_nothing_that_the_main_line_asks_for(self):
+        _, quests = self.guide("storage")
+        # The main line quests keep the drawers, upgrades and tables that this guide does not repeat.
+        main = set()
+        for key in ("steam", "sifting", "lv", "mv", "odd2"):
+            module = importlib.import_module(f"chapters.{key}")
+            main |= set(self.asked({entry["key"]: entry for entry in module.QUESTS}))
+        self.assertEqual(set(self.asked(quests)) & main, set())
+
+    def test_the_quests_that_exist_keep_their_chapter_and_their_key_so_progress_stays(self):
+        kept = (("steam", "water_wheel", "062B6EADDBCF3508"), ("miniature", "turtle", "7CEE3C7926847FDA"),
+                ("sifting", "drawers", "360D6108353546B3"), ("odd2", "advanced_table", "62E8EA65021B70F1"))
+        for chapter, key, number in kept:
+            module = importlib.import_module(f"chapters.{chapter}")
+            self.assertIn(key, [entry["key"] for entry in module.QUESTS])
+            self.assertEqual(gen_quests.qid(chapter, key), number)
 
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
