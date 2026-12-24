@@ -1,0 +1,82 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "guide_storage"
+	group: "3C304D7725174FD3"
+	icon: "functionalstorage:compacting_drawer"
+	id: "4386F8FD43B5A81C"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["360D6108353546B3" "26CBE480BBF08692"]
+			description: ["A compacting drawer holds one item and the blocks and nuggets that it crafts into, in one stack, and it turns between them by itself. Put iron ingots in, and take them out as nuggets or as a block." "" "It suits the metals that your sieves, hammers and compressors give in every size, because one drawer then holds the whole family."]
+			id: "7DA16117D81C4FBD"
+			rewards: [{ count: 6, id: "2B78319CFF85E7B5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "4ED63CF5C7A44588", item: "functionalstorage:compacting_drawer", type: "item" }]
+			title: "Compacting Drawer"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7DA16117D81C4FBD"]
+			description: ["A void upgrade destroys what a full drawer cannot take. The island needs it: a full drawer of flint stops the sifter that also finds your iron, and the flint is of no use." "" "Put the upgrade on the drawer of flint, gravel or any drop that you will never craft with, and the sifter never waits. Do not put one on a drawer that holds something you need."]
+			id: "58FC6D0558FC84A1"
+			rewards: [{ id: "6E40566CDBF770E4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "14EABF7B1FFB4F6C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "456D856038A93628", item: "functionalstorage:void_upgrade", type: "item" }]
+			title: "Void Upgrade"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7DA16117D81C4FBD"]
+			description: ["A pusher upgrade pushes a drawer's items into the chest or machine next to it. A puller upgrade pulls items out of the one next to it. Neither needs a pipe or a hopper." "" "A puller on a drawer beside a sifter takes the drops out of it, and a pusher on a drawer beside the next machine feeds that machine, so the stone moves along without you."]
+			id: "2CFB4236417C84EE"
+			rewards: [{ id: "02EF14878B7A5E9D", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "0AA5266BCEE1D005", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "47263A92BBD5FC7F", item: "functionalstorage:pusher_upgrade", type: "item" } { id: "14323D9D0CC97A56", item: "functionalstorage:puller_upgrade", type: "item" }]
+			title: "Pusher and Puller"
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7DA16117D81C4FBD"]
+			description: ["A fluid drawer holds one fluid and gives it to any pipe or pump that asks. It is the tank for latex, creosote or water that a line draws from." "" "Pipes and pumps fill it and empty it, so the pump of the Create chapter can feed a line from it."]
+			id: "702FE5941C294A4E"
+			rewards: [{ count: 4, id: "4D736A313300C7F6", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "69D41DDA919067D7", item: "functionalstorage:fluid_1", type: "item" }]
+			title: "Fluid Drawer"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5BDDA830E972FF55"]
+			description: ["An inventory cable carries the contents of far away chests and drawers to your terminal. A filtered cable connector sits on a chest and shows the terminal only what its item filter lets through." "" "Put the filter in the connector and a chest that holds a bit of everything shows as a chest of tin dust alone. That is how you sort a network before AE2 has taken over."]
+			id: "094092BF596D3219"
+			rewards: [{ id: "44EC76BC220CA797", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "2F403A085D51C9CD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 4L, id: "1A03BC0592575917", item: "toms_storage:ts.inventory_cable", type: "item" } { id: "125435A4CF539741", item: "toms_storage:ts.inventory_cable_connector_filtered", type: "item" } { id: "6999C5F4479D84EF", item: "toms_storage:ts.item_filter", type: "item" }]
+			title: "Cable and Filter"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["094092BF596D3219"]
+			description: ["A level emitter gives a redstone signal when the amount of an item in the network is above or below a number that you set. Put it beside the cable and pick the item." "" "Use it to shut a line off before its drawer fills, or to start one when the stock runs low. AE2 has its own emitter, which the quest \"Teach the Network Patience\" uses later."]
+			id: "6C558DE14EA38726"
+			rewards: [{ count: 6, id: "30F8EC5F12B35327", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "5DBF0921CD31D973", item: "toms_storage:ts.level_emitter", type: "item" }]
+			title: "Level Emitter"
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["5DC4FBA39A858FBB" "62E8EA65021B70F1"]
+			description: ["Extended Crafting has four tables. Each one is built from the one before it." "" "The basic table, 3x3, belongs to LV. The pack asks nothing of it, and every bigger table needs one. Its first teacher is Bigger Crafting Tables, in Crafting in the World." "" "The advanced table, 5x5, belongs to MV. It makes the ME controller, the ME drive, the wiring harness and the pocket anchor, and Advanced Crafting Table, in Crafting in the World, teaches it." "" "The elite table, 7x7, belongs to EV. It will make the assembly line and the cleanroom. No quest teaches it yet." "" "The ultimate table, 9x9, belongs to LuV. It will make the fusion reactor. No quest teaches it yet." "" "Tick this quest when you know which table makes what."]
+			id: "59ADD812E3FDAC86"
+			tasks: [{ id: "340D63031D7B520F", type: "checkmark" }]
+			title: "Four Tables, Four Tiers"
+			x: 0.0d
+			y: 6.75d
+		}
+	]
+	title: "Storage and Tables"
+}

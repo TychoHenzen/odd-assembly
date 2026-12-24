@@ -5,18 +5,49 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:stainless_steel_coin"
 	id: "645CAD900D081FD5"
-	order_index: 16
+	order_index: 19
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "gtceu:stainless_steel_ingot"
+			icon: "minecraft:iron_pickaxe"
+			id: "7B7F990057F17041"
+			tasks: [{ id: "14AA286B3B17AD1F", type: "checkmark" }]
+			title: "Raw Materials"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["156BEEF18DB127EA"]
+			icon: "gtceu:raw_ilmenite"
+			id: "1579664DC89D6C03"
+			rewards: [{ count: 8, id: "13BA03A9C3AA1356", item: "gtceu:raw_ilmenite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "33E14E5A741E5084", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "0C308438B170AEED", item: "odd:steel_coin", type: "item" }]
+			title: "8 Raw Ilmenite"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["156BEEF18DB127EA"]
+			icon: "gtceu:raw_scheelite"
+			id: "12B52979F651DA51"
+			rewards: [{ count: 4, id: "7FC1A572F05FCBA3", item: "gtceu:raw_scheelite", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "28EB4846DD6440D9", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "3D86AD798DAA753F", item: "odd:steel_coin", type: "item" }]
+			title: "4 Raw Scheelite"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "minecraft:comparator"
 			id: "28096FD5FBACC265"
 			tasks: [{ id: "4649419C60E7AE56", type: "checkmark" }]
 			title: "Components"
 			x: 0.0d
-			y: 0.0d
+			y: 2.0d
 		}
 		{
 			can_repeat: true
@@ -27,7 +58,7 @@
 			tasks: [{ consume_items: true, id: "0A604F9E4448DD2F", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 8L, id: "60A053BE94651AB7", item: "odd:aluminium_coin", type: "item" }]
 			title: "16 Stainless Steel Ingots"
 			x: 1.5d
-			y: 0.0d
+			y: 2.0d
 		}
 		{
 			can_repeat: true
@@ -38,16 +69,16 @@
 			tasks: [{ consume_items: true, id: "1A75F56A73557DF8", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 8L, id: "4FE1CB8A5D389684", item: "odd:aluminium_coin", type: "item" }]
 			title: "8 HV Electric Motors"
 			x: 2.5d
-			y: 0.0d
+			y: 2.0d
 		}
 		{
 			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
-			icon: "ae2:item_storage_cell_16k"
+			icon: "minecraft:lantern"
 			id: "5C262AEB33B0DCFB"
 			tasks: [{ id: "178D32286B05D839", type: "checkmark" }]
 			title: "Quality of Life"
 			x: 0.0d
-			y: 2.0d
+			y: 4.0d
 		}
 		{
 			can_repeat: true
@@ -58,7 +89,7 @@
 			tasks: [{ consume_items: true, count: 2L, id: "106599F6ACA17632", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 4L, id: "1BD46B6E4BDD4E2F", item: "odd:aluminium_coin", type: "item" }]
 			title: "16k Storage Cell"
 			x: 1.5d
-			y: 2.0d
+			y: 4.0d
 		}
 		{
 			can_repeat: true
@@ -69,7 +100,7 @@
 			tasks: [{ consume_items: true, id: "0069EF796F666BB1", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 7L, id: "26DD8A30AA023AB8", item: "odd:aluminium_coin", type: "item" }]
 			title: "4 Extended Pattern Providers"
 			x: 2.5d
-			y: 2.0d
+			y: 4.0d
 		}
 	]
 	title: "Shop: High Voltage"

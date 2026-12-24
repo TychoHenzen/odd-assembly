@@ -2,6 +2,7 @@
 
 Usage: python scripts/test_checks.py
 """
+import collections
 import contextlib
 import importlib
 import importlib.util
@@ -14,26 +15,32 @@ import sys
 import tempfile
 import types
 import unittest
+from typing import NamedTuple
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
+import check_pack  # noqa: E402
 import gen_fields  # noqa: E402
+import chapters as book  # noqa: E402
 import gen_quests  # noqa: E402
+import goods  # noqa: E402
 import layout  # noqa: E402
 import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import coil, exports, factory, gates, insulator, lychee, rechiseled  # noqa: E402
+from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
+from checks import insulator, lychee, needs, questbook, rechiseled, waits  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
-from checks.references import References, quest_problems  # noqa: E402
+from checks.references import References, quest_problems, read_quests  # noqa: E402
 from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
-from test_hv import HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
 def server_scripts():
@@ -140,7 +147,8 @@ class AdapterTest(unittest.TestCase):
             "type": "compactcrafting:miniaturization", "recipeSize": 3, "catalyst": {"id": "a:pearl"},
             "layers": [{"type": "compactcrafting:filled", "component": "W"},
                        {"type": "compactcrafting:hollow", "wall": "W"},
-                       {"type": "compactcrafting:mixed", "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
+                       {"type": "compactcrafting:mixed",
+                        "pattern": [["W", "-", "W"], ["-", "X", "-"], ["W", "-", "W"]]}],
             "components": {"W": {"type": "compactcrafting:block", "block": "a:wall"},
                            "X": {"type": "compactcrafting:block", "block": "a:core"}},
             "outputs": [{"id": "a:box", "Count": 2}]})
@@ -160,8 +168,10 @@ class AdapterTest(unittest.TestCase):
     def test_random_drops_count_by_their_odds(self):
         recipe = {"type": "lychee:block_crushing", "post": {
             "type": "random", "rolls": {"min": 1, "max": 2}, "entries": [
-                {"type": "drop_item", "item": "a:iron", "weight": 3}, {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
-        exports = types.SimpleNamespace(items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
+                {"type": "drop_item", "item": "a:iron", "weight": 3},
+                {"type": "drop_item", "item": "a:tin", "weight": 1}]}}
+        exports = types.SimpleNamespace(
+            items=set(), fluids=set(), block_items={}, item_tags={}, fluid_tags={}, block_tags={})
         lost = lychee.missed(recipe, Reader(exports))
         self.assertAlmostEqual(lost["a:iron"], 1 - 1.5 * 0.75)
         self.assertAlmostEqual(lost["a:tin"], 1 - 1.5 * 0.25)
@@ -551,6 +561,97 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("facade_covers", quests["walls"]["after"])
         self.assertIn("polished deepslate and one facade cover", " ".join(quests["walls"]["text"]))
 
+    def guide(self, name):
+        """Returns the module of a mod guide chapter and its quests by key."""
+        module = importlib.import_module(f"chapters.guide_{name}")
+        return module, {entry["key"]: entry for entry in module.QUESTS}
+
+    def asked(self, quests):
+        return [task["item"] for entry in quests.values() for task in entry["tasks"] if task["type"] == "item"]
+
+    def test_the_create_guide_opens_after_the_water_wheel_and_teaches_nine_parts(self):
+        module, quests = self.guide("create")
+        book = importlib.import_module("chapters")
+        self.assertEqual((module.TITLE, module.GROUP), ("Create", "guides"))
+        self.assertEqual(book.GROUPS[book.GROUPS.index(("milestone2", "The Main Line: High Voltage")) + 1][0], "guides")
+        self.assertIn("guide_create", book.CHAPTERS)
+        steam_waits = {name for entry in quests.values() for name in entry["after"] if name.startswith("steam/")}
+        self.assertEqual(steam_waits, {"steam/water_wheel", "steam/precision", "steam/crafters"})
+        self.assertEqual(quests["gearbox"]["after"], ["steam/water_wheel"])
+        self.assertEqual(quests["belt"]["after"], ["steam/water_wheel"])
+        self.assertLessEqual({"create:gearbox", "create:stressometer", "create:belt_connector",
+                              "create:andesite_funnel", "create:brass_tunnel", "create:mechanical_arm",
+                              "create:mechanical_pump", "create:fluid_pipe", "create:mechanical_bearing",
+                              "create:super_glue", "create:mechanical_drill"}, set(self.asked(quests)))
+        for entry in quests.values():
+            self.assertTrue(entry["text"], entry["key"])
+
+    def test_the_create_guide_asks_for_nothing_the_steam_age_asks_for_and_waits_for_what_it_needs(self):
+        _, quests = self.guide("create")
+        from chapters import steam
+        self.assertEqual(set(self.asked(quests)) & set(self.asked({e["key"]: e for e in steam.QUESTS})), set())
+        # The arm is made from a precision mechanism and a brass casing, which the Steam Age asks for.
+        self.assertLessEqual({"steam/precision", "steam/crafters"}, set(quests["arm"]["after"]))
+
+    def test_the_turtle_guide_opens_after_the_turtle_and_names_ten_programs_with_their_quests(self):
+        module, quests = self.guide("turtles")
+        self.assertEqual((module.TITLE, quests["tools"]["after"][0]), ("Turtles", "miniature/turtle"))
+        self.assertEqual(self.asked(quests), ["minecraft:diamond_pickaxe", "computercraft:disk_drive",
+                                              "computercraft:disk"])
+        self.assertIn("edit", " ".join(quests["edit"]["text"]))
+        self.assertIn("disk/", " ".join(quests["disk"]["text"]))
+        words = " ".join(quests["programs"]["text"])
+        setups = {"field": ("miniature", "automate"), "frames": ("miniature", "automate"),
+                  "tend": ("odd2", "kiln_line"), "dip": ("odd2", "pool_line"), "blast": ("odd2", "clad_line"),
+                  "diamonds": ("odd2", "diamond_turtle"), "strike": ("odd2", "storm_farm"),
+                  "certus": ("ae2", "charged_turtle"), "runes": ("botania", "rune_turtle"),
+                  "latex": ("steam", "latex_turtle")}
+        self.assertEqual(len(setups), 10)
+        for program, (chapter, key) in setups.items():
+            owner = importlib.import_module(f"chapters.{chapter}")
+            found = [entry for entry in owner.QUESTS if entry["key"] == key]
+            self.assertEqual(len(found), 1, program)
+            self.assertRegex(words, rf"\b{program}\b")
+            self.assertIn(found[0]["title"], words, program)
+            self.assertIn(owner.TITLE, words, program)
+
+    def test_the_storage_guide_opens_after_the_drawers_and_asks_for_the_upgrades_and_filters(self):
+        module, quests = self.guide("storage")
+        self.assertEqual((module.TITLE, quests["compacting"]["after"][0]), ("Storage and Tables", "sifting/drawers"))
+        self.assertLessEqual({"functionalstorage:compacting_drawer", "functionalstorage:void_upgrade",
+                              "functionalstorage:pusher_upgrade", "functionalstorage:puller_upgrade",
+                              "functionalstorage:fluid_1", "toms_storage:ts.inventory_cable_connector_filtered",
+                              "toms_storage:ts.item_filter", "toms_storage:ts.level_emitter"},
+                             set(self.asked(quests)))
+        self.assertIn("flint", " ".join(quests["void"]["text"]))
+
+    def test_the_storage_guide_names_the_four_tables_and_the_quests_for_the_big_ones(self):
+        _, quests = self.guide("storage")
+        from chapters import odd2
+        words = " ".join(quests["tables"]["text"])
+        titles = {entry["key"]: entry["title"] for entry in odd2.QUESTS}
+        for tier, table in (("LV", "basic"), ("MV", "advanced"), ("EV", "elite"), ("LuV", "ultimate")):
+            self.assertRegex(words, rf"The {table} table, \dx\d, belongs to {tier}\.")
+        for key in ("extended", "advanced_table"):
+            self.assertIn(titles[key], words)
+
+    def test_the_storage_guide_asks_for_nothing_that_the_main_line_asks_for(self):
+        _, quests = self.guide("storage")
+        # The main line quests keep the drawers, upgrades and tables that this guide does not repeat.
+        main = set()
+        for key in ("steam", "sifting", "lv", "mv", "odd2"):
+            module = importlib.import_module(f"chapters.{key}")
+            main |= set(self.asked({entry["key"]: entry for entry in module.QUESTS}))
+        self.assertEqual(set(self.asked(quests)) & main, set())
+
+    def test_the_quests_that_exist_keep_their_chapter_and_their_key_so_progress_stays(self):
+        kept = (("steam", "water_wheel", "062B6EADDBCF3508"), ("miniature", "turtle", "7CEE3C7926847FDA"),
+                ("sifting", "drawers", "360D6108353546B3"), ("odd2", "advanced_table", "62E8EA65021B70F1"))
+        for chapter, key, number in kept:
+            module = importlib.import_module(f"chapters.{chapter}")
+            self.assertIn(key, [entry["key"] for entry in module.QUESTS])
+            self.assertEqual(gen_quests.qid(chapter, key), number)
+
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
             self.assertLess(int(gen_quests.qid("chapter", str(number)), 16), 2 ** 63)
@@ -563,7 +664,8 @@ class GeneratorTest(unittest.TestCase):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root)
         self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP
-        self.coin = shop.MV_COIN
+        self.coin, self.icons = shop.MV_COIN, shop.HEADING_ICONS
+        shop.HEADING_ICONS = {"Raw Materials": "a:hammer"}
         self.modules = {
             "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
                 quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
@@ -588,7 +690,7 @@ class GeneratorTest(unittest.TestCase):
 
     def restore(self):
         gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP = self.saved
-        shop.MV_COIN = self.coin
+        shop.MV_COIN, shop.HEADING_ICONS = self.coin, self.icons
 
     def run_generator(self):
         real = os.listdir
@@ -625,6 +727,19 @@ class GeneratorTest(unittest.TestCase):
         buy = stall["quests"][1]
         self.assertEqual((stall["progression_mode"], buy["dependencies"]), ("linear", [first["id"]]))
         self.assertEqual((buy["rewards"][0]["team_reward"], buy["tasks"][0]["consume_items"]), (True, True))
+
+    def test_writes_nothing_for_a_part_that_no_shop_sells(self):
+        self.modules["one"].QUESTS.append(quest("emitter", "MV Emitter", 4, 0, item("gtceu:mv_emitter"), text="T"))
+        gen_quests.load_exports = lambda root: types.SimpleNamespace(**dict(vars(fake_exports()), items={
+            "a:dirt", "a:stone", "a:hammer", "gtceu:mv_emitter"}))
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn('one/emitter ("MV Emitter"): asks for gtceu:mv_emitter, which no shop sells', output)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
+        sold = [("a:dirt", 4, "Dirt"), ("gtceu:mv_emitter", 1, "Emitter")]
+        shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": sold})]
+        gen_quests.prices.item_costs = lambda exports: {"a:stone": 1, "a:dirt": 2, "gtceu:mv_emitter": 9}
+        self.assertEqual(self.run_generator()[0], 0)
 
     def test_writes_routes_and_choices(self):
         self.assertEqual(self.run_generator()[0], 0)
@@ -779,6 +894,51 @@ def solve_coil(rules, drop):
     return Solver([entry for entry in rules if entry.name not in drop], dict.fromkeys(COIL_START, ENDLESS))
 
 
+def lost_by_a_ban(solver, keys):
+    """The keys among `keys` that a player cannot reach with this solver, which has a key banned."""
+    return {key for key in keys if not solver.reaches(key)}
+
+
+def held_by_masks(masks, tracked, banned):
+    """The keys whose essentials mask holds `banned`."""
+    return {key for key in tracked if masks[key] >> tracked[banned] & 1}
+
+
+class BookQuest(NamedTuple):
+    """One quest of a test book: its ID, title, the items it asks for, the IDs it needs and extra fields."""
+    number: str
+    title: str
+    keys: list
+    deps: tuple = ()
+    more: dict = types.MappingProxyType({})
+
+
+def book_entry(spec):
+    """The quest as read_quests gives it, from a tuple that BookQuest takes."""
+    number, title, keys, deps, more = BookQuest(*spec)
+    tasks = [{"type": "item", "item": key} for key in keys]
+    return {"id": number, "title": title, "tasks": tasks, "dependencies": list(deps), **more}
+
+
+def required_askers(askers, waited_for):
+    """The askers that a player cannot skip and that a quest waits for (`waited_for` holds their IDs)."""
+    return [other for other in askers if not other.optional and other.id in waited_for]
+
+
+def lines_behind(book, name):
+    """Every quest that `name` waits for along any line, even one that only a route opens."""
+    found, todo = set(), [name]
+    while todo:
+        new = set(book[todo.pop()].after) - found
+        found |= new
+        todo.extend(new)
+    return found
+
+
+PIECES_WITHOUT_MESH = ("the quest 1. One / Iron Pieces cannot be done without a:mesh, which 1. One / Flint Mesh "
+                       "asks for, and it does not come after that quest")
+
+
 class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
@@ -882,7 +1042,8 @@ class GateTest(unittest.TestCase):
         self.assertEqual(gate["shape"], "gear")
         self.assertEqual(gate["after"], ["steam/lv_casing"])
         self.assertIn('odd:stone_insulator', json.dumps(gate["tasks"]))
-        self.assertEqual(quests["hull"]["after"], ["insulator"])
+        # The hull takes tin cables, so the quest for the cables comes first (#19).
+        self.assertEqual(quests["hull"]["after"], ["insulator", "cable"])
         text = " ".join(gate["text"])
         for part in ("every LV and MV machine hull takes two", "chisel", "smooth stone", "mechanical chisel", "filter"):
             self.assertIn(part.lower(), text.lower())
@@ -900,6 +1061,134 @@ class GateTest(unittest.TestCase):
         self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
+
+    def test_essentials_equal_what_a_ban_of_each_key_takes_away(self):
+        rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
+                 rule("ingot", ["a:pieces"], "a:ingot"), rule("ingot2", ["a:dust"], "a:ingot"),
+                 rule("plate", ["a:ingot"], "a:plate"), rule("machine", ["a:plate", "a:mesh"], "a:machine"),
+                 rule("grow", ["a:seed"], "a:crop"), rule("sow", ["a:crop"], "a:seed"),
+                 rule("fruit", ["a:crop", "a:ingot"], "a:fruit")]
+        start = {"a:log": ENDLESS, "a:dust": ENDLESS, "a:seed": ENDLESS}
+        solver = Solver(rules, start)
+        tracked = {key: number for number, key in enumerate(sorted(solver.supply))}
+        masks = essentials.essentials(solver, start, tracked)
+        for banned in tracked:
+            with self.subTest(banned):
+                lost = lost_by_a_ban(Solver(rules, start, banned=[banned]), tracked)
+                self.assertEqual(held_by_masks(masks, tracked, banned), lost)
+
+    def book(self, *quests, shop=()):
+        """Quest files as read_quests gives them. A quest is (id, title, [keys], [prerequisite IDs], extra fields)."""
+        groups = [{"id": "G", "title": "Main"}, {"id": "S", "title": "Shop"}]
+        one = {"filename": "one", "id": "C1", "title": "1. One", "group": "G", "order_index": 0}
+        shop_chapter = {"filename": "shop", "id": "C2", "title": "Shop", "group": "S", "order_index": 1}
+        return {"quests/chapter_groups.snbt": {"chapter_groups": groups},
+                "quests/chapters/one.snbt": {**one, "quests": [book_entry(spec) for spec in quests]},
+                "quests/chapters/shop.snbt": {**shop_chapter, "quests": [book_entry(spec) for spec in shop]}}
+
+    def order_problems(self, files):
+        rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
+                 rule("ingot", ["a:pieces"], "a:ingot")]
+        start = {"a:log": ENDLESS, "a:dust": ENDLESS}
+        return list(needs.order_problems(files, Solver(rules, start), start))
+
+    def test_a_quest_has_to_come_after_the_quest_that_asks_for_what_it_cannot_be_done_without(self):
+        # E4: the line names the quest, the item and the quest it lacks.
+        mesh, pieces = ("M", "Flint Mesh", ["a:mesh"]), ("P", "Iron Pieces", ["a:pieces"])
+        self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]))), [])
+        self.assertEqual(self.order_problems(self.book(mesh, pieces)), [PIECES_WITHOUT_MESH])
+        # Behind another quest also counts, and the first thing of the chain has no prerequisite.
+        ingot = ("I", "Ingot", ["a:ingot"], ["P"])
+        self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]), ingot)), [])
+        self.assertEqual(len(self.order_problems(self.book(mesh, pieces, ingot))), 2)
+
+    def run_check(self, files):
+        """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text)."""
+        rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
+        pack = types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[])
+        reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
+        references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
+        stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
+                 "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
+                 "read_allowlist": mock.Mock(return_value={})}
+        printed = io.StringIO()
+        with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
+            with contextlib.redirect_stdout(printed):
+                return check_pack.check(pack, reach), printed.getvalue()
+
+    def test_check_pack_exits_1_and_names_the_quest_the_item_and_the_quest_it_lacks(self):
+        # E4 through check_pack.check: unhooking order_problems or losing its exit 1 fails this test.
+        mesh, pieces = ("M", "Flint Mesh", ["a:mesh"]), ("P", "Iron Pieces", ["a:pieces"])
+        code, text = self.run_check(self.book(mesh, pieces))
+        self.assertEqual(code, 1)
+        self.assertIn(PIECES_WITHOUT_MESH, text)
+        code, text = self.run_check(self.book(mesh, (*pieces, ["M"])))
+        self.assertEqual(code, 0)
+        self.assertIn("PASS: no problems", text)
+
+    def test_an_optional_quest_is_never_the_quest_to_wait_for_but_can_be_the_one_that_waits(self):
+        mesh = ("M", "Mesh", ["a:mesh"], [], {"optional": True})
+        self.assertEqual(self.order_problems(self.book(mesh, ("P", "Pieces", ["a:pieces"]))), [])
+        # An optional quest can still be the one that waits.
+        waiting = self.book(("M", "Mesh", ["a:mesh"]), ("P", "Pieces", ["a:pieces"], [], {"optional": True}))
+        self.assertEqual(self.order_problems(waiting),
+                         ["the quest 1. One / Pieces cannot be done without a:mesh, which 1. One / Mesh asks for, "
+                          "and it does not come after that quest"])
+
+    def test_quests_that_ask_for_the_same_thing_do_not_wait_for_each_other(self):
+        # Each needs the thing that the other asks for, so one of them has to be first. A quest after either is fine.
+        twins = [("A", "First Mesh", ["a:mesh"]), ("B", "Second Mesh", ["a:mesh"])]
+        self.assertEqual(self.order_problems(self.book(*twins)), [])
+        self.assertEqual(self.order_problems(self.book(*twins, ("P", "Pieces", ["a:pieces"], ["B"]))), [])
+        self.assertEqual(len(self.order_problems(self.book(*twins, ("P", "Pieces", ["a:pieces"])))), 1)
+
+    def test_quests_that_need_each_other_in_a_loop_share_a_component(self):
+        found = graph.components({1: [2], 2: [3, 4], 3: [1], 4: []})
+        self.assertEqual(found[1], found[2])
+        self.assertEqual(found[2], found[3])
+        self.assertNotEqual(found[1], found[4])
+
+    def test_what_a_quest_asks_for_itself_is_not_something_it_waits_for(self):
+        self.assertEqual(self.order_problems(self.book(("P", "Both", ["a:pieces", "a:mesh"]))), [])
+
+    def test_a_quest_that_opens_with_one_of_several_routes_only_waits_for_what_all_routes_wait_for(self):
+        mesh, route, other = ("M", "Mesh", ["a:mesh"]), ("R", "Route", ["a:dust"], ["M"]), ("S", "Other", ["a:dust"])
+        either = ("E", "Either", ["a:pieces"], ["R", "S"], {"dependency_requirement": "one_completed"})
+        self.assertEqual(len(self.order_problems(self.book(mesh, route, other, either))), 1)
+        self.assertEqual(self.order_problems(self.book(mesh, route, (*other, ["M"]), either)), [])
+
+    def test_the_shop_chapters_are_left_out(self):
+        files = self.book(("M", "Mesh", ["a:mesh"]), shop=[("B", "Buy", ["a:pieces"])])
+        self.assertEqual(self.order_problems(files), [])
+
+    def real_book(self):
+        quests = read_quests(os.path.join(os.path.dirname(HERE), "config", "ftbquests"))
+        book = questbook.read_book(quests)
+        return book, {quest.where: quest for quest in book.values()}
+
+    def test_the_first_sifting_quests_wait_for_the_flint_mesh(self):
+        # E1
+        book, by_name = self.real_book()
+        flint = by_name["1. The Island / Flint Mesh"].id
+        for title in ("Iron Pieces", "Copper Pieces", "Tin Pieces"):
+            self.assertIn(flint, by_name[f"2. Sifting for Metal / {title}"].after, title)
+
+    def test_the_steam_forge_hammer_waits_for_the_quest_that_asks_for_the_anvil(self):
+        # E2
+        book, by_name = self.real_book()
+        self.assertIn("minecraft:anvil", by_name["Crafting in the World / Cracking Stones"].keys)
+        self.assertIn(by_name["Crafting in the World / Cracking Stones"].id,
+                      waits.waits_for(book)[by_name["3. Steam Age / Steam Forge Hammer"].id])
+
+    def test_the_lv_hull_comes_after_the_cables_and_no_cable_quest_after_the_hull(self):
+        # E3
+        book, by_name = self.real_book()
+        hull = by_name["4. Low Voltage / LV Machine Hull"]
+        askers = [other for other in book.values() if "gtceu:tin_single_cable" in other.keys]
+        self.assertTrue(required_askers(askers, waits.waits_for(book)[hull.id]))
+        for other in askers:
+            self.assertNotIn(hull.id, lines_behind(book, other.id), other.where)
+
 
 class FactoryTest(unittest.TestCase):
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
@@ -920,6 +1209,47 @@ class FieldTest(unittest.TestCase):
         for name, field in gen_fields.FIELDS.items():
             marks = set("".join(row for layer in field["layers"] for row in layer)) - {"-"}
             self.assertEqual(marks, set(field["blocks"]), name)
+
+
+# What the four shop pages sold before the pages of #21 were completed, from the shop.py of that time.
+SOLD_BEFORE = {
+    "steam": """
+        exnihilosequentia:iron_pieces exnihilosequentia:copper_pieces exnihilosequentia:tin_pieces
+        exnihilosequentia:lead_pieces exnihilosequentia:nickel_pieces exnihilosequentia:gold_pieces
+        exnihilosequentia:silver_pieces minecraft:redstone gtceu:raw_sulfur exnihilosequentia:crushed_andesite
+        exnihilosequentia:crushed_diorite exnihilosequentia:crushed_granite allthecompressed:gravel_1x
+        minecraft:oak_log gtceu:bronze_ingot gtceu:steel_ingot gtceu:rubber_plate create:andesite_alloy
+        create:brass_casing create:mechanical_crafter create:mechanical_press create:deployer
+        exnihilosequentia:iron_mesh exnihilosequentia:diamond_mesh functionalstorage:oak_1
+        functionalstorage:copper_upgrade functionalstorage:gold_upgrade functionalstorage:diamond_upgrade
+        toms_storage:ts.storage_terminal toms_storage:ts.inventory_connector create:item_vault treetap:tap""",
+    "lv": """
+        gtceu:raw_aluminium gtceu:raw_realgar gtceu:raw_sphalerite gtceu:tin_single_cable
+        gtceu:basic_electronic_circuit gtceu:lv_electric_motor gtceu:powderbarrel toms_storage:ts.crafting_terminal
+        functionalstorage:storage_controller createaddition:electric_motor computercraft:turtle_normal
+        computercraft:turtle_advanced advancedperipherals:chunk_controller extendedcrafting:basic_auto_table""",
+    "mv": """
+        gtceu:raw_cobaltite gtceu:raw_vanadium_magnetite gtceu:raw_platinum gtceu:certus_quartz_gem ae2:sky_dust
+        gtceu:aluminium_ingot gtceu:good_electronic_circuit gtceu:basic_integrated_circuit gtceu:mv_electric_motor
+        ae2:logic_processor ae2:engineering_processor ae2:calculation_processor functionalstorage:netherite_upgrade
+        toms_storage:ts.adv_wireless_terminal extendedcrafting:advanced_auto_table ae2:item_storage_cell_1k
+        ae2:item_storage_cell_4k ae2:blank_pattern ae2:crafting_accelerator merequester:requester
+        ae2netanalyser:network_analyser""",
+    "hv": """
+        gtceu:stainless_steel_ingot gtceu:hv_electric_motor ae2:item_storage_cell_16k
+        expatternprovider:ex_pattern_provider""",
+}
+SOLD_BEFORE = {page: set(text.split()) for page, text in SOLD_BEFORE.items()}
+
+
+# The chapters of the tiers after each page's own tier.
+LATER_TIERS = {"shop_steam": {"lv", "mv", "hv"}, "shop_lv": {"mv", "hv"}, "shop_mv": {"hv"}}
+
+
+def needed(quests, where):
+    """Returns (chapter, key) of every quest that the quest `where` needs, directly or not."""
+    direct = {layout.chapter_and_name(where[0], name) for name in quests[where]["after"]}
+    return direct.union(*(needed(quests, before) for before in direct))
 
 
 class ShopTest(unittest.TestCase):
@@ -947,6 +1277,108 @@ class ShopTest(unittest.TestCase):
 
     def test_refuses_to_sell_what_no_quest_asks_for(self):
         self.assertIn("no quest asks for it", self.build("a:hull")[1][0])
+
+    def real_shop(self):
+        """Builds the shop of the pack out of its real chapters, with every item priced at 900. Returns the
+        chapters, the shop pages and the problems of the build."""
+        shop.MV_COIN = "odd:aluminium_coin"
+        modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
+        sold = [name for _, _, _, groups in shop.SHOP for entries in groups.values() for name, _, _ in entries]
+        stalls, problems = shop.build(modules, Prices(dict(COIN_CHAIN) | dict.fromkeys(sold, 900), COIN_CHAIN))
+        return modules, stalls, problems
+
+    def buys(self, stall):
+        return {entry["tasks"] and entry["key"]: entry for entry in stall.QUESTS if entry["key"].startswith("buy_")}
+
+    def test_the_steam_page_sells_sticky_resin_after_rubber(self):
+        modules, stalls, problems = self.real_shop()
+        buy = self.buys(stalls["shop_steam"])["buy_gtceu_sticky_resin"]
+        rubber = {entry["key"]: entry for entry in modules["steam"].QUESTS}["rubber"]
+        self.assertEqual((problems, buy["after"], buy["repeat"]), ([], ["steam/rubber"], True))
+        self.assertIn("gtceu:sticky_resin", [task["item"] for task in rubber["tasks"]])
+        self.assertEqual(buy["rewards"][0]["item"], "gtceu:sticky_resin")
+
+    def test_the_mv_page_sells_the_emitter_and_the_sensor_after_their_quests(self):
+        _, stalls, problems = self.real_shop()
+        buys = self.buys(stalls["shop_mv"])
+        self.assertEqual(problems, [])
+        self.assertEqual(buys["buy_gtceu_mv_emitter"]["after"], ["mv/mv_emitter"])
+        self.assertEqual(buys["buy_gtceu_mv_sensor"]["after"], ["mv/mv_sensor"])
+
+    def test_the_generator_asks_for_a_part_that_no_shop_sells(self):
+        modules, _, _ = self.real_shop()
+        self.assertEqual(shop.unsold_problems(modules), [])
+        shop.SHOP = [(key, title, icon, {group: [row for row in rows if row[0] != "gtceu:mv_emitter"]
+                                         for group, rows in groups.items()}) for key, title, icon, groups in shop.SHOP]
+        problems = shop.unsold_problems(modules)
+        self.assertEqual(len(problems), 1)
+        self.assertIn('mv/mv_emitter ("MV Emitter")', problems[0])
+        self.assertIn("gtceu:mv_emitter", problems[0])
+
+    def asked(self, modules):
+        return {task["item"] for module in modules.values() for entry in module.QUESTS for task in entry["tasks"]
+                if task["type"] == "item"}
+
+    def test_the_generator_accepts_a_handy_block_that_no_shop_sells(self):
+        modules, _, _ = self.real_shop()
+        asked, sold = self.asked(modules), shop.sold_items()
+        for name in ("create:mechanical_mixer", "create:basin", "gtceu:mv_machine_hull", "gtceu:lv_assembler"):
+            self.assertIn(name, asked)
+            self.assertNotIn(name, sold)
+            self.assertFalse(goods.is_good(name), name)
+        self.assertEqual(shop.unsold_problems(modules), [])
+
+    def test_the_generator_accepts_what_a_reason_keeps_out(self):
+        modules, _, _ = self.real_shop()
+        asked = self.asked(modules)
+        for name in ("odd:steel_coin", "gtceu:hot_kanthal_ingot", "gtceu:diode"):
+            self.assertIn(name, asked)
+            self.assertTrue(goods.is_good(name), name)
+            self.assertTrue(goods.reason_to_keep_out(name), name)
+
+    def test_each_page_has_a_heading_for_each_section(self):
+        _, stalls, _ = self.real_shop()
+        for key, stall in stalls.items():
+            headings = [entry for entry in stall.QUESTS if not entry["key"].startswith("buy_")]
+            self.assertEqual(len(headings), 3, key)
+
+    def test_no_heading_shows_the_icon_of_a_buy_quest_on_its_page(self):
+        _, stalls, problems = self.real_shop()
+        self.assertEqual(problems, [])
+        for key, stall in stalls.items():
+            headings = {entry["icon"] for entry in stall.QUESTS if not entry["key"].startswith("buy_")}
+            self.assertFalse(headings & {entry["icon"] for entry in self.buys(stall).values()}, key)
+
+    def test_the_generator_refuses_a_heading_icon_that_the_page_sells(self):
+        self.addCleanup(setattr, shop, "HEADING_ICONS", shop.HEADING_ICONS)
+        shop.HEADING_ICONS = dict(shop.HEADING_ICONS, **{"Raw Materials": "a:gem"})
+        self.assertIn("the heading Raw Materials shows a:gem", self.build("a:gem")[1][0])
+
+    def chapters_needed(self, quests, page, buy):
+        """Returns the chapter of the first quest that a buy quest opens after, and of every quest before it."""
+        first = layout.chapter_and_name(page, buy["after"][0])
+        return {chapter for chapter, _ in needed(quests, first) | {first}}
+
+    def test_no_page_sells_what_a_quest_of_a_later_tier_unlocks(self):
+        modules, stalls, _ = self.real_shop()
+        quests = {(chapter, entry["key"]): entry for chapter, module in modules.items() for entry in module.QUESTS}
+        for page, later in LATER_TIERS.items():
+            for buy in self.buys(stalls[page]).values():
+                self.assertFalse(self.chapters_needed(quests, page, buy) & later, f"{page} sells {buy['key']}")
+
+    def test_every_item_sold_before_stays_on_its_page_under_its_key(self):
+        _, stalls, _ = self.real_shop()
+        for page, items in SOLD_BEFORE.items():
+            keys = {"buy_" + name.replace(":", "_") for name in items}
+            self.assertLessEqual(keys, set(self.buys(stalls[f"shop_{page}"])), page)
+
+    def test_every_buy_quest_opens_after_the_first_quest_that_asks_for_its_item_and_the_layout_holds(self):
+        modules, stalls, _ = self.real_shop()
+        first = shop.first_quests(modules)
+        for key, stall in stalls.items():
+            for entry in self.buys(stall).values():
+                self.assertEqual(entry["after"], ["/".join(first[entry["rewards"][0]["item"]])], entry["key"])
+        self.assertEqual(list(layout.layout_problems(modules | stalls)), [])
 
     def test_only_quests_with_items_pay_coins(self):
         self.assertEqual(shop.add_rewards(self.modules, self.prices), [])

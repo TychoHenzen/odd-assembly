@@ -18,7 +18,7 @@ QUESTS = [
                 "it once.",
                 "From LV on you can also mint coins yourself."]),
     quest("wallet", "Wallet and ATM", 4, 3, [item("lightmanscurrency:wallet_leather"), item("lightmanscurrency:atm")],
-          after=["coins"],
+          after=["coins", "steam/pbf", "steam/alloy"],
           text="A wallet keeps your coins together, and an ATM changes them into larger or smaller ones. Take the coins "
                "out of the wallet before you pay in the shop."),
     quest("logs", "Timber", 2, 1.5, item("minecraft:oak_log", 8), after=["welcome"],

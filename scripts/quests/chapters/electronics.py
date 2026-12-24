@@ -7,7 +7,8 @@ DIRECTION = "down"  # this chapter reads from top to bottom, and the others from
 
 QUESTS = [
     # Vacuum tubes
-    gate("tubes", "Vacuum Tubes", 4.5, 14, item("gtceu:vacuum_tube", 8), after=["steam/saw_deployer", "steam/steel"],
+    gate("tubes", "Vacuum Tubes", 4.5, 14, item("gtceu:vacuum_tube", 8),
+         after=["steam/saw_deployer", "steam/steel", "steam/alloy"],
          subtitle="The first line you cannot skip",
          text=["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them.",
                "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press "
@@ -48,7 +49,7 @@ QUESTS = [
                     "Failure: drops only fall while the chunk is loaded. The chunk controller is worth more here than "
                     "anywhere else, because this farm earns while you sleep."]),
     quest("boule", "The Boule", 0.75, 4, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
-          after=["seeds", "lv/ebf"],
+          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump"],
           text="The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half "
                "minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."),
 
@@ -83,7 +84,7 @@ QUESTS = [
                     "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey "
                     "wafers. Build a filter that can sound an alarm."],
               choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
-    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter", "mv/mv_motor", "miniature/logic_core"],
+    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter"],
          text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up.",
                "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is "
                "green, sapphire from crushed diorite is blue and a diamond is light blue."]),
@@ -95,7 +96,7 @@ QUESTS = [
 
     # Junctions
     gate("junction", "Doped Junctions", 3.75, 2, item("odd:doped_junction", 4),
-         after=["lv/diode_ores", "botania/mana_pool"],
+         after=["lv/diode_ores", "botania/mana_pool", "botania/endoflame", "botania/wand"],
          text=["A diode is a crystal that lets current through one way, and mana is very good at telling a crystal what to do. "
                "Throw a small pile of gallium arsenide dust into a mana pool. It takes 4000 mana and gives four "
                "junctions, so mana makes the rare gallium go four times as far.",
@@ -110,7 +111,7 @@ QUESTS = [
                 "wires and polyethylene for two diodes, or with four fine annealed copper wires for four. The wafer "
                 "is the cheaper route once you can make silicon."]),
     challenge("junction_line", "Mana on Tap", 4.5, 6, [check(), item("odd:doped_junction", 32)],
-              after=["diodes", "botania/endoflame"],
+              after=["diodes"],
               icon="botania:mana_pool",
               text=["Problem: a pool hands out mana to anything that falls in, and takes in only what your flowers make.",
                     "A dropper over the pool and a hopper below it are enough for the items, because the pool changes them at "

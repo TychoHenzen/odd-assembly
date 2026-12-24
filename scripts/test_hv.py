@@ -74,7 +74,8 @@ class HighVoltageTest(unittest.TestCase):
         # The hull takes stainless plates, and the machines below take a hull.
         for (chapter, key), before in WANTED_DEPENDENCIES.items():
             self.assertIn(before, self.quest(chapter, key)["after"], f"{chapter}/{key}")
-        known = {entry["key"] for entry in self.modules["hv"].QUESTS} | {"mv/milestone", "odd2/magnet_supply"}
+        known = {entry["key"] for entry in self.modules["hv"].QUESTS} | {
+            "mv/milestone", "odd2/magnet_supply", "sifting/compressed_rest"}
         for entry in self.modules["hv"].QUESTS:
             self.assertLessEqual(set(entry["after"]), known, entry["key"])
 

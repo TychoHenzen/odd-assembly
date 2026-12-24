@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["56CAAC1CF43609E3" "38C380486D2C79A1" "43A2258819332165" "0E67B987D39A1C7C" "50B9FBFE10B36CAA" "139D07D96365D992" "58C98B926297F2C6" "62E8EA65021B70F1"]
+			dependencies: ["38C380486D2C79A1" "43A2258819332165" "50B9FBFE10B36CAA" "139D07D96365D992" "58C98B926297F2C6" "62E8EA65021B70F1"]
 			description: ["Four kinds of cores, developed wafers, doped junctions, heart valves, charged certus, and an emitter between two sensors. The advanced crafting table joins them into four anchors." "" "There is no new trick in this recipe. It asks whether the lines that you built are still running. If all of them are, the 25 cells fill themselves."]
 			id: "4BDCB56CCC60A9E1"
 			rewards: [{ count: 8, id: "6FB2568B198575FF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "04ACF5EFF7B30E52", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "668AF2C7B9CE96BD", table_data: { loot_size: 1, rewards: [{ count: 4, item: "compactcrafting:field_projector", type: "item" } { count: 4, item: "odd:wiring_harness", type: "item" } { count: 2, item: "computercraft:turtle_advanced", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]

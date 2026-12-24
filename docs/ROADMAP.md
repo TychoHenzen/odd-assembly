@@ -724,6 +724,17 @@ manasteel, livingrock and Lychee's diamonds. Their materials are cheap, so buyin
 would be easier than automating them, against rule 2 in section 3. An item that only
 contains one of them, such as a circuit, can be for sale.
 
+Each page sells every raw material and crafting part that a quest asks for, such as sticky
+resin, MV emitters and MV sensors, unless a reason keeps it out: coins, because buying coins
+with coins makes money from nothing, hot ingots, which cool into the plain ingot that the shop
+sells, what the electronics chapter makes from wafers and junctions, and the unusual crafts
+above. GregTech machines and multiblock parts are no goods either, because each holds a hull,
+which a factory must make by the dozen (section 3, rule 2). `scripts/quests/goods.py` says what
+counts as a raw material or a part and lists the reasons, and the generator fails for a quest
+whose good no page sells and no reason keeps out. Tools, storage and other handy blocks, such as
+Create's mixer and basin, stay a hand-picked list that does not grow. An item sold earlier stays on
+its page, and a new item goes to the page of the earliest tier at which the player can make it.
+
 **Balance.** Because coins can be crafted, a coin's value is the material cost
 of minting it, and every price follows from that:
 
@@ -866,9 +877,16 @@ crafts made a single item once. This phase put them into the supply chains.
    them in bulk. This is done.
 3. Rebuild the quest book. Gates are gears, alternative routes are diamonds that join in an
    any-one-of quest, and automation challenges are hexagons. Each challenge names the problem, at
-   least two designs and how each one fails. This is done.
+   least two designs and how each one fails. Every quest opens after the quests whose items it cannot
+   be done without, in any chapter, and `check_pack.py` refuses a quest that does not. This is done.
 4. Test every turtle program and every craft in the world without a player. This is done, in the
    three groups of `scripts\test-turtles.ps1`.
+5. Give the big mods their own chapters, in the group "Mod Guides" right after the main line.
+   Botania, Blood Magic and AE2 had one. Create, the turtles of CC: Tweaked, and the storage mods
+   with Extended Crafting's tables (`guide_create`, `guide_turtles` and `guide_storage` in
+   `scripts/quests/chapters/`) now have one each. A guide teaches the parts of its mod that a
+   factory here uses and that no other chapter asks for, so it never asks for an item that a main
+   line quest asks for, and the quests that exist today keep their chapter and key. This is done.
 
 ### Phase 5 onward: one milestone per tier
 

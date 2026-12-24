@@ -45,8 +45,12 @@ QUESTS = [
                 "motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per "
                 "tick, and so it cannot be an MV one.",
                 "Most HV parts have an assembler recipe that saves material, the same as at MV."]),
-    gate("ore_factory", "Ore Factory", 7, 4.5,
-         [item("gtceu:raw_ilmenite"), item("gtceu:raw_scheelite")], after=["hv_hull"],
+    # The controller takes a hull and motors, and the stone comes from the sifting line, so the quest waits
+    # for all three. The press and the assembler already take both lines from the hull and the motor, so a
+    # third pair cannot avoid crossing them, and this quest hides its lines until the player points at it.
+    gate("ore_factory", "Ore Factory", 4, -1,
+         [item("gtceu:raw_ilmenite"), item("gtceu:raw_scheelite")],
+         after=["hv_hull", "hv_motor", "sifting/compressed_rest"], hide_lines=True,
          text=["The ore factory is a 3 by 3 by 3 cube of clean stainless steel casing around a stainless steel "
                "gearbox, with the controller in the middle of the front. Its controller takes an HV hull, two HV "
                "motors, an HV circuit, two stainless steel plates and three stainless steel gears. Put at least "
