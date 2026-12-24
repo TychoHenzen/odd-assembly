@@ -3,17 +3,18 @@ from quest_data import challenge, check, gate, item, quest, reward, route
 TITLE = "Crystals, Light and Chips"
 ICON = "odd:developed_wafer"
 GROUP = "odd"
+DIRECTION = "down"  # this chapter reads from top to bottom, and the others from left to right
 
 QUESTS = [
     # Vacuum tubes
-    gate("tubes", "Vacuum Tubes", 0, 0, item("gtceu:vacuum_tube", 8), after=["steam/saw_deployer", "steam/steel"],
+    gate("tubes", "Vacuum Tubes", 4.5, 14, item("gtceu:vacuum_tube", 8), after=["steam/saw_deployer", "steam/steel"],
          subtitle="The first line you cannot skip",
          text=["Every electronic circuit takes two vacuum tubes, and only a line of deployers makes them.",
                "Start with a glass tube. One deployer adds a steel bolt, two deployers add a copper wire each, and a press "
                "closes the tube. Each glass tube gives two vacuum tubes.",
                "You can do it with one deployer and your own hands on a depot. A single LV machine takes about four "
                "tubes, though, and there are many of them ahead."]),
-    challenge("tube_line", "Tubes by the Hundred", 2, 0, [check(), item("gtceu:vacuum_tube", 64)], after=["tubes"],
+    challenge("tube_line", "Tubes by the Hundred", 4.5, 16, [check(), item("gtceu:vacuum_tube", 64)], after=["tubes"],
               icon="create:deployer",
               text=["Problem: three deployers and a press share one belt, and a part must never pass a deployer whose hand is "
                     "empty.",
@@ -25,18 +26,18 @@ QUESTS = [
               choice=[reward("create:deployer", 2), reward("create:brass_funnel", 4), reward("gtceu:vacuum_tube", 16)]),
 
     # Silicon
-    gate("crystal_bed", "Something to Grow On", 0, 3, item("odd:crystal_bed", 4), after=["mv/aluminium"],
+    gate("crystal_bed", "Something to Grow On", 1.5, 0, item("odd:crystal_bed", 4), after=["mv/aluminium"],
          text=["Chips are cut from silicon boules, and a boule grows on a seed crystal. The seeds come from a crystal bed: "
                "clay with silicon and quartzite dust pressed into it.",
                "Put the bed below a stalactite: a block of water, a stone block under it, pointed dripstone under that, and "
                "the bed at least two blocks below the tip. Then wait."]),
-    quest("seeds", "Silicon Seeds", 2, 3, item("odd:silicon_seed", 8), after=["crystal_bed"],
+    quest("seeds", "Silicon Seeds", 1.5, 2, item("odd:silicon_seed", 8), after=["crystal_bed"],
           subtitle="Drip. Drip.",
           text=["Now and then a drop falls and the bed grows a cluster of crystals. Mine the cluster for two silicon seeds. "
                 "The bed drops as well, so you can put it down again.",
                 "It takes minutes for each drop, and no machine makes it faster. Only a longer row of stalactites gives more "
                 "seeds. A boule takes eight seeds and makes sixteen wafers, so start with a dozen beds."]),
-    challenge("crystal_farm", "The Crystal Cave", 4, 3, [check(), item("odd:silicon_seed", 16)],
+    challenge("crystal_farm", "The Crystal Cave", 3, 4, [check(), item("odd:silicon_seed", 16)],
               after=["seeds", "miniature/chunky"], icon="minecraft:pointed_dripstone",
               text=["Problem: the clusters finish at random, and a cluster that nobody mines catches no more drops.",
                     "With a turtle: a row of beds is the same job as a row of bricks. Leave two free blocks between the "
@@ -46,31 +47,31 @@ QUESTS = [
                     "put the beds back.",
                     "Failure: drops only fall while the chunk is loaded. The chunk controller is worth more here than "
                     "anywhere else, because this farm earns while you sleep."]),
-    quest("boule", "The Boule", 4, 4.5, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
+    quest("boule", "The Boule", 0.75, 4, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
           after=["seeds", "lv/ebf"],
           text="The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half "
                "minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."),
 
     # Light
-    quest("photoresist", "Photoresist", 0, 7, item("odd:photoresist_bucket"), after=["steam/latex", "mv/aluminium"],
+    quest("photoresist", "Photoresist", 1.5, 8, item("odd:photoresist_bucket"), after=["steam/latex", "mv/aluminium"],
           text=["Latex with silver dust in it reacts to light. Mix it in a GregTech mixer, or in a basin under a Create "
                 "mixer. One bucket coats eight wafers.",
                 "Your latex now goes into boards, cables, rubber and chips. If the tree taps cannot keep up, plant "
                 "more jungle trees before you go on."]),
-    route("coat_pool", "Dip Them", 2, 6.25, item("odd:resist_wafer", 8), after=["photoresist", "boule"],
+    route("coat_pool", "Dip Them", 4.5, 10, item("odd:resist_wafer", 8), after=["photoresist", "boule"],
           text="A pool of photoresist coats a wafer in three seconds. The pool from your circuit boards does it with "
                "another bucket: type dip wafers. It is quick to build, and the pool still empties by chance."),
-    route("coat_spout", "Pour It On", 2, 7.75, [item("create:spout"), item("odd:resist_wafer", 8)], after=["photoresist", "boule"],
+    route("coat_spout", "Pour It On", 0, 10, [item("create:spout"), item("odd:resist_wafer", 8)], after=["photoresist", "boule"],
           text="A spout over a belt coats a wafer with exactly an eighth of a bucket and never wastes a drop. It needs "
                "pipes, a pump and rotation, and it fits into a line that already runs on belts."),
-    gate("develop", "Developed Wafers", 4, 7, item("odd:developed_wafer", 8), after=["coat_pool", "coat_spout"], any_of=True,
+    gate("develop", "Developed Wafers", 0.75, 12, item("odd:developed_wafer", 8), after=["coat_pool", "coat_spout"], any_of=True,
          subtitle="Let there be light",
          text=["Throw coated wafers into clear water under strong light. Five seconds later the picture is there. The light "
                "level in the water has to be 12 or more.",
                "The sun does it for free, and stops in the evening. Glowstone or lamps around the pool work at all hours. "
                "In the dark a wafer just lies there. It does not spoil, and it does not tell you what is wrong either.",
                "A laser engraver takes nothing but developed wafers for its MV chips."]),
-    challenge("litho_line", "Lithography", 6, 7, [check(), item("odd:developed_wafer", 32)], after=["develop"],
+    challenge("litho_line", "Lithography", 0, 14, [check(), item("odd:developed_wafer", 32)], after=["develop"],
               icon="minecraft:glowstone",
               text=["Problem: coating and developing both happen in a pool, one wafer at a time, and wet and dry wafers look "
                     "the same to a hopper.",
@@ -82,25 +83,25 @@ QUESTS = [
                     "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey "
                     "wafers. Build a filter that can sound an alarm."],
               choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
-    gate("engraver", "Laser Engraver", 6, 4.5, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter", "mv/mv_motor", "miniature/logic_core"],
+    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter", "mv/mv_motor", "miniature/logic_core"],
          text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up.",
                "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is "
                "green, sapphire from crushed diorite is blue and a diamond is light blue."]),
-    quest("chips", "Your First Chips", 8, 4.5, [item("gtceu:ilc_chip", 8), item("gtceu:ram_chip", 4)], after=["engraver"],
+    quest("chips", "Your First Chips", 2.25, 16, [item("gtceu:ilc_chip", 8), item("gtceu:ram_chip", 4)], after=["engraver"],
           text=["The red lens makes integrated logic circuits, and the green one makes memory. Cut the engraved wafer in a "
                 "cutter for the chips.",
                 "Follow one of them back: silicon, a drip in a cave, a furnace, tree sap with silver, sunlight in water "
                 "and a laser with two runes in it. This is the most expensive square centimetre on your island."]),
 
     # Junctions
-    gate("junction", "Doped Junctions", 0, 10.5, item("odd:doped_junction", 4),
+    gate("junction", "Doped Junctions", 3.75, 2, item("odd:doped_junction", 4),
          after=["lv/diode_ores", "botania/mana_pool"],
          text=["A diode is a crystal that lets current through one way, and mana is very good at telling a crystal what to do. "
                "Throw a small pile of gallium arsenide dust into a mana pool. It takes 4000 mana and gives four "
                "junctions, so mana makes the rare gallium go four times as far.",
                "A silicon wafer makes diodes without any mana, and the Diodes quest says how. The junction is the way "
                "to start when you have only a little gallium."]),
-    quest("diodes", "Diodes", 2, 10.5, item("gtceu:diode", 8), after=["junction"],
+    quest("diodes", "Diodes", 4.5, 4, item("gtceu:diode", 8), after=["junction"],
           text=["One junction makes one diode with copper wire and glass, two if either the wire is annealed copper "
                 "or the glass is polyethylene, and four if both are. The assembler takes all of these. The better "
                 "recipe costs you a chemical reactor and saves three quarters of the gallium, which is the rarest "
@@ -108,7 +109,7 @@ QUESTS = [
                 "A plain silicon wafer needs no gallium and no mana. Put it in the assembler with four fine copper "
                 "wires and polyethylene for two diodes, or with four fine annealed copper wires for four. The wafer "
                 "is the cheaper route once you can make silicon."]),
-    challenge("junction_line", "Mana on Tap", 4, 10.5, [check(), item("odd:doped_junction", 32)],
+    challenge("junction_line", "Mana on Tap", 4.5, 6, [check(), item("odd:doped_junction", 32)],
               after=["diodes", "botania/endoflame"],
               icon="botania:mana_pool",
               text=["Problem: a pool hands out mana to anything that falls in, and takes in only what your flowers make.",

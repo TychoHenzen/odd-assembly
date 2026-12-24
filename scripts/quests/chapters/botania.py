@@ -5,43 +5,43 @@ ICON = "botania:pure_daisy"
 GROUP = "magic"
 
 QUESTS = [
-    quest("fertilizer", "Floral Fertilizer", 0, 0, item("botania:fertilizer", 4),
+    quest("fertilizer", "Floral Fertilizer", 0, 3, item("botania:fertilizer", 4),
           text="Mystical flowers do not grow on an island in the void by themselves. Use floral fertilizer on grass "
                "and flowers of random colors appear. It is made of bone meal and any four dyes."),
-    quest("apothecary", "Petal Apothecary", 2, 0, item("botania:apothecary_default"), after=["fertilizer"],
+    quest("apothecary", "Petal Apothecary", 2, 2.25, item("botania:apothecary_default"), after=["fertilizer"],
           text="Mystical flowers craft into petals. Fill the apothecary with water, throw in the petals of a recipe, "
                "and throw in a seed at the end."),
-    quest("pure_daisy", "Pure Daisy", 4, 0, item("botania:pure_daisy"), after=["apothecary"],
+    quest("pure_daisy", "Pure Daisy", 4, 0.75, item("botania:pure_daisy"), after=["apothecary"],
           text="Four white petals make a pure daisy. It slowly changes the eight blocks around it."),
-    quest("living", "Living Stone and Wood", 6, 0,
+    quest("living", "Living Stone and Wood", 6, 0.75,
           [item("botania:livingrock", 16), item("botania:livingwood_log", 8)], after=["pure_daisy"],
           text="Put stone and logs around the pure daisy. Stone turns into livingrock and logs turn into livingwood. "
                "Almost everything in Botania is made of these two."),
-    quest("wand", "Wand of the Forest", 6, -1.5, item("botania:twig_wand"), after=["living"],
+    quest("wand", "Wand of the Forest", 8, 2.25, item("botania:twig_wand"), after=["living"],
           text="Use the wand to point mana spreaders, to see how much mana a block holds and to start the runic "
                "altar."),
-    quest("endoflame", "Endoflame", 8, -1.5, item("botania:endoflame", 2), after=["living"],
+    quest("endoflame", "Endoflame", 8, 0, item("botania:endoflame", 2), after=["living"],
           text="Endoflames burn coal and charcoal that lies on the ground near them and make mana from it. Plant them "
                "close to a mana spreader."),
-    quest("mana_pool", "Mana Pool", 8, 0, [item("botania:mana_spreader"), item("botania:mana_pool")],
+    quest("mana_pool", "Mana Pool", 10, 1.5, [item("botania:mana_spreader"), item("botania:mana_pool")],
           after=["living"],
           text="A spreader takes mana from the flowers around it and shoots it at whatever you point it at. Point it "
                "at a mana pool to store the mana."),
-    quest("infusion", "Mana Infusion", 10, 0,
+    quest("infusion", "Mana Infusion", 12, 1.5,
           [item("botania:manasteel_ingot", 8), item("botania:mana_pearl"), item("botania:mana_diamond")],
           after=["mana_pool"],
           text="Throw iron, ender pearls and diamonds into a pool that holds enough mana."),
-    quest("runic_altar", "Runic Altar", 12, 0, item("botania:runic_altar"), after=["infusion"],
+    quest("runic_altar", "Runic Altar", 14, 2.25, item("botania:runic_altar"), after=["infusion"],
           text="Throw the ingredients on the altar and point a mana spreader at it. When the altar has enough mana, "
                "throw one livingrock on it and click it with the wand."),
-    quest("elemental_runes", "Elemental Runes", 14, 0,
+    quest("elemental_runes", "Elemental Runes", 16, 1.5,
           [item("botania:rune_water"), item("botania:rune_fire"), item("botania:rune_earth"),
            item("botania:rune_air")],
           after=["runic_altar"],
           text=["The runes of water, fire, earth and air are the first ones, and the later runes are made of them.",
                 "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a "
                 "rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]),
-    quest("rune_turtle", "Automate the Runes", 16, 0, check(), after=["elemental_runes", "miniature/turtle"],
+    quest("rune_turtle", "Automate the Runes", 18, 2.25, check(), after=["elemental_runes", "miniature/turtle"],
           text=["Hoppers and pipes cannot fill the runic altar, but a turtle can.",
                 "Put the turtle next to the altar, facing it. Put a chest with supplies on top of the turtle and a "
                 "chest for the runes below it. Put a block on each of the other three sides of the space above the "
@@ -51,14 +51,14 @@ QUESTS = [
                 "supply chest, and leave one slot free. Open the turtle and type runes fire, runes air, runes water or "
                 "runes earth. Add a number to stop after that many crafts, for example runes fire 10.",
                 "One craft uses 5200 mana, so give the altar a full mana pool. Tick this quest when it runs."]),
-    quest("orechid", "Ore from Mana", 16, -1.5, [item("botania:orechid"), item("gtceu:raw_garnierite", 4)],
+    quest("orechid", "Ore from Mana", 18, 0, [item("botania:orechid"), item("gtceu:raw_garnierite", 4)],
           after=["elemental_runes"], shape="diamond", optional=True,
           text=["The orechid turns stone around it into ore, for 17500 mana each. In this pack it grows thirteen ores of "
                 "GregTech on plain stone: bauxite, galena, garnierite, chromite, molybdenite, cinnabar, cooperite and more. "
                 "On deepslate it grows the ores you know.",
                 "Garnierite holds nickel for your coils, chromite is the best source of chromium, and cooperite has platinum "
                 "in it. No sieve gives any of these three."]),
-    challenge("orechid_mine", "A Quarry of One Flower", 18, -1.5, [check(), item("gtceu:raw_chromite", 8)],
+    challenge("orechid_mine", "A Quarry of One Flower", 20, 0, [check(), item("gtceu:raw_chromite", 8)],
               after=["orechid", "miniature/turtle"], icon="botania:orechid",
               text=["Problem: the flower fills the stone around it with ore and then has nothing left to do. Something has to "
                     "mine the ore and leave the stone.",

@@ -5,54 +5,54 @@ ICON = "gtceu:lp_steam_solid_boiler"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("tools", "GregTech Tools", 0, 0, item("gtceu:iron_hammer"),
+    quest("tools", "GregTech Tools", 0, 7.5, item("gtceu:iron_hammer"),
           text="GregTech recipes need tools in the crafting grid: a hammer, a file, a wrench and a mortar."),
-    quest("wrench", "Wrench", 0, 1.5, item("gtceu:bronze_wrench"), after=["tools"],
+    quest("wrench", "Wrench", 2, 4.5, item("gtceu:bronze_wrench"), after=["tools"],
           text="Wrench machines to rotate them, set their output side or pick them up."),
-    quest("coke_oven", "Coke Oven", 2, -1.5, item("gtceu:coke_oven"), after=["tools", "odd2/coke_bricks"],
+    quest("coke_oven", "Coke Oven", 4, 5.25, item("gtceu:coke_oven"), after=["tools", "odd2/coke_bricks"],
           text=["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its "
                 "bricks bake over campfires, not in a furnace.",
                 "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]),
-    quest("pbf", "Primitive Blast Furnace", 4, -1.5, item("gtceu:primitive_blast_furnace"), after=["coke_oven", "odd2/firebricks"],
+    quest("pbf", "Primitive Blast Furnace", 8, 3, item("gtceu:primitive_blast_furnace"), after=["coke_oven", "odd2/firebricks"],
           text="Iron and coke go in, steel comes out, slowly. Build a second one next to it as soon as you can. They may "
                "share a wall, and firebricks are cheap once the kiln runs."),
-    gate("steel", "Steel", 6, -1.5, item("gtceu:steel_ingot", 16), after=["pbf"],
+    gate("steel", "Steel", 14, 2.25, item("gtceu:steel_ingot", 16), after=["pbf"],
          text=["Steel is the way out of the steam age. Machine casings, mechanisms, frame boxes and vacuum tubes all "
                "take it.",
                "Your first LV machines need more than a stack of it. Let the blast furnace run while you build the "
                "Create lines, because it takes minutes for each ingot."],
          choice=[reward("gtceu:firebricks", 8), reward("gtceu:coke_gem", 16), reward("minecraft:campfire", 8)]),
-    quest("boiler", "Steam Power", 2, 0, item("gtceu:lp_steam_solid_boiler"), after=["tools"],
+    quest("boiler", "Steam Power", 8, 6.75, item("gtceu:lp_steam_solid_boiler"), after=["tools"],
           text="Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before "
                "adding water."),
-    quest("macerator", "Steam Macerator", 4, 0, item("gtceu:lp_steam_macerator"), after=["boiler"],
+    quest("macerator", "Steam Macerator", 12, 7.5, item("gtceu:lp_steam_macerator"), after=["boiler"],
           text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
-    quest("alloy", "Steam Alloy Smelter", 4, 1.5, item("gtceu:lp_steam_alloy_smelter"), after=["boiler"],
+    quest("alloy", "Steam Alloy Smelter", 12, 5.25, item("gtceu:lp_steam_alloy_smelter"), after=["boiler"],
           text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
-    quest("forge_hammer", "Steam Forge Hammer", 4, 3, item("gtceu:lp_steam_forge_hammer"), after=["boiler"],
+    quest("forge_hammer", "Steam Forge Hammer", 10, 11.25, item("gtceu:lp_steam_forge_hammer"), after=["boiler"],
           text="It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."),
-    quest("compressor", "Steam Compressor", 6, 1.5, item("gtceu:lp_steam_compressor"), after=["boiler"],
+    quest("compressor", "Steam Compressor", 10, 4.5, item("gtceu:lp_steam_compressor"), after=["boiler"],
           text="It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."),
-    quest("extractor", "Steam Extractor", 6, 3, item("gtceu:lp_steam_extractor"), after=["boiler"],
+    quest("extractor", "Steam Extractor", 10, 8.25, item("gtceu:lp_steam_extractor"), after=["boiler"],
           text="It squeezes nearly three times as much rubber out of latex as a furnace does. Every cable that does not come from a pool profits from it."),
-    quest("tap", "Tree Tap", 2, 4.5, item("treetap:tap"), after=["tools"],
+    quest("tap", "Tree Tap", 4, 8.25, item("treetap:tap"), after=["tools"],
           text=["Rubber starts as latex from jungle trees. Sifting dirt with a string mesh gives jungle saplings.",
                 "Put a tap on the side of a jungle log and click the tap with an empty bucket to hang the bucket "
                 "under it. One log can hold four taps."]),
-    quest("latex", "Latex", 4, 4.5, item("odd:latex_bucket"), after=["tap"],
+    quest("latex", "Latex", 6, 11.25, item("odd:latex_bucket"), after=["tap"],
           text="The bucket fills in two minutes. Click it with an empty bucket to take the latex. The hanging bucket "
                "stays there and fills again."),
-    quest("latex_block", "Setting the Latex", 6, 4.5, item("odd:latex_block"), after=["latex"],
+    quest("latex_block", "Setting the Latex", 12, 13.5, item("odd:latex_block"), after=["latex"],
           text="Pour the latex into an Ex Nihilo barrel and add one tiny pile of sulfur dust, which you get by "
                "sifting dust. The latex sets into a block at once."),
-    quest("rubber", "Rubber", 8, 3, [item("gtceu:sticky_resin", 8), item("gtceu:rubber_plate", 2)],
+    quest("rubber", "Rubber", 14, 9.75, [item("gtceu:sticky_resin", 8), item("gtceu:rubber_plate", 2)],
           after=["extractor", "latex_block"],
           text=["A latex block crafts into four sticky resin, which you need for resistors.",
                 "For rubber, turn the block into raw rubber pulp. A furnace gives three from each block, and an "
                 "extractor gives eight. An alloy smelter makes rubber ingots from raw rubber and sulfur, and with a "
                 "plate mold it presses two ingots into a plate. Conveyors, thick cables and wiring harnesses need the plates. "
                 "Thin cables can also take their coat straight from a pool of latex."]),
-    quest("latex_turtle", "Automate the Latex", 8, 4.5, check(), after=["latex_block", "miniature/turtle"],
+    quest("latex_turtle", "Automate the Latex", 14, 12.75, check(), after=["latex_block", "miniature/turtle"],
           text=["Circuit boards, cables, rubber and later the chips all start with latex, so tap many trees and let a turtle do the rounds. A "
                 "turtle needs a precision mechanism, which comes later in this chapter.",
                 "Put the turtle on the ground with the hanging bucket in front of it and a barrel on its left. Put a "
@@ -61,41 +61,41 @@ QUESTS = [
                 "Open the turtle and type latex. It needs no fuel, and it waits until the bucket is full. To start the "
                 "program again after a restart, type edit startup and write shell.run(\"latex\") into the file.",
                 "Tick this quest when your turtle works."]),
-    quest("andesite_alloy", "Andesite Alloy", 0, 6.5, item("create:andesite_alloy", 16), after=["tools"],
+    quest("andesite_alloy", "Andesite Alloy", 2, 12, item("create:andesite_alloy", 16), after=["tools"],
           text="Create builds its machines from andesite alloy, which takes andesite and iron or zinc nuggets. "
                "Create runs on rotation, not on steam or electricity."),
-    quest("water_wheel", "Water Wheel", 2, 6.5, item("create:water_wheel"), after=["andesite_alloy"],
+    quest("water_wheel", "Water Wheel", 4, 14.25, item("create:water_wheel"), after=["andesite_alloy"],
           text=["Water that flows past the wheel turns it. Carry the rotation to your machines with shafts and "
                 "cogwheels.",
                 "Water wheels, windmills and steam engines are weaker in this pack than you may know them. One "
                 "water wheel runs one mixer, once cogwheels have brought it up to 32 RPM."]),
-    quest("mechanical_press", "Press and Mixer", 4, 6.5,
+    quest("mechanical_press", "Press and Mixer", 14, 15.75,
           [item("create:mechanical_press"), item("create:mechanical_mixer"), item("create:basin")],
           after=["water_wheel"],
           text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."),
-    quest("fan", "Encased Fan", 4, 8, item("create:encased_fan"), after=["water_wheel"],
+    quest("fan", "Encased Fan", 6, 13.5, item("create:encased_fan"), after=["water_wheel"],
           text=["Air that blows through water washes crushed ore. It gives purified ore, and every other piece gives two "
                 "nuggets as well, which an ore washer does not do.",
                 "Air that blows through soul fire turns sand into soul sand. To automate either one, run a belt past "
                 "the front of the fan and let a funnel put the results into a chest."]),
-    quest("vault", "Item Vault", 0, 8, item("create:item_vault", 4), after=["andesite_alloy"],
+    quest("vault", "Item Vault", 4, 12, item("create:item_vault", 4), after=["andesite_alloy"],
           text=["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each "
                 "other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks "
                 "long.",
                 "Connect Tom's inventory connector to a vault, and your storage terminal shows what it holds."]),
-    quest("blaze_burner", "Catch a Blaze", 6, 8, item("create:blaze_burner"), after=["mechanical_press"],
+    quest("blaze_burner", "Catch a Blaze", 16, 15.75, item("create:blaze_burner"), after=["mechanical_press"],
           text=["Mixing brass needs heat. Craft an empty blaze burner, let a blaze doll make a blaze in a barrel of "
                 "lava, and click the blaze with the empty burner.",
                 "The caught blaze heats a basin above it while you feed it coal or charcoal."]),
-    quest("crafters", "Mechanical Crafters", 8, 6.5,
+    quest("crafters", "Mechanical Crafters", 20, 10.5,
           [item("create:brass_casing"), item("create:mechanical_crafter", 3)], after=["mechanical_press"],
           text="Mechanical crafters join into a crafting grid that can be larger than 3x3. Use a wrench to point them "
                "all along one path, and give them rotation."),
-    quest("saw_deployer", "Saw and Deployer", 8, 8, [item("create:mechanical_saw"), item("create:deployer")],
+    quest("saw_deployer", "Saw and Deployer", 16, 12, [item("create:mechanical_saw"), item("create:deployer")],
           after=["mechanical_press"],
           text="A saw cuts whole trees when it moves on a contraption, and it cuts wood when it stands still. A "
                "deployer uses an item just as a player does."),
-    gate("lv_casing", "LV Machine Casing", 10, 6.5, item("gtceu:lv_machine_casing", 2),
+    gate("lv_casing", "LV Machine Casing", 22, 6, item("gtceu:lv_machine_casing", 2),
           after=["crafters", "steel"],
           text=["Every LV machine has a casing inside, and in this pack only mechanical crafters make casings. One "
                 "craft gives two of them for sixteen steel plates, so each costs eight plates.",
@@ -105,13 +105,13 @@ QUESTS = [
                 "more slowly on one.",
                 "To automate it, let belts with funnels or hoppers feed the crafters from behind. A crafter with a "
                 "filled slot takes nothing more, so the wall starts by itself when every cell is full."]),
-    quest("precision", "Precision Mechanism", 10, 8, item("create:precision_mechanism"), after=["saw_deployer"],
+    quest("precision", "Precision Mechanism", 18, 10.5, item("create:precision_mechanism"), after=["saw_deployer"],
           text=["Turtles need precision mechanisms here, and turtles run most of the odd machines in this pack.",
                 "Start with a gold plate. A deployer has to put a cogwheel, a large cogwheel and an iron nugget on it, "
                 "and it needs all of that five times. Now and then the part breaks and you get scrap.",
                 "To automate it, set three deployers above a belt, one for each item. Let the belt run in a loop, and "
                 "let a funnel with a filter take the finished mechanisms off."]),
-    quest("lv_mechanism", "LV Mechanism", 12, 8, item("odd:lv_mechanism", 4), after=["precision", "rubber", "steel"],
+    quest("lv_mechanism", "LV Mechanism", 20, 7.5, item("odd:lv_mechanism", 4), after=["precision", "rubber", "steel"],
           text=["Every LV robot arm and every LV conveyor module needs one of these, so your first assembler takes "
                 "four.",
                 "Start with a steel plate. Deployers add a small steel gear, a small steel spring and a tin cable, and "
@@ -119,13 +119,13 @@ QUESTS = [
                 "To automate it, set three deployers and a press in one line above a belt. Give each deployer its "
                 "item with a funnel or a hopper, and put steel plates on the start of the belt. The part goes past "
                 "each machine only once, so the belt needs no loop."]),
-    quest("hp_boiler", "High Pressure Steam", 8, 0, item("gtceu:hp_steam_solid_boiler"), after=["boiler", "steel"],
+    quest("hp_boiler", "High Pressure Steam", 16, 6, item("gtceu:hp_steam_solid_boiler"), after=["boiler", "steel"],
           text="Steel boilers make steam twice as fast."),
-    quest("drawer_upgrades", "Bigger Drawers", 2, 3,
+    quest("drawer_upgrades", "Bigger Drawers", 4, 1.5,
           [item("functionalstorage:copper_upgrade"), item("functionalstorage:gold_upgrade")], after=["wrench"],
           text="Upgrades let a drawer hold more. The copper upgrade is made of bronze plates here, and the "
                "gold upgrade is made of wrought iron plates."),
-    quest("steel_drawers", "Steel Drawers", 8, -1.5, item("functionalstorage:diamond_upgrade"),
+    quest("steel_drawers", "Steel Drawers", 16, 0, item("functionalstorage:diamond_upgrade"),
           after=["steel", "drawer_upgrades"],
           text="The diamond upgrade is made of steel plates here, and it needs a gold upgrade."),
 ]
