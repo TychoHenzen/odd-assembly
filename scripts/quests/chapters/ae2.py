@@ -68,7 +68,7 @@ QUESTS = [
           after=["controller"],
           text="Put the energy acceptor next to the controller and connect a GregTech cable to it. The network makes no "
                "power of its own here, and an acceptor on the network does not take power back out."),
-    quest("cell_1k", "1k Storage Cell", 10, 7.5, item("ae2:item_storage_cell_1k"),
+    quest("cell_1k", "1k Storage Cell", 10, 9.75, item("ae2:item_storage_cell_1k"),
           after=["drive"],
           text="An MV assembler makes the storage component. Each cell holds up to 63 kinds of items, so use cells for "
                "many different things and drawers for large amounts of one thing."),
@@ -80,17 +80,17 @@ QUESTS = [
           after=["controller", "drive"],
           text="Put the terminal on a cable to see everything in the network. A storage bus on your drawer controller or "
                "on an item vault adds what is in there, so nothing has to move."),
-    quest("cpu", "Crafting CPU", 16, 7.5, [item("ae2:1k_crafting_storage"), item("ae2:crafting_accelerator")],
+    quest("cpu", "Crafting CPU", 15, 12, [item("ae2:1k_crafting_storage"), item("ae2:crafting_accelerator")],
           after=["terminal", "cell_1k"],
           text="A crafting CPU is a solid box of crafting units with at least one crafting storage. It runs one order at a "
                "time. A co-processor lets it send out more steps at once."),
-    quest("patterns", "Patterns", 16, 3, [item("ae2:pattern_encoding_terminal"), item("ae2:blank_pattern", 8)],
+    quest("patterns", "Patterns", 12, 1.5, [item("ae2:pattern_encoding_terminal"), item("ae2:blank_pattern", 8)],
           after=["terminal"],
           text=["A pattern tells the network how to make something. Look up a recipe and press the plus button to fill it "
                 "into the pattern encoding terminal.",
                 "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed "
                 "circuits and presses out of a processing pattern, because they stay in the machine."]),
-    gate("facades", "Facades", 17, 1.5, item("ae2:facade", 4), after=["patterns"],
+    gate("facades", "Facades", 18, 2.25, item("ae2:facade", 4), after=["patterns"],
          text=["A facade is a thin cover that looks like a block. Put a block in the middle of a crafting grid "
                "and a cable anchor on each of its four sides, and you get four facades that wear that block's look.",
                "Every pattern provider takes one in the middle of its recipe, and a factory runs one provider for "
@@ -98,25 +98,25 @@ QUESTS = [
                "without you: encode a crafting pattern with the block and the four anchors, and let a pattern "
                "provider next to the assembler hand them over.",
                "A facade clipped onto a cable hides the cable behind that block's look."]),
-    quest("assembler", "Molecular Assembler", 18, 5.25, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
+    quest("assembler", "Molecular Assembler", 19, 3.75, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
           after=["patterns", "cpu", "facades"],
           text=["A molecular assembler next to a pattern provider makes everything that a crafting table can make.",
                 "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. "
                 "Let an exporting bus stock their supply chests and a storage bus watch what comes out."]),
-    quest("autocraft", "Autocraft with GregTech", 22, 5.25, item("ae2:pattern_provider", 4),
-          after=["patterns", "cpu", "facades"], hide_lines=True,
+    quest("autocraft", "Autocraft with GregTech", 24, -1.5, item("ae2:pattern_provider", 4),
+          after=["patterns", "cpu", "facades"],
           text=["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes "
                 "the ingredients of its processing patterns in.",
                 "The result has to come back into the network. Let the machine eject into the provider, or put an "
                 "import bus or an interface on the output bus.",
                 "Set the programmed circuit in the machine itself and give each circuit setting its own machine. "
                 "GregTech's own ME buses arrive at EV."]),
-    quest("table_provider", "Autocraft in the Big Table", 24, 1.5,
+    quest("table_provider", "Autocraft in the Big Table", 35, 6,
           item("applied_extended_crafting:table_advanced_pattern_provider"),
           after=["autocraft", "odd2/advanced_auto_table"],
           text="This provider contains an advanced auto table. Give it a processing pattern for the 5x5 recipe, and the "
                "network makes controllers and drives by itself."),
-    quest("odd_stock", "Teach the Network Patience", 24, 9, [check(), item("ae2:level_emitter", 2)],
+    quest("odd_stock", "Teach the Network Patience", 33, 11.25, [check(), item("ae2:level_emitter", 2)],
           after=["autocraft", "miniature/automate"], shape="hexagon", optional=True,
           text=["Problem: a field, a kiln or an altar answers no pattern. It makes things when it wants to, and an order that "
                 "waits for it blocks a crafting CPU.",
@@ -127,11 +127,11 @@ QUESTS = [
                 "the next. Turn blocking mode on.",
                 "Failure: a pool that eats an unknown amount of latex fits in no pattern. Keep its fluid outside of the "
                 "order."]),
-    quest("requester", "ME Requester", 26, 7.5, item("merequester:requester"),
+    quest("requester", "ME Requester", 25, 10.5, item("merequester:requester"),
           after=["autocraft"],
           text="The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders "
                "more whenever the network runs low."),
-    quest("bottleneck", "Find the Bottleneck", 26, 4.5, item("ae2netanalyser:network_analyser"),
+    quest("bottleneck", "Find the Bottleneck", 25, 2.25, item("ae2netanalyser:network_analyser"),
           after=["autocraft"],
           text=["When an order is stuck, open the crafting status in a terminal. It shows how long each step takes and "
                 "which one waits. The usual reasons are a machine without power, a full output or a wrong circuit.",

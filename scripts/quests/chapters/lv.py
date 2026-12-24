@@ -98,7 +98,7 @@ QUESTS = [
                     "nothing."],
               choice=[reward("functionalstorage:gold_upgrade", 2), reward("exnihilosequentia:diamond_mesh", 1),
                       reward("create:item_vault", 6)]),
-    quest("crafting_terminal", "Crafting Terminal", 20, 0.75, item("toms_storage:ts.crafting_terminal"), after=["sifter"],
+    quest("crafting_terminal", "Crafting Terminal", 20, 1, item("toms_storage:ts.crafting_terminal"), after=["sifter"],
           optional=True,
           text="This terminal has a crafting grid that takes its ingredients straight from your storage."),
     quest("controller", "Storage Controller", 20, 3.75, item("functionalstorage:storage_controller"), after=["sifter"],
@@ -116,7 +116,7 @@ QUESTS = [
           text="Crushed andesite gives aluminium pieces with an iron mesh or better, and four pieces make one "
                "raw aluminium. Macerate raw aluminium instead of smelting it at once, because you get more "
                "metal that way. An anvil on compressed andesite gives bauxite, which holds aluminium as well."),
-    quest("diode_ores", "Gallium and Arsenic", 14, 8.25, [item("gtceu:raw_realgar", 4), item("gtceu:raw_sphalerite", 4)],
+    quest("diode_ores", "Gallium and Arsenic", 14, 8, [item("gtceu:raw_realgar", 4), item("gtceu:raw_sphalerite", 4)],
           after=["assembler"],
           text=["The first diodes in good circuits are made of gallium arsenide. Realgar from crushed andesite gives "
                 "arsenic in a centrifuge. Sphalerite, which you make from zinc pieces, gives a little gallium in "

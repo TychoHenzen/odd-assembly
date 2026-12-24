@@ -658,7 +658,7 @@ class GeneratorTest(unittest.TestCase):
                 (gate("big", "Big", 0, 1.2, check(), text="T"), "one/big: covers start at drawn size", "right"),
                 (quest("far", "Far", 4, 0, check(), after=["start"], text="T"),
                  "one/far: the line from start runs under other", "right"),
-                (quest("back", "Back", -3, 0, check(), after=["start"], text="T"),
+                (quest("back", "Back", -3, 0, check(), after=["one/start"], text="T"),
                  "one/back: stands left of or level with start", "right"),
                 (quest("up", "Up", 5, -2, check(), after=["start"], text="T"),
                  "one/up: stands above or level with start", "down")):

@@ -117,7 +117,7 @@
 			tasks: [{ count: 4L, id: "3DDD8DDFE5361739", item: "odd:thermal_core", type: "item" }]
 			title: "Thermal Core"
 			x: 6.0d
-			y: 8.25d
+			y: 8.0d
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "62A2532A310B1993" "29E2387F2DD13C30"]

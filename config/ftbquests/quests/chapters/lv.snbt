@@ -202,7 +202,7 @@
 			tasks: [{ id: "7EFB626DE7CA9DDD", item: "toms_storage:ts.crafting_terminal", type: "item" }]
 			title: "Crafting Terminal"
 			x: 20.0d
-			y: 0.75d
+			y: 1.0d
 		}
 		{
 			dependencies: ["3AC68D892CBCAA69"]
@@ -243,7 +243,7 @@
 			tasks: [{ count: 4L, id: "386E9E6787A1F6EE", item: "gtceu:raw_realgar", type: "item" } { count: 4L, id: "0346D150AD398719", item: "gtceu:raw_sphalerite", type: "item" }]
 			title: "Gallium and Arsenic"
 			x: 14.0d
-			y: 8.25d
+			y: 8.0d
 		}
 		{
 			dependencies: ["4D04E53CBEF0EF61"]

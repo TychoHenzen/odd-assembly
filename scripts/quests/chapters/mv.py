@@ -36,7 +36,7 @@ QUESTS = [
     quest("mv_sensor", "MV Sensor", 14, 3.75, item("gtceu:mv_sensor"),
           after=["botania/elemental_runes", "good_circuit"],
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."),
-    quest("mv_motor", "MV Motor", 6, 10.5, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply"],
+    quest("mv_motor", "MV Motor", 6, 10, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply"],
           text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
                "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
     quest("mv_pump", "MV Pump", 10, 11.25, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve"],

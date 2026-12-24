@@ -79,7 +79,7 @@ QUESTS = [
                 "The floor and the lid are ten blocks of explosion-clad steel with steel frame boxes in the corners. Between them "
                 "stand four gearboxes, the hulls and the harness. The catalyst is an LV piston.",
                 "The blast site sets the pace here, because each field uses up a whole blast."]),
-    quest("thermal_core", "Thermal Core", 6, 8.25, item("odd:thermal_core", 4), after=["cores", "odd2/clad", "coil_field"],
+    quest("thermal_core", "Thermal Core", 6, 8, item("odd:thermal_core", 4), after=["cores", "odd2/clad", "coil_field"],
           text=["For furnaces, alloy smelters, arc furnaces, extruders, turbines and the pyrolyse oven.",
                 "It takes ten blocks of clad steel, eight of firebricks and four cupronickel coils, and blaze powder is the catalyst. A blast, a kiln "
                 "and another field all work for this one, so make it the last of the four that you automate."]),

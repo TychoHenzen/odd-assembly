@@ -117,7 +117,7 @@
 			tasks: [{ id: "44C6E0A021FD5415", item: "ae2:item_storage_cell_1k", type: "item" }]
 			title: "1k Storage Cell"
 			x: 10.0d
-			y: 7.5d
+			y: 9.75d
 		}
 		{
 			dependencies: ["3439BC1DB8C2B61F"]
@@ -146,8 +146,8 @@
 			rewards: [{ id: "079C73D53FED1ECB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "4FE941478CBE302D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5C154A61B421CBDF", item: "ae2:1k_crafting_storage", type: "item" } { id: "53A222216DDD8ECA", item: "ae2:crafting_accelerator", type: "item" }]
 			title: "Crafting CPU"
-			x: 16.0d
-			y: 7.5d
+			x: 15.0d
+			y: 12.0d
 		}
 		{
 			dependencies: ["79E69FC3F80DD517"]
@@ -156,8 +156,8 @@
 			rewards: [{ id: "6668777C09C07B18", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "00C070911C947CEF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "383977F5DA666369", item: "ae2:pattern_encoding_terminal", type: "item" } { count: 8L, id: "2CB54C2B0F982A17", item: "ae2:blank_pattern", type: "item" }]
 			title: "Patterns"
-			x: 16.0d
-			y: 3.0d
+			x: 12.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["212B26EBD72DC407"]
@@ -168,8 +168,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "0EFFC88513CEC7C0", item: "ae2:facade", type: "item" }]
 			title: "Facades"
-			x: 17.0d
-			y: 1.5d
+			x: 18.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F"]
@@ -178,19 +178,18 @@
 			rewards: [{ count: 4, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
 			title: "Molecular Assembler"
-			x: 18.0d
-			y: 5.25d
+			x: 19.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F"]
 			description: ["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes the ingredients of its processing patterns in." "" "The result has to come back into the network. Let the machine eject into the provider, or put an import bus or an interface on the output bus." "" "Set the programmed circuit in the machine itself and give each circuit setting its own machine. GregTech's own ME buses arrive at EV."]
-			hide_dependency_lines: true
 			id: "496AA7496B4B78C6"
 			rewards: [{ count: 8, id: "46CD7107D5D55497", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "2AC3CFF2B0015AC8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6E64B6CA6FF5DF10", item: "ae2:pattern_provider", type: "item" }]
 			title: "Autocraft with GregTech"
-			x: 22.0d
-			y: 5.25d
+			x: 24.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "03E24B4F2DB96491"]
@@ -199,8 +198,8 @@
 			rewards: [{ count: 4, id: "2D4FB08CC93CAB31", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CB090C0969C8782", item: "applied_extended_crafting:table_advanced_pattern_provider", type: "item" }]
 			title: "Autocraft in the Big Table"
-			x: 24.0d
-			y: 1.5d
+			x: 35.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "1682F88C6E864AEF"]
@@ -211,8 +210,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "3E71D92F7D48121C", type: "checkmark" } { count: 2L, id: "40A1A59468A7B610", item: "ae2:level_emitter", type: "item" }]
 			title: "Teach the Network Patience"
-			x: 24.0d
-			y: 9.0d
+			x: 33.0d
+			y: 11.25d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]
@@ -221,8 +220,8 @@
 			rewards: [{ count: 2, id: "43731C05C94B27D2", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7B7F2091201B7700", item: "merequester:requester", type: "item" }]
 			title: "ME Requester"
-			x: 26.0d
-			y: 7.5d
+			x: 25.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]
@@ -231,8 +230,8 @@
 			rewards: [{ count: 2, id: "592360C97619E5BE", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D62954C2FFD3FC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5FCFF9ECAC51DCBB", item: "ae2netanalyser:network_analyser", type: "item" }]
 			title: "Find the Bottleneck"
-			x: 26.0d
-			y: 4.5d
+			x: 25.0d
+			y: 2.25d
 		}
 	]
 	title: "6. ME Network"

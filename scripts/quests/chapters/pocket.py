@@ -20,7 +20,7 @@ QUESTS = [
                "Each 8 walls take one, so a room asks for four. A molecular assembler or Create's mechanical "
                "crafters make them without you.",
                "A facade cover put on the side of a GregTech machine makes that side look like the block."]),
-    quest("walls", "Compact Machine Walls", 2, 2.25, item("compactmachines:wall", 26), after=["anchor", "facade_covers"],
+    quest("walls", "Compact Machine Walls", 2, 2, item("compactmachines:wall", 26), after=["anchor", "facade_covers"],
           text="Eight blocks of polished deepslate and one facade cover make eight walls. The orechid is not the "
                "only use for deepslate."),
     gate("first_room", "A Room in a Box", 4, 3.75, [item("compactmachines:machine_tiny"), item("compactmachines:personal_shrinking_device")],
