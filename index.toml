@@ -50,7 +50,7 @@ hash = "17f38a4a0d3b9699705ba5b28f0417e05510dc4e7b82eac026a9ce3edc35a67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "e35a8bbfeb49a6ebd57ea59528edb60e1cecddaa93bff51bc6c6af515b4b3d1c"
+hash = "c8ef2bfb20fdffe055d1e4f93fa830070631743a7f7aadf1aa92f20e08f265ae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -233,6 +233,10 @@ file = "kubejs/assets/odd/textures/item/silicon_seed.png"
 hash = "89d6384bafecb3fa3e4475283c24fb30802470548868db4a776fa6bb4049ced3"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/tempered_rivets.png"
+hash = "2368f2822e558434fd410ae6540fdc6ddb2713747a604daa4acc238358519300"
+
+[[files]]
 file = "kubejs/data/computercraft/lua/rom/modules/turtle/odd.lua"
 hash = "c930ab6488ae3062935c68aeab143de025e0f4a56f6924681604ed307d00216b"
 
@@ -362,7 +366,7 @@ hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "5491ccca4275254b5526c31a2acfff165899112ced6f4934f637d9126ea7875c"
+hash = "0624e39050129228dc15d79994ec6a18fb8ca348d57603cc6e406dd602766c02"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -410,7 +414,7 @@ hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "483899cd282ead2fab1f05219082c35b9353a829ce131e1c6fa0f442a4883c94"
+hash = "e602cb652b8d9c25328bfc372089effe3975526864525b23093ddf7e24e26def"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
