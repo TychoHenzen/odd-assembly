@@ -160,6 +160,9 @@ for wood, sapling in TREES.items():
         (f"stripping {wood} logs", [f"minecraft:{wood}_log", "!#minecraft:axes"], [f"minecraft:stripped_{wood}_log"]),
     ]
 ACTIONS += [
+    # An iron plate and a block in a crafting grid, with no recipe in the data. The craft takes any
+    # block, so one stands for all of them. ASSUMPTION: cobblestone, which every skyblock player has.
+    ("making GregTech facade covers", ["#forge:plates/iron", "minecraft:cobblestone"], ["6 gtceu:facade_cover"]),
     ("oak leaves decay", ["minecraft:oak_sapling", "!minecraft:dirt"], ["minecraft:apple"]),
     ("mangrove roots", ["minecraft:mangrove_propagule", "!minecraft:dirt"], ["minecraft:mangrove_roots"]),
 ]

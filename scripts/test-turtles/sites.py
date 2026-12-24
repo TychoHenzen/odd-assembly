@@ -94,6 +94,16 @@ def dip_site(sites, x, y, z, kind, item, pool, product):
     sites.expect(x, y - 1, z, (product, 16))
 
 
+def chisel_site(sites, x, z):
+    """A mechanical chisel on the floor, driven by a creative motor, with its
+    filter on the stone insulator. 8 smooth stone fall on it, and it must make
+    8 insulators and nothing else."""
+    sites.add(f"setblock {x} 100 {z} rechiseledcreate:mechanical_chisel[facing=up,axis_along_first=false]",
+              f"setblock {x} 100 {z - 1} create:creative_motor[facing=south]",
+              f'data merge block {x} 100 {z} {{Filter:{{id:"odd:stone_insulator",Count:1b}}}}',
+              f'summon minecraft:item {x}.5 102 {z}.5 {{Item:{{id:"minecraft:smooth_stone",Count:8b}}}}')
+
+
 def fields(sites):
     sites.add("fill 4032 98 4000 4143 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
               "fill 4032 99 4000 4143 99 4015 minecraft:stone")
@@ -147,6 +157,7 @@ def world(sites):
     sites.turtle(4086, 100, 4008, ["strike steel 1"])
     sites.expect(4086, 100, 4007, ("gtceu:magnetic_steel_rod", 16))
     sites.add("schedule function odd_test:storm 22s")
+    chisel_site(sites, 4092, 4011)
     room(sites)
 
 
@@ -175,22 +186,35 @@ def basic(sites):
     sites.expect(4014, 100, 4011, ("ae2:charged_certus_quartz_crystal", 48))
 
 
-# What the test must find lying on the ground: (item, x, z).
+# What the test must find lying on the ground: (item pattern, "x y z") and
+# optionally, as a third value, "total" for the exact count of items that the
+# pattern matches and "only" for the rule that nothing else lies within 3
+# blocks.
 GROUND = {
     "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
     "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4080 101 4003"],
               ["gtceu:steel_plate", "4084 100 4003"], ["gtceu:crushed_\\w+_ore", "4088 100 4003"],
-              ["odd:resist_wafer", "4076 101 4003"]],
+              ["odd:resist_wafer", "4076 101 4003"],
+              ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
 GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000 4143 4015"),
           "world": (world, "4032 4000 4095 4015")}
+
+
+def ground_entry(item, at, *rules):
+    """One thing the test must find on the ground, with the rules that follow
+    its position in GROUND."""
+    entry = {"item": item, "at": at}
+    for rule in rules:
+        entry.update(rule)
+    return entry
 
 
 def main(group, folder):
     build, area = GROUPS[group]
     sites = Sites()
     build(sites)
-    x0, z0, x1, z1 = area.split()
+    x0, z0, x1, _ = area.split()
     loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
     written = {
         "build": "\n".join(sites.commands),
@@ -205,7 +229,7 @@ def main(group, folder):
         with open(os.path.join(folder, name + ".mcfunction"), "w", newline="\n") as file:
             file.write(text + "\n")
     print(json.dumps({"turtles": sites.turtles, "chests": sites.chests,
-                      "ground": [{"item": item, "at": at} for item, at in GROUND[group]]}))
+                      "ground": [ground_entry(*row) for row in GROUND[group]]}))
 
 
 if __name__ == "__main__":

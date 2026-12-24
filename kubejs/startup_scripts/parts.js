@@ -74,6 +74,17 @@ StartupEvents.registry('block', event => {
   block('wiring_harness', 'Wiring Harness', 'metal', 'pickaxe', 1.5).textureAll(face('wiring_harness'))
   block('crystal_bed', 'Crystal Bed', 'stone', 'pickaxe', 1.5).textureAll(face('crystal_bed'))
   block('crystal_cluster', 'Grown Crystal Bed', 'glass', 'pickaxe', 1.5).textureAll(face('crystal_cluster'))
+  // The only part that a chisel makes (docs/ROADMAP.md, section 7.9). The
+  // model is a stack of ribbed discs on a pin, like the insulator that holds
+  // a wire on a power pole. A chisel only takes blocks, so the part is a
+  // block. Nothing else in the pack places it.
+  block('stone_insulator', 'Stone Insulator', 'stone', 'pickaxe', 1.5)
+    // check_pack: ignore
+    .model('odd:block/stone_insulator')
+    // check_pack: end
+    .notSolid()
+    .renderType('cutout')
+    .box(3, 0, 3, 13, 16, 13, true)
   ;['cupronickel', 'kanthal'].forEach(metal => {
     const name = `${metal}_winding`
     block(name, `${metal.charAt(0).toUpperCase()}${metal.slice(1)} Winding`, 'metal', 'pickaxe', 2)

@@ -4,6 +4,7 @@ Usage: python scripts/test_checks.py
 """
 import contextlib
 import importlib
+import importlib.util
 import io
 import json
 import os
@@ -24,7 +25,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import coil, exports, factory, gates, lychee  # noqa: E402
+from checks import coil, exports, factory, gates, insulator, lychee, rechiseled  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems  # noqa: E402
@@ -464,6 +465,91 @@ class ReferenceTest(unittest.TestCase):
         supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
         self.assertEqual(supply["tasks"], [item("gtceu:magnetic_steel_rod", 32)])
 
+    @staticmethod
+    def shaped_recipe(script, head, id_name):
+        """Returns the ingredient table of the shaped recipe that opens with head and ends with .id(id_name)."""
+        found = re.search(re.escape(head) + r" \{(.*?)\}\)\.id\(" + id_name + r"\)", script, re.S)
+        if found is None:
+            raise AssertionError(f"the recipe {id_name} moved")
+        return found.group(1)
+
+    def test_a_pattern_provider_takes_a_facade(self):
+        # E1: the mod's own grid with the gap in the middle filled by a facade, and the old recipe removed first.
+        script = server_scripts()["ae2.js"]
+        self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
+        self.assertIn("event.remove({ id: providerRecipe })", script)
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        table = self.shaped_recipe(script, head, "providerRecipe")
+        for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
+                                ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
+                                ("f", "ae2:facade")):
+            self.assertIn(f"{key}: '{ingredient}'", table)
+
+    def test_a_wall_takes_a_facade_cover(self):
+        # E2: eight walls, a facade cover in the middle of the polished deepslate.
+        script = server_scripts()["compact_crafting.js"]
+        self.assertIn("const wallRecipe = 'compactmachines:wall'", script)
+        self.assertIn("event.remove({ id: wallRecipe })", script)
+        head = "event.shaped('8x compactmachines:wall', ['DDD', 'DFD', 'DDD'],"
+        table = self.shaped_recipe(script, head, "wallRecipe")
+        self.assertIn("D: 'minecraft:polished_deepslate'", table)
+        self.assertIn("F: 'gtceu:facade_cover'", table)
+
+    def test_the_facade_crafts_and_the_cable_form_of_the_provider_stay(self):
+        # Keeps: no script removes the facade crafts, so facades still come out of a grid, and the cable form of
+        # the provider still converts to the block form.
+        for name, script in server_scripts().items():
+            self.assertNotIn("pattern_providers_interface_alt", script, name)
+            for crafted in ("ae2:special/facade", "gtceu:crafting/facade_cover"):
+                self.assertNotIn(crafted, script, name)
+            for facade in ("ae2:facade'", "gtceu:facade_cover'"):
+                self.assertNotRegex(script, r"remove\(\{[^}]*" + re.escape(facade), name)
+
+    def test_only_the_provider_and_the_wall_take_a_facade_or_a_cover(self):
+        # Keeps: every MV machine recipe stays as it is, with its core and no new cover. Each facade item may
+        # appear once in all the server scripts, and the two tests above show that the one place is its recipe.
+        scripts = server_scripts()
+        for ingredient, owner in (("ae2:facade", "ae2.js"), ("gtceu:facade_cover", "compact_crafting.js")):
+            quoted = re.compile("['\"]" + re.escape(ingredient) + "['\"]")
+            seen = {name: len(quoted.findall(script)) for name, script in scripts.items()}
+            self.assertEqual({name: count for name, count in seen.items() if count}, {owner: 1}, ingredient)
+
+    def test_the_pack_check_knows_both_facade_crafts_and_needs_a_block_for_each(self):
+        from checks import ae2, recipes, world
+        actions = {name: (inputs, outputs) for name, inputs, outputs in [*ae2.ACTIONS, *world.ACTIONS]}
+        self.assertEqual(actions["making AE2 facades"],
+                         (["minecraft:cobblestone", "4 ae2:cable_anchor"], ["4 ae2:facade"]))
+        self.assertEqual(actions["making GregTech facade covers"],
+                         (["#forge:plates/iron", "minecraft:cobblestone"], ["6 gtceu:facade_cover"]))
+        # The two recipes have no JSON, so the actions stand in for them.
+        self.assertLessEqual({"ae2:facade", "gtceu:crafting_facade_cover"}, recipes.IGNORED)
+
+    def test_the_ae2_gear_quest_teaches_facades_and_gates_what_needs_them(self):
+        from chapters import ae2
+        quests = {entry["key"]: entry for entry in ae2.QUESTS}
+        facades = quests["facades"]
+        self.assertEqual((facades["shape"], facades["tasks"], facades["after"]),
+                         ("gear", [item("ae2:facade", 4)], ["patterns"]))
+        words = " ".join(facades["text"])
+        for part in ("cable anchor on each of its four sides", "pattern provider takes one", "molecular assembler",
+                     "hides the cable behind that block's look"):
+            self.assertIn(part, words)
+        for key in ("assembler", "autocraft"):
+            self.assertIn("facades", quests[key]["after"], key)
+
+    def test_the_pocket_gear_quest_teaches_facade_covers_and_gates_the_walls(self):
+        from chapters import pocket
+        quests = {entry["key"]: entry for entry in pocket.QUESTS}
+        covers = quests["facade_covers"]
+        self.assertEqual((covers["shape"], covers["tasks"], covers["after"]),
+                         ("gear", [item("gtceu:facade_cover", 4)], ["anchor"]))
+        words = " ".join(covers["text"])
+        for part in ("iron plate and any full block", "Each 8 walls take one", "molecular assembler",
+                     "mechanical crafters", "side of a GregTech machine"):
+            self.assertIn(part, words)
+        self.assertIn("facade_covers", quests["walls"]["after"])
+        self.assertIn("polished deepslate and one facade cover", " ".join(quests["walls"]["text"]))
+
     def test_generated_ids_fit_in_a_signed_number(self):
         for number in range(200):
             self.assertLess(int(gen_quests.qid("chapter", str(number)), 16), 2 ** 63)
@@ -712,6 +798,98 @@ class GateTest(unittest.TestCase):
         rules = [entry for entry in coil_rules() if entry.name != coil.STRIKE]
         self.assertEqual(coil.coil_problems(rules, solve_coil), [f"a player cannot reach {coil.COIL}"])
 
+
+    def test_every_lv_and_mv_hull_takes_two_stone_insulators(self):
+        scripts = server_scripts()
+        lv, mv = scripts["chisel.js"], scripts["compact_crafting.js"]
+        self.assertIn("event.remove({ id: 'gtceu:shaped/lv_machine_hull' })", lv)
+        self.assertIn("event.remove({ id: 'gtceu:assembler/hull_lv' })", lv)
+        self.assertIn("['PLP', 'CHC', 'I I']", lv)
+        # The assembler's inputs may wrap over lines, so compare them on one line.
+        self.assertIn("'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'",
+                      " ".join(lv.split()))
+        self.assertIn("event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })", mv)
+        self.assertIn("['PLP', 'CHC', 'IFI']", mv)
+        self.assertIn("'2x odd:stone_insulator'", mv)
+        # The casing and the frame stay in every hull.
+        parts = ((lv, "H: 'gtceu:lv_machine_casing'"), (mv, "H: 'gtceu:mv_machine_casing'"),
+                 (mv, "F: 'odd:miniaturized_frame'"),
+                 (mv, "`2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame'"))
+        for text, part in parts:
+            self.assertIn(part, text)
+
+    def test_the_insulator_scan_sees_every_way_to_make_it_but_the_chisel(self):
+        makers = [
+            "event.shaped('odd:stone_insulator', ['A'], { A: 'x' })",
+            "event.stonecutting(\"odd:stone_insulator\", 'minecraft:stone')",
+            "event.recipes.create.cutting('odd:stone_insulator', 'minecraft:stone')",
+            "event.recipes.create.cutting(['odd:stone_insulator'], 'minecraft:stone')",
+            "event.recipes.gtceu.macerator('a').itemInputs('x').itemOutputs('a', 'odd:stone_insulator')",
+            "event.smelting(`odd:stone_insulator`, 'minecraft:stone')",
+            "event.custom({ type: 'x', result: { item: 'odd:stone_insulator' } })",
+            "const made = 'odd:stone_insulator'",
+        ]
+        for text in makers:
+            self.assertEqual(len(insulator.stray_insulator_uses({"a.js": text})), 1, text)
+        inputs = "// a stone_insulator\nevent.shaped('x', ['I'], {\n  I: 'odd:stone_insulator'\n})\n" \
+                 "event.recipes.gtceu.assembler('x').itemInputs('a',\n  '2x odd:stone_insulator').itemOutputs('b')\n"
+        self.assertEqual(insulator.stray_insulator_uses({"a.js": inputs}), [])
+        self.assertEqual(insulator.stray_insulator_uses({"b.js": "a\nb\nevent.stonecutting('odd:stone_insulator')"}),
+                         ["b.js:3: event.stonecutting('odd:stone_insulator')"])
+
+    def test_only_a_chisel_makes_the_stone_insulator(self):
+        files = insulator.insulator_files()
+        self.assertIn("kubejs/server_scripts/chisel.js", files)
+        self.assertEqual(insulator.stray_insulator_uses(files), [])
+        groups = list(rechiseled.pack_groups())
+        self.assertEqual(groups, [["minecraft:smooth_stone", "odd:stone_insulator"]])
+        found = {(inputs[0], tuple(inputs[1:]), outputs[0]) for _, inputs, outputs in rechiseled.actions(groups)}
+        self.assertIn(("minecraft:smooth_stone", ("!rechiseled:chisel",), "odd:stone_insulator"), found)
+        self.assertIn(("minecraft:smooth_stone", ("!rechiseledcreate:mechanical_chisel", "!@rotation"),
+                       "odd:stone_insulator"), found)
+
+    def test_the_pack_has_the_chisel_mods_and_a_picture_of_the_insulator(self):
+        root = os.path.dirname(HERE)
+        for name in ("rechiseled", "rechiseled-create", "supermartijn642s-core-lib"):
+            self.assertTrue(os.path.isfile(os.path.join(root, "mods", name + ".pw.toml")), name)
+        assets = os.path.join(root, "kubejs", "assets", "odd")
+        with open(os.path.join(assets, "models", "block", "stone_insulator.json"), encoding="utf-8") as file:
+            model = json.load(file)
+        self.assertEqual(model["textures"]["insulator"], "odd:block/stone_insulator")
+        self.assertGreaterEqual(len(model["elements"]), 4)
+        # Minecraft refuses a model whose display transform has a number for a scale.
+        for place, transform in model["display"].items():
+            for field in ("rotation", "scale", "translation"):
+                self.assertIn(len(transform.get(field, [0, 0, 0])), (3,), place)
+        self.assertTrue(os.path.isfile(os.path.join(assets, "textures", "block", "stone_insulator.png")))
+        with open(os.path.join(root, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
+            self.assertIn(".model('odd:block/stone_insulator')", file.read())
+
+    def test_the_quest_book_teaches_the_chisel_and_gates_the_lv_hull(self):
+        lv = importlib.import_module("chapters.lv")
+        quests = {q["key"]: q for q in lv.QUESTS}
+        gate = quests["insulator"]
+        self.assertEqual(gate["shape"], "gear")
+        self.assertEqual(gate["after"], ["steam/lv_casing"])
+        self.assertIn('odd:stone_insulator', json.dumps(gate["tasks"]))
+        self.assertEqual(quests["hull"]["after"], ["insulator"])
+        text = " ".join(gate["text"])
+        for part in ("every LV and MV machine hull takes two", "chisel", "smooth stone", "mechanical chisel", "filter"):
+            self.assertIn(part.lower(), text.lower())
+        mv = {q["key"]: q for q in importlib.import_module("chapters.mv").QUESTS}
+        self.assertIn("two stone insulators", " ".join(mv["mv_hull"]["text"]))
+
+    def test_the_world_test_chisels_eight_smooth_stone_into_eight_insulators(self):
+        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+        sites = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sites)
+        built = sites.Sites()
+        sites.world(built)
+        commands = "\n".join(built.commands)
+        self.assertIn('rechiseledcreate:mechanical_chisel[facing=up', commands)
+        self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
+        self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
+        self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
 
 class FactoryTest(unittest.TestCase):
     def test_counts_through_a_chain_and_stops_at_a_loop(self):

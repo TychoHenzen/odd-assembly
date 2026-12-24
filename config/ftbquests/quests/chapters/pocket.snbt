@@ -23,7 +23,19 @@
 		}
 		{
 			dependencies: ["4BDCB56CCC60A9E1"]
-			description: ["Eight blocks of polished deepslate make eight walls. The orechid is not the only use for deepslate."]
+			description: ["A facade cover looks like a block. Put an iron plate and any full block in a crafting grid, and you get six covers that wear that block's look." "" "Each 8 walls take one, so a room asks for four. A molecular assembler or Create's mechanical crafters make them without you." "" "A facade cover put on the side of a GregTech machine makes that side look like the block."]
+			id: "130C98E621572E40"
+			rewards: [{ id: "79278709C2BF89EB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "23677EF58029FF5E", item: "gtceu:facade_cover", type: "item" }]
+			title: "Facade Covers"
+			x: 1.0d
+			y: 0.75d
+		}
+		{
+			dependencies: ["4BDCB56CCC60A9E1" "130C98E621572E40"]
+			description: ["Eight blocks of polished deepslate and one facade cover make eight walls. The orechid is not the only use for deepslate."]
 			id: "73D682B3BB2FCCEE"
 			rewards: [{ id: "105489EA5ED21151", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3F75A816E0AECC21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 26L, id: "746624A940A0AAFB", item: "compactmachines:wall", type: "item" }]

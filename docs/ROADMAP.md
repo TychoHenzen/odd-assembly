@@ -141,8 +141,8 @@ crafting column, and section 5 explains the resource column.
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps, anvil cracking | Clamp kiln for all bricks, deployer line for vacuum tubes, latex pools for circuit boards, Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
-| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames in every MV hull, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
+| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, stone insulators from a chisel in every hull, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
+| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
 | IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
@@ -509,6 +509,9 @@ their tier.
   Autocrafting works by putting pattern providers next to GregTech machines' ordinary
   input buses. A void world has no meteorites, so a mixer makes sky stone dust and a
   forming press makes the processor presses.
+  Every pattern provider takes an AE2 facade (any block's) in the middle of its recipe,
+  so the facade craft is a gate that a factory meets once per automated machine. A molecular
+  assembler makes facades without a player.
 - **HV:** 16k cells, Applied Flux and ExtendedAE basics, such as the extended pattern
   provider. A polarizer charges certus quartz.
 - **EV:** 64k cells, the assembler matrix, singularities, and GregTech's own ME input and
@@ -546,6 +549,7 @@ after a recipe change.
 | Magnetic steel rods | 188 | Tesla coils, `strike steel` |
 | Clad steel | 60 (5 blasts) | `blast clad` with an advanced turtle |
 | Frames | 66 (16 fields) | `field miniaturized_frame` |
+| Stone insulators | 132 (two in each of the 66 MV hulls) | A mechanical chisel with its filter on the insulator |
 | Coils | 24 (4 fields) | `field cupronickel_coil` |
 | Machine cores | 60 (15 fields) | `field forge_core` and so on |
 | Wiring harnesses | 15 | Advanced auto table |
@@ -561,6 +565,28 @@ runs. Until then each LV circuit takes two, and only a deployer line makes them.
 `check_pack.py --gates` lists every `odd:` part with its users, and every recipe that goes
 around it. The ways around are the phosphorus doped wafers, which need an HV blast furnace, and
 the stock silicon wafer diodes, which skip the doped junction on purpose.
+
+### 7.9 Chiseling
+
+Rechiseled adds the chisel, a hand tool that turns a block into another variant of the same
+group, and Rechiseled: Create adds the mechanical chisel. It works like Create's mechanical saw:
+a shaft turns it, a belt, a funnel or a dropped item feeds it, and a filter picks the variant.
+Both mods read their groups from data files, not from recipes, so `check_pack.py` reads the
+pack's own groups from `kubejs/data/*/chiseling_recipes` (`scripts/checks/rechiseled.py`).
+
+| Tier | Gate | Item | Amount | Hand route | Automation |
+|------|------|------|--------|------------|------------|
+| LV | Stone insulators | `odd:stone_insulator` | 2 in every LV hull, one beside each cable | Chisel on a block of smooth stone, one block for one insulator | Mechanical chisel, filter on the insulator |
+| MV | Stone insulators | `odd:stone_insulator` | 2 in every MV hull, next to the frame | The same | The same, because the 66 hulls of a factory take 132 |
+
+The insulator is a block, because a chisel only works on blocks, and it looks like the stack of
+ribbed discs that holds a wire on a power pole. Nothing but the chisel makes it: no stonecutter,
+saw or crafting grid recipe has it as a result. The group holds smooth stone and the insulator, so
+the chisel also turns an insulator back into smooth stone. Smooth stone is cheap, so the gate is the act
+of chiseling, and not the stone. A turtle cannot work the chisel's screen, so a turtle program cannot
+replace the mechanical chisel. The chisel's decorative variants stay free. Steam hulls are bricks and
+take no insulator. `scripts/test-turtles.ps1 -Group world` drops 8 smooth stone on a filtered
+mechanical chisel and expects exactly 8 insulators and nothing else.
 
 ## 8. Ores, unification and compression
 
@@ -600,6 +626,8 @@ because of the limits on size and loading.
   developed wafers, doped junctions, heart valves, charged certus, an MV emitter and MV
   sensors. The 5x5 table makes four of them at once. It must not take the MV field
   generator, whose superconductor needs an HV blast furnace.
+- A wall takes one GregTech facade cover (any block's) in the middle of 8 polished
+  deepslate and makes 8 walls, so a room asks for 4 covers.
 - A room is 26 walls and one block in a miniaturization field, with an anchor as the
   catalyst. Copper, iron, gold, aluminium, diamond and netherite blocks set the size.
 - **Loading is solved.** No room is larger than its chunk, and a turtle with a chunk
@@ -760,6 +788,7 @@ The versions are the latest 1.20.1 Forge files on CurseForge as of 2026-12-22.
 | done | LDLib | 1.0.52.a | Replaces the 1.0.40.b inside GregTech, which loads an EMI class too early and crashes every client with EMI 1.1.24 |
 | done | Kiwi | 11.10.3 | Lychee's crafts that tick at random need it |
 | done | Compact Machines | 6.0.3 | Section 9 |
+| done | Rechiseled, Rechiseled: Create | 1.3.0, 1.1.1 | The chisel and the mechanical chisel (section 7.9). They need SuperMartijn642's Core Lib 1.1.29, Config Lib 1.1.8.1 and Fusion 1.3.18.1 |
 
 CC: Tweaked comes from Modrinth, because CurseForge has no 1.20.1 file newer than
 1.113.1, and that version crashes with Create 6. KubeJS Botania 1.4.0 is not in

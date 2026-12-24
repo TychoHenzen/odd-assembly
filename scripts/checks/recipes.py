@@ -9,13 +9,13 @@ fit `machine`, for example:
 """
 from collections import Counter
 
-from . import ae2, blood_magic, botania, create, lychee
+from . import ae2, blood_magic, botania, create, lychee, rechiseled
 from .adapter import crafting, grid, machine
 from .rules import Slot, need
 
 # Mods with several recipe types have a module each. It holds their ADAPTERS, the types
 # they IGNORE, and the ACTIONS that need no recipe.
-MODULES = (create, botania, blood_magic, lychee, ae2)
+MODULES = (create, botania, blood_magic, lychee, ae2, rechiseled)
 
 
 def stonecutting(recipe, context):
@@ -201,7 +201,9 @@ IGNORED = {
         "tippedarrow")),
     *("computercraft:" + name for name in (
         "clear_colour", "colour", "disk", "printout", "pocket_computer_upgrade", "turtle_upgrade")),
-    "functionalstorage:framed_recipe", "gtceu:crafting_facade_cover", "gtceu:crafting_tool_head_replace",
+    "functionalstorage:framed_recipe", "gtceu:crafting_tool_head_replace",
+    # Has no JSON to read, so the action "making GregTech facade covers" in world.py stands for it.
+    "gtceu:crafting_facade_cover",
     # They copy or color tickets, and carry a wallet's coins over into a better wallet.
     # ASSUMPTION: no quest or recipe asks for a ticket or for a wallet above leather.
     *("lightmanscurrency:" + name for name in ("crafting_wallet_upgrade", "ticket", "ticket_master", "coupon")),

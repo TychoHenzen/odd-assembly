@@ -24,8 +24,9 @@ QUESTS = [
                 "covers."]),
     gate("mv_hull", "MV Machine Hull", 4, 7.5, item("gtceu:mv_machine_hull"),
          after=["mv_casing", "miniature/first_craft"],
-         text=["Every MV hull takes an MV casing and a miniaturized frame. Build the turtle for the frames before you "
-               "build many machines.",
+         text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "
+               "the frames before you build many machines, and set a mechanical chisel to the insulator, because the "
+               "hulls take dozens of them.",
                "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls "
                "go into each field of cores. The chapter Miniaturization goes on from here."]),
     quest("mv_emitter", "MV Emitter", 8, 0, item("gtceu:mv_emitter"),
