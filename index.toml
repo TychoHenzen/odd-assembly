@@ -169,6 +169,10 @@ file = "kubejs/assets/odd/textures/block/cupronickel_winding_top.png"
 hash = "a6505b77ec50c9fdea5376b46cf927ae621705b31686445c4449b7b4d62793d1"
 
 [[files]]
+file = "kubejs/assets/odd/textures/block/field_core.png"
+hash = "1c513ca83bfaee398396dcd39076c3dc574a2bb570dd471414c43eb0ba734b7e"
+
+[[files]]
 file = "kubejs/assets/odd/textures/block/forge_core.png"
 hash = "492326ad63bc067d0eab3ea75066385be0827c1990273892c6cc538146d3b7dd"
 
@@ -217,6 +221,10 @@ file = "kubejs/assets/odd/textures/item/doped_junction.png"
 hash = "c1864e444fe7369de5ea0694f4af840998ad96c640fc274a2338a9a1bf35e789"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/field_catalyst.png"
+hash = "063873e62a9753b9e0c25467f870060ca52fd18e329c74b3f5dc3083ba34f484"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/heart_valve.png"
 hash = "e5a89141a82d219d94bd169c80d202aec9a4eb005f74b483d30a4711279729a9"
 
@@ -238,7 +246,7 @@ hash = "c930ab6488ae3062935c68aeab143de025e0f4a56f6924681604ed307d00216b"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/modules/turtle/odd_fields.lua"
-hash = "562bf6cc9810d2d902fab277f02f6d86bcc1e2b5ad22cfc90ff71bff2c4b0868"
+hash = "0d8c381b315cc83e7b9f8a20482bf3935533a1d506792784eafdad4b87b84c2f"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/blast.lua"
@@ -287,6 +295,10 @@ hash = "e85c95911e24b051c41aafc89c516b4d61fa1caf9a65d46d1625dc5bb7c1dc08"
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/cupronickel_coil.json"
 hash = "ecfa053d9fdf2600b69578d8f8a6882cdd41f3c52c6ae97ade64dc70c759bb34"
+
+[[files]]
+file = "kubejs/data/odd/recipes/compact_crafting/field_core.json"
+hash = "e66fcd9d6a05b0ddf16afcd5342353961d77a18019f7853f7166e618968e70cf"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/forge_core.json"
@@ -370,7 +382,11 @@ hash = "db3a904bf0261440ff49803ad582d483df40a5c8efad7d55b2284ee5995b1ba3"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "7ee295907ff73f12436532d7bd6046a421a2c2019447845f882438bd8027e30c"
+hash = "1dd1a35fa7cbf8207439f3370cd952924ef391c39ee2585d58cce1ccedb16475"
+
+[[files]]
+file = "kubejs/server_scripts/field_generators.js"
+hash = "0399f5b9f5570cdec93207d6e20e2a92c321bcb6e25ee85abb98aa70e43e3401"
 
 [[files]]
 file = "kubejs/server_scripts/latex.js"
@@ -410,7 +426,7 @@ hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "483899cd282ead2fab1f05219082c35b9353a829ce131e1c6fa0f442a4883c94"
+hash = "df293c3b3716aaf19f93d699f99bc51fd3d705db3921cc370e91624b917a5db8"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
