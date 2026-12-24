@@ -156,7 +156,11 @@ ServerEvents.recipes(event => {
     R: { tag: 'forge:rods/iron' },
     C: { item: 'create:andesite_casing' }
   })
-  casing('mv', 3, ['PPPPPP', 'PPRRPP', 'PRCCRP', 'PRCCRP', 'PPRRPP', 'PPPPPP'], {
+  // The corners of an MV casing take a carbon sheet, which only a falling
+  // anvil makes (lychee.js).
+  casing('mv', 3, ['FPPPPF', 'PPRRPP', 'PRCCRP', 'PRCCRP', 'PPRRPP',
+    'FPPPPF'], {
+    F: { item: 'odd:carbon_sheet' },
     P: { tag: 'forge:plates/aluminium' },
     R: { tag: 'forge:rods/steel' },
     C: { item: 'create:brass_casing' }

@@ -44,6 +44,13 @@ StartupEvents.registry('item', event => {
   part('doped_junction', 'Mana-Doped Junction')
   part('heart_valve', 'Heart Valve')
   part('pocket_anchor', 'Pocket Anchor')
+  // What the Ex Nihilo tools and the falling anvil make (docs/ROADMAP.md,
+  // section 7.10). Each comes from one form of crafting and nothing else
+  // (server_scripts/nihilo.js).
+  part('glass_wool', 'Glass Wool')
+  part('plant_fibre', 'Plant Fibre')
+  part('salt_crust', 'Salt Crust')
+  part('carbon_sheet', 'Carbon Sheet')
 })
 
 StartupEvents.registry('fluid', event => {
@@ -51,6 +58,11 @@ StartupEvents.registry('fluid', event => {
     .displayName('Photoresist')
     .thickTexture(0x96483C)
     .bucketColor(0x96483C)
+  // Sticky resin melted in a fired crucible. A resin board bonds with it.
+  event.create('odd:molten_resin')
+    .displayName('Molten Resin')
+    .thickTexture(0xC88A2E)
+    .bucketColor(0xC88A2E)
 })
 
 // Blocks, because a kiln, a blast, a dripstone or a field works on them in the world. The

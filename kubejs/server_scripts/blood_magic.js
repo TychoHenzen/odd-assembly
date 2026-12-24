@@ -33,11 +33,12 @@ ServerEvents.recipes(event => {
   event.remove({ output: 'gtceu:phenolic_circuit_board' })
   event.recipes.gtceu.assembler('odd:phenolic_board')
     .itemInputs('2x #forge:dusts/wood', 'bloodmagic:blankslate')
-    .inputFluids('gtceu:glue 100')
+    .inputFluids('gtceu:glue 100', 'odd:molten_resin 100')
     .itemOutputs('2x gtceu:phenolic_circuit_board')
     .duration(300)
     .EUt(30)
-  // The printed board takes GregTech's own amounts and no slate. Removing
+  // The printed board takes GregTech's own amounts and no slate, and two
+  // tufts of glass wool from a hammer (nihilo.js) for the fibre. Removing
   // every recipe for it leaves one etching recipe for each etchant and
   // reactor, so the amounts stay in one place.
   event.remove({ output: 'gtceu:phenolic_printed_circuit_board' })
@@ -45,7 +46,8 @@ ServerEvents.recipes(event => {
   Object.keys(etchants).forEach(fluid => {
     ;['chemical_reactor', 'large_chemical_reactor'].forEach(machine => {
       event.recipes.gtceu[machine](`odd:phenolic_printed_circuit_board_${fluid}`)
-        .itemInputs('gtceu:phenolic_circuit_board', '4x #forge:foils/silver')
+        .itemInputs('gtceu:phenolic_circuit_board', '4x #forge:foils/silver',
+          '2x odd:glass_wool')
         .inputFluids(`gtceu:${fluid} ${etchants[fluid]}`)
         .itemOutputs('gtceu:phenolic_printed_circuit_board')
         .duration(300)
@@ -68,8 +70,10 @@ ServerEvents.recipes(event => {
     event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
     event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
   })
+  // A pump seals with plant fibre, which only a crook gives (nihilo.js). The
+  // fibre packs the gland in place of a screw.
   event.shaped('gtceu:mv_electric_pump', ['SXV', 'dPw', 'VMC'], {
-    S: '#forge:screws/bronze',
+    S: 'odd:plant_fibre',
     X: '#forge:rotors/bronze',
     V: 'odd:heart_valve',
     P: 'gtceu:steel_normal_fluid_pipe',
@@ -80,7 +84,8 @@ ServerEvents.recipes(event => {
   }).id('odd:blood_magic/mv_electric_pump')
   event.recipes.gtceu.assembler('odd:mv_electric_pump')
     .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe', '#forge:screws/bronze',
-      '#forge:rotors/bronze', '2x odd:heart_valve', 'gtceu:mv_electric_motor')
+      '#forge:rotors/bronze', '2x odd:heart_valve', 'gtceu:mv_electric_motor',
+      '2x odd:plant_fibre')
     .itemOutputs('gtceu:mv_electric_pump')
     .duration(100)
     .EUt(30)
