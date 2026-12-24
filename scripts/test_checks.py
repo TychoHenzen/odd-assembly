@@ -41,6 +41,7 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms import FormExportTest, FormMechanismTest, FormQuestTest, FormScriptsTest  # noqa: E402, F401  (unittest.main runs them from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
