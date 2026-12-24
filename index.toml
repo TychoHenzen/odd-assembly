@@ -414,7 +414,7 @@ hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
 
 [[files]]
 file = "kubejs/startup_scripts/ore_factory.js"
-hash = "0b66066c0b2eaca7dd143a87b582ed0aadeb40ab310c878459a5ab7bda9fdc59"
+hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"

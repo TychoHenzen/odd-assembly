@@ -41,6 +41,7 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
 def server_scripts():
@@ -679,10 +680,12 @@ class GeneratorTest(unittest.TestCase):
                       subtitle="Sub", shape="gear", size=2, optional=True)]),
         }
         gen_quests.book = types.SimpleNamespace(
-            GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")], CHAPTERS=["one", "two"], BOOK_ICON="a:dirt", BOOK="{ }\n")
+            GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")], CHAPTERS=["one", "two"],
+            BOOK_ICON="a:dirt", BOOK="{ }\n")
         gen_quests.load_exports = lambda root: fake_exports()
         gen_quests.prices = types.SimpleNamespace(
-            Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2}, coin_chain=lambda root: [("a:stone", 1)])
+            Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2},
+            coin_chain=lambda root: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
         shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])
@@ -747,7 +750,8 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual([either[name] for name in ("dependency_requirement", "subtitle", "shape", "size", "optional")],
                          ["one_completed", "Sub", "gear", 2, True])
         picked = self.read("chapters/one.snbt")["quests"][0]["rewards"][-1]
-        self.assertEqual((picked["type"], [given["count"] for given in picked["table_data"]["rewards"]]), ("choice", [3, 1]))
+        counts = [given["count"] for given in picked["table_data"]["rewards"]]
+        self.assertEqual((picked["type"], counts), ("choice", [3, 1]))
         # The reward keeps its ID when the coins before it change.
         self.assertEqual(picked["id"], gen_quests.qid("one", "start", "choice", "0"))
 
@@ -943,8 +947,8 @@ class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
                  rule("bypass", ["a:dirt"], "a:machine"), rule("idle", ["a:dirt"], "odd:idle")]
-        found = {gate: (len(makers), len(users), around)
-                 for gate, makers, users, around in gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])}
+        report = gates.gate_report(rules, Solver(rules, {"a:dirt": ENDLESS}), ["odd:part", "odd:idle"])
+        found = {gate: (len(makers), len(users), around) for gate, makers, users, around in report}
         self.assertEqual(found, {"odd:part": (1, 1, [("a:machine", "bypass")]), "odd:idle": (1, 0, [])})
 
     def test_the_coil_check_accepts_a_rod_that_only_a_strike_or_an_hv_polarizer_makes(self):
@@ -1192,8 +1196,10 @@ class GateTest(unittest.TestCase):
 
 class FactoryTest(unittest.TestCase):
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
-        priced = [("machine", 0, [Slot(["odd:part"], 4, True)], "a:machine", 1), ("part", 0, [Slot(["a:block"], 1, True)], "odd:part", 2),
-                  ("block", 0, [Slot(["a:ingot"], 9, True)], "a:block", 1), ("ingot", 0, [Slot(["a:block"], 1, True)], "a:ingot", 9)]
+        priced = [("machine", 0, [Slot(["odd:part"], 4, True)], "a:machine", 1),
+                  ("part", 0, [Slot(["a:block"], 1, True)], "odd:part", 2),
+                  ("block", 0, [Slot(["a:ingot"], 9, True)], "a:block", 1),
+                  ("ingot", 0, [Slot(["a:block"], 1, True)], "a:ingot", 9)]
         recipe = {key: name for name, _, _, key, _ in priced}
         items, crafts = factory.demand({"a:machine": 3}, dict.fromkeys(recipe, 1), recipe, priced)
         self.assertEqual((items["odd:part"], items["a:block"], crafts["part"]), (12, 12, 6))
