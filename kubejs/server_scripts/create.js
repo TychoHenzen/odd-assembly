@@ -104,9 +104,7 @@ ServerEvents.recipes(event => {
   // Robot arms and conveyor modules. The mechanism takes the place of one cable. It holds
   // at least one cable itself, so GregTech's recycling never returns more than went in.
   const RUBBERS = ['rubber', 'silicone_rubber', 'styrene_butadiene_rubber']
-  // A brew in a vial goes into the conveyor module in place of its hand recipe, whose
-  // grid has no room for it (botania.js).
-  const movingParts = (tier, rod, cable, brew) => {
+  const movingParts = (tier, rod, cable) => {
     const part = `odd:${tier}_mechanism`
     const wire = `gtceu:${cable}_single_cable`
     const motor = `gtceu:${tier}_electric_motor`
@@ -129,12 +127,10 @@ ServerEvents.recipes(event => {
     RUBBERS.forEach(rubber => {
       event.remove({ id: `gtceu:shaped/conveyor_module_${tier}_${rubber}` })
       event.remove({ id: `gtceu:assembler/conveyor_module_${tier}_${rubber}` })
-      if (!brew) {
-        event.shaped(conveyor, ['RRR', 'MGM', 'RRR'], { R: `#forge:plates/${rubber}`, M: motor, G: part })
-          .id(`odd:create/${tier}_conveyor_module_${rubber}`)
-      }
+      event.shaped(conveyor, ['RRR', 'MGM', 'RRR'], { R: `#forge:plates/${rubber}`, M: motor, G: part })
+        .id(`odd:create/${tier}_conveyor_module_${rubber}`)
       event.recipes.gtceu.assembler(`odd:${tier}_conveyor_module_${rubber}`)
-        .itemInputs(brew ? [part, `2x ${motor}`, brew] : [part, `2x ${motor}`])
+        .itemInputs(part, `2x ${motor}`)
         .inputFluids(`gtceu:${rubber} 864`)
         .itemOutputs(conveyor)
         .duration(100)
@@ -142,7 +138,7 @@ ServerEvents.recipes(event => {
     })
   }
   movingParts('lv', 'steel', 'tin')
-  movingParts('mv', 'aluminium', 'copper', Item.of('botania:brew_vial', '{brewKey:"botania:speed"}').weakNBT())
+  movingParts('mv', 'aluminium', 'copper')
   movingParts('hv', 'stainless_steel', 'gold')
 
   // Machine casings only come from mechanical crafters, and the grid grows with the tier.

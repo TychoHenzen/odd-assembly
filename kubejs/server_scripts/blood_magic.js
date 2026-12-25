@@ -54,8 +54,7 @@ ServerEvents.recipes(event => {
   })
 
   // A heart valve is a rubber ring that a blood altar brought to life. Every MV pump beats
-  // with two of them, and a gasket from the Alchemical Reaction Chamber seals it (alchemy.js).
-  // A tier 1 altar is enough.
+  // with two of them. A tier 1 altar is enough.
   event.custom({
     type: 'bloodmagic:altar',
     input: { tag: 'forge:rings/rubber' },
@@ -69,10 +68,14 @@ ServerEvents.recipes(event => {
     event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
     event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
   })
-  // The grid has no room for a gasket, so only an assembler makes a pump.
+  // A gasket from the reaction chamber (alchemy.js) seals the pump, and a
+  // vial of the brew of speed from the brewery primes it. The grid has no
+  // room for them, so only an assembler makes a pump.
+  const speed = Item.of('botania:brew_vial', '{brewKey:"botania:speed"}')
   event.recipes.gtceu.assembler('odd:mv_electric_pump')
-    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe', '#forge:screws/bronze',
-      '#forge:rotors/bronze', '2x odd:heart_valve', 'gtceu:mv_electric_motor', 'odd:cut_gasket')
+    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe',
+      '#forge:screws/bronze', '#forge:rotors/bronze', '2x odd:heart_valve',
+      'gtceu:mv_electric_motor', 'odd:cut_gasket', speed.weakNBT())
     .itemOutputs('gtceu:mv_electric_pump')
     .duration(100)
     .EUt(30)
