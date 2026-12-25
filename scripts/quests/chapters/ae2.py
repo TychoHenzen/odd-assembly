@@ -46,12 +46,19 @@ QUESTS = [
                 "press is four steel plates and one plate of silicon, gold, diamond or certus quartz.",
                 "The same machine then prints with them. The press stays in its slot, so one forming press for each kind "
                 "of print can run forever."]),
+    gate("salt", "Salt Crust", 2, 6.75, item("odd:salt_crust", 16), after=["island/barrel"],
+         text=["Every processor takes a crust of salt as flux for its solder. Fill a barrel with sea water, which is "
+               "water with sand dropped into it, and pour lava on top. The barrel sets into a crust of salt, and "
+               "nothing else makes one.",
+               "To automate it, run a pipe of water through a second barrel with sand to get the sea water, and pour "
+               "it into a barrel from above, then pour in lava from a crucible line. A hopper below takes the crust "
+               "out. A processor line uses a crust for each processor."]),
     quest("processors", "Processors", 6, 6.75,
           [item("ae2:logic_processor", 4), item("ae2:engineering_processor", 4), item("ae2:calculation_processor", 4)],
-          after=["presses"],
+          after=["presses", "salt"],
           text=["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer "
-                "from your lithography. An MV assembler then joins a print, a printed silicon and redstone dust with some "
-                "liquid soldering alloy.",
+                "from your lithography. An MV assembler then joins a print, a printed silicon, redstone dust and a crust of "
+                "salt with some liquid soldering alloy.",
                 "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light "
                 "pool were built for, and it shows at once whether they are large enough.",
                 "Every part of the network takes processors, so give them their own small line of machines."]),

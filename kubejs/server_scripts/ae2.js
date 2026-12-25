@@ -79,7 +79,9 @@ ServerEvents.recipes(event => {
     .duration(200)
     .EUt(EU_PER_TICK[tier])
   const processor = (item, tier, printed, filling) => event.recipes.gtceu.assembler(`odd:${item.split(':')[1]}`)
-    .itemInputs(printed, 'ae2:printed_silicon', filling)
+    // Every processor takes a crust of salt as flux for the solder, which
+    // only a barrel of sea water under lava makes (nihilo.js).
+    .itemInputs(printed, 'ae2:printed_silicon', filling, 'odd:salt_crust')
     .inputFluids('gtceu:soldering_alloy 72')
     .itemOutputs(item)
     .duration(200)

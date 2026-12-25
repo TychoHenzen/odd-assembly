@@ -59,6 +59,15 @@ ServerEvents.recipes(event => {
     landing_block: block,
     post: [lycheePlace('minecraft:air'), lycheeDrop(ANVIL_PLATES[block], 8)]
   }).id(`odd:lychee/flatten_${block.split(':')[1]}`))
+  // A coal block under an anvil flattens into eight carbon sheets, which line
+  // every MV machine casing (create.js). Nothing else makes a sheet.
+  event.custom({
+    type: 'lychee:block_crushing',
+    item_in: [],
+    falling_block: 'minecraft:anvil',
+    landing_block: 'minecraft:coal_block',
+    post: [lycheePlace('minecraft:air'), lycheeDrop('odd:carbon_sheet', 8)]
+  }).id('odd:lychee/carbon_sheet')
 
   // The clamp kiln. A block bakes on a random tick while the smoke of a lit campfire reaches
   // it. Smoke passes two layers of bricks and no more, so a kiln grows wide and not high. The
@@ -162,11 +171,14 @@ ServerEvents.recipes(event => {
 
   // Silicon needs a seed to grow on. Water that drips from a stalactite turns a crystal bed
   // into a grown one. Mining that gives two seeds and the bed back (see the loot table below).
-  event.shaped('odd:crystal_bed', ['SQS', 'QCQ', 'SQS'], {
-    S: '#forge:dusts/silicon',
-    Q: '#forge:dusts/quartzite',
-    C: 'minecraft:clay'
-  }).id('odd:lychee/crystal_bed')
+  // The bed takes two blocks of 81 dirt. The island holds 81 in all, 55 dirt
+  // and 26 grass blocks that drop dirt, so a bed always needs a compost barrel.
+  event.recipes.gtceu.assembler('odd:crystal_bed')
+    .itemInputs('4x #forge:dusts/silicon', '4x #forge:dusts/quartzite',
+      'minecraft:clay', '2x allthecompressed:dirt_2x')
+    .itemOutputs('odd:crystal_bed')
+    .duration(100)
+    .EUt(16)
   event.custom({
     type: 'lychee:dripstone_dripping',
     source_block: lycheeBlock('minecraft:water'),

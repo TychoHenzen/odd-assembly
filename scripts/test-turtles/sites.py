@@ -219,6 +219,9 @@ def world(sites):
     for x, block in ((4084, "gtceu:steel_block"), (4088, "odd:compressed_crushed_diorite")):
         sites.add(f"setblock {x} 100 4003 {block}",
                   f'summon minecraft:falling_block {x}.5 104 4003.5 {{BlockState:{{Name:"minecraft:anvil"}},Time:1}}')
+    # An anvil flattens a coal block into the carbon sheets of an MV casing.
+    sites.add("setblock 4082 100 4013 minecraft:coal_block",
+              'summon minecraft:falling_block 4082.5 104 4013.5 {BlockState:{Name:"minecraft:anvil"},Time:1}')
     # Lightning magnetizes steel.
     sites.add("fill 4085 100 4009 4087 100 4010 minecraft:stone", "fill 4085 101 4007 4087 101 4010 minecraft:glass",
               "fill 4086 101 4008 4086 101 4009 minecraft:air", "setblock 4086 100 4009 minecraft:lightning_rod")
@@ -259,13 +262,18 @@ def basic(sites):
 
 # What the test must find lying on the ground: (item pattern, "x y z") and
 # optionally, as a third value, "total" for the exact count of items that the
-# pattern matches and "only" for the rule that nothing else lies within 3
-# blocks.
+# pattern matches, "only" for the rule that nothing else lies within the reach,
+# and "reach" for the radius in blocks around the point, 3 when it is left out.
+# The drops of a falling anvil slide to the north, 1.6 to 3.9 blocks from the
+# block that it crushed in 10 measured drops. A reach of 3 around the corner of
+# the block lost two of the three anvils in one world run and one in the next,
+# so the anvils take 6.
+ANVIL = {"reach": 6}
 GROUND = {
     "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
     "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4080 101 4003"],
-              ["gtceu:steel_plate", "4084 100 4003"], ["gtceu:crushed_\\w+_ore", "4088 100 4003"],
-              ["odd:resist_wafer", "4076 101 4003"],
+              ["gtceu:steel_plate", "4084 100 4003", ANVIL], ["gtceu:crushed_\\w+_ore", "4088 100 4003", ANVIL],
+              ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
 GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),

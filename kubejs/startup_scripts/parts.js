@@ -36,7 +36,9 @@ StartupEvents.registry('item', event => {
     .displayName('Incomplete Vacuum Tube')
     .texture('gtceu:item/glass_tube')
   // check_pack: end
+})
 
+StartupEvents.registry('item', event => {
   // Small parts of the MV electronics and pumps (docs/ROADMAP.md, section 7.8).
   const part = (name, displayName) => event.create(`odd:${name}`)
     .displayName(displayName)
@@ -49,6 +51,13 @@ StartupEvents.registry('item', event => {
   part('doped_junction', 'Mana-Doped Junction')
   part('heart_valve', 'Heart Valve')
   part('pocket_anchor', 'Pocket Anchor')
+  // What the Ex Nihilo tools and the falling anvil make (docs/ROADMAP.md,
+  // section 7.11). Each comes from one form of crafting and nothing else
+  // (server_scripts/nihilo.js).
+  part('glass_wool', 'Glass Wool')
+  part('plant_fibre', 'Plant Fibre')
+  part('salt_crust', 'Salt Crust')
+  part('carbon_sheet', 'Carbon Sheet')
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
@@ -66,4 +75,9 @@ StartupEvents.registry('fluid', event => {
     .displayName('Photoresist')
     .thickTexture(0x96483C)
     .bucketColor(0x96483C)
+  // Sticky resin melted in a fired crucible. A resin board bonds with it.
+  event.create('odd:molten_resin')
+    .displayName('Molten Resin')
+    .thickTexture(0xC88A2E)
+    .bucketColor(0xC88A2E)
 })

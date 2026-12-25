@@ -4,8 +4,8 @@
 #
 #   -Group basic    frames, diamonds, runes, latex, certus, and a restart of a turtle
 #   -Group fields   one site for each kind of miniaturization field
-#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils, wafers, a mechanical chisel,
-#                   a smoker, a blast furnace and a campfire
+#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils (steel plates, ore and carbon sheets),
+#                   wafers, a mechanical chisel, a smoker, a blast furnace and a campfire
 #
 # test-turtles/sites.py builds the sites of a group over the void. After that only the
 # turtles' chunk controllers keep the chunks loaded.
@@ -61,8 +61,10 @@ $commands += { Start-Sleep -Seconds 4; $true }
 $commands += $plan.chests | ForEach-Object { "$($_.inside)data get block $($_.at) $($_.path)" }
 foreach ($spot in $plan.ground) {
     $x, $y, $z = $spot.at -split ' '
+    # The drops of an anvil slide up to four blocks from the block, so their entries set a wider reach.
+    $reach = if ($spot.reach) { $spot.reach } else { 3 }
     $commands += "say ground $($spot.at)"
-    $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..3] run data get entity @s Item"
+    $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..$reach] run data get entity @s Item"
 }
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
