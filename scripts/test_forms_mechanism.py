@@ -75,7 +75,8 @@ class FormMechanismTest(unittest.TestCase):
             problems = list(forms.form_problems(
                 reach, {"t:create/unrelated": 1}, ["t:unrelated"]))
         self.assertIn(
-            "the form sequenced assembly gates no MV factory item, because a player reaches them all without its recipes",
+            "the form sequenced assembly gates no MV factory item, because a player reaches them all "
+            "without its recipes",
             problems,
         )
 

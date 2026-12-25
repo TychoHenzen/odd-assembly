@@ -72,15 +72,20 @@ def form_problems(reach, crafts, quest_keys):
     for form in {**FORMS, **GATES_TODAY}:
         if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+    yield from create_factory_gate_problems(reach, crafts)
+    for form in FORMS:
+        count = crafts_of(reach, form, crafts)
+        if count < MIN_CRAFTS:
+            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
+
+
+def create_factory_gate_problems(reach, crafts):
+    """Report existing Create mechanics that no longer gate an MV factory item."""
     for form in CREATE_FACTORY_GATES:
         if crafts_of(reach, form, crafts):
             problem = factory_gate_problem(reach, form)
             if problem:
                 yield problem
-    for form in FORMS:
-        count = crafts_of(reach, form, crafts)
-        if count < MIN_CRAFTS:
-            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
 
 def print_form_crafts(reach, crafts):
