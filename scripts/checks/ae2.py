@@ -47,7 +47,9 @@ def entropy(recipe, context):
     the hand, and what it works on is used up."""
     source = recipe["input"].get("block") or recipe["input"]["fluid"]
     taken = context.read.block(source["id"])
-    slots = [need("ae2:entropy_manipulator"), Slot((taken,), BUCKET if taken.startswith("fluid:") else 1, True)]
+    # A source of fluid is a bucket, and a block is one.
+    amount = max(1, BUCKET * taken.startswith("fluid:"))
+    slots = [need("ae2:entropy_manipulator"), Slot((taken,), amount, True)]
     yield slots, list(entropy_made(recipe["output"], context.read))
 
 
