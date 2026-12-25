@@ -1,7 +1,8 @@
-"""What the tests of the six forms of crafting share: their table, a script reader and a small reach.
+"""What the tests of the forms of crafting share: their table, a script reader and a small reach.
 
-The tests are in test_forms_mechanism.py, test_forms_scripts.py, test_forms_quests.py and
-test_forms_export.py. test_checks.py imports them, so `python scripts/test_checks.py` runs them too.
+The tests are in test_forms_mechanism.py, test_forms_scripts.py, test_forms_ae2.py,
+test_forms_quests.py and test_forms_export.py. test_checks.py imports them, so
+`python scripts/test_checks.py` runs them too.
 """
 import os
 import sys
@@ -22,6 +23,10 @@ GATES = [
     ("barrel solidifying", "odd:salt_crust", "salt", "ae2", "ae2.js", "ae2:logic_processor"),
     ("composting", "allthecompressed:dirt_2x", "soil", "electronics", "lychee.js", "odd:crystal_bed"),
     ("falling anvil", "odd:carbon_sheet", "carbon_sheet", "mv", "create.js", "gtceu:mv_machine_casing"),
+    ("charger", "appflux:charged_redstone", "charged_redstone", "ae2", "ae2_forms.js", "ae2:logic_processor"),
+    ("crafts in water", "ae2:fluix_crystal", "fluix", "ae2", "ae2_forms.js", "ae2:controller"),
+    ("entropy manipulator", "ae2:smooth_sky_stone_block", "smooth_sky_stone", "ae2", "ae2_forms.js",
+     "ae2:controller"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.

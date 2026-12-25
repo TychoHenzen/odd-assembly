@@ -42,6 +42,7 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -308,6 +309,18 @@ class AdapterTest(unittest.TestCase):
             "output": {"#": 1000, "#c": "ae2:f", "id": "a:slime"}})
         self.assertEqual(self.used(slots), {"a:dirt": 4})
         self.assertIn("fluid:a:water", self.kept(slots))
+        self.assertEqual(made, [("fluid:a:slime", 1000)])
+
+    def test_the_entropy_manipulator_stays_in_the_hand_and_uses_up_what_it_works_on(self):
+        # E1: the manipulator is a gate only when the checks read its recipes.
+        slots, made = self.adapt({
+            "type": "ae2:entropy", "mode": "heat", "input": {"block": {"id": "a:wire"}},
+            "output": {"block": {"id": "a:stone"}, "drops": [{"item": "a:gem"}]}})
+        self.assertEqual((self.kept(slots), self.used(slots)), ({"ae2:entropy_manipulator": 1}, {"a:dust": 1}))
+        self.assertEqual(made, [("a:stone", 1), ("a:gem", 1)])
+        slots, made = self.adapt({"type": "ae2:entropy", "mode": "cool", "input": {"fluid": {"id": "a:water"}},
+                                  "output": {"fluid": {"id": "a:slime"}}})
+        self.assertEqual(self.used(slots), {"fluid:a:water": 1000})
         self.assertEqual(made, [("fluid:a:slime", 1000)])
 
     def test_a_difference_leaves_out_what_it_subtracts(self):

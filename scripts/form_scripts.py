@@ -1,4 +1,4 @@
-"""Finds the recipes in a KubeJS script that make an item, for the tests of the six forms.
+"""Finds the recipes in a KubeJS script that make an item, for the tests of the forms.
 
 A recipe is often written over several lines, so the script is first cut into statements, and a
 part counts as made only where it sits in an output of a statement and not in an input.
@@ -65,6 +65,11 @@ def outputs(statement):
         yield group(statement, match.end())
 
 
+def makes_item(statement, item):
+    """Whether a recipe in the statement puts out the item, written as mod:name."""
+    return any(re.search(rf"{re.escape(item)}\b", piece) for piece in outputs(statement))
+
+
 def makes(statement, part):
     """Whether a recipe in the statement puts out odd:<part>."""
-    return any(re.search(rf"odd:{part}\b", piece) for piece in outputs(statement))
+    return makes_item(statement, f"odd:{part}")
