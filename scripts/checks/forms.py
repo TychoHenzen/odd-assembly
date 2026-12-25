@@ -54,7 +54,7 @@ def crafts_of(reach, form, crafts):
 
 def lost_quest_items(reach, form, quest_keys):
     """The quest items that a player can reach now and cannot reach without the form."""
-    whole, cut = reach.solver(), reach.solver(rules_without(reach, form))
+    whole, cut = reach.solver(reach.rules), reach.solver(rules_without(reach, form))
     return [key for key in quest_keys if whole.reaches(key) and not cut.reaches(key)]
 
 

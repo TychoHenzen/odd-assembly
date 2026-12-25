@@ -32,9 +32,9 @@ class Reach:
         for recipe in exports.recipes:
             self._add_recipe(recipe, gregtech, context)
 
-    def solver(self, rules=None):
-        """A solver for the rules (all of them by default) in the world that a player starts in."""
-        return Solver(self.rules if rules is None else rules, world.START, unlikely=world.NEVER_FOUND.fullmatch)
+    def solver(self, rules):
+        """A solver for the rules in the world that a player starts in."""
+        return Solver(rules, world.START, unlikely=world.NEVER_FOUND.fullmatch)
 
     def _add_recipe(self, recipe, gregtech, context):
         kind, name = recipe["type"], recipe["id"]

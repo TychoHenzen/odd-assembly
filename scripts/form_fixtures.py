@@ -45,6 +45,6 @@ class FakeReach:
                       "t:pump": "minecraft:crafting_shaped", "t:plain": "minecraft:crafting_shaped"}
         self.start = dict.fromkeys(("t:hammer", "t:glass", "t:anvil", "t:coal_block"), ENDLESS)
 
-    def solver(self, rules=None):
+    def solver(self, rules):
         """The same call as Reach.solver, in the little world of these four recipes."""
-        return Solver(self.rules if rules is None else rules, self.start)
+        return Solver(rules, self.start)
