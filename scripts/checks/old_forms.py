@@ -32,6 +32,7 @@ GATES_TODAY = {
     "create compacting": {"create:compacting"},
     "create crushing": {"create:crushing"},
     "create filling": {"create:filling"},
+    "fan washing": {"create:splashing"},
     "create mixing": {"create:mixing"},
     "create item application": {"create:item_application"},
     "sandpaper polishing": {"create:sandpaper_polishing"},

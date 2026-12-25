@@ -103,10 +103,12 @@
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0"]
-			description: ["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and four brass casings, and gives three casings." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
+			description: ["The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			hide_dependency_lines: true
 			id: "4850463FB4AC2292"
 			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" }]
 			title: "MV Machine Casing"
 			x: 2.0d
@@ -146,7 +148,7 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["6D61973EBE95925A" "445AA35D082E50A5" "3142E144DBAF3E30"]
+			dependencies: ["445AA35D082E50A5" "3142E144DBAF3E30"]
 			description: ["The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla coil. Motors go into everything, so make them in batches of sixteen."]
 			id: "029E2A0CE0A24B69"
 			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" }]
