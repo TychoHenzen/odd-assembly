@@ -486,7 +486,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "e11c30cc527ad1c9c755245472e61520a33277f5633e9316647de3f6559bc83c"
+hash = "05bbc6b64b2d9a30af22022d11aba27b9b4eca3702f67a69582588672024bc15"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

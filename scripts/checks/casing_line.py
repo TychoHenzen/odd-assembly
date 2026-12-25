@@ -19,22 +19,39 @@ def crafts_of(mechanic, crafts):
     return sum(crafts.get(name, 0) for name in RECIPES[mechanic])
 
 
-def _mechanic_problems(reach, crafts, factory_items, mechanic, kinds):
-    without = reach.solver(rules_without_kinds(reach, kinds))
+def _reachable_problem(without, mechanic):
     reachable = [casing for casing in CASINGS if without.reaches(casing)]
-    if reachable:
-        yield f"without {mechanic}, a player still reaches {', '.join(reachable)}"
-    if all(without.reaches(item) for item in factory_items):
-        yield f"without {mechanic}, a player can still build every part of the MV factory"
+    if not reachable:
+        return None
+    return f"without {mechanic}, a player still reaches {', '.join(reachable)}"
+
+
+def _factory_problem(without, mechanic, factory_items):
+    if not all(without.reaches(item) for item in factory_items):
+        return None
+    return f"without {mechanic}, a player can still build every part of the MV factory"
+
+
+def _craft_problem(mechanic, crafts):
     count = crafts_of(mechanic, crafts)
-    if count < MIN_CRAFTS:
-        yield f"the MV factory takes {count:.0f} crafts of {mechanic}, and a casing line needs {MIN_CRAFTS}"
+    if count >= MIN_CRAFTS:
+        return None
+    return f"the MV factory takes {count:.0f} crafts of {mechanic}, and a casing line needs {MIN_CRAFTS}"
+
+
+def _mechanic_problems(reach, context, entry):
+    crafts, factory_items = context
+    mechanic, kinds = entry
+    without = reach.solver(rules_without_kinds(reach, kinds))
+    findings = (_reachable_problem(without, mechanic), _factory_problem(without, mechanic, factory_items),
+                _craft_problem(mechanic, crafts))
+    yield from (finding for finding in findings if finding)
 
 
 def problems(reach, crafts, factory_items):
     """The casing line loses both early casings and the MV factory without any one mechanic."""
-    for mechanic, kinds in MECHANICS.items():
-        yield from _mechanic_problems(reach, crafts, factory_items, mechanic, kinds)
+    for entry in MECHANICS.items():
+        yield from _mechanic_problems(reach, (crafts, factory_items), entry)
 
 
 def print_crafts(crafts):

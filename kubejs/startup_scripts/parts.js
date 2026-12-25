@@ -71,7 +71,9 @@ StartupEvents.registry('item', event => {
 })
 
 StartupEvents.registry('item', event => {
-  const plate = (name, displayName) => event.create(`odd:${name}`).displayName(displayName)
+  const plate = (name, displayName) => event
+    .create(`odd:${name}`)
+    .displayName(displayName)
     // check_pack: ignore
     .texture(`odd:item/${name}`)
     // check_pack: end

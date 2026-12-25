@@ -1,8 +1,5 @@
-"""Tests for the HV parts that Create makes: the mechanism, the tempered rivets and the casing.
-
-They read the recipes from kubejs/server_scripts/create.js and the quests from the HV chapter.
-test_checks.py imports HvCreatePartsTest, so `python scripts/test_checks.py` runs these too.
-"""
+"""Tests for the HV mechanism, tempered rivets and casing in Create's recipes and quests.
+test_checks.py imports HvCreatePartsTest, so `python scripts/test_checks.py` runs these too."""
 import os
 import re
 import sys
