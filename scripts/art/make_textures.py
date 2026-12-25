@@ -194,6 +194,37 @@ def rivets():
     return image
 
 
+def bearing():
+    """A steel ring with a ring of balls inside it, shining with plant oil."""
+    image, draw = canvas()
+    draw.ellipse((2, 2, 13, 13), fill=(150, 156, 168), outline=(70, 76, 90))
+    draw.ellipse((5, 5, 10, 10), fill=(34, 36, 44), outline=(96, 100, 112))
+    for x, y in ((8, 3), (12, 8), (8, 12), (3, 8)):
+        draw.rectangle((x - 1, y - 1, x, y), fill=(206, 210, 220))
+    draw.arc((3, 3, 12, 12), 200, 260, fill=(232, 214, 120))
+    return image
+
+
+def etched_rod():
+    """An aluminium rod with a red rune scratched along it."""
+    image, draw = canvas()
+    draw.line((2, 13, 13, 2), fill=(176, 184, 196), width=3)
+    draw.line((2, 12, 12, 2), fill=(222, 228, 238))
+    for x, y in ((5, 9), (7, 7), (9, 5)):
+        draw.line((x, y, x + 1, y + 1), fill=(176, 30, 40))
+    draw.point((6, 6), fill=(176, 30, 40))
+    return image
+
+
+def gasket():
+    """A flat black rubber ring with the burr of a cutting fluid at its edge."""
+    image, draw = canvas()
+    draw.ellipse((1, 1, 14, 14), fill=(36, 36, 40), outline=(18, 18, 22))
+    draw.ellipse((5, 5, 10, 10), fill=(0, 0, 0, 0), outline=(18, 18, 22))
+    draw.arc((2, 2, 13, 13), 200, 250, fill=(96, 96, 108))
+    return image
+
+
 def main():
     block = {
         "unfired_coke_bricks": bricks((142, 108, 84), (104, 78, 62), 11),
@@ -209,7 +240,7 @@ def main():
     item = {
         "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False), "developed_wafer": wafer((88, 96, 134), True),
         "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
-        "tempered_rivets": rivets(),
+        "tempered_rivets": rivets(), "oiled_bearing": bearing(), "etched_rod": etched_rod(), "cut_gasket": gasket(),
     }
     for folder, images in (("block", block), ("item", item)):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
