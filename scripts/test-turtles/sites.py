@@ -21,6 +21,9 @@ PROXY = 'compactcrafting:match_proxy{{field:{{center:{{X:{x},Y:101,Z:{z}}}}}}}'
 ROOMS = "execute in compactmachines:compact_world run "
 SKIPPED_FIELDS = ("miniaturized_frame", "machine_small", "machine_normal", "machine_large", "machine_giant",
                   "machine_maximum")
+# Each field site takes 16 blocks from x 4032, so the area of the group grows with every new field.
+FIELD_NAMES = [name for name in FIELDS if name not in SKIPPED_FIELDS]
+FIELDS_LAST_X = 4032 + 16 * len(FIELD_NAMES) - 1
 
 
 class Sites:
@@ -105,9 +108,9 @@ def chisel_site(sites, x, z):
 
 
 def fields(sites):
-    sites.add("fill 4032 98 4000 4143 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
-              "fill 4032 99 4000 4143 99 4015 minecraft:stone")
-    for index, name in enumerate(name for name in FIELDS if name not in SKIPPED_FIELDS):
+    sites.add(f"fill 4032 98 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
+              f"fill 4032 99 4000 {FIELDS_LAST_X} 99 4015 minecraft:stone")
+    for index, name in enumerate(FIELD_NAMES):
         field_site(sites, 4040 + 16 * index, 4008, name)
 
 
@@ -197,7 +200,7 @@ GROUND = {
               ["odd:resist_wafer", "4076 101 4003"],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
-GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000 4143 4015"),
+GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),
           "world": (world, "4032 4000 4095 4015")}
 
 

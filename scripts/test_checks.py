@@ -1062,6 +1062,22 @@ class GateTest(unittest.TestCase):
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
 
+    def test_every_field_site_lies_in_the_floor_that_the_fields_group_clears(self):
+        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+        sites = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sites)
+        built = sites.Sites()
+        sites.fields(built)
+        floor = next(command for command in built.commands if command.endswith("99 4015 minecraft:stone"))
+        last = int(floor.split()[4])
+        self.assertIn("field_core", sites.FIELD_NAMES)
+        self.assertIn("machine_tiny", sites.FIELD_NAMES)
+        self.assertEqual(len(built.turtles), len(sites.FIELD_NAMES))
+        for chest in built.chests:
+            x = int(chest["at"].split()[0])
+            self.assertTrue(4032 <= x - 4 and x + 4 <= last, f"the site at x {x} is off the floor, which ends at {last}")
+        self.assertIn(f"4032 4000 {last} 4015", sites.GROUPS["fields"][1])
+
     def test_essentials_equal_what_a_ban_of_each_key_takes_away(self):
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
                  rule("ingot", ["a:pieces"], "a:ingot"), rule("ingot2", ["a:dust"], "a:ingot"),
