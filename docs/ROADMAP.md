@@ -141,8 +141,8 @@ crafting column, and section 5 explains the resource column.
 | Tier | Milestone | New resource source | Unusual crafting gates | Storage and AE2 |
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps, anvil cracking | Clamp kiln for all bricks, deployer line for vacuum tubes, latex pools for circuit boards, Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
-| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, stone insulators from a chisel in every hull, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
-| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
+| LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, stone insulators from a chisel in every hull, carbon slugs from a campfire in every resistor, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
+| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, smoked sawdust, tempered rods and forged plungers from the smoker, blast furnace and smithing table, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
 | IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
@@ -165,6 +165,16 @@ source for each tier's key materials.
 | EV | Tungsten, iridium, osmium, platinum group | Void miner tier 1 (a KubeJS GregTech multiblock) and platinum group sludge chemistry |
 | IV | Naquadah, europium, rare earths | Void miner tier 2 |
 | LuV and up | Trinium, neutronium precursors, rare fluids | Void miner tier 3 and fluid drilling in other dimensions |
+
+**The HV ore factory** is a KubeJS GregTech multiblock (`kubejs/startup_scripts/ore_factory.js`, recipes in
+`kubejs/server_scripts/ore_factory.js`). It is a 3 by 3 by 3 cube of clean stainless steel casing around a
+stainless steel gearbox, with item input and output buses, a maintenance hatch and an energy hatch. Its recipes
+cost 480 EU per tick, so it needs an HV energy hatch. One compressed crushed stone gives the raw ores of that
+stone in 20 seconds: granite gives ilmenite (titanium) and magnetite, end stone gives scheelite and tungstate
+(tungsten, which nothing else in the pack gives), and diorite gives certus quartz in bulk and quartzite. The
+amounts are a first guess for the playtest. The controller takes an HV hull, two HV motors, an HV circuit,
+two stainless steel plates and three stainless steel gears. It adds no sieve drop and no compressed block, and
+sieves, the sifter and the orechid give what they gave before. Its quest is in the HV chapter.
 
 The sieve tables are in `kubejs/server_scripts/sifting.js`. Each mesh keeps the
 drops of the weaker meshes and adds its own:
@@ -409,7 +419,8 @@ Each Create mechanic has its own job:
 - **Sequenced assembly** makes one mechanism per tier: the precision mechanism at
   steam, `odd:lv_mechanism`, `odd:mv_mechanism` and so on up to `odd:uv_mechanism`.
   The deployer inputs are that tier's small gear, small spring and cable, on that tier's
-  plate. LV goes through the line once and MV twice. Each tier's robot arm and conveyor
+  plate. LV goes through the line once, MV twice and HV three times. GregTech has no
+  stainless steel small spring, so HV takes the small steel spring. Each tier's robot arm and conveyor
   module needs its mechanism, for example `gtceu:hv_robot_arm`. In the robot arm it takes
   the place of one cable, which it contains. The precision mechanism goes into CC:
   Tweaked turtles, which ties Create to the turtle theme from the start.
@@ -417,7 +428,9 @@ Each Create mechanic has its own job:
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
   needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
   MV fills a 6x6 grid and gives three casings for 24 aluminium plates. The grid grows
-  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. This differs from
+  to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a
+  7x7 grid with 32 stainless steel plates and four tempered rivets (see superheated mixing)
+  and gives four casings, so a casing line runs a blaze burner, a mixer and a crafter array. This differs from
   Extended Crafting, whose tables make one-off controllers (section 7.2),
   because casings are needed in bulk.
 - **Fan processing** gives Create-only intermediate steps. Washing GregTech's
@@ -425,7 +438,8 @@ Each Create mechanic has its own job:
   sand into soul sand.
 - **Superheated mixing** in a basin over a blaze burner fed with blaze cake
   makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
-  picked when that tier is built.
+  picked when that tier is built. HV makes tempered rivets from four stainless steel bolts
+  and one blaze powder (four rivets), and a basin over a plain burner does nothing with them.
 - **Contraptions** with mechanical saws and harvesters run the jungle and
   sapling farms that the latex chain and the sieves depend on.
 - **Item vaults** are the pack's large chests (section 10).
@@ -568,6 +582,10 @@ after a recipe change.
 | Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
 | Developed wafers | 161 | Create spout and a lit stream, or two pools |
 | Silicon seeds | 80 (40 grown clusters) | `tend crystals` |
+| Carbon slugs baked on a campfire | 141 (one in every four resistors) | `bake` with a turtle on a campfire |
+| Smoked sawdust | 116 (two in every pair of phenolic boards) | Hoppers around a smoker |
+| Tempered rods | 186 (one in every MV motor) | Hoppers around a blast furnace |
+| Forged plungers | 50 (one in every MV piston) | A molecular assembler with a smithing pattern |
 
 Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
 runs. Until then each LV circuit takes two, and only a deployer line makes them.
@@ -597,6 +615,37 @@ of chiseling, and not the stone. A turtle cannot work the chisel's screen, so a 
 replace the mechanical chisel. The chisel's decorative variants stay free. Steam hulls are bricks and
 take no insulator. `scripts/test-turtles.ps1 -Group world` drops 8 smooth stone on a filtered
 mechanical chisel and expects exactly 8 insulators and nothing else.
+
+### 7.10 The vanilla stations
+
+The furnace, the crafting grid and the GregTech machines make everything that the blast furnace, the
+smoker, the campfire and the smithing table make, so a player could skip all four. Each of them now
+makes one part that goes into a part of every machine, and no other station makes it. The recipes
+are in `kubejs/server_scripts/stations.js`. Removing a station's whole recipe type still leaves
+the other three gates standing, and `scripts/checks/stations.py` proves each one after a boot: it takes
+away every recipe of the type, names the quest items that a player loses, and counts the factory's crafts
+of the pack's own recipes on that station, which must be at least ten (the bar of rule 2).
+
+| Tier | Station | Part | Where it goes | Hand route | Automation |
+|------|---------|------|---------------|------------|------------|
+| LV | Campfire | `odd:carbon_slug` | Every GregTech resistor, so every circuit. Coal dust and carbon dust no longer make one. | Charcoal dust on a lit campfire, four at a time, 30 seconds each | `bake`, a turtle on a lit campfire. The campfire is in the tag `computercraft:turtle_can_use`. |
+| MV | Smoker | `odd:smoked_sawdust` | 2 in every pair of phenolic boards, next to the blank slate | Wood dust and fuel in a smoker, 5 seconds each | A hopper above, a hopper below and a hopper at the side for fuel |
+| MV | Blast furnace | `odd:tempered_rod` | 1 in every MV electric motor, in place of one aluminium rod | An aluminium rod and fuel in a blast furnace, 5 seconds | The same hoppers as the smoker |
+| MV | Smithing table | `odd:forged_plunger` | 1 in every MV electric piston, in place of one aluminium rod | A steel bolt as the template, an aluminium rod and an aluminium plate | A molecular assembler with a smithing pattern, because a smithing table has no inventory |
+
+The campfire's slug is the LV gate, because a resistor is the first part that every circuit has
+in bulk. The other three sit at MV, which is the last tier that the pack has built. HV and later
+stations belong to the tier issues. A steel bolt takes the place of the smithing template, which no
+void world contains. The quest book has a gear-shaped gate quest for each station, in the LV and MV
+chapters, that teaches the hand route and the automation. `scripts/test-turtles.ps1 -Group world`
+runs a smoker and a blast furnace on hoppers with four items each, and a `bake` turtle on a
+campfire with four dust, and expects four of each part. The smithing table is the one gate that only
+an AE2 pattern automates, and that is the owner's choice (issue 29): a molecular assembler with a
+smithing pattern is the route, and the owner asked for it to be proven on the server. The same group
+builds a small ME network (a creative energy cell, a drive with a cell, a crafting storage, a pattern
+provider holding the smithing pattern, a molecular assembler and an interface with a crafting card
+that keeps 4 plungers in stock, fed from a chest by a hopper) and expects 4 forged plungers in the
+interface. Nothing else on that network can make one.
 
 ## 8. Ores, unification and compression
 
@@ -895,11 +944,12 @@ Done for HV so far: the chapter `7. High Voltage` follows "Milestone 1 Complete"
 hull, motor, polarizer, forming press and assembler, and the stainless steel coin. The AE2
 chapter goes on with the 16k cell and the extended pattern provider, and the shop chapter
 "Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
-The field core is done as well: the field catalyst from combination crafting, the field
-`field_core` (`field field_core` on a turtle), the core in every field generator from HV up,
-and the quests for the catalyst, the core and the HV field generator. The other gates (the
-ore factory, Create's HV parts, and Botania and Blood Magic in HV parts) each add their own
-quests to the chapter.
+Create's HV parts are in: the HV mechanism, tempered rivets and the HV casing each have a quest
+and a recipe. The ore factory is in too: it is the source of titanium, tungsten and certus quartz in bulk, and its
+quest asks for raw ilmenite and raw scheelite. The field core is done as well: the field catalyst from combination
+crafting, the field `field_core` (`field field_core` on a turtle), the core in every field generator from HV up, and
+the quests for the catalyst, the core and the HV field generator. The other gate (Botania and Blood Magic in HV
+parts) adds its own quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 

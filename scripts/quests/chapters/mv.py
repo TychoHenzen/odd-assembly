@@ -8,8 +8,34 @@ QUESTS = [
     quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
           text="The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes "
                "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
+    gate("smoke", "Smoked Sawdust", 1.75, 4.75, item("odd:smoked_sawdust", 16), after=["aluminium"],
+         text=["The phenolic board of every good circuit takes sawdust that a smoker has cured: two for every pair "
+               "of boards. Put wood dust and fuel into a smoker. It is quick, five seconds for each dust. Plain wood "
+               "dust no longer goes into the board.",
+               "To automate it, put a hopper on top of a smoker and a chest of wood dust on that hopper. Put a "
+               "second hopper below the smoker, with a chest below that for the smoked dust, and feed fuel from a "
+               "hopper at the side. It needs no player near it. A row of smokers beside one belt of hoppers keeps up "
+               "with a circuit line."]),
+    gate("temper", "Tempered Rod", 0.25, 8.5, item("odd:tempered_rod", 16), after=["aluminium"],
+         text=["Every MV motor takes one aluminium rod that a blast furnace tempered. A blast furnace is a furnace "
+               "with five iron ingots and three smooth stone around it. Put an aluminium rod and fuel into it and "
+               "take out the tempered rod after five seconds. A plain furnace does not do it, and neither does the "
+               "electric blast furnace of GregTech.",
+               "To automate it, put a hopper on top of the blast furnace with a chest of aluminium rods on it, a "
+               "second hopper below with a chest for the tempered rods, and fuel from a hopper at the side. Motors "
+               "go into pistons, pumps, conveyors and robot arms, so this line runs all the time."]),
+    gate("plunger", "Forged Plunger", 1.25, 2.25, item("odd:forged_plunger", 16), after=["aluminium"],
+         text=["Every MV electric piston takes a plunger from a smithing table. Put a steel bolt in the left slot, "
+               "an aluminium rod in the middle and an aluminium plate on the right. A smithing table is two iron "
+               "ingots and four planks. A plain crafting table cannot do it.",
+               "A smithing table has no inventory, so no hopper and no turtle can use it. To automate it, use an AE2 "
+               "pattern. That is the intended route, and it is tested on a server. Encode a smithing pattern in "
+               "the pattern encoding terminal, put it into a pattern provider that touches a molecular "
+               "assembler, and ask the network for plungers. The assembler forges them from the bolts, rods "
+               "and plates in the network with no player near it."]),
     quest("good_circuit", "Good Circuit", 4, 4.75, item("gtceu:good_electronic_circuit", 2),
-          after=["blood/slate", "lv/assembler", "electronics/diodes", "lv/chem"],
+          after=["blood/slate", "lv/assembler", "electronics/diodes", "lv/chem",
+                 "smoke"],
           text=["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, "
                 "wood pulp and glue into two bare boards. One slate makes two boards.",
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
@@ -37,14 +63,15 @@ QUESTS = [
           after=["botania/elemental_runes", "good_circuit", "aluminium"],
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
-    quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply"],
+    quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2),
+          after=["aluminium", "odd2/magnet_supply", "temper"],
           text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
                "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
     quest("mv_pump", "MV Pump", 6, 10, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve"],
           text="An MV pump beats with two heart valves from the blood altar. Chemical reactors, mixers, centrifuges and ore "
                "washers take pumps, and so does the drilling rig."),
     gate("mv_assembler", "MV Assembler", 8, 4.75, item("gtceu:mv_assembler"), hide_lines=True,
-         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core"],
+         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "plunger"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you "
                "craft anything by hand from here on."]),

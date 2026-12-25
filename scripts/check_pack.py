@@ -25,13 +25,14 @@ import prices  # noqa: E402
 from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
-from checks.factory import print_factory  # noqa: E402
+from checks.factory import factory_demand, print_factory  # noqa: E402
 from checks.field_core import field_core_problems  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import References, quest_problems, quest_tasks, read_quests  # noqa: E402
 from checks.solver import Solver  # noqa: E402
+from checks.stations import gate_lines, pack_without, station_gates, station_problems  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
@@ -81,6 +82,13 @@ def stale_sources(exports):
                     yield os.path.relpath(path, ROOT)
 
 
+def station_findings(exports, reach, quest_keys):
+    """Returns (gates, problems) of the four vanilla stations, from the recipes that the boot exported."""
+    crafts = factory_demand(*prices.cheapest(exports, reach))[1]
+    gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
+    return gates, station_problems(gates, reach.kinds, crafts)
+
+
 def check(exports, reach):
     allowed = read_allowlist()
     used = set()
@@ -92,8 +100,11 @@ def check(exports, reach):
     references.check_scripts(os.path.join(ROOT, "kubejs"))
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
     problems += [(text, None) for text in field_core_problems(reach.rules)]
+    gates, station_trouble = station_findings(exports, reach, quest_keys)
+    problems += [(text, None) for text in station_trouble]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 
@@ -106,6 +117,9 @@ def check(exports, reach):
 
     solver = solve(reach)
     print(f"Reachable: {sum(key in solver.supply for key in exports.items)} of {len(exports.items)} items")
+    print("Stations:")
+    for line in gate_lines(gates):
+        print(f"  {line}")
     print("Quest items:")
     for chapter, title, key in quest_tasks(quests):
         if solver.reaches(key):

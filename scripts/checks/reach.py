@@ -20,6 +20,8 @@ class Reach:
         context = Context(self.read, gregtech.stations(), ADAPTERS)
         self.rules = list(gregtech.setup)
         self.no_adapter = Counter()
+        # The recipe type of each recipe ID, for the checks that take away a whole form of crafting.
+        self.kinds = {recipe["id"]: recipe["type"] for recipe in exports.recipes}
         self.problems = []
         self._bad_world_ids(exports)
         for name, inputs, outputs in [*ACTIONS, *world.fluid_container_actions(exports.buckets)]:

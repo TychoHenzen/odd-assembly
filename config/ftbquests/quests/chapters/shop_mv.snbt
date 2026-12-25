@@ -132,7 +132,7 @@
 			icon: "gtceu:good_electronic_circuit"
 			id: "42774FD358CCF603"
 			rewards: [{ count: 2, id: "0C753102772E1FF8", item: "gtceu:good_electronic_circuit", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "0EBA5E13EA2F68B0", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "05C0FBB1A78A76CC", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "0EBA5E13EA2F68B0", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 4L, id: "05C0FBB1A78A76CC", item: "odd:steel_coin", type: "item" }]
 			title: "2 Good Electronic Circuits"
 			x: 2.5d
 			y: 2.0d
@@ -209,7 +209,7 @@
 			icon: "gtceu:mv_sensor"
 			id: "4ED7B68512D4BAF7"
 			rewards: [{ count: 2, id: "6BB7FEE4BB00F176", item: "gtceu:mv_sensor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 9L, id: "4AFB0BA8A9FF504C", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "02DD50438F8EE180", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "4AFB0BA8A9FF504C", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "02DD50438F8EE180", item: "odd:steel_coin", type: "item" }]
 			title: "2 MV Sensors"
 			x: 1.5d
 			y: 3.0d
@@ -328,7 +328,7 @@
 			icon: "ae2:item_storage_cell_4k"
 			id: "3C2478D52BF49F7D"
 			rewards: [{ id: "149F89F24D6DC252", item: "ae2:item_storage_cell_4k", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 9L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "0BC26B46B4EFEEE8", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "0BC26B46B4EFEEE8", item: "odd:steel_coin", type: "item" }]
 			title: "4k Storage Cell"
 			x: 5.5d
 			y: 5.0d
