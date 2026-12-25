@@ -53,6 +53,9 @@ RAW = {
     "fluid:gtceu:oil_heavy": 0.002, "fluid:gtceu:oil_light": 0.002, "fluid:gtceu:oil_medium": 0.002,
     "fluid:gtceu:natural_gas": 0.002, "fluid:gtceu:creosote": 0.001,
     "fluid:odd:latex": 0.001,
+    # A bucket of radon costs one uranium dust (about 373), because the large chemical reactor
+    # gives the 8 plutonium ingots back as dust. The solver counts them as used up.
+    "fluid:gtceu:radon": 0.4,
 }
 for metal, value in PIECES.items():
     RAW[f"exnihilosequentia:{metal}_pieces"] = value

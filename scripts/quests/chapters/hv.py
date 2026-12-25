@@ -57,10 +57,11 @@ QUESTS = [
           text=["Combination crafting is the first craft that fuses a Botania and a Blood Magic material. Build a "
                 "crafting core, put pedestals around it, and lay a manasteel ingot on the core. A mana pearl and a "
                 "reinforced slate go on two pedestals. The core fuses the three into one field catalyst.",
-                "The core uses 51200 Forge Energy, 512 per tick. An MV energy converter of one amp next to it makes "
-                "that from the EU of a GregTech cable. To automate it, point a hopper into the core and one into "
-                "each pedestal, and put a third hopper under the core to carry the catalyst away. Each catalyst "
-                "starts one field, so one set of the three items makes four cores."]),
+                "The core uses 51200 Forge Energy, 512 per tick. An MV GregTech cable that touches it gives "
+                "that, because GregTech turns its EU into FE on the cable itself. "
+                "To automate it, point a hopper into the core and one into each pedestal, and put a third "
+                "hopper under the core to carry the catalyst away. Each catalyst starts one field, "
+                "so one set of the three items makes four cores."]),
     gate("field_core", "Field Core", 5, 6, item("odd:field_core", 4), after=["field_catalyst"],
          subtitle="A field generator should come from a field",
          text=["Manasteel blocks make the casing of a 3x3x3 field, and its middle holds six HV hulls, four HV "
@@ -72,7 +73,8 @@ QUESTS = [
                "type field field_core. Add a number, as in field field_core 5, to stop after five fields. The "
                "turtle builds the layout itself and picks up the cores, with no player online."]),
     quest("hv_field_generator", "HV Field Generator", 7, 4, item("gtceu:hv_field_generator"),
-          after=["field_core", "hv_assembler"], hide_lines=True,
+          after=["field_core", "hv_assembler", "mv/mv_circuit_assembler", "mv/polyethylene"],
+          hide_lines=True,
           text=["Every field generator from HV up takes one field core, and an assembler makes it. The EV "
                 "generator and every one above it take a core too, so a factory needs dozens of them, and the "
                 "field of the quest before this one is what to automate first.",

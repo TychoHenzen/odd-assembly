@@ -152,12 +152,13 @@ def with_alternators(*stations):
 def combination(recipe, context):
     """The crafting core fuses its input with the items on the pedestals around it.
 
-    It runs on Forge Energy, which a GregTech energy converter makes from a cable, so power
-    still flows only from GregTech into the other mod. The recipe's rate of 512 FE per tick is
-    what an MV converter of 1 amp gives, which is why the converter and MV power are needed.
+    It runs on Forge Energy, which a GregTech cable gives to a block that touches it (the pack
+    keeps GregTech's native EU to FE on and its converters off), so power still flows only from
+    GregTech into the other mod. The recipe's rate of 512 FE per tick is what an MV cable of
+    128 EU per tick gives at 4 FE per EU, which is why MV power is needed.
     """
     stations = [need("extendedcrafting:crafting_core"), need("extendedcrafting:pedestal"),
-                need("gtceu:mv_1a_energy_converter"), need("@power:2")]
+                need("@power:2")]
     cells = [recipe["input"], *recipe["ingredients"]]
     yield stations + [context.read.slot(cell) for cell in cells], [context.read.output(recipe["result"])]
 

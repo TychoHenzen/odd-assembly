@@ -66,7 +66,8 @@ class HighVoltageTest(unittest.TestCase):
         for (chapter, key), before in WANTED_DEPENDENCIES.items():
             self.assertIn(before, self.quest(chapter, key)["after"], f"{chapter}/{key}")
         known = {entry["key"] for entry in self.modules["hv"].QUESTS} | {
-            "mv/milestone", "odd2/magnet_supply", "botania/infusion", "blood/apprentice_orb"}
+            "mv/milestone", "odd2/magnet_supply", "botania/infusion", "blood/apprentice_orb",
+            "mv/mv_circuit_assembler", "mv/polyethylene"}
         for entry in self.modules["hv"].QUESTS:
             self.assertLessEqual(set(entry["after"]), known, entry["key"])
 
@@ -148,7 +149,7 @@ class HighVoltageTest(unittest.TestCase):
         kept = {slot.options[0] for slot in slots if not slot.consumed}
         used = {slot.options[0] for slot in slots if slot.consumed}
         self.assertEqual(kept, {"extendedcrafting:crafting_core", "extendedcrafting:pedestal",
-                                "gtceu:mv_1a_energy_converter", "@power:2"})
+                                "@power:2"})
         self.assertEqual(used, {"a:manasteel", "a:pearl", "a:slate"})
         self.assertEqual(made, [("odd:field_catalyst", 1)])
 

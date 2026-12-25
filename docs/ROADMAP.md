@@ -317,8 +317,9 @@ recipes, which made diamonds from glass or iron and would bypass section 7.3.
 - **HV:** combination crafting on the pedestal altar fuses Botania and Blood
   Magic materials into hybrid items, starting with the field core's catalyst. A manasteel
   ingot on the crafting core, and a mana pearl and a reinforced slate on its pedestals, give
-  one `odd:field_catalyst`. The core runs on 51200 Forge Energy at 512 per tick, which an
-  MV energy converter of one amp makes from a GregTech cable. Hoppers feed the core and the
+  one `odd:field_catalyst`. The core runs on 51200 Forge Energy at 512 per tick, which a
+  GregTech cable of MV gives directly (the pack keeps GregTech's native EU to FE on, and its
+  energy converters off, so the cable touches the core). Hoppers feed the core and the
   pedestals, so the craft automates. Other combination recipes are later slices.
 - **EV:** the Elite 7x7 table makes the GregTech assembly line controller
   (`gtceu:assembly_line`) and the cleanroom (`gtceu:cleanroom`).
