@@ -25,11 +25,12 @@ import sys
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
 import prices  # noqa: E402
 from checks import world  # noqa: E402
+from checks.casing_line import print_crafts as print_casing_line_crafts  # noqa: E402
+from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
-from checks.forms import (FORMS, GATES_TODAY, casing_line_problems, form_problems, lost_quest_items,
-                          print_casing_line_crafts, print_form_crafts)  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402

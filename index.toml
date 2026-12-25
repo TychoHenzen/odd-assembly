@@ -418,7 +418,7 @@ hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "1b31a3677e0a67569b051ca49c97f286580949ffeea1a067346ef1cb5ff4c23c"
+hash = "318f122ff0f4a992d55a99d183e8530924d51827047a0937bf71fea192c9075e"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -486,7 +486,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "bc67af03df2dca577cfc7106441b95b661d79729c60462075ba5a88bbd0caf22"
+hash = "e11c30cc527ad1c9c755245472e61520a33277f5633e9316647de3f6559bc83c"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

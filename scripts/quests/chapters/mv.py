@@ -76,8 +76,8 @@ QUESTS = [
                 "across water. Route each quenched plate back to the crafter array's top-left recipe cell.",
                 "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but "
                 "a second wall lets you make both casings at once.",
-                "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot "
-                "covers."]),
+                "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs "
+                "no slot covers."]),
     gate("mv_hull", "MV Machine Hull", 3.75, 7.75,item("gtceu:mv_machine_hull"),
          after=["mv_casing", "miniature/first_craft"],
          text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "

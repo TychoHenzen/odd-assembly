@@ -8,7 +8,7 @@ import os
 import unittest
 
 import prices
-from checks import exports, factory, forms
+from checks import casing_line, exports, factory, forms
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
 from form_fixtures import GATES, GATED_INSTEAD, ROOT
@@ -37,20 +37,22 @@ class FormExportTest(unittest.TestCase):
     def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
         crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
         factory_items = {*factory.MACHINES, *factory.REST}
-        for mechanic, kinds in forms.CASING_LINE_FORMS.items():
+        for mechanic, kinds in casing_line.MECHANICS.items():
             without = self.reach.solver(forms.rules_without_kinds(self.reach, kinds))
             with self.subTest(mechanic):
                 self.assertFalse(without.reaches("gtceu:lv_machine_casing"))
                 self.assertFalse(without.reaches("gtceu:mv_machine_casing"))
                 self.assertTrue(any(not without.reaches(item) for item in factory_items))
-                self.assertGreaterEqual(forms.casing_line_crafts(mechanic, crafts), forms.MIN_CRAFTS)
+                self.assertGreaterEqual(casing_line.crafts_of(mechanic, crafts), forms.MIN_CRAFTS)
 
     def test_the_existing_create_gates_still_gate_the_factory(self):
         for form in ("sequenced assembly", "create item application"):
             self.assertTrue(self.lost(form), form)
 
+    def maker_kinds(self, casing):
+        return {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling
+                and any(item == casing for item, _ in rule.outputs)}
+
     def test_only_mechanical_crafting_makes_lv_and_mv_casings(self):
-        for casing in ("gtceu:lv_machine_casing", "gtceu:mv_machine_casing"):
-            makers = {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling
-                      and any(item == casing for item, _ in rule.outputs)}
-            self.assertEqual(makers, {"create:mechanical_crafting"}, casing)
+        self.assertEqual(self.maker_kinds("gtceu:lv_machine_casing"), {"create:mechanical_crafting"})
+        self.assertEqual(self.maker_kinds("gtceu:mv_machine_casing"), {"create:mechanical_crafting"})

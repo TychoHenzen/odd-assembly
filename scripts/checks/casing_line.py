@@ -1,0 +1,44 @@
+"""Checks that the LV and MV casing line needs its crafter array, spout and washing fan."""
+from checks.forms import MIN_CRAFTS, rules_without_kinds
+
+MECHANICS = {
+    "mechanical crafting": {"create:mechanical_crafting"},
+    "spout filling": {"create:filling"},
+    "fan washing": {"create:splashing"},
+}
+RECIPES = {
+    "mechanical crafting": {"odd:create/lv_machine_casing", "odd:create/mv_machine_casing"},
+    "spout filling": {"odd:create/heat_lv_casing_plate", "odd:create/heat_mv_casing_plate"},
+    "fan washing": {"odd:create/wash_lv_casing_plate", "odd:create/wash_mv_casing_plate"},
+}
+CASINGS = ("gtceu:lv_machine_casing", "gtceu:mv_machine_casing")
+
+
+def crafts_of(mechanic, crafts):
+    """How many crafts of this casing line's own recipes the MV factory takes."""
+    return sum(crafts.get(name, 0) for name in RECIPES[mechanic])
+
+
+def _mechanic_problems(reach, crafts, factory_items, mechanic, kinds):
+    without = reach.solver(rules_without_kinds(reach, kinds))
+    reachable = [casing for casing in CASINGS if without.reaches(casing)]
+    if reachable:
+        yield f"without {mechanic}, a player still reaches {', '.join(reachable)}"
+    if all(without.reaches(item) for item in factory_items):
+        yield f"without {mechanic}, a player can still build every part of the MV factory"
+    count = crafts_of(mechanic, crafts)
+    if count < MIN_CRAFTS:
+        yield f"the MV factory takes {count:.0f} crafts of {mechanic}, and a casing line needs {MIN_CRAFTS}"
+
+
+def problems(reach, crafts, factory_items):
+    """The casing line loses both early casings and the MV factory without any one mechanic."""
+    for mechanic, kinds in MECHANICS.items():
+        yield from _mechanic_problems(reach, crafts, factory_items, mechanic, kinds)
+
+
+def print_crafts(crafts):
+    """Prints how often the MV factory uses each mechanic of the LV and MV casing line."""
+    print("Crafts of each casing-line mechanic (scripts/checks/casing_line.py):")
+    for mechanic in MECHANICS:
+        print(f"  {mechanic}: {crafts_of(mechanic, crafts):.0f} crafts")

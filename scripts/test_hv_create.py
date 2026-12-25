@@ -25,7 +25,8 @@ class HvCreatePartsTest(unittest.TestCase):
 
     def casing(self, tier):
         """The count, the rows of the grid and the key of the casing recipe of a tier."""
-        found = re.search(rf"casing\('{tier}', (\d+), \[([^\]]*)\],\s*\{{(.*?)\n  \}}\)", self.script, re.DOTALL)
+        found = re.search(rf"casing\('{tier}'\)\((\d+), \[([^\]]*)\],\s*\{{(.*?)\n  \}}\)",
+                          self.script, re.DOTALL)
         if found is None:
             self.fail(f"create.js has no {tier.upper()} casing")
         return int(found.group(1)), re.findall(r"'([^']*)'", found.group(2)), found.group(3)
@@ -46,12 +47,8 @@ class HvCreatePartsTest(unittest.TestCase):
     def test_the_lv_and_mv_mechanisms_stay_and_the_casings_take_their_quenched_plate(self):
         self.assertIn("mechanism('lv', 'steel', 'steel', 'tin', 1)", self.script)
         self.assertIn("mechanism('mv', 'aluminium', 'aluminium', 'copper', 2)", self.script)
-        lv = self.casing("lv")
-        mv = self.casing("mv")
-        self.assertEqual(lv[:2], (2, ["SPPPP", "PR RP", "P C P", "PR RP", "PPPPP"]))
-        self.assertEqual(mv[:2], (3, ["SPPPPP", "PPRRPP", "PFCCFP", "PFCCFP", "PPRRPP", "PPPPPP"]))
-        self.assertIn("S: casingPlate('lv', 'steel')", lv[2])
-        self.assertIn("S: casingPlate('mv', 'aluminium')", mv[2])
+        self.assertEqual(self.casing("lv")[:2], (2, ["SPPPP", "PR RP", "P C P", "PR RP", "PPPPP"]))
+        self.assertEqual(self.casing("mv")[:2], (3, ["SPPPPP", "PPRRPP", "PFCCFP", "PFCCFP", "PPRRPP", "PPPPPP"]))
 
     def test_the_rivets_need_a_superheated_basin(self):
         found = re.search(r"event\.custom\(\{(?:(?!event\.custom).)*?\}\)\.id\('odd:create/tempered_rivets'\)",

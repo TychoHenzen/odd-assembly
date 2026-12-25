@@ -233,10 +233,10 @@ def casing_plate(metal, quenched):
         draw.line((4, 5, 11, 5), fill=(178, 220, 244))
         draw.point((5, 7), fill=(214, 240, 255))
         draw.point((10, 9), fill=(214, 240, 255))
-    else:
-        draw.line((3, 5, 12, 5), fill=hot, width=2)
-        draw.line((5, 6, 5, 10), fill=shade(hot, 18), width=2)
-        draw.line((10, 6, 10, 11), fill=shade(hot, -18), width=2)
+        return image
+    draw.line((3, 5, 12, 5), fill=hot, width=2)
+    draw.line((5, 6, 5, 10), fill=shade(hot, 18), width=2)
+    draw.line((10, 6, 10, 11), fill=shade(hot, -18), width=2)
     return image
 
 

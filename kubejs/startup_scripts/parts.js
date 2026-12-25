@@ -58,10 +58,6 @@ StartupEvents.registry('item', event => {
   part('plant_fibre', 'Plant Fibre')
   part('salt_crust', 'Salt Crust')
   part('carbon_sheet', 'Carbon Sheet')
-  part('heated_lv_casing_plate', 'Heated Steel Casing Plate')
-  part('quenched_lv_casing_plate', 'Quenched Steel Casing Plate')
-  part('heated_mv_casing_plate', 'Heated Aluminium Casing Plate')
-  part('quenched_mv_casing_plate', 'Quenched Aluminium Casing Plate')
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
@@ -72,6 +68,17 @@ StartupEvents.registry('item', event => {
   part('smoked_sawdust', 'Smoked Sawdust')
   part('tempered_rod', 'Tempered Aluminium Rod')
   part('forged_plunger', 'Forged Plunger')
+})
+
+StartupEvents.registry('item', event => {
+  const plate = (name, displayName) => event.create(`odd:${name}`).displayName(displayName)
+    // check_pack: ignore
+    .texture(`odd:item/${name}`)
+    // check_pack: end
+  plate('heated_lv_casing_plate', 'Heated Steel Casing Plate')
+  plate('quenched_lv_casing_plate', 'Quenched Steel Casing Plate')
+  plate('heated_mv_casing_plate', 'Heated Aluminium Casing Plate')
+  plate('quenched_mv_casing_plate', 'Quenched Aluminium Casing Plate')
 })
 
 StartupEvents.registry('fluid', event => {

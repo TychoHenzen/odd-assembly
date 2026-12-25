@@ -162,7 +162,7 @@ ServerEvents.recipes(event => {
     }).id(`odd:create/wash_${tier}_casing_plate`)
     return { item: quenched }
   }
-  const casing = (tier, count, pattern, key) => {
+  const casing = tier => (count, pattern, key) => {
     event.remove({ id: `gtceu:shaped/casing_${tier}` })
     event.remove({ id: `gtceu:assembler/casing_${tier}` })
     event.custom({
@@ -173,7 +173,7 @@ ServerEvents.recipes(event => {
       result: { item: `gtceu:${tier}_machine_casing`, count: count }
     }).id(`odd:create/${tier}_machine_casing`)
   }
-  casing('lv', 2, ['SPPPP', 'PR RP', 'P C P', 'PR RP', 'PPPPP'], {
+  casing('lv')(2, ['SPPPP', 'PR RP', 'P C P', 'PR RP', 'PPPPP'], {
     P: { tag: 'forge:plates/steel' },
     R: { tag: 'forge:rods/iron' },
     S: casingPlate('lv', 'steel'),
@@ -182,7 +182,7 @@ ServerEvents.recipes(event => {
   // Four steel rods of an MV craft give way to a carbon sheet, which only a
   // falling anvil makes (lychee.js). The 24 plates stay, so three casings
   // recycle into the aluminium that went in.
-  casing('mv', 3, [
+  casing('mv')(3, [
     'SPPPPP', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
   ], {
     F: { item: 'odd:carbon_sheet' },
@@ -195,7 +195,7 @@ ServerEvents.recipes(event => {
   // burner makes. A casing line therefore runs a blaze burner, a mixer and a
   // crafter array together. Four casings take 32 plates, the same eight each
   // as before.
-  casing('hv', 4, [
+  casing('hv')(4, [
     'PPPPPPP', 'PR   RP', 'P PPP P', 'P P P P', 'P PPP P', 'PR   RP', 'PPPPPPP'
   ], {
     P: { tag: 'forge:plates/stainless_steel' },
