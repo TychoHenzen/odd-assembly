@@ -7,7 +7,8 @@ factory takes 10 crafts of it, and that every older form still gates, is check_p
 import os
 import unittest
 
-from checks import exports, forms
+import prices
+from checks import exports, factory, forms
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
 from form_fixtures import GATES, GATED_INSTEAD, ROOT
@@ -32,3 +33,24 @@ class FormExportTest(unittest.TestCase):
         for form, part, _, _, _, thing in GATES:
             self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
+
+    def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        factory_items = {*factory.MACHINES, *factory.REST}
+        for mechanic, kinds in forms.CASING_LINE_FORMS.items():
+            without = self.reach.solver(forms.rules_without_kinds(self.reach, kinds))
+            with self.subTest(mechanic):
+                self.assertFalse(without.reaches("gtceu:lv_machine_casing"))
+                self.assertFalse(without.reaches("gtceu:mv_machine_casing"))
+                self.assertTrue(any(not without.reaches(item) for item in factory_items))
+                self.assertGreaterEqual(forms.casing_line_crafts(mechanic, crafts), forms.MIN_CRAFTS)
+
+    def test_the_existing_create_gates_still_gate_the_factory(self):
+        for form in ("sequenced assembly", "create item application"):
+            self.assertTrue(self.lost(form), form)
+
+    def test_only_mechanical_crafting_makes_lv_and_mv_casings(self):
+        for casing in ("gtceu:lv_machine_casing", "gtceu:mv_machine_casing"):
+            makers = {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling
+                      and any(item == casing for item, _ in rule.outputs)}
+            self.assertEqual(makers, {"create:mechanical_crafting"}, casing)
