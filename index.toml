@@ -50,7 +50,7 @@ hash = "17f38a4a0d3b9699705ba5b28f0417e05510dc4e7b82eac026a9ce3edc35a67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "e35a8bbfeb49a6ebd57ea59528edb60e1cecddaa93bff51bc6c6af515b4b3d1c"
+hash = "1cc1b70b8ad6f4bf4409020fe5b0f6e8e98206100ae2c2ec3c4f50ff6fda44fa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -382,11 +382,11 @@ hash = "db3a904bf0261440ff49803ad582d483df40a5c8efad7d55b2284ee5995b1ba3"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "1dd1a35fa7cbf8207439f3370cd952924ef391c39ee2585d58cce1ccedb16475"
+hash = "20ce2a26ac8e8f52e9890f1c2dc1b18daa7741d5c5f658246edfaf0cad31a54f"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"
-hash = "0399f5b9f5570cdec93207d6e20e2a92c321bcb6e25ee85abb98aa70e43e3401"
+hash = "e58d4b5dd4d4a1d1dd2bb06b63cd8aa4f4c8f287ab0321fdded535cebc1f319b"
 
 [[files]]
 file = "kubejs/server_scripts/latex.js"
