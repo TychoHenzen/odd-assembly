@@ -29,10 +29,10 @@ QUESTS = [
                "an aluminium rod in the middle and an aluminium plate on the right. A smithing table is two iron "
                "ingots and four planks. A plain crafting table cannot do it.",
                "A smithing table has no inventory, so no hopper and no turtle can use it. To automate it, use an AE2 "
-               "pattern. That is the intended route, and it is tested on a server. Encode a smithing pattern in the "
-               "pattern encoding terminal, put it into a pattern provider that touches a molecular assembler, and ask "
-               "the network for plungers. The assembler forges them from the bolts, rods and plates in the network with "
-               "no player near it."]),
+               "pattern. That is the intended route, and it is tested on a server. Encode a smithing pattern in "
+               "the pattern encoding terminal, put it into a pattern provider that touches a molecular "
+               "assembler, and ask the network for plungers. The assembler forges them from the bolts, rods "
+               "and plates in the network with no player near it."]),
     quest("good_circuit", "Good Circuit", 4, 4.75, item("gtceu:good_electronic_circuit", 2),
           after=["blood/slate", "lv/assembler", "electronics/diodes", "lv/chem",
                  "smoke"],
