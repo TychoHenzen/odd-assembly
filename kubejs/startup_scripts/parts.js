@@ -58,6 +58,10 @@ StartupEvents.registry('item', event => {
   part('plant_fibre', 'Plant Fibre')
   part('salt_crust', 'Salt Crust')
   part('carbon_sheet', 'Carbon Sheet')
+  part('heated_lv_casing_plate', 'Heated Steel Casing Plate')
+  part('quenched_lv_casing_plate', 'Quenched Steel Casing Plate')
+  part('heated_mv_casing_plate', 'Heated Aluminium Casing Plate')
+  part('quenched_mv_casing_plate', 'Quenched Aluminium Casing Plate')
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
