@@ -10,7 +10,9 @@
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py).
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when one of
+the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
+factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
 scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
@@ -26,7 +28,7 @@ from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import factory_demand, print_factory  # noqa: E402
-from checks.forms import FORMS, GATES_TODAY, lost_quest_items, print_form_crafts  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -83,10 +85,11 @@ def stale_sources(exports):
 
 
 def station_findings(exports, reach, quest_keys):
-    """Returns (gates, problems) of the four vanilla stations, from the recipes that the boot exported."""
+    """Returns (gates, problems) of the four vanilla stations and the forms of crafting, from the recipes
+    that the boot exported."""
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
-    return gates, station_problems(gates, reach.kinds, crafts)
+    return gates, station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
 
 
 def check(exports, reach):

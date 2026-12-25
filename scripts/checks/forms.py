@@ -4,6 +4,7 @@ A form is a station, a tool or a mechanic in the world that has recipes of its o
 (docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
 reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes.
 """
+from checks.old_forms import GATES_TODAY
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -13,21 +14,6 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
-}
-
-# The forms that already gate the MV factory before this change, which must keep doing so.
-GATES_TODAY = {
-    "pools": {"lychee:item_inside"},
-    "clamp kiln": {"lychee:random_block_ticking"},
-    "explosions": {"lychee:item_exploding"},
-    "lightning": {"lychee:lightning_channeling"},
-    "dripstone": {"lychee:dripstone_dripping"},
-    "mechanical crafting": {"create:mechanical_crafting"},
-    "sequenced assembly": {"create:sequenced_assembly"},
-    "miniaturization": {"compactcrafting:miniaturization"},
-    "blood altar": {"bloodmagic:altar"},
-    "mana pool": {"botania:mana_infusion"},
-    "extended crafting": {"extendedcrafting:shaped_table", "extendedcrafting:shapeless_table"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
@@ -52,10 +38,26 @@ def crafts_of(reach, form, crafts):
     return sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
 
 
-def lost_quest_items(reach, form, quest_keys):
-    """The quest items that a player can reach now and cannot reach without the form."""
-    whole, cut = reach.solver(reach.rules), reach.solver(rules_without(reach, form))
+def lost_quest_items(reach, form, quest_keys, whole=None):
+    """The quest items that a player can reach now and cannot reach without the form.
+
+    Pass the solver of the whole pack as whole to save solving it again for each form."""
+    whole = whole or reach.solver(reach.rules)
+    cut = reach.solver(rules_without(reach, form))
     return [key for key in quest_keys if whole.reaches(key) and not cut.reaches(key)]
+
+
+def form_problems(reach, crafts, quest_keys):
+    """One line for each form that has stopped gating: it loses a player no quest item, or, for the
+    six new forms, the MV factory takes fewer than MIN_CRAFTS crafts of it."""
+    whole = reach.solver(reach.rules)
+    for form in {**FORMS, **GATES_TODAY}:
+        if not lost_quest_items(reach, form, quest_keys, whole):
+            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+    for form in FORMS:
+        count = crafts_of(reach, form, crafts)
+        if count < MIN_CRAFTS:
+            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
 
 def print_form_crafts(reach, crafts):

@@ -142,7 +142,8 @@ ServerEvents.recipes(event => {
   movingParts('hv', 'stainless_steel', 'gold')
 
   // Machine casings only come from mechanical crafters, and the grid grows with the tier.
-  // Each casing still takes eight plates, which is what GregTech's recycling returns.
+  // Each casing still takes eight plates, which is what GregTech's recycling returns,
+  // so a craft of three takes 24, and a craft of two takes 16.
   const casing = (tier, count, pattern, key) => {
     event.remove({ id: `gtceu:shaped/casing_${tier}` })
     event.remove({ id: `gtceu:assembler/casing_${tier}` })
@@ -159,10 +160,11 @@ ServerEvents.recipes(event => {
     R: { tag: 'forge:rods/iron' },
     C: { item: 'create:andesite_casing' }
   })
-  // The corners of an MV casing take a carbon sheet, which only a falling
-  // anvil makes (lychee.js).
+  // Four steel rods of an MV craft give way to a carbon sheet, which only a falling
+  // anvil makes (lychee.js). The 24 plates stay, so three casings recycle into
+  // the aluminium that went in.
   casing('mv', 3, [
-    'FPPPPF', 'PPRRPP', 'PRCCRP', 'PRCCRP', 'PPRRPP', 'FPPPPF'
+    'PPPPPP', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
   ], {
     F: { item: 'odd:carbon_sheet' },
     P: { tag: 'forge:plates/aluminium' },

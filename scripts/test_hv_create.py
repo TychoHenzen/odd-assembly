@@ -47,7 +47,7 @@ class HvCreatePartsTest(unittest.TestCase):
         self.assertIn("mechanism('lv', 'steel', 'steel', 'tin', 1)", self.script)
         self.assertIn("mechanism('mv', 'aluminium', 'aluminium', 'copper', 2)", self.script)
         self.assertEqual(self.casing("lv")[:2], (2, ["PPPPP", "PR RP", "P C P", "PR RP", "PPPPP"]))
-        self.assertEqual(self.casing("mv")[:2], (3, ["FPPPPF", "PPRRPP", "PRCCRP", "PRCCRP", "PPRRPP", "FPPPPF"]))
+        self.assertEqual(self.casing("mv")[:2], (3, ["PPPPPP", "PPRRPP", "PFCCFP", "PFCCFP", "PPRRPP", "PPPPPP"]))
 
     def test_the_rivets_need_a_superheated_basin(self):
         found = re.search(r"event\.custom\(\{(?:(?!event\.custom).)*?\}\)\.id\('odd:create/tempered_rivets'\)",

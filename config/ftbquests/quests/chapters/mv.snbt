@@ -91,7 +91,7 @@
 		}
 		{
 			dependencies: ["671EB110CF0DC168"]
-			description: ["The four corners of an MV casing take a carbon sheet, and only a falling anvil makes one. Lift an anvil above a block of coal and drop it. The block flattens into eight sheets. Craft the coal block from nine coal, and break the anvil's fall with nothing but the block." "" "To automate it, put a coal block on the floor of a shaft and let a piston or a deployer place an anvil at the top, and a turtle or a mechanical arm lifts it back. The sheets come to rest around the block, so a funnel on each side collects them."]
+			description: ["Every craft of MV casings takes four carbon sheets, and only a falling anvil makes one. Lift an anvil above a block of coal and drop it. The block flattens into eight sheets. Craft the coal block from nine coal, and break the anvil's fall with nothing but the block." "" "To automate it, put a coal block on the floor of a shaft and let a piston or a deployer place an anvil at the top, and a turtle or a mechanical arm lifts it back. The sheets come to rest around the block, so a funnel on each side collects them."]
 			id: "69DDB88F74A9B1A0"
 			rewards: [{ id: "297D682DD6663984", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
@@ -103,10 +103,10 @@
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0"]
-			description: ["MV casings need a wall of six by six mechanical crafters. One craft takes 20 aluminium plates, four carbon sheets, eight steel rods and four brass casings, and gives three casings." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
+			description: ["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and four brass casings, and gives three casings." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			hide_dependency_lines: true
 			id: "4850463FB4AC2292"
-			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" }]
 			title: "MV Machine Casing"
 			x: 2.0d
@@ -116,7 +116,7 @@
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
 			description: ["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the insulator, because the hulls take dozens of them." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
-			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
@@ -182,7 +182,7 @@
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			hide_dependency_lines: true
 			id: "4E04E8E9E5E420F4"
-			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]
@@ -194,7 +194,7 @@
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1"]
 			description: ["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good enough for the first machines." "" "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that has too little power loses its progress, so watch the first long recipes."]
 			id: "0B2EED99251D0B43"
-			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "24718ED370C2CF4F", item: "gtceu:mv_steam_turbine", type: "item" }]
 			title: "MV Power"
 			x: 6.0d
@@ -204,7 +204,7 @@
 			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4"]
 			description: ["Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, such as kanthal. Everything else runs faster."]
 			id: "0546D23282BC6B5C"
-			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "7FE1828F893AF395", item: "gtceu:mv_energy_input_hatch", type: "item" }]
 			title: "A Stronger Furnace"
 			x: 10.0d
@@ -214,7 +214,7 @@
 			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
-			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
@@ -312,7 +312,7 @@
 			description: ["The last drawer upgrade and the long range wireless terminal need aluminium plates and MV circuits here."]
 			id: "4FE360D091049B59"
 			optional: true
-			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "54655B210863EFBE", item: "functionalstorage:netherite_upgrade", type: "item" } { id: "1643739D02035FD7", item: "toms_storage:ts.adv_wireless_terminal", type: "item" }]
 			title: "Advanced Storage"
 			x: 5.75d

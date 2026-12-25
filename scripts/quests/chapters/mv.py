@@ -61,7 +61,7 @@ QUESTS = [
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
                 "assembler for one circuit."]),
     gate("carbon_sheet", "Carbon Sheet", 1, 10, item("odd:carbon_sheet", 8), after=["odd2/ore_anvil"],
-         text=["The four corners of an MV casing take a carbon sheet, and only a falling anvil makes one. Lift "
+         text=["Every craft of MV casings takes four carbon sheets, and only a falling anvil makes one. Lift "
                "an anvil above a block of coal and drop it. The block flattens into eight sheets. Craft the coal "
                "block from nine coal, and break the anvil's fall with nothing but the block.",
                "To automate it, put a coal block on the floor of a shaft and let a piston or a deployer place an anvil "
@@ -69,8 +69,8 @@ QUESTS = [
                "block, so a funnel on each side collects them."]),
     quest("mv_casing", "MV Machine Casing", 2, 7, item("gtceu:mv_machine_casing", 3),
           after=["aluminium", "steam/lv_casing", "carbon_sheet"], hide_lines=True,
-          text=["MV casings need a wall of six by six mechanical crafters. One craft takes 20 aluminium plates, four "
-                "carbon sheets, eight steel rods and four brass casings, and gives three casings.",
+          text=["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four "
+                "carbon sheets, four steel rods and four brass casings, and gives three casings.",
                 "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but "
                 "a second wall lets you make both casings at once.",
                 "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot "

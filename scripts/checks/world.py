@@ -17,12 +17,11 @@ ENDLESS = float("inf")
 # The default skyblock island, from config/skyblockbuilder/templates/default.nbt on
 # the test server. Its chest is the only source with a limit. Its blocks count as
 # endless because saplings and the sieve renew every one of them. Dirt is the exception: only
-# a compost barrel makes more of it, so the island's dirt is a finite stack of 55 blocks, the
-# count in config/skyblockbuilder/templates/default.nbt. A dirt block that a player digs up is
-# gone from the island, and a craft that takes 81 dirt (one allthecompressed:dirt_2x) is out of
-# reach without compost.
+# a compost barrel makes more of it. The template holds 55 dirt and 26 grass blocks, and a grass
+# block drops dirt when a player digs it up, so the island's dirt is a finite stack of 81 blocks.
+# A craft that takes two allthecompressed:dirt_2x (162 dirt) is out of reach without compost.
 START = {
-    "minecraft:dirt": 55,
+    "minecraft:dirt": 81,
     "minecraft:grass_block": ENDLESS,
     "minecraft:oak_log": ENDLESS,
     "minecraft:oak_sapling": ENDLESS,

@@ -24,6 +24,9 @@ GATES = [
     ("falling anvil", "odd:carbon_sheet", "carbon_sheet", "mv", "create.js", "gtceu:mv_machine_casing"),
 ]
 
+# The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
+GATED_INSTEAD = {"composting": "odd:crystal_bed"}
+
 
 def script(name):
     """The text of one KubeJS server script."""

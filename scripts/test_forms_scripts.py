@@ -3,6 +3,7 @@ import os
 import re
 import unittest
 
+import form_scripts
 from checks import forms, world
 from form_fixtures import ROOT, script
 
@@ -10,16 +11,11 @@ SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
         "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js"}
-OUTPUTS = ("itemOutputs", "outputFluids", "result", "output:", "lycheeDrop", "fluidResult")
 
 
-def makes(line, part):
-    """Whether the line names odd:<part> next to a word that puts an item out."""
-    return f"odd:{part}" in line and any(word in line for word in OUTPUTS)
-
-
-def lines_making(part, name):
-    return [line for line in script(name).splitlines() if makes(line, part)]
+def making(part, name):
+    """The statements of one script that put out odd:<part>."""
+    return [statement for statement in form_scripts.statements(script(name)) if form_scripts.makes(statement, part)]
 
 
 class FormScriptsTest(unittest.TestCase):
@@ -43,7 +39,28 @@ class FormScriptsTest(unittest.TestCase):
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
             for name in [name for name in sorted(os.listdir(SCRIPTS)) if name != maker]:
-                self.assertEqual(lines_making(part, name), [], f"{name} makes odd:{part}")
+                self.assertEqual(making(part, name), [], f"{name} makes odd:{part}")
+
+    def test_the_maker_of_each_part_is_found_in_its_own_script(self):
+        for part, maker in MADE.items():
+            self.assertTrue(making(part, maker), f"{maker} does not make odd:{part}")
+
+    def test_a_recipe_of_any_kind_that_puts_a_part_out_is_a_maker(self):
+        made = ["event.shaped('odd:plant_fibre', ['AB'], { A: 'x', B: 'y' })",
+                "event.shapeless('2x odd:glass_wool', ['minecraft:glass'])",
+                "event.smelting('odd:salt_crust', 'minecraft:sand')",
+                "event.stonecutting('odd:carbon_sheet', 'minecraft:coal_block')",
+                "event.recipes.gtceu.assembler('x').itemOutputs(\n 'odd:plant_fibre'\n)",
+                "event.custom({ type: 't', result: { item: 'odd:salt_crust' } })"]
+        for text in made:
+            statement = next(form_scripts.statements(text))
+            part = next(part for part in MADE if f"odd:{part}" in text)
+            self.assertTrue(form_scripts.makes(statement, part), text)
+
+    def test_a_recipe_that_only_takes_a_part_in_is_not_a_maker(self):
+        text = "event.recipes.gtceu.assembler('x')\n  .itemInputs('2x odd:glass_wool')\n  .itemOutputs('minecraft:glass')"
+        self.assertEqual([form_scripts.makes(s, "glass_wool") for s in form_scripts.statements(text)], [False])
+        self.assertFalse(form_scripts.makes("event.shaped(arm, ['G'], { G: 'odd:plant_fibre' })", "plant_fibre"))
 
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
         consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
@@ -54,14 +71,14 @@ class FormScriptsTest(unittest.TestCase):
         self.assertIn("S: 'odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("'2x odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("F: { item: 'odd:carbon_sheet' }", script("create.js"))
-        self.assertIn("'allthecompressed:dirt_2x'", script("lychee.js"))
+        self.assertIn("'2x allthecompressed:dirt_2x'", script("lychee.js"))
 
     def test_dirt_comes_from_a_barrel_and_nothing_else(self):
         # E1: composting is a gate only when the ways around the barrel are gone.
         text = script("nihilo.js")
         self.assertIn("event.remove({ id: 'exnihilosequentia:sifting/ens_dirt' })", text)
         self.assertIn("event.remove({ id: 'gtceu:macerator/dirt_from_bio_chaff' })", text)
-        self.assertEqual(world.START["minecraft:dirt"], 55)
+        self.assertEqual(world.START["minecraft:dirt"], 81)
         self.assertNotIn("minecraft:dirt", [key for key, amount in world.START.items() if amount == world.ENDLESS])
 
     def test_the_hand_recipes_the_script_replaces_stay_gone(self):

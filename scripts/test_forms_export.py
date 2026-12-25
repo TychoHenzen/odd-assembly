@@ -1,15 +1,16 @@
-"""Tests of the six forms against the recipes that the last server boot exported.
+"""Tests of the parts of the six forms against the recipes that the last server boot exported.
 
-They run only when that boot left its export behind.
+They run only when that boot left its export behind. That each form gates a quest item and that the
+factory takes 10 crafts of it, and that every older form still gates, is check_pack.py's job
+(checks/forms.py form_problems), which CI runs against a fresh boot.
 """
 import os
 import unittest
 
 from checks import exports, forms
-from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
-from form_fixtures import GATES, ROOT
+from form_fixtures import GATES, GATED_INSTEAD, ROOT
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, exports.EXPORT_DIR, "recipes.json")),
@@ -29,17 +30,5 @@ class FormExportTest(unittest.TestCase):
     def test_without_each_form_a_player_cannot_reach_its_part_or_what_the_part_makes(self):
         # E1: removing every recipe of the form leaves a quest item out of reach.
         for form, part, _, _, _, thing in GATES:
-            self.assertIn(part, self.lost(form), form)
+            self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
-
-    def test_each_form_takes_at_least_ten_crafts_in_the_mv_factory(self):
-        # E1: the factory of the tier that the form gates takes at least 10 crafts of it.
-        from prices import cheapest
-        _, crafts = factory_demand(*cheapest(self.exports, self.reach))
-        for form in forms.FORMS:
-            self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
-
-    def test_every_form_that_gated_the_mv_factory_before_still_gates_it(self):
-        # Keeps: every form of crafting that a player needs for the MV factory today.
-        for form in forms.GATES_TODAY:
-            self.assertTrue(self.lost(form), form)

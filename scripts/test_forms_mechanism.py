@@ -49,3 +49,27 @@ class FormMechanismTest(unittest.TestCase):
             status = check_pack.form_report(FakeReach(), "hammer")
         lines = ["Without hammer, a player loses 2 quest items:", "  mv / Wool: t:wool", "  mv / Pump: t:pump"]
         self.assertEqual((status, out.getvalue().splitlines()), (0, lines))
+
+    def test_a_form_with_a_way_around_it_or_too_few_crafts_is_a_problem_of_the_pack(self):
+        reach = FakeReach()
+        keys, crafts = ["t:wool", "t:pump", "t:window", "t:sheet"], {"t:hammer/wool": 12, "t:anvil/sheet": 9}
+        ours = ("hammer", "falling anvil")
+        found = [text for text in forms.form_problems(reach, crafts, keys) if any(form in text for form in ours)]
+        self.assertEqual(found, ["the MV factory takes 9 crafts of the form falling anvil, and a gate needs 10"])
+        reach.rules.append(Rule("t:bypass", [need("t:glass")], [("t:wool", 1)]))
+        reach.kinds["t:bypass"] = "minecraft:crafting_shaped"
+        found = [text for text in forms.form_problems(reach, crafts, keys) if "hammer" in text]
+        self.assertEqual(found, ["the form hammer gates no quest item, because a player reaches them all "
+                                 "without its recipes"])
+
+    def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
+        gates = {"smoker": ["a:machine"]}
+        with mock.patch.object(check_pack.prices, "cheapest", return_value=()), \
+                mock.patch.object(check_pack, "factory_demand", return_value=(None, {"x": 1})), \
+                mock.patch.object(check_pack, "station_gates", return_value=gates), \
+                mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
+                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems:
+            found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
+        self.assertEqual(found, (gates, ["a station", "a form"]))
+        self.assertEqual(stations.call_args.args[2], {"x": 1})
+        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
