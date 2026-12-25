@@ -1,12 +1,7 @@
-"""Checks that each form of crafting that the pack uses as a gate still is one.
-
-A form of crafting is a station, a tool or a mechanic in the world that has recipes of its own,
-and the type of those recipes names it. It gates the progression when two things hold:
-
-- Without every recipe of its type, a player cannot reach some quest item.
-- The machines of a tier take at least MIN_CRAFTS crafts of it. A craft that a factory needs
-  only once or twice is a toll, which a player pays by hand and never automates.
-"""
+"""Checks that each form of crafting that the pack uses as a gate still is one. A form is a station, a
+tool or a mechanic in the world, and the type of its recipes names it. It gates when, without every
+recipe of its type, a player cannot reach some quest item, and when the machines of a tier take at
+least MIN_CRAFTS crafts of it. A craft that a factory needs once or twice is a toll, not a gate."""
 from collections import namedtuple
 
 from . import world
