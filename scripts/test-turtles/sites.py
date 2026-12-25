@@ -27,16 +27,19 @@ class Sites:
     def __init__(self):
         self.commands, self.turtles, self.chests, self.next_id = [], [], [], 910
         self.inside = ""  # what goes before each command, to build in another dimension
+        self.later = []  # commands for the function "feed", which runs a while after the build
 
     def add(self, *lines):
         self.commands += [self.inside + line for line in lines]
 
-    def chest(self, x, y, z, items):
+    def chest(self, x, y, z, items, late=False):
+        """A chest. With late, its items arrive only when "feed" runs."""
         self.add(f"setblock {x} {y} {z} minecraft:chest")
         slot = 0
         for item, count in items:
             while count > 0:
-                self.add(f"item replace block {x} {y} {z} container.{slot} with {item} {min(count, 64)}")
+                line = f"item replace block {x} {y} {z} container.{slot} with {item} {min(count, 64)}"
+                (self.later if late else self.commands).append(self.inside + line)
                 count, slot = count - 64, slot + 1
 
     def turtle(self, x, y, z, jobs, advanced=False, pickaxe=False):
@@ -46,8 +49,10 @@ class Sites:
         self.turtles.append({"id": self.next_id, "jobs": jobs, "done": f"end {jobs[-1]}"})
         self.next_id += 1
 
-    def expect(self, x, y, z, *wants):
-        self.chests.append({"inside": self.inside, "at": f"{x} {y} {z}", "wants": [{"item": item, "count": count} for item, count in wants]})
+    def expect(self, x, y, z, *wants, path="Items"):
+        """What the container at x y z must hold. path is the NBT list to read: Items for a chest."""
+        self.chests.append({"inside": self.inside, "at": f"{x} {y} {z}", "path": path,
+                            "wants": [{"item": item, "count": count} for item, count in wants]})
 
 
 def field_site(sites, x, z, name):
@@ -132,6 +137,39 @@ def station_site(sites, x, z):
     sites.expect(x + 8, 102, z, ("odd:carbon_slug", 4))
 
 
+SMITHING_PATTERN = (
+    '{template:{id:"gtceu:steel_bolt"},base:{id:"gtceu:aluminium_rod"},'
+    'addition:{id:"gtceu:aluminium_plate"},out:{id:"odd:forged_plunger"},substitute:0b,'
+    'recipe:"odd:smithing/forged_plunger"}')
+# The interface keeps 4 plungers in stock, and its crafting card asks the network for them.
+SMITHING_INTERFACE = ('ae2:interface{config:[{"#c":"ae2:i",id:"odd:forged_plunger","#":4L}],'
+                      'upgrades:[{Slot:0,id:"ae2:crafting_card",Count:1b}]}')
+
+
+def smithing_site(sites, x, z):
+    """The forged plunger on a small ME network, because a smithing table has no inventory. A hopper
+    feeds a chest of bolts, rods and plates through an interface into the network. The interface asks
+    the one crafting storage for 4 plungers, the pattern provider pushes the inputs into the molecular
+    assembler, and the plungers arrive in the interface. No player is near it."""
+    # The chest is filled after the network has formed, because an interface without a network keeps
+    # what a hopper gives it.
+    sites.chest(x, 104, z, [("gtceu:steel_bolt", 4), ("gtceu:aluminium_rod", 4), ("gtceu:aluminium_plate", 4)],
+                late=True)
+    sites.add("schedule function odd_test:feed 10s")
+    provider = ('{patterns:[{Slot:0,id:"ae2:smithing_table_pattern",Count:1b,tag:' + SMITHING_PATTERN + '}]}')
+    sites.add(f"setblock {x} 103 {z} minecraft:hopper[facing=down]",
+              f"setblock {x} 102 {z} {SMITHING_INTERFACE}",
+              # The provider pushes only toward the assembler, never back into the interface.
+              f"setblock {x + 1} 102 {z} ae2:pattern_provider[push_direction=east]{provider}",
+              f"setblock {x + 2} 102 {z} ae2:molecular_assembler",
+              f'setblock {x + 1} 103 {z} ae2:drive{{inv:{{item0:{{id:"ae2:item_storage_cell_1k",Count:1b}}}}}}',
+              f"setblock {x + 2} 103 {z} ae2:creative_energy_cell",
+              f"setblock {x + 1} 101 {z} ae2:1k_crafting_storage")
+    # The plungers stay in the interface, whose storage holds the stock, because a hopper below an interface
+    # takes everything that the network holds. Only the assembler can have made them.
+    sites.expect(x, 102, z, ("odd:forged_plunger", 4), path="storage")
+
+
 def world(sites):
     sites.add("fill 4032 98 4000 4095 112 4015 minecraft:air", "kill @e[type=minecraft:item]",
               "fill 4032 99 4000 4095 99 4015 minecraft:stone", "gamerule randomTickSpeed 200",
@@ -180,6 +218,7 @@ def world(sites):
     sites.add("schedule function odd_test:storm 22s")
     chisel_site(sites, 4092, 4011)
     station_site(sites, 4034, 4012)
+    smithing_site(sites, 4050, 4013)
     room(sites)
 
 
@@ -240,6 +279,7 @@ def main(group, folder):
     loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
     written = {
         "build": "\n".join(sites.commands),
+        "feed": "\n".join(sites.later),
         "load": f"forceload add {area}\n{ROOMS}forceload add 0 -1024\nfunction odd_test:wait",
         # A new world has to generate the chunks first, and a block cannot be placed before that.
         "wait": "scoreboard objectives add odd_test dummy\nscoreboard players set ready odd_test 0\n"

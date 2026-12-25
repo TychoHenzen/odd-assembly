@@ -1075,6 +1075,19 @@ class GateTest(unittest.TestCase):
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
 
+    def test_the_world_test_forges_four_plungers_on_an_ae2_network(self):
+        sites, built = world_sites()
+        commands = "\n".join(built.commands)
+        for part in ("ae2:interface{config:[", "ae2:crafting_card", "ae2:pattern_provider[push_direction=east]",
+                     'out:{id:"odd:forged_plunger"}', 'recipe:"odd:smithing/forged_plunger"', "ae2:molecular_assembler",
+                     "ae2:creative_energy_cell", "ae2:1k_crafting_storage", "ae2:item_storage_cell_1k"):
+            self.assertIn(part, commands)
+        # The inputs reach the chest only after the network has formed, or the interface keeps them.
+        self.assertIn("schedule function odd_test:feed", commands)
+        self.assertEqual(len(built.later), 3)
+        wants = [chest for chest in built.chests if chest["path"] == "storage"]
+        self.assertEqual([chest["wants"] for chest in wants], [[{"item": "odd:forged_plunger", "count": 4}]])
+
     def test_a_station_is_a_gate_when_its_recipes_hide_a_quest_item_and_the_factory_uses_it(self):
         rules = [rule("odd:smoking/part", ["a:dust", "minecraft:smoker"], "odd:part"),
                  rule("odd:machine", ["odd:part"], "a:machine")]

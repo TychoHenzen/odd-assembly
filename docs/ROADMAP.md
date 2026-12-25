@@ -629,8 +629,13 @@ stations belong to the tier issues. A steel bolt takes the place of the smithing
 void world contains. The quest book has a gear-shaped gate quest for each station, in the LV and MV
 chapters, that teaches the hand route and the automation. `scripts/test-turtles.ps1 -Group world`
 runs a smoker and a blast furnace on hoppers with four items each, and a `bake` turtle on a
-campfire with four dust, and expects four of each part. The smithing table's automation has no test
-in the world, because it needs the ME network of the MV chapter.
+campfire with four dust, and expects four of each part. The smithing table is the one gate that only
+an AE2 pattern automates, and that is the owner's choice (issue 29): a molecular assembler with a
+smithing pattern is the route, and the owner asked for it to be proven on the server. The same group
+builds a small ME network (a creative energy cell, a drive with a cell, a crafting storage, a pattern
+provider holding the smithing pattern, a molecular assembler and an interface with a crafting card
+that keeps 4 plungers in stock, fed from a chest by a hopper) and expects 4 forged plungers in the
+interface. Nothing else on that network can make one.
 
 ## 8. Ores, unification and compression
 

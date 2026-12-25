@@ -58,7 +58,7 @@ $commands += $allDone
 if ($Group -eq 'basic') { $commands += 'function odd_test:anvil' }
 # Anvils need a moment to land, and items to come to rest.
 $commands += { Start-Sleep -Seconds 4; $true }
-$commands += $plan.chests | ForEach-Object { "$($_.inside)data get block $($_.at) Items" }
+$commands += $plan.chests | ForEach-Object { "$($_.inside)data get block $($_.at) $($_.path)" }
 foreach ($spot in $plan.ground) {
     $x, $y, $z = $spot.at -split ' '
     $commands += "say ground $($spot.at)"
@@ -84,6 +84,8 @@ foreach ($chest in $plan.chests) {
     foreach ($want in $chest.wants) {
         $count = 0
         [regex]::Matches("$line", "id: `"$($want.item)`", Count: (\d+)b") | ForEach-Object { $count += [int]$_.Groups[1].Value }
+        # An AE2 interface writes a stack as {"#c": "ae2:i", "#": 4L, id: "..."}.
+        [regex]::Matches("$line", "`"#`": (\d+)L, id: `"$($want.item)`"") | ForEach-Object { $count += [int]$_.Groups[1].Value }
         Write-Host "  $($want.item): $count, wanted at least $($want.count)"
         if ($count -lt $want.count) { $failures += "$($want.item) came out $count times" }
     }

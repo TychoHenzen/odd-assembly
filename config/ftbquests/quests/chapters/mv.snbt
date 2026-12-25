@@ -45,7 +45,7 @@
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
-			description: ["Every MV electric piston takes a plunger from a smithing table. Put a steel bolt in the left slot, an aluminium rod in the middle and an aluminium plate on the right. A smithing table is two iron ingots and four planks. A plain crafting table cannot do it." "" "A smithing table has no inventory, so no hopper and no turtle can use it. To automate it, encode a smithing pattern in the pattern encoding terminal and put the pattern into a molecular assembler on your ME network. The assembler forges plungers from the bolts, rods and plates in the network with no player near it."]
+			description: ["Every MV electric piston takes a plunger from a smithing table. Put a steel bolt in the left slot, an aluminium rod in the middle and an aluminium plate on the right. A smithing table is two iron ingots and four planks. A plain crafting table cannot do it." "" "A smithing table has no inventory, so no hopper and no turtle can use it. To automate it, use an AE2 pattern. That is the intended route, and it is tested on a server. Encode a smithing pattern in the pattern encoding terminal, put it into a pattern provider that touches a molecular assembler, and ask the network for plungers. The assembler forges them from the bolts, rods and plates in the network with no player near it."]
 			id: "33AB2F16A9D911C1"
 			rewards: [{ id: "17D3958531085A9D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "2837BD89B941D76B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
