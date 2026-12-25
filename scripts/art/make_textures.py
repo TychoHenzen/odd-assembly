@@ -119,7 +119,8 @@ SYMBOLS = {
     "reaction": ((74, 206, 150), ("..xxxx..", "...--...", "...--...", "..x..x..", ".xooo.x.", ".xoooox.", "xoooooox", ".xxxxxx.")),
     "logic": ((90, 160, 250), ("x.x..x.x", ".xxxxxx.", "xx-oo-xx", ".xoxxox.", ".xoxxox.", "xx-oo-xx", ".xxxxxx.", "x.x..x.x")),
     # The field core of HV: a manasteel blue ring around a lit middle.
-    "field": ((86, 170, 255), ("..xxxx..", ".x....x.", "x..oo..x", "x.oxxo.x", "x.oxxo.x", "x..oo..x", ".x....x.", "..xxxx..")),
+    "field": ((86, 170, 255), (
+        "..xxxx..", ".x....x.", "x..oo..x", "x.oxxo.x", "x.oxxo.x", "x..oo..x", ".x....x.", "..xxxx..")),
 }
 
 

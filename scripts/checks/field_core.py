@@ -24,12 +24,21 @@ def takes_core(entry):
     return any(slot.options == (CORE,) and slot.consumed for slot in entry.slots)
 
 
+def generator_makers(rules):
+    """Returns [(rule, the HV or higher generators it makes)] for the rules that make one."""
+    pairs = ((entry, makes_generator(entry)) for entry in rules if not entry.recycling)
+    return [(entry, made) for entry, made in pairs if made]
+
+
+def without_core(makers):
+    return [f"{entry.name} makes {', '.join(made)} without using up an {CORE}"
+            for entry, made in makers if not takes_core(entry)]
+
+
 def field_core_problems(rules):
     """Lists every recipe of an HV or higher field generator that takes no field core."""
-    makers = [(entry, makes_generator(entry)) for entry in rules if not entry.recycling]
-    makers = [(entry, made) for entry, made in makers if made]
-    problems = [f"{entry.name} makes {', '.join(made)} without using up an {CORE}"
-                for entry, made in makers if not takes_core(entry)]
+    makers = generator_makers(rules)
+    problems = without_core(makers)
     if not any(FIRST in made for _, made in makers):
         problems.append(f"no recipe makes {FIRST}")
     return problems

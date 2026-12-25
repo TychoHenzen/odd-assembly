@@ -19,7 +19,8 @@ RAW_ORES = {
 RAW = {
     # The island
     "minecraft:cobblestone": 0.05, "minecraft:dirt": 0.1, "minecraft:grass_block": 0.2, "minecraft:gravel": 0.1,
-    "minecraft:sand": 0.15, "exnihilosequentia:dust": 0.2, "minecraft:clay_ball": 0.2, "minecraft:clay": 0.8, "minecraft:obsidian": 1,
+    "minecraft:sand": 0.15, "exnihilosequentia:dust": 0.2, "minecraft:clay_ball": 0.2, "minecraft:clay": 0.8,
+    "minecraft:obsidian": 1,
     "exnihilosequentia:crushed_andesite": 0.2, "exnihilosequentia:crushed_diorite": 0.2,
     "exnihilosequentia:crushed_granite": 0.2, "minecraft:ice": 1, "minecraft:snowball": 0.1,
     "exnihilosequentia:andesite_pebble": 0.05, "exnihilosequentia:diorite_pebble": 0.05,

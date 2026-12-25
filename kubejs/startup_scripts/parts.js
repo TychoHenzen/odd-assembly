@@ -44,8 +44,6 @@ StartupEvents.registry('item', event => {
   part('doped_junction', 'Mana-Doped Junction')
   part('heart_valve', 'Heart Valve')
   part('pocket_anchor', 'Pocket Anchor')
-  // The catalyst of the HV field core's field. Combination crafting makes it (extended_crafting.js).
-  part('field_catalyst', 'Field Catalyst')
 })
 
 StartupEvents.registry('fluid', event => {
@@ -98,6 +96,4 @@ StartupEvents.registry('block', event => {
     block(`${kind}_core`, `${kind.charAt(0).toUpperCase()}${kind.slice(1)} Core`, 'metal', 'pickaxe', 4)
       .textureAll(face(`${kind}_core`))
   })
-  // The HV core that every field generator takes (docs/ROADMAP.md, section 7.1).
-  block('field_core', 'Field Core', 'metal', 'pickaxe', 4).textureAll(face('field_core'))
 })

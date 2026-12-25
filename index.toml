@@ -369,6 +369,10 @@ file = "kubejs/server_scripts/coins.js"
 hash = "ab0a73fee1f72241def2f8fddd081e0e75782eac8e9275478e751a13418f5968"
 
 [[files]]
+file = "kubejs/server_scripts/combination_crafting.js"
+hash = "785792ff66e0f02afb26ea0740a5650d38585398219cd18995a27a24c9af244a"
+
+[[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
 hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
@@ -382,11 +386,11 @@ hash = "db3a904bf0261440ff49803ad582d483df40a5c8efad7d55b2284ee5995b1ba3"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "20ce2a26ac8e8f52e9890f1c2dc1b18daa7741d5c5f658246edfaf0cad31a54f"
+hash = "7ee295907ff73f12436532d7bd6046a421a2c2019447845f882438bd8027e30c"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"
-hash = "e58d4b5dd4d4a1d1dd2bb06b63cd8aa4f4c8f287ab0321fdded535cebc1f319b"
+hash = "0b22aba33f4fc51f364c7257d7d614954df31781ee7e7cfdd6c62af3d2873dc5"
 
 [[files]]
 file = "kubejs/server_scripts/latex.js"
@@ -417,6 +421,10 @@ file = "kubejs/startup_scripts/compressed_blocks.js"
 hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
 
 [[files]]
+file = "kubejs/startup_scripts/field_parts.js"
+hash = "c2194c3a7203aa71da9b92500216ecc9111578b41167969401e738db86aa340c"
+
+[[files]]
 file = "kubejs/startup_scripts/latex.js"
 hash = "343e62551c22d279518e920022a6f5e08f16f4005e3959cefdf1cbe42201d1bb"
 
@@ -426,7 +434,7 @@ hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "df293c3b3716aaf19f93d699f99bc51fd3d705db3921cc370e91624b917a5db8"
+hash = "483899cd282ead2fab1f05219082c35b9353a829ce131e1c6fa0f442a4883c94"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
