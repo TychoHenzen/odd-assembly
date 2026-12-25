@@ -32,21 +32,23 @@ def transform(recipe, context):
            [context.read.output(recipe["result"])])
 
 
+def entropy_made(output, read):
+    """What an entropy recipe leaves behind: a block, a fluid, drops, or all three."""
+    if "block" in output:
+        yield read.block(output["block"]["id"]), 1
+    if "fluid" in output:
+        yield "fluid:" + output["fluid"]["id"], BUCKET
+    for drop in entries(output.get("drops")):
+        yield read.output(drop)
+
+
 def entropy(recipe, context):
     """The entropy manipulator heats or cools one block or one source of fluid in the world. It stays in
-    the hand, and what it works on is used up. The output is a block, a fluid, drops, or all three."""
-    read = context.read
-    source = recipe["input"]
-    if "block" in source:
-        taken = read.block(source["block"]["id"])
-    else:
-        taken = "fluid:" + source["fluid"]["id"]
+    the hand, and what it works on is used up."""
+    source = recipe["input"].get("block") or recipe["input"]["fluid"]
+    taken = context.read.block(source["id"])
     slots = [need("ae2:entropy_manipulator"), Slot((taken,), BUCKET if taken.startswith("fluid:") else 1, True)]
-    out = recipe["output"]
-    made = [(read.block(out["block"]["id"]), 1)] if "block" in out else []
-    made += [("fluid:" + out["fluid"]["id"], BUCKET)] if "fluid" in out else []
-    made += [read.output(drop) for drop in entries(out.get("drops"))]
-    yield slots, made
+    yield slots, list(entropy_made(recipe["output"], context.read))
 
 
 def reaction(recipe, context):

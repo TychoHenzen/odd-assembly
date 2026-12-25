@@ -188,11 +188,13 @@ def ae2_sites(sites, x, z):
     fluix up. A turtle with a pickaxe heats blocks of sky stone with a charged entropy manipulator."""
     sites.chest(x, 106, z, [("minecraft:redstone", 4)])
     sites.add(f"setblock {x} 105 {z} minecraft:hopper[facing=down]", f"setblock {x} 104 {z} ae2:charger",
-              f"setblock {x + 1} 104 {z} ae2:creative_energy_cell", f"setblock {x} 103 {z} minecraft:hopper[facing=down]")
+              f"setblock {x + 1} 104 {z} ae2:creative_energy_cell",
+              f"setblock {x} 103 {z} minecraft:hopper[facing=down]")
     sites.chest(x, 102, z, [])
     sites.expect(x, 102, z, ("appflux:charged_redstone", 4))
     # The water sits in a pit of stone, so that no current carries the items away.
-    sites.add(f"fill {x + 3} 102 {z - 1} {x + 5} 103 {z + 1} minecraft:stone", f"setblock {x + 4} 103 {z} minecraft:water")
+    sites.add(f"fill {x + 3} 102 {z - 1} {x + 5} 103 {z + 1} minecraft:stone",
+              f"setblock {x + 4} 103 {z} minecraft:water")
     sites.chest(x + 4, 105, z, [("ae2:charged_certus_quartz_crystal", 4), ("minecraft:redstone", 4),
                                 ("minecraft:quartz", 4)])
     sites.turtle(x + 4, 104, z, ["soak 4"])

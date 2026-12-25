@@ -72,8 +72,8 @@ QUESTS = [
                "which takes power from the network or from a crank that you turn by hand, and take the charged one out "
                "again. Nothing else charges redstone, because the reaction chamber that did is gone.",
                "To automate it, put a hopper above the charger with redstone dust in a chest on top of it, and a hopper "
-               "below the charger over a second chest. Put an energy acceptor against the charger and a GregTech cable "
-               "on the acceptor. A processor line takes one piece for each processor."]),
+               "below the charger over a second chest. Put an energy acceptor against the charger and a GregTech "
+               "cable on the acceptor. A processor line takes one piece for each processor."]),
     quest("processors", "Processors", 6, 6.75,
           [item("ae2:logic_processor", 4), item("ae2:engineering_processor", 4), item("ae2:calculation_processor", 4)],
           after=["presses", "salt", "charged_redstone"],

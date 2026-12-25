@@ -1,7 +1,7 @@
 // AE2's charger, its crafts in water and the entropy manipulator are gates
 // (docs/ROADMAP.md, section 7.12). Each makes a part that the network takes by
-// the dozen, and no other recipe makes it. ae2.js has the processors and the
-// controller that take the parts.
+// the dozen, and no other recipe makes it. ae2.js holds what takes the parts.
+
 // AE2 writes a block as { id: 'x' }, which check_pack reads as a recipe ID.
 const entropyBlock = id => ({ block: { id: id } })
 
