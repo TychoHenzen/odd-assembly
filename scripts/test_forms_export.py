@@ -46,8 +46,14 @@ class FormExportTest(unittest.TestCase):
                 self.assertGreaterEqual(casing_line.crafts_of(mechanic, crafts), forms.MIN_CRAFTS)
 
     def test_the_existing_create_gates_still_gate_the_factory(self):
+        factory_items = {*factory.MACHINES, *factory.REST}
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
         for form in ("sequenced assembly", "create item application"):
-            self.assertTrue(self.lost(form), form)
+            without = self.reach.solver(forms.rules_without(self.reach, form))
+            with self.subTest(form):
+                self.assertTrue(self.lost(form), form)
+                self.assertTrue(any(not without.reaches(item) for item in factory_items))
+                self.assertGreater(forms.crafts_of(self.reach, form, crafts), 0)
 
     def maker_kinds(self, casing):
         return {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling

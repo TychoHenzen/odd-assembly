@@ -5,6 +5,9 @@ A form is a station, a tool or a mechanic in the world that has recipes of its o
 reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes.
 """
 from checks.old_forms import GATES_TODAY
+from checks.factory import MACHINES, REST
+
+FACTORY_ITEMS = {*MACHINES, *REST}
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -56,12 +59,17 @@ def lost_quest_items(reach, form, quest_keys):
 
 
 def form_problems(reach, crafts, quest_keys):
-    """One line for each form that has stopped gating: it loses a player no quest item, or, for the
-    six new forms, the MV factory takes fewer than MIN_CRAFTS crafts of it."""
+    """Report forms that gate no quest item or factory item, and new forms below MIN_CRAFTS."""
     whole = reach.solver(reach.rules)
     for form in {**FORMS, **GATES_TODAY}:
         if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+    for form, kinds in GATES_TODAY.items():
+        if not any(kind.startswith("create:") for kind in kinds) or not crafts_of(reach, form, crafts):
+            continue
+        without = reach.solver(rules_without_kinds(reach, kinds))
+        if all(without.reaches(item) for item in FACTORY_ITEMS):
+            yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
     for form in FORMS:
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
