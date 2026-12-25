@@ -47,6 +47,21 @@ function Get-LibraryPath([string]$Name) {
     Join-Path $libraries (($part[0] -replace '\.', '\') + "\$($part[1])\$($part[2])\$file.jar")
 }
 
+function Test-LibraryAllowed($Library) {
+    $rules = if ($null -eq $Library.rules) { @() } else { @($Library.rules) }
+    $allowed = $rules.Count -eq 0
+    foreach ($rule in $rules) {
+        $ruleMatches = $true
+        if ($rule.os) {
+            if ($rule.os.name -and $rule.os.name -ne 'windows') { $ruleMatches = $false }
+            if ($rule.os.arch -and $env:PROCESSOR_ARCHITECTURE -notmatch $rule.os.arch) { $ruleMatches = $false }
+            if ($rule.os.version -and [System.Environment]::OSVersion.VersionString -notmatch $rule.os.version) { $ruleMatches = $false }
+        }
+        if ($ruleMatches) { $allowed = $rule.action -eq 'allow' }
+    }
+    $allowed
+}
+
 # A skyblock world counts as experimental, and the game asks about that before it opens one.
 # This sets the flag that a click on "Yes" would set. The flag is one byte after its name.
 function Confirm-ExperimentalWorld([string]$LevelPath) {
@@ -73,8 +88,7 @@ $lwjgl = Read-Meta 'org.lwjgl3' $minecraft.requires[0].suggests
 # A later component replaces the same library of an earlier one, as Prism does it.
 $chosen = [ordered]@{}
 foreach ($library in @($lwjgl.libraries) + @($minecraft.libraries) + @($forge.libraries)) {
-    $systems = @($library.rules | Where-Object { $_.os } | ForEach-Object { $_.os.name })
-    if ($systems.Count -gt 0 -and $systems -notcontains 'windows') { continue }
+    if (-not (Test-LibraryAllowed $library)) { continue }
     $part = $library.name -split ':'
     $chosen[(@($part[0], $part[1]) + @($part | Select-Object -Skip 3)) -join ':'] = Get-LibraryPath $library.name
 }
