@@ -52,7 +52,17 @@ class FormMechanismTest(unittest.TestCase):
 
     def problems_of(self, reach, form):
         keys, crafts = ["t:wool", "t:pump", "t:window", "t:sheet"], {"t:hammer/wool": 12, "t:anvil/sheet": 9}
-        return [text for text in forms.form_problems(reach, crafts, keys) if form in text]
+        return [text for text in forms.form_problems(reach, crafts, keys, ["t:pump"]) if form in text]
+
+    def test_an_existing_create_gate_must_gate_an_mv_factory_item(self):
+        reach = FakeReach()
+        reach.rules.append(Rule("t:sequenced/gate", [need("t:glass")], [("t:gate", 1)]))
+        reach.kinds["t:sequenced/gate"] = "create:sequenced_assembly"
+        problems = list(forms.form_problems(reach, {}, ["t:gate"], ["t:window"]))
+        self.assertIn(
+            "the form sequenced assembly gates no MV factory item, because a player reaches them all without its recipes",
+            problems,
+        )
 
     def test_a_form_that_the_factory_takes_too_few_crafts_of_is_a_problem_of_the_pack(self):
         self.assertEqual(self.problems_of(FakeReach(), "falling anvil"),
@@ -78,5 +88,5 @@ class FormMechanismTest(unittest.TestCase):
             found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
         self.assertEqual(found, (gates, ["a station", "a form", "a casing line"]))
         self.assertEqual(stations.call_args.args[2], {"x": 1})
-        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}, {*check_pack.MACHINES, *check_pack.REST}))
         self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))

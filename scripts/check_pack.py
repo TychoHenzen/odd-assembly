@@ -91,8 +91,10 @@ def station_findings(exports, reach, quest_keys):
     that the boot exported."""
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
-    problems = station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
-    problems += list(casing_line_problems(reach, crafts, {*MACHINES, *REST}))
+    factory_items = {*MACHINES, *REST}
+    problems = station_problems(gates, reach.kinds, crafts) + list(
+        form_problems(reach, crafts, quest_keys, factory_items))
+    problems += list(casing_line_problems(reach, crafts, factory_items))
     return gates, problems
 
 

@@ -19,6 +19,7 @@ FORMS = {
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.
 MIN_CRAFTS = 10
+EXISTING_CREATE_GATES = ("sequenced assembly", "create item application")
 
 def kinds_of(form):
     """The recipe types of a form, new or old."""
@@ -55,13 +56,15 @@ def lost_quest_items(reach, form, quest_keys):
     return lost_between(reach.solver(reach.rules), reach.solver(rules_without(reach, form)), quest_keys)
 
 
-def form_problems(reach, crafts, quest_keys):
-    """One line for each form that has stopped gating: it loses a player no quest item, or, for the
-    six new forms, the MV factory takes fewer than MIN_CRAFTS crafts of it."""
+def form_problems(reach, crafts, quest_keys, factory_items):
+    """One line for each form that no longer gates a quest item or the MV factory."""
     whole = reach.solver(reach.rules)
     for form in {**FORMS, **GATES_TODAY}:
-        if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
+        without = reach.solver(rules_without(reach, form))
+        if not lost_between(whole, without, quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+        if form in EXISTING_CREATE_GATES and all(without.reaches(item) for item in factory_items):
+            yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
     for form in FORMS:
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
