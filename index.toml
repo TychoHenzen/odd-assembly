@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "ae5d630926e34d4b5e99c6f522f37bb08bc8a9e40f4341196740e0eae3064c5c"
+hash = "6c18cb58e9419f5264485186be207662dc12ab90b629dc676cc5a265592ab8b9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -34,7 +34,7 @@ hash = "c77d2c433d218dfbeea0394cb6a06b3b1698500b40285f536755c421651aa86e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "184d263db5ece3e181621c917d94fea0842d1c5887cb9e998d6212e0513ef63e"
+hash = "ee593c2193ea633f694f7f0dd10652ca9cba516c610ef4eaa579f0350977571c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -62,11 +62,11 @@ hash = "6996860884da96190c86381a852e574ddf47163db67b8fe8c6537504253d04e7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "b5f8e135acbee36b44e3ffcbaf6854ac6e0f7af47106811861ce2724069a8764"
+hash = "b1569346483452aa4b53996d1837372a7c31ec466c2aab484c65478435f63688"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "605cf03a319024760f34d24789abe3e4643d898bdb42fc5b776a7306bd78a9f3"
+hash = "002ab273165dc289eea4124c3b00b87b168c0c55b9c96cf39d5d2cd5f1766d46"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -74,7 +74,7 @@ hash = "8b7019281a82249f4dd5c7982ae43742f51598ccb5d56a04d8f48745da6e6395"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "730979111fa79828bb2801fc6aafb1933c45f76664566fb7f16bf392a2bcdc07"
+hash = "f1e37a72adb0f3eea5fc552bc4b38ab37e6f457cc81a7cfa3c1ffaf7e1c44946"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
@@ -86,7 +86,7 @@ hash = "6c2ffd62bd04fc6a7187dbf037dcc456b6b4b6ddb98efd56405be136e65c4839"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "0444aadd2adf429bee6dabc95095e3d60573592189ec7943344ce1d7f791d5f1"
+hash = "f91a1febd7768230ae54851831173c7ce8292ada580948bbe2d2bdce8f1e96ea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -209,6 +209,10 @@ file = "kubejs/assets/odd/textures/block/wiring_harness.png"
 hash = "d7045fbb4c7643295079bd7f51a4a71f9ee90c8ad08172ad87ce2fe088990e84"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/cut_gasket.png"
+hash = "62bd694db39c84a6926f4afd800458f43fc28181d248cfdeb304b22333fabe9b"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/developed_wafer.png"
 hash = "47161a00fa1705726762f909be9982cec36c659d1eb52ae54e4ceb73fdf94044"
 
@@ -217,8 +221,16 @@ file = "kubejs/assets/odd/textures/item/doped_junction.png"
 hash = "c1864e444fe7369de5ea0694f4af840998ad96c640fc274a2338a9a1bf35e789"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/etched_rod.png"
+hash = "136d2c096af614c3900964564a40a1d333ba4e25ad67368331790c619de0c419"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/heart_valve.png"
 hash = "e5a89141a82d219d94bd169c80d202aec9a4eb005f74b483d30a4711279729a9"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/oiled_bearing.png"
+hash = "c386f9f9ecb3ae5d12581190c8cadaaac55bff81f80b5b3e2e6c015a8a8ee28e"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/pocket_anchor.png"
@@ -345,12 +357,16 @@ file = "kubejs/server_scripts/ae2.js"
 hash = "bd8d6954da19e82eb649ce5ce03deff23f5aa451f39981612f436d678346e4ae"
 
 [[files]]
+file = "kubejs/server_scripts/alchemy.js"
+hash = "e2b177c717bc0b63e647e2fb00616f907f6b0d30d46d721198f342e99d3455fd"
+
+[[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "6171453e58dc91fd9e9bdef64620e1c6dc0bb462834206d6390740b496a0fb7b"
+hash = "1b5f4b5e61c5b36813688c8a747438ec86d455b89465f42786dfc01d270dfb83"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
-hash = "c967cc2803ac4aa5daa042d939fc075abafdd440c04956713243755017e10a5e"
+hash = "859831f83bbe3d966d03414a5fe9a3da8a56cded614ee691e8abcfcdb4e05197"
 
 [[files]]
 file = "kubejs/server_scripts/chisel.js"
@@ -362,11 +378,11 @@ hash = "ab0a73fee1f72241def2f8fddd081e0e75782eac8e9275478e751a13418f5968"
 
 [[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
-hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
+hash = "77561cf4ad1457ab44608ef7b68656be817f29f29f72766b0eaf8d30269d22de"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "dd986369d544cf0993269b5302c31b7853e6221a97979d7a236605f02bef6aa4"
+hash = "47f9b8660681631a8225ba7f9d01fa233ee93ba34581d72f999181a2cead1b3a"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -426,7 +442,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "3e9170fb7107a32e53a20d505ef4dfa8f8890725073a2609e90ebe26e443bf3b"
+hash = "298a6b2c7139faff5fa26fe0fe4cb4a8073db95a59164f8a047d614e5e406b9c"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

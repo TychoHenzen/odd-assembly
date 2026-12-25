@@ -49,7 +49,7 @@ QUESTS = [
                     "Failure: drops only fall while the chunk is loaded. The chunk controller is worth more here than "
                     "anywhere else, because this farm earns while you sleep."]),
     quest("boule", "The Boule", 0.75, 4, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
-          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump"],
+          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump", "mv/brewed_vial"],
           text="The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half "
                "minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."),
 
@@ -84,7 +84,7 @@ QUESTS = [
                     "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey "
                     "wafers. Build a filter that can sound an alarm."],
               choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
-    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter"],
+    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter", "mv/etched_rod"],
          text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up.",
                "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is "
                "green, sapphire from crushed diorite is blue and a diamond is light blue."]),

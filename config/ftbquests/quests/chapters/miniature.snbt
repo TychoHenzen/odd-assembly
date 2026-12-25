@@ -124,7 +124,7 @@
 			dependencies: ["0D74A2ED54DA457A" "62A2532A310B1993" "29E2387F2DD13C30" "094BF50B397569E0" "221C0EA82BB617C3"]
 			description: ["For chemical reactors, electrolyzers, centrifuges, mixers, autoclaves and pumps." "" "Ten fluid tanks and eight mana glass hold the liquid, solid steel casings hold the pressure, and a blank slate wakes the core up. Glass becomes mana glass in a mana pool."]
 			id: "6D274176DE8899D8"
-			rewards: [{ count: 4, id: "1564131ACBAC4DEC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1893D6325FB35013", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "1564131ACBAC4DEC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "1893D6325FB35013", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "1BF9DA94087BD3F6", item: "odd:reaction_core", type: "item" }]
 			title: "Reaction Core"
 			x: 10.0d

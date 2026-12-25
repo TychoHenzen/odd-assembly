@@ -14,6 +14,51 @@ QUESTS = [
                 "wood pulp and glue into two bare boards. One slate makes two boards.",
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
                 "assembler for one circuit."]),
+    gate("bearing", "Oiled Bearings", 1, 10.5, [item("bloodmagic:alchemytable"), item("odd:oiled_bearing", 8)],
+         after=["aluminium", "blood/slate", "blood/weak_orb"],
+         text=["Every MV motor takes an oiled bearing, and the pack has no other recipe for the motor. Put two steel rings "
+               "and a bottle of plant oil into the alchemy table, with a weak blood orb in its slot, and four bearings "
+               "come out for 500 life essence. The table makes the plant oil too, from two wheat and bone meal. "
+               "Motors go into everything, so a factory needs hundreds of bearings.",
+               "Automate it with hoppers or pipes. One feeds the rings and the oil into the six input slots, and one takes "
+               "the bearings from the output. A pipe with a filter for each ingredient keeps the slots from filling with "
+               "the wrong thing. The orb draws life essence from your soul network, so keep the network full."]),
+    gate("etched_rod", "Etched Rods", 7, 12.5, [item("bloodmagic:arcaneashes"), item("odd:etched_rod", 8)],
+         after=["gasket"],
+         text=["Every MV piston takes one etched rod in place of one of its two aluminium rods. Make arcane ashes on the "
+               "alchemy table, draw a circle with them on the ground, and throw an aluminium rod and a slate vial into it. "
+               "The circle changes both into an etched rod and uses up part of the ashes. A blank slate and five glass "
+               "make eight slate vials on the table.",
+               "A circle works once, so something has to draw it again for every rod. A turtle can do that: it places the "
+               "ashes on the floor below it and then drops the rod and the vial down onto the circle. A second turtle or a "
+               "hopper collects the rod. Keep a stock of ashes, because every craft wears them down."]),
+    gate("gasket", "Cut Gaskets", 3.5, 12.25, [item("bloodmagic:alchemicalreactionchamber"), item("odd:cut_gasket", 4)],
+         after=["bearing", "blood/ritual_stones"],
+         text=["Every MV pump takes a cut gasket, besides its two heart valves. Put a rubber plate into the Alchemical "
+               "Reaction Chamber and a cutting fluid into its tool slot, and the plate becomes a gasket. The fluid wears "
+               "down with every cut. The table makes basic cutting fluid from plant oil, redstone, gunpowder, sugar, coal "
+               "dust and a bottle of water, and the chamber itself takes a magician's blood orb and infused slates.",
+               "Hoppers and pipes fill and empty the chamber. Feed the plates from a chest and take the gaskets from the "
+               "output. The tool wears out, so put a stack of cutting fluids in a chest and let a hopper top up the tool "
+               "slot when one is gone."]),
+    gate("brewed_vial", "Brewed Speed", 1.5, 0.75, [item("botania:brewery"), check()],
+         after=["botania/elemental_runes"],
+         text=["Every MV conveyor module takes a vial of the brew of speed, and the pack has no other recipe for it. Make "
+               "vials of mana glass, point a mana spreader at the brewery, and put one vial, a nether wart, sugar and "
+               "redstone dust into it. When the mana is there, the vial holds the brew. Tick this quest when one does.",
+               "A hopper cannot fill the brewery, but a turtle can click the items into it one at a time, as it does with "
+               "the runic altar. Give it a chest of vials, wart, sugar and redstone, a chest for the full vials, and a "
+               "full mana pool behind the spreader. Every craft takes thousands of mana, so build the flowers first."]),
+    gate("metamorphic", "Metamorphic Stone", 2.5, 4.75, [item("botania:marimorphosis"), check()],
+         after=["botania/elemental_runes", "botania/apothecary"],
+         text=["Every MV hull takes a block of metamorphic stone. A marimorphosis turns the stone around it into "
+               "metamorphic stone, one block at a time, when a pool near it has the mana. The biome decides which of the "
+               "eight kinds you get, and a hull takes any of them. Tick this quest when the first block lies in the flower's "
+               "range.",
+               "Stone has to come to the flower and the new blocks have to leave. A cobblestone generator with a furnace "
+               "makes the stone. A turtle sets it around the flower, checks each block with inspect, which tells plain stone "
+               "from metamorphic, and digs the ones that changed. Only one in eight stones becomes the kind that the "
+               "biome favours, so give the flower many blocks at once."]),
     quest("mv_casing", "MV Machine Casing", 2, 7, item("gtceu:mv_machine_casing", 3),
           after=["aluminium", "steam/lv_casing"],
           text=["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight "
@@ -23,10 +68,11 @@ QUESTS = [
                 "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot "
                 "covers."]),
     gate("mv_hull", "MV Machine Hull", 3.75, 7.75,item("gtceu:mv_machine_hull"),
-         after=["mv_casing", "miniature/first_craft"],
-         text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "
-               "the frames before you build many machines, and set a mechanical chisel to the insulator, because the "
-               "hulls take dozens of them.",
+         after=["mv_casing", "miniature/first_craft", "metamorphic"],
+         text=["Every MV hull takes an MV casing, a miniaturized frame, two stone insulators and a block of metamorphic "
+               "stone. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the "
+               "insulator, because the hulls take dozens of them. In the crafting grid the stone takes the place of one "
+               "iron plate.",
                "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls "
                "go into each field of cores. The chapter Miniaturization goes on from here."]),
     quest("mv_emitter", "MV Emitter", 12, 0.25, item("gtceu:mv_emitter"),
@@ -37,15 +83,17 @@ QUESTS = [
           after=["botania/elemental_runes", "good_circuit", "aluminium"],
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
-    quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply"],
-          text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
-               "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
-    quest("mv_pump", "MV Pump", 6, 10, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve"],
-          text="An MV pump beats with two heart valves from the blood altar. Chemical reactors, mixers, centrifuges and ore "
-               "washers take pumps, and so does the drilling rig."),
+    quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply", "bearing"],
+          text="An assembler makes the motor, and it takes an oiled bearing from the alchemy table. The steel rod inside has to "
+               "be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla coil. Motors go "
+               "into everything, so make them in batches of sixteen."),
+    quest("mv_pump", "MV Pump", 6, 10, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve", "gasket"],
+          text="An MV pump beats with two heart valves from the blood altar, and a cut gasket seals it. An assembler makes it. "
+               "Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."),
     gate("mv_assembler", "MV Assembler", 8, 4.75, item("gtceu:mv_assembler"), hide_lines=True,
-         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core"],
-         text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
+         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "etched_rod", "brewed_vial"],
+         text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core. The arms take "
+               "pistons, which take etched rods, and the conveyor modules take a vial of the brew of speed.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you "
                "craft anything by hand from here on."]),
     quest("mv_power", "MV Power", 6, 8.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],

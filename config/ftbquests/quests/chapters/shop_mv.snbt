@@ -220,7 +220,7 @@
 			icon: "gtceu:mv_electric_pump"
 			id: "22E5826DD9749ADA"
 			rewards: [{ count: 2, id: "018A869A58919789", item: "gtceu:mv_electric_pump", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "62D583C83163BDD4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "595E2E14B3CF3CB3", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "62D583C83163BDD4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "595E2E14B3CF3CB3", item: "odd:steel_coin", type: "item" }]
 			title: "2 MV Electric Pumps"
 			x: 2.5d
 			y: 3.0d
