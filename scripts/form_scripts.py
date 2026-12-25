@@ -16,16 +16,20 @@ OPENING = "([{"
 CLOSING = ")]}"
 
 
+def balance(code):
+    """How many more brackets the line opens than it closes."""
+    return sum(map(code.count, OPENING)) - sum(map(code.count, CLOSING))
+
+
 def statements(text):
     """The statements of a script. Lines join while a bracket is open or the next line continues a chain."""
     current, depth = [], 0
-    for line in text.splitlines():
-        code = line.split("//")[0].strip()
+    for code in (line.split("//")[0].strip() for line in text.splitlines()):
         if current and depth <= 0 and not code.startswith("."):
             yield " ".join(current)
             current, depth = [], 0
         current.append(code)
-        depth += sum(map(code.count, OPENING)) - sum(map(code.count, CLOSING))
+        depth += balance(code)
     if current:
         yield " ".join(current)
 

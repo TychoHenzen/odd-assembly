@@ -160,9 +160,9 @@ ServerEvents.recipes(event => {
     R: { tag: 'forge:rods/iron' },
     C: { item: 'create:andesite_casing' }
   })
-  // Four steel rods of an MV craft give way to a carbon sheet, which only a falling
-  // anvil makes (lychee.js). The 24 plates stay, so three casings recycle into
-  // the aluminium that went in.
+  // Four steel rods of an MV craft give way to a carbon sheet, which only a
+  // falling anvil makes (lychee.js). The 24 plates stay, so three casings
+  // recycle into the aluminium that went in.
   casing('mv', 3, [
     'PPPPPP', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
   ], {

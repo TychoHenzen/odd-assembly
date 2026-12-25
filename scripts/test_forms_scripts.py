@@ -58,7 +58,7 @@ class FormScriptsTest(unittest.TestCase):
             self.assertTrue(form_scripts.makes(statement, part), text)
 
     def test_a_recipe_that_only_takes_a_part_in_is_not_a_maker(self):
-        text = "event.recipes.gtceu.assembler('x')\n  .itemInputs('2x odd:glass_wool')\n  .itemOutputs('minecraft:glass')"
+        text = "event.recipes.gtceu.assembler('x')\n.itemInputs('2x odd:glass_wool')\n.itemOutputs('minecraft:glass')"
         self.assertEqual([form_scripts.makes(s, "glass_wool") for s in form_scripts.statements(text)], [False])
         self.assertFalse(form_scripts.makes("event.shaped(arm, ['G'], { G: 'odd:plant_fibre' })", "plant_fibre"))
 

@@ -50,17 +50,21 @@ class FormMechanismTest(unittest.TestCase):
         lines = ["Without hammer, a player loses 2 quest items:", "  mv / Wool: t:wool", "  mv / Pump: t:pump"]
         self.assertEqual((status, out.getvalue().splitlines()), (0, lines))
 
-    def test_a_form_with_a_way_around_it_or_too_few_crafts_is_a_problem_of_the_pack(self):
-        reach = FakeReach()
+    def problems_of(self, reach, form):
         keys, crafts = ["t:wool", "t:pump", "t:window", "t:sheet"], {"t:hammer/wool": 12, "t:anvil/sheet": 9}
-        ours = ("hammer", "falling anvil")
-        found = [text for text in forms.form_problems(reach, crafts, keys) if any(form in text for form in ours)]
-        self.assertEqual(found, ["the MV factory takes 9 crafts of the form falling anvil, and a gate needs 10"])
+        return [text for text in forms.form_problems(reach, crafts, keys) if form in text]
+
+    def test_a_form_that_the_factory_takes_too_few_crafts_of_is_a_problem_of_the_pack(self):
+        self.assertEqual(self.problems_of(FakeReach(), "falling anvil"),
+                         ["the MV factory takes 9 crafts of the form falling anvil, and a gate needs 10"])
+        self.assertEqual(self.problems_of(FakeReach(), "hammer"), [])
+
+    def test_a_form_with_a_way_around_it_is_a_problem_of_the_pack(self):
+        reach = FakeReach()
         reach.rules.append(Rule("t:bypass", [need("t:glass")], [("t:wool", 1)]))
         reach.kinds["t:bypass"] = "minecraft:crafting_shaped"
-        found = [text for text in forms.form_problems(reach, crafts, keys) if "hammer" in text]
-        self.assertEqual(found, ["the form hammer gates no quest item, because a player reaches them all "
-                                 "without its recipes"])
+        self.assertEqual(self.problems_of(reach, "hammer"),
+                         ["the form hammer gates no quest item, because a player reaches them all without its recipes"])
 
     def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
         gates = {"smoker": ["a:machine"]}

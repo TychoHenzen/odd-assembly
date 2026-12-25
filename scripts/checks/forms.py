@@ -38,13 +38,14 @@ def crafts_of(reach, form, crafts):
     return sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
 
 
-def lost_quest_items(reach, form, quest_keys, whole=None):
-    """The quest items that a player can reach now and cannot reach without the form.
-
-    Pass the solver of the whole pack as whole to save solving it again for each form."""
-    whole = whole or reach.solver(reach.rules)
-    cut = reach.solver(rules_without(reach, form))
+def lost_between(whole, cut, quest_keys):
+    """The quest items that the solver of the whole pack reaches and the solver of the cut pack does not."""
     return [key for key in quest_keys if whole.reaches(key) and not cut.reaches(key)]
+
+
+def lost_quest_items(reach, form, quest_keys):
+    """The quest items that a player can reach now and cannot reach without the form."""
+    return lost_between(reach.solver(reach.rules), reach.solver(rules_without(reach, form)), quest_keys)
 
 
 def form_problems(reach, crafts, quest_keys):
@@ -52,7 +53,7 @@ def form_problems(reach, crafts, quest_keys):
     six new forms, the MV factory takes fewer than MIN_CRAFTS crafts of it."""
     whole = reach.solver(reach.rules)
     for form in {**FORMS, **GATES_TODAY}:
-        if not lost_quest_items(reach, form, quest_keys, whole):
+        if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
     for form in FORMS:
         count = crafts_of(reach, form, crafts)

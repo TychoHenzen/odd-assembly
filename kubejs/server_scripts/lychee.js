@@ -171,8 +171,8 @@ ServerEvents.recipes(event => {
 
   // Silicon needs a seed to grow on. Water that drips from a stalactite turns a crystal bed
   // into a grown one. Mining that gives two seeds and the bed back (see the loot table below).
-  // The bed takes two blocks of 81 dirt. The island holds 81 in all, 55 dirt and
-  // 26 grass blocks that drop dirt, so a bed always needs a compost barrel.
+  // The bed takes two blocks of 81 dirt. The island holds 81 in all, 55 dirt
+  // and 26 grass blocks that drop dirt, so a bed always needs a compost barrel.
   event.recipes.gtceu.assembler('odd:crystal_bed')
     .itemInputs('4x #forge:dusts/silicon', '4x #forge:dusts/quartzite',
       'minecraft:clay', '2x allthecompressed:dirt_2x')
