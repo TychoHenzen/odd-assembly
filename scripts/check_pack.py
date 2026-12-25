@@ -139,9 +139,9 @@ def check(exports, reach):
 
 
 def form_arguments(exports, reach, quests):
-    """What checks/forms.py takes: the rules, the type of each recipe, the quest items and the prices."""
+    """What checks/forms.py takes: the rules, the type of each recipe, and the quest items with the prices."""
     tasks = [key for _, _, key in quest_tasks(quests) if key in exports.items or key.startswith("fluid:")]
-    return reach.rules, kinds_of(exports.recipes), tasks, prices.cheapest(exports, reach)
+    return reach.rules, kinds_of(exports.recipes), (tasks, prices.cheapest(exports, reach))
 
 
 def why(reach, key):

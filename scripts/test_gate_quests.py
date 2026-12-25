@@ -1,6 +1,6 @@
-"""The gate quests of the MV chapter, and the brewing quest of the Botania chapter. Each says how to do the craft by hand and how to automate it, and the
-quests that need the part come after it. test_checks.py imports GateQuestsTest, so
-`python scripts/test_checks.py` runs these too.
+"""The gate quests of the MV chapter, and the brewing quest of the Botania chapter. Each says how to do the
+craft by hand and how to automate it, and the quests that need the part come after it.
+test_checks.py imports GateQuestsTest, so `python scripts/test_checks.py` runs these too.
 """
 import os
 import sys

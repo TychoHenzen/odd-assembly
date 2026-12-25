@@ -42,10 +42,11 @@ def kinds_of(recipes):
 
 class Forms:
     """The forms of crafting, checked against the rules of one pack. kinds maps the name of a
-    recipe to its type, tasks lists the quest items, and cheapest is what prices.cheapest returns."""
+    recipe to its type, and plan is (tasks, cheapest): the quest items, and what prices.cheapest returns."""
 
-    def __init__(self, rules, kinds, tasks, cheapest):
-        self.rules, self.kinds, self.tasks = rules, kinds, tasks
+    def __init__(self, rules, kinds, plan):
+        self.rules, self.kinds = rules, kinds
+        self.tasks, cheapest = plan
         self.recipe = cheapest[1]
         self.items, self.crafts = demand({**MACHINES, **REST}, *cheapest)
         self.everything = self.solver(rules)
@@ -57,7 +58,11 @@ class Forms:
     def lost_without(self, kind):
         """The quest items that a player reaches now and cannot reach once no recipe of the type is left."""
         without = self.solver([rule for rule in self.rules if self.kinds.get(rule.name) != kind])
-        return [key for key in self.tasks if self.everything.reaches(key) and not without.reaches(key)]
+        lost = self._reached(self.everything) - self._reached(without)
+        return [key for key in self.tasks if key in lost]
+
+    def _reached(self, solver):
+        return {key for key in self.tasks if solver.reaches(key)}
 
     def crafts_of(self, gate):
         """How many crafts of the form the MV factory takes for what the gate makes."""

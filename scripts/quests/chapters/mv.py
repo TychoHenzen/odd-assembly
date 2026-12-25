@@ -24,10 +24,10 @@ QUESTS = [
                 "covers."]),
     gate("mv_hull", "MV Machine Hull", 3.75, 7.75,item("gtceu:mv_machine_hull"),
          after=["mv_casing", "miniature/first_craft", "metamorphic"],
-         text=["Every MV hull takes an MV casing, a miniaturized frame, two stone insulators and a block of metamorphic "
-               "stone. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the "
-               "insulator, because the hulls take dozens of them. In the crafting grid the stone takes the place of one "
-               "iron plate.",
+         text=["Every MV hull takes an MV casing, a miniaturized frame, two stone insulators and a block of "
+               "metamorphic stone. Build the turtle for the frames before you build many machines, and set a "
+               "mechanical chisel to the insulator, because the hulls take dozens of them. In the crafting grid the "
+               "stone takes the place of one iron plate.",
                "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls "
                "go into each field of cores. The chapter Miniaturization goes on from here."]),
     quest("mv_emitter", "MV Emitter", 12, 0.25, item("gtceu:mv_emitter"),
@@ -38,13 +38,14 @@ QUESTS = [
           after=["botania/elemental_runes", "good_circuit", "aluminium"],
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
-    quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2), after=["aluminium", "odd2/magnet_supply", "bearing"],
-          text="An assembler makes the motor, and it takes an oiled bearing from the alchemy table. The steel rod inside has to "
-               "be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla coil. Motors go "
-               "into everything, so make them in batches of sixteen."),
+    quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2),
+          after=["aluminium", "odd2/magnet_supply", "bearing"],
+          text="An assembler makes the motor, and it takes an oiled bearing from the alchemy table. The steel rod "
+               "inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla "
+               "coil. Motors go into everything, so make them in batches of sixteen."),
     quest("mv_pump", "MV Pump", 6, 10, item("gtceu:mv_electric_pump"), after=["mv_motor", "blood/heart_valve", "gasket", "botania/brewed_vial"],
-          text="An MV pump beats with two heart valves from the blood altar, and a cut gasket and a vial of the brew of speed "
-               "seal and prime it. An assembler makes it. "
+          text="An MV pump beats with two heart valves from the blood altar, and a cut gasket and a vial of the brew of "
+               "speed seal and prime it. An assembler makes it. "
                "Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."),
     gate("mv_assembler", "MV Assembler", 8, 4.75, item("gtceu:mv_assembler"), hide_lines=True,
          after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "etched_rod"],

@@ -29,10 +29,12 @@ class GateFormsTest(unittest.TestCase):
         start.start()
         self.addCleanup(start.stop)
 
-    def checked(self, rules, tasks=("motor",), recipe=None, demanded=((), ())):
-        """A Forms of these rules, with the demand of the MV factory set to `demanded`."""
+    def checked(self, rules, tasks=("motor",), **more):
+        """A Forms of these rules. more may hold the cheapest `recipe` of each item, and `demanded`, the
+        demand of the MV factory."""
+        demanded = more.get("demanded", ((), ()))
         with mock.patch.object(forms, "demand", return_value=tuple(map(Counter, demanded))):
-            return forms.Forms(rules, KINDS, list(tasks), ({}, recipe or {}, []))
+            return forms.Forms(rules, KINDS, (list(tasks), ({}, more.get("recipe", {}), [])))
 
     def test_a_form_gates_what_only_it_makes_a_way_to(self):
         self.assertEqual(self.checked([BEARING, MOTOR], ("motor", "steel")).lost_without(TABLE), ["motor"])
