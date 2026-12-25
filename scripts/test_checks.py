@@ -42,6 +42,7 @@ from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms import FormExportTest, FormMechanismTest, FormQuestTest, FormScriptsTest  # noqa: E402, F401  (unittest.main runs them from here)
+from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 
 
@@ -1037,7 +1038,7 @@ class GateTest(unittest.TestCase):
             for field in ("rotation", "scale", "translation"):
                 self.assertIn(len(transform.get(field, [0, 0, 0])), (3,), place)
         self.assertTrue(os.path.isfile(os.path.join(assets, "textures", "block", "stone_insulator.png")))
-        with open(os.path.join(root, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
+        with open(os.path.join(root, "kubejs", "startup_scripts", "blocks.js"), encoding="utf-8") as file:
             self.assertIn(".model('odd:block/stone_insulator')", file.read())
 
     def test_the_quest_book_teaches_the_chisel_and_gates_the_lv_hull(self):
