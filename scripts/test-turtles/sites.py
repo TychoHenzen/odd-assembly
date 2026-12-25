@@ -33,19 +33,20 @@ class Sites:
         self.commands += [self.inside + line for line in lines]
 
     def chest(self, x, y, z, items):
-        self.add(f"setblock {x} {y} {z} minecraft:chest", *self.fill(x, y, z, items))
+        self.add(f"setblock {x} {y} {z} minecraft:chest", *self.fill((x, y, z), items))
 
-    def late_chest(self, x, y, z, items):
+    def late_chest(self, at, items):
         """A chest whose items arrive only when the function "feed" runs."""
-        self.add(f"setblock {x} {y} {z} minecraft:chest")
-        self.later += [self.inside + line for line in self.fill(x, y, z, items)]
+        self.add("setblock {} {} {} minecraft:chest".format(*at))
+        self.later += [self.inside + line for line in self.fill(at, items)]
 
     @staticmethod
-    def fill(x, y, z, items):
+    def fill(at, items):
         lines, slot = [], 0
         for item, count in items:
             while count > 0:
-                lines.append(f"item replace block {x} {y} {z} container.{slot} with {item} {min(count, 64)}")
+                lines.append("item replace block {} {} {} container.{} with {} {}".format(
+                    *at, slot, item, min(count, 64)))
                 count, slot = count - 64, slot + 1
         return lines
 
@@ -160,7 +161,7 @@ def smithing_site(sites, x, z):
     assembler, and the plungers arrive in the interface. No player is near it."""
     # The chest is filled after the network has formed, because an interface without a network keeps
     # what a hopper gives it.
-    sites.late_chest(x, 104, z, [("gtceu:steel_bolt", 4), ("gtceu:aluminium_rod", 4), ("gtceu:aluminium_plate", 4)])
+    sites.late_chest((x, 104, z), [("gtceu:steel_bolt", 4), ("gtceu:aluminium_rod", 4), ("gtceu:aluminium_plate", 4)])
     sites.add("schedule function odd_test:feed 10s")
     provider = ('{patterns:[{Slot:0,id:"ae2:smithing_table_pattern",Count:1b,tag:' + SMITHING_PATTERN + '}]}')
     sites.add(f"setblock {x} 103 {z} minecraft:hopper[facing=down]",
