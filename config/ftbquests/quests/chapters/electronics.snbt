@@ -71,7 +71,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7" "48E25FDA5F3ECC8B"]
+			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7"]
 			description: ["The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."]
 			id: "3E8496B43588A048"
 			rewards: [{ count: 2, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]

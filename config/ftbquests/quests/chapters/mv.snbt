@@ -30,66 +30,6 @@
 			y: 4.75d
 		}
 		{
-			dependencies: ["6D61973EBE95925A" "29E2387F2DD13C30" "4D9D7B1574914D11"]
-			description: ["Every MV motor takes an oiled bearing, and the pack has no other recipe for the motor. Put two steel rings and a bottle of plant oil into the alchemy table, with a weak blood orb in its slot, and four bearings come out for 500 life essence. The table makes the plant oil too, from two wheat and bone meal. Motors go into everything, so a factory needs hundreds of bearings." "" "Automate it with hoppers or pipes. One feeds the rings and the oil into the six input slots, and one takes the bearings from the output. A pipe with a filter for each ingredient keeps the slots from filling with the wrong thing. The orb draws life essence from your soul network, so keep the network full."]
-			id: "4B4E73C318DF5EA1"
-			rewards: [{ id: "7026B1621A6FE176", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "1DA8CEEA8334714C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{ id: "4F2EDFE61AB9990B", item: "bloodmagic:alchemytable", type: "item" } { count: 8L, id: "22827EBACD8CFC7E", item: "odd:oiled_bearing", type: "item" }]
-			title: "Oiled Bearings"
-			x: 1.0d
-			y: 10.5d
-		}
-		{
-			dependencies: ["07E5CE02952608EF"]
-			description: ["Every MV piston takes one etched rod in place of one of its two aluminium rods. Make arcane ashes on the alchemy table, draw a circle with them on the ground, and throw an aluminium rod and a slate vial into it. The circle changes both into an etched rod and uses up part of the ashes. A blank slate and five glass make eight slate vials on the table." "" "A circle works once, so something has to draw it again for every rod. A turtle can do that: it places the ashes on the floor below it and then drops the rod and the vial down onto the circle. A second turtle or a hopper collects the rod. Keep a stock of ashes, because every craft wears them down."]
-			id: "3F2174D42A9FDB15"
-			rewards: [{ count: 3, id: "3EDD8FCDCCA1218C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "24F9978542324A85", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{ id: "05CD645E5EFBD121", item: "bloodmagic:arcaneashes", type: "item" } { count: 8L, id: "0321723D357DA665", item: "odd:etched_rod", type: "item" }]
-			title: "Etched Rods"
-			x: 7.0d
-			y: 12.5d
-		}
-		{
-			dependencies: ["4B4E73C318DF5EA1" "2D38B53B1AB0153C"]
-			description: ["Every MV pump takes a cut gasket, besides its two heart valves. Put a rubber plate into the Alchemical Reaction Chamber and a cutting fluid into its tool slot, and the plate becomes a gasket. The fluid wears down with every cut. The table makes basic cutting fluid from plant oil, redstone, gunpowder, sugar, coal dust and a bottle of water, and the chamber itself takes a magician's blood orb and infused slates." "" "Hoppers and pipes fill and empty the chamber. Feed the plates from a chest and take the gaskets from the output. The tool wears out, so put a stack of cutting fluids in a chest and let a hopper top up the tool slot when one is gone."]
-			id: "07E5CE02952608EF"
-			rewards: [{ count: 3, id: "5EB49C5FFAC5DE6F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "4DCF7A670E3C9D7C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{ id: "7B22473394022DE8", item: "bloodmagic:alchemicalreactionchamber", type: "item" } { count: 4L, id: "174AF0654016C6BA", item: "odd:cut_gasket", type: "item" }]
-			title: "Cut Gaskets"
-			x: 3.5d
-			y: 12.25d
-		}
-		{
-			dependencies: ["086B9B6785323501"]
-			description: ["Every MV conveyor module takes a vial of the brew of speed, and the pack has no other recipe for it. Make vials of mana glass, point a mana spreader at the brewery, and put one vial, a nether wart, sugar and redstone dust into it. When the mana is there, the vial holds the brew. Tick this quest when one does." "" "A hopper cannot fill the brewery, but a turtle can click the items into it one at a time, as it does with the runic altar. Give it a chest of vials, wart, sugar and redstone, a chest for the full vials, and a full mana pool behind the spreader. Every craft takes thousands of mana, so build the flowers first."]
-			id: "48E25FDA5F3ECC8B"
-			rewards: [{ count: 5, id: "6DDD3F6D590B40CF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "18C30BEDF4CCF8ED", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{ id: "65A393FDD3F6AA32", item: "botania:brewery", type: "item" } { id: "2FD978BB140345EC", type: "checkmark" }]
-			title: "Brewed Speed"
-			x: 1.5d
-			y: 0.75d
-		}
-		{
-			dependencies: ["086B9B6785323501" "1D8F0FF0D4514BE9"]
-			description: ["Every MV hull takes a block of metamorphic stone. A marimorphosis turns the stone around it into metamorphic stone, one block at a time, when a pool near it has the mana. The biome decides which of the eight kinds you get, and a hull takes any of them. Tick this quest when the first block lies in the flower's range." "" "Stone has to come to the flower and the new blocks have to leave. A cobblestone generator with a furnace makes the stone. A turtle sets it around the flower, checks each block with inspect, which tells plain stone from metamorphic, and digs the ones that changed. Only one in eight stones becomes the kind that the biome favours, so give the flower many blocks at once."]
-			id: "2AE84A42B88363D9"
-			rewards: [{ id: "76D7760232D630C1", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "30D71345FBDFB689", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{ id: "4CDAAB8F4EEC2C90", item: "botania:marimorphosis", type: "item" } { id: "24B5A6B40A41A05C", type: "checkmark" }]
-			title: "Metamorphic Stone"
-			x: 2.5d
-			y: 4.75d
-		}
-		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281"]
 			description: ["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, eight steel rods and four brass casings, and gives three casings." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			id: "4850463FB4AC2292"
@@ -143,18 +83,18 @@
 			y: 9.5d
 		}
 		{
-			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C" "07E5CE02952608EF"]
-			description: ["An MV pump beats with two heart valves from the blood altar, and a cut gasket seals it. An assembler makes it. Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."]
+			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C" "07E5CE02952608EF" "21C8E8AE21BE9310"]
+			description: ["An MV pump beats with two heart valves from the blood altar, and a cut gasket and a vial of the brew of speed seal and prime it. An assembler makes it. Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."]
 			id: "41D659A53020B9E7"
-			rewards: [{ count: 2, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "184784BC3973DA52", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "184784BC3973DA52", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B4A5DF148FFAB24", item: "gtceu:mv_electric_pump", type: "item" }]
 			title: "MV Pump"
 			x: 6.0d
 			y: 10.0d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "3F2174D42A9FDB15" "48E25FDA5F3ECC8B"]
-			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core. The arms take pistons, which take etched rods, and the conveyor modules take a vial of the brew of speed." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "3F2174D42A9FDB15"]
+			description: ["Its robot arms take MV mechanisms, and its core is a logic core. The arms take pistons, which take etched rods." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			hide_dependency_lines: true
 			id: "4E04E8E9E5E420F4"
 			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -256,7 +196,7 @@
 			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
-			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
 			x: 12.0d
@@ -292,6 +232,54 @@
 			title: "Advanced Storage"
 			x: 5.75d
 			y: 1.0d
+		}
+		{
+			dependencies: ["6D61973EBE95925A" "29E2387F2DD13C30" "4D9D7B1574914D11"]
+			description: ["Every MV motor takes an oiled bearing, and the pack has no other recipe for the motor. Put two steel rings and a bottle of plant oil into the alchemy table, with a weak blood orb in its slot, and four bearings come out for 500 life essence. The table makes the plant oil too, from two wheat and bone meal. Motors go into everything, so a factory needs hundreds of bearings." "" "Automate it with hoppers or pipes. One feeds the rings and the oil into the six input slots, and one takes the bearings from the output. A pipe with a filter for each ingredient keeps the slots from filling with the wrong thing. The orb draws life essence from your soul network, so keep the network full."]
+			id: "4B4E73C318DF5EA1"
+			rewards: [{ id: "7026B1621A6FE176", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "1DA8CEEA8334714C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "4F2EDFE61AB9990B", item: "bloodmagic:alchemytable", type: "item" } { count: 8L, id: "22827EBACD8CFC7E", item: "odd:oiled_bearing", type: "item" }]
+			title: "Oiled Bearings"
+			x: 1.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["4B4E73C318DF5EA1" "2D38B53B1AB0153C"]
+			description: ["Every MV pump takes a cut gasket, besides its two heart valves. Put a rubber plate into the Alchemical Reaction Chamber and a cutting fluid into its tool slot, and the plate becomes a gasket. The fluid wears down with every cut. The table makes basic cutting fluid from plant oil, redstone, gunpowder, sugar, coal dust and a bottle of water, and the chamber itself takes a magician's blood orb and infused slates." "" "Hoppers and pipes fill and empty the chamber. Feed the plates from a chest and take the gaskets from the output. The tool wears out, so put a stack of cutting fluids in a chest and let a hopper top up the tool slot when one is gone."]
+			id: "07E5CE02952608EF"
+			rewards: [{ count: 3, id: "5EB49C5FFAC5DE6F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "4DCF7A670E3C9D7C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "7B22473394022DE8", item: "bloodmagic:alchemicalreactionchamber", type: "item" } { count: 4L, id: "174AF0654016C6BA", item: "odd:cut_gasket", type: "item" }]
+			title: "Cut Gaskets"
+			x: 3.5d
+			y: 12.25d
+		}
+		{
+			dependencies: ["07E5CE02952608EF"]
+			description: ["Every MV piston takes one etched rod in place of one of its two aluminium rods. Make arcane ashes on the alchemy table, draw a circle with them on the ground, and throw an aluminium rod and a slate vial into it. The circle changes both into an etched rod and uses up part of the ashes. A blank slate and five glass make eight slate vials on the table." "" "A circle works once, so something has to draw it again for every rod. A turtle can do that: it places the ashes on the floor below it and then drops the rod and the vial down onto the circle. A second turtle or a hopper collects the rod. Keep a stock of ashes, because every craft wears them down."]
+			id: "3F2174D42A9FDB15"
+			rewards: [{ count: 3, id: "3EDD8FCDCCA1218C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "24F9978542324A85", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "05CD645E5EFBD121", item: "bloodmagic:arcaneashes", type: "item" } { count: 8L, id: "0321723D357DA665", item: "odd:etched_rod", type: "item" }]
+			title: "Etched Rods"
+			x: 7.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["086B9B6785323501" "1D8F0FF0D4514BE9"]
+			description: ["Every MV hull takes a block of metamorphic stone. A marimorphosis turns the stone around it into metamorphic stone, one block at a time, when a pool near it has the mana. The biome decides which of the eight kinds you get, and a hull takes any of them. Tick this quest when the first block lies in the flower's range." "" "Stone has to come to the flower and the new blocks have to leave. A cobblestone generator with a furnace makes the stone. A turtle sets it around the flower, checks each block with inspect, which tells plain stone from metamorphic, and digs the ones that changed. Only one in eight stones becomes the kind that the biome favours, so give the flower many blocks at once."]
+			id: "2AE84A42B88363D9"
+			rewards: [{ id: "76D7760232D630C1", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "30D71345FBDFB689", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "4CDAAB8F4EEC2C90", item: "botania:marimorphosis", type: "item" } { id: "24B5A6B40A41A05C", type: "checkmark" }]
+			title: "Metamorphic Stone"
+			x: 2.5d
+			y: 4.75d
 		}
 	]
 	title: "5. Medium Voltage"

@@ -142,6 +142,18 @@
 			x: 20.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["086B9B6785323501"]
+			description: ["Every MV pump takes a vial of the brew of speed, and the pack has no other recipe for it. Make vials of mana glass, point a mana spreader at the brewery, and put one vial, a nether wart, sugar and redstone dust into it. When the mana is there, the vial holds the brew. Tick this quest when one does." "" "A hopper cannot fill the brewery, but a turtle can click the items into it one at a time, as it does with the runic altar. Give it a chest of vials, wart, sugar and redstone, a chest for the full vials, and a full mana pool behind the spreader. Every craft takes thousands of mana, so build the flowers first."]
+			id: "21C8E8AE21BE9310"
+			rewards: [{ count: 5, id: "1664A7976288DF28", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "435169456ABD15F8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "3CFDA09B8B299B34", item: "botania:brewery", type: "item" } { id: "2BB91B3B320B078E", type: "checkmark" }]
+			title: "Brewed Speed"
+			x: 16.5d
+			y: 3.0d
+		}
 	]
 	title: "Botania"
 }

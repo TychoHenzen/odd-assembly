@@ -455,8 +455,8 @@ removes the mana fluxfield, because it turns mana into Forge Energy.
   stay as GregTech ships them, need no junction and no mana, and give 2 and 4 diodes. Gallium
   arsenide goes into no assembler recipe directly.
 - **MV:** the Botanical Brewery brews a vial of speed (a nether wart, sugar and redstone dust
-  in a vial of mana glass), and every `gtceu:mv_conveyor_module` takes one. Only an assembler
-  makes the module, because its grid has no room for the vial. A hopper cannot fill the
+  in a vial of mana glass), and every `gtceu:mv_electric_pump` takes one. Only an assembler
+  makes the pump, because its grid has no room for the vial. A hopper cannot fill the
   brewery, but a turtle can click the items into it, and `botania:brewery` is in the tag of
   blocks that turtles may use.
 - **MV:** a marimorphosis turns stone into one of eight kinds of metamorphic stone, by the biome
@@ -601,7 +601,7 @@ after a recipe change.
 | Oiled bearings | 46 crafts for 186 | Hoppers on the alchemy table |
 | Etched rods | 50 | A turtle that draws an alchemy array again for each rod |
 | Cut gaskets | 18 | Hoppers on the Alchemical Reaction Chamber |
-| Vials of the brew of speed | 28 | A turtle that clicks the ingredients into the brewery |
+| Vials of the brew of speed | 18 | A turtle that clicks the ingredients into the brewery |
 | Metamorphic stone | 66 | A turtle around a marimorphosis, with a cobblestone generator |
 | Developed wafers | 161 | Create spout and a lit stream, or two pools |
 | Silicon seeds | 80 (40 grown clusters) | `tend crystals` |
