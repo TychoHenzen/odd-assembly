@@ -40,7 +40,10 @@ from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E4
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
-from test_gate_forms import BrewReadingTest, GateFormsTest, StationRecipesTest  # noqa: E402, F401  (unittest.main runs them from here)
+from test_gate_brew import BrewReadingTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_gate_forms import GateFormsTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_gate_quests import GateQuestsTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_gate_stations import StationRecipesTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -1118,7 +1121,8 @@ class GateTest(unittest.TestCase):
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "form_arguments": mock.Mock(return_value=()), "form_problems": mock.Mock(return_value=list(forms)),
+                 "form_arguments": mock.Mock(return_value=()),
+                 "Forms": mock.Mock(return_value=mock.Mock(problems=lambda: list(forms))),
                  "read_allowlist": mock.Mock(return_value={})}
         printed = io.StringIO()
         with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):

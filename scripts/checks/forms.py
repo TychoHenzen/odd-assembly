@@ -24,7 +24,7 @@ GATES = (
     Gate("the alchemy table", "bloodmagic:alchemytable", "gtceu:mv_electric_motor", ("odd:oiled_bearing",)),
     Gate("the alchemy array", "bloodmagic:array", "gtceu:mv_assembler", ("odd:etched_rod",)),
     Gate("the Alchemical Reaction Chamber", "bloodmagic:arc", "gtceu:mv_electric_pump", ("odd:cut_gasket",)),
-    Gate("the Botanical Brewery", "botania:brew", "gtceu:mv_assembler", ("botania:brew_vial[botania:speed]",)),
+    Gate("the Botanical Brewery", "botania:brew", "gtceu:mv_electric_pump", ("botania:brew_vial[botania:speed]",)),
     Gate("the marimorphosis", "botania:marimorphosis", "gtceu:mv_machine_hull", STONES),
 )
 # Forms that gated something before the five above did. Each one still has to.
@@ -40,30 +40,55 @@ def kinds_of(recipes):
     return {recipe["id"]: recipe["type"] for recipe in recipes}
 
 
-def lost_without(rules, kinds, kind, tasks):
-    """The quest items that a player reaches now and cannot reach once no recipe of the type is left."""
-    with_all = Solver(rules, world.START, unlikely=world.NEVER_FOUND.fullmatch)
-    rest = [rule for rule in rules if kinds.get(rule.name) != kind]
-    without = Solver(rest, world.START, unlikely=world.NEVER_FOUND.fullmatch)
-    return [key for key in tasks if with_all.reaches(key) and not without.reaches(key)]
+class Forms:
+    """The forms of crafting, checked against the rules of one pack. kinds maps the name of a
+    recipe to its type, tasks lists the quest items, and cheapest is what prices.cheapest returns."""
 
+    def __init__(self, rules, kinds, tasks, cheapest):
+        self.rules, self.kinds, self.tasks = rules, kinds, tasks
+        self.recipe = cheapest[1]
+        self.items, self.crafts = demand({**MACHINES, **REST}, *cheapest)
+        self.everything = self.solver(rules)
 
-def crafts_of(gate, kinds, demanded, recipe):
-    """How many crafts of the form the MV factory takes for what the gate makes. A recipe of the
-    form counts its crafts, and a part that only a flower in the world gives counts the parts."""
-    items, crafts = demanded
-    total = 0
-    for key in gate.makes:
-        name = recipe.get(key)
-        total += crafts[name] if kinds.get(name) == gate.kind else items.get(key, 0)
-    return total
+    @staticmethod
+    def solver(rules):
+        return Solver(rules, world.START, unlikely=world.NEVER_FOUND.fullmatch)
 
+    def lost_without(self, kind):
+        """The quest items that a player reaches now and cannot reach once no recipe of the type is left."""
+        without = self.solver([rule for rule in self.rules if self.kinds.get(rule.name) != kind])
+        return [key for key in self.tasks if self.everything.reaches(key) and not without.reaches(key)]
 
-def form_report(rules, kinds, tasks, cheapest):
-    """Yields (gate, quest items lost, crafts) for each gate."""
-    demanded = demand({**MACHINES, **REST}, *cheapest)
-    for gate in GATES:
-        yield gate, lost_without(rules, kinds, gate.kind, tasks), crafts_of(gate, kinds, demanded, cheapest[1])
+    def crafts_of(self, gate):
+        """How many crafts of the form the MV factory takes for what the gate makes."""
+        return sum(self._count(key, gate.kind) for key in gate.makes)
+
+    def _count(self, key, kind):
+        """A recipe of the form counts its crafts, and a part that only a flower gives counts the parts."""
+        name = self.recipe.get(key)
+        if self.kinds.get(name) == kind:
+            return self.crafts[name]
+        return self.items.get(key, 0)
+
+    def report(self):
+        """Yields (gate, quest items lost, crafts) for each gate."""
+        for gate in GATES:
+            yield gate, self.lost_without(gate.kind), self.crafts_of(gate)
+
+    def problems(self):
+        """One line of text for each form that is not a gate any more."""
+        for gate, lost, crafts in self.report():
+            yield from gate_problems(gate, lost, crafts)
+        for kind in KEPT:
+            if not self.lost_without(kind):
+                yield f"{kind} gated a quest item before, and without its recipes a player now reaches all of them"
+
+    def print(self):
+        for gate, lost, crafts in self.report():
+            note = ("but not", "including")[gate.quest_item in lost]
+            print(f"{gate.name} ({gate.kind}): {crafts:.0f} crafts in the MV factory, "
+                  f"a player loses {len(lost)} quest items")
+            print(f"    {note} {gate.quest_item}")
 
 
 def gate_problems(gate, lost, crafts):
@@ -73,22 +98,3 @@ def gate_problems(gate, lost, crafts):
     if crafts < MIN_CRAFTS:
         yield (f"{gate.name} is a toll: the MV factory takes {crafts:.0f} crafts of it, and a gate takes at "
                f"least {MIN_CRAFTS}")
-
-
-def kept_problems(rules, kinds, tasks):
-    for kind in KEPT:
-        if not lost_without(rules, kinds, kind, tasks):
-            yield f"{kind} gated a quest item before, and without its recipes a player now reaches all of them"
-
-
-def form_problems(rules, kinds, tasks, cheapest):
-    """One line of text for each form that is not a gate any more."""
-    for gate, lost, crafts in form_report(rules, kinds, tasks, cheapest):
-        yield from gate_problems(gate, lost, crafts)
-    yield from kept_problems(rules, kinds, tasks)
-
-
-def print_forms(rules, kinds, tasks, cheapest):
-    for gate, lost, crafts in form_report(rules, kinds, tasks, cheapest):
-        print(f"{gate.name} ({gate.kind}): {crafts:.0f} crafts in the MV factory, a player loses {len(lost)} quest items")
-        print(f"    including {gate.quest_item}" if gate.quest_item in lost else f"    but not {gate.quest_item}")

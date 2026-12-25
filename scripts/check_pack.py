@@ -29,7 +29,7 @@ from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import print_factory  # noqa: E402
-from checks.forms import form_problems, kinds_of, print_forms  # noqa: E402
+from checks.forms import Forms, kinds_of  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -96,7 +96,7 @@ def check(exports, reach):
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
     problems += [(text, None) for text in coil_problems(reach.rules)]
-    problems += [(text, None) for text in form_problems(*form_arguments(exports, reach, quests))]
+    problems += [(text, None) for text in Forms(*form_arguments(exports, reach, quests)).problems()]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 
@@ -198,7 +198,7 @@ def main():
         print_factory(*prices.cheapest(exports, reach))
         return 0
     if options.forms:
-        print_forms(*form_arguments(exports, reach, read_quests(os.path.join(ROOT, "config", "ftbquests"))))
+        Forms(*form_arguments(exports, reach, read_quests(os.path.join(ROOT, "config", "ftbquests")))).print()
         return 0
     return check(exports, reach)
 

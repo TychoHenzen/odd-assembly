@@ -1,7 +1,8 @@
 """Adapters for Botania. A recipe that takes mana needs the fact "@mana", which means a
 flower that makes mana, a spreader and a pool."""
 from .adapter import crafting, entries, wrapped
-from .rules import Slot, brewed, need
+from .brew import brew
+from .rules import Slot, need
 
 WAND = "botania:twig_wand"
 COLORS = ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan",
@@ -36,18 +37,6 @@ def runic_altar(recipe, context):
 def _is_rune(entry):
     # The altar gives runes back.
     return isinstance(entry, dict) and str(entry.get("item")).startswith("botania:rune_")
-
-
-# The brewery fills an empty container with a brew, and the filled one is another item.
-BREW_CONTAINERS = {"botania:vial": "botania:brew_vial", "botania:flask": "botania:brew_flask"}
-
-
-def brew(recipe, context):
-    """A brew is the filled container with the key of the brew, written as in Reader.brewed."""
-    read = context.read
-    for empty, full in BREW_CONTAINERS.items():
-        yield ([need("botania:brewery"), need("@mana"), Slot((empty,), 1, True)]
-               + [read.slot(entry) for entry in recipe["ingredients"]], [(brewed(full, recipe["brew"]), 1)])
 
 
 def mana_infusion(recipe, context):
