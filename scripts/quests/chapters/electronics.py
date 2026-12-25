@@ -84,7 +84,8 @@ QUESTS = [
                     "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey "
                     "wafers. Build a filter that can sound an alarm."],
               choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
-    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter"],
+    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter",
+               "mv/etched_rod"],
          text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up.",
                "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is "
                "green, sapphire from crushed diorite is blue and a diamond is light blue."]),

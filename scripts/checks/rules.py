@@ -18,12 +18,19 @@ Rule = namedtuple("Rule", "name slots outputs recycling", defaults=(False,))
 # Weakest first. Every recipe that asks for an orb also takes a better one.
 BLOOD_ORBS = tuple(f"bloodmagic:{name}bloodorb" for name in ("weak", "apprentice", "magician", "master", "archmage"))
 
+_BREW_KEY = re.compile(r'brewKey:\s*"([^"]+)"')
 _WORLD_TERM = re.compile(r"(!?)(?:(\d+) )?(#|fluid:#|fluid:)?(\S+)")
 
 
 def need(*options, amount=1):
     """A slot for something that is used but not used up, such as a machine."""
     return Slot(options, amount, False)
+
+
+def brewed(item, brew):
+    """The key for a vial, flask or other container that holds a Botania brew, such as
+    "botania:brew_vial[botania:speed]". The item ID alone could not tell two brews apart."""
+    return f"{item}[{brew}]"
 
 
 class UnknownIngredient(ValueError):
@@ -91,7 +98,9 @@ class Reader:
         if "fluidTag" in data:
             return self.fluid_tag(data["fluidTag"]), amount
         if "item" in data and isinstance(data["item"], str):
-            return (data["item"],), amount
+            # An ingredient that asks for one brew by its NBT, which only differs in the brew.
+            found = _BREW_KEY.search(str(data.get("nbt", "")))
+            return ((brewed(data["item"], found.group(1)) if found else data["item"]),), amount
         if isinstance(data.get("fluid"), str):
             return ("fluid:" + data["fluid"],), amount
         if isinstance(data.get("fluid"), dict):

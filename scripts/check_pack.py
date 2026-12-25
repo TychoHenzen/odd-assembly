@@ -5,11 +5,15 @@
     python scripts/check_pack.py --without ITEM ...  list what a player loses without these
     python scripts/check_pack.py --gates             list what uses each part of the pack, and ways around it
     python scripts/check_pack.py --factory           count the odd crafts behind an MV factory
+    python scripts/check_pack.py --forms             show what each form of crafting that gates a tier takes away
 
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py).
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py). It
+fails when a form of crafting stops gating: the alchemy table, the alchemy array, the Alchemical
+Reaction Chamber, the Botanical Brewery and the marimorphosis must each take away a quest item
+and take at least 10 crafts of an MV factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
 scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
@@ -25,6 +29,7 @@ from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import print_factory  # noqa: E402
+from checks.forms import Forms, kinds_of  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -91,6 +96,7 @@ def check(exports, reach):
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
     problems += [(text, None) for text in coil_problems(reach.rules)]
+    problems += [(text, None) for text in Forms(*form_arguments(exports, reach, quests)).problems()]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 
@@ -132,6 +138,12 @@ def check(exports, reach):
     return 0
 
 
+def form_arguments(exports, reach, quests):
+    """What checks/forms.py takes: the rules, the type of each recipe, and the quest items with the prices."""
+    tasks = [key for _, _, key in quest_tasks(quests) if key in exports.items or key.startswith("fluid:")]
+    return reach.rules, kinds_of(exports.recipes), (tasks, prices.cheapest(exports, reach))
+
+
 def why(reach, key):
     solver = solve(reach)
     if solver.reaches(key):
@@ -169,6 +181,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
+    mode.add_argument("--forms", action="store_true")
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
@@ -183,6 +196,9 @@ def main():
         return 1 if print_gates(reach.rules, solve(reach), exports.items) else 0
     if options.factory:
         print_factory(*prices.cheapest(exports, reach))
+        return 0
+    if options.forms:
+        Forms(*form_arguments(exports, reach, read_quests(os.path.join(ROOT, "config", "ftbquests")))).print()
         return 0
     return check(exports, reach)
 

@@ -40,6 +40,10 @@ from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E4
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
+from test_gate_brew import BrewReadingTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_gate_forms import GateFormsTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_gate_quests import GateQuestsTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_gate_stations import StationRecipesTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -984,7 +988,8 @@ class GateTest(unittest.TestCase):
         self.assertIn("'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'",
                       " ".join(lv.split()))
         self.assertIn("event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })", mv)
-        self.assertIn("['PLP', 'CHC', 'IFI']", mv)
+        # The metamorphic stone of a marimorphosis takes the place of one iron plate (#31).
+        self.assertIn("['PLM', 'CHC', 'IFI']", mv)
         self.assertIn("'2x odd:stone_insulator'", mv)
         # The casing and the frame stay in every hull.
         parts = ((lv, "H: 'gtceu:lv_machine_casing'"), (mv, "H: 'gtceu:mv_machine_casing'"),
@@ -1107,19 +1112,30 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]), ingot)), [])
         self.assertEqual(len(self.order_problems(self.book(mesh, pieces, ingot))), 2)
 
-    def run_check(self, files):
-        """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text)."""
+    def run_check(self, files, forms=()):
+        """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
+        forms are the problems that checks/forms.py would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
         pack = types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[])
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
+                 "form_arguments": mock.Mock(return_value=()),
+                 "Forms": mock.Mock(return_value=mock.Mock(problems=lambda: list(forms))),
                  "read_allowlist": mock.Mock(return_value={})}
         printed = io.StringIO()
         with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
                 return check_pack.check(pack, reach), printed.getvalue()
+
+    def test_check_pack_exits_1_when_a_form_of_crafting_stops_gating(self):
+        # E1 and E2 through check_pack.check: dropping the forms check or its exit 1 fails this test.
+        book = self.book(("M", "Flint Mesh", ["a:mesh"]))
+        code, text = self.run_check(book, ["the alchemy table gates nothing"])
+        self.assertEqual(code, 1)
+        self.assertIn("the alchemy table gates nothing", text)
+        self.assertEqual(self.run_check(book)[0], 0)
 
     def test_check_pack_exits_1_and_names_the_quest_the_item_and_the_quest_it_lacks(self):
         # E4 through check_pack.check: unhooking order_problems or losing its exit 1 fails this test.
