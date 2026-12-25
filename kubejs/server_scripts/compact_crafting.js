@@ -46,12 +46,16 @@ ServerEvents.recipes(event => {
     F: 'gtceu:facade_cover'
   }).id(wallRecipe)
 
-  // Every way to make an MV hull takes one frame and two stone insulators
-  // from a chisel (chisel.js).
+  // Every way to make an MV hull takes one frame, two stone insulators from a chisel
+  // (chisel.js) and a block of metamorphic stone from a marimorphosis (botania.js). The
+  // first hulls come from the grid, where the stone takes the place of one iron plate,
+  // because the assembler recipe asks for polyethylene and the MV chemical reactor that
+  // makes it needs hulls.
   event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })
-  event.shaped('gtceu:mv_machine_hull', ['PLP', 'CHC', 'IFI'], {
+  event.shaped('gtceu:mv_machine_hull', ['PLM', 'CHC', 'IFI'], {
     P: '#forge:plates/wrought_iron',
     L: '#forge:plates/aluminium',
+    M: '#odd:metamorphic_stones',
     C: 'gtceu:copper_single_cable',
     H: 'gtceu:mv_machine_casing',
     F: 'odd:miniaturized_frame',
@@ -60,7 +64,7 @@ ServerEvents.recipes(event => {
   ;['copper', 'annealed_copper'].forEach(metal => {
     event.recipes.gtceu.assembler(`odd:mv_machine_hull_${metal}`)
       .itemInputs('gtceu:mv_machine_casing', `2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame',
-        '2x odd:stone_insulator')
+        '2x odd:stone_insulator', '#odd:metamorphic_stones')
       .inputFluids('gtceu:polyethylene 288')
       .itemOutputs('gtceu:mv_machine_hull')
       .duration(50)
