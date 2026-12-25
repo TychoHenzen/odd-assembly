@@ -14,6 +14,9 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
+    "charger": {"ae2:charger"},
+    "crafts in water": {"ae2:transform"},
+    "entropy manipulator": {"ae2:entropy"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
@@ -50,7 +53,7 @@ def lost_quest_items(reach, form, quest_keys):
 
 def form_problems(reach, crafts, quest_keys):
     """One line for each form that has stopped gating: it loses a player no quest item, or, for the
-    six new forms, the MV factory takes fewer than MIN_CRAFTS crafts of it."""
+    forms of FORMS, the MV factory takes fewer than MIN_CRAFTS crafts of it."""
     whole = reach.solver(reach.rules)
     for form in {**FORMS, **GATES_TODAY}:
         if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
@@ -62,7 +65,7 @@ def form_problems(reach, crafts, quest_keys):
 
 
 def print_form_crafts(reach, crafts):
-    """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
+    """Prints the crafts of each form of FORMS that a factory takes, from the counts per recipe name."""
     print("Crafts of each form of crafting (scripts/checks/forms.py):")
     for form in FORMS:
         print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

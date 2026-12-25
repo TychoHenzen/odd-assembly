@@ -1,4 +1,4 @@
-"""The forms of crafting that already gate the MV factory, from before the six of forms.py.
+"""The forms of crafting that already gate the MV factory, from before the forms of forms.py.
 
 A form is listed when taking out all its recipes leaves a player short of a quest item. Which recipe
 types do was swept on 2026-12-25, one at a time, over every type in the export of a test server boot.

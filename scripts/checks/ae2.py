@@ -1,6 +1,7 @@
 """Adapters for Applied Energistics 2 and its addons."""
 from .adapter import entries, machine
-from .rules import need
+from .lychee import BUCKET
+from .rules import Slot, need
 
 
 # Same notation as world.ACTIONS.
@@ -31,6 +32,23 @@ def transform(recipe, context):
            [context.read.output(recipe["result"])])
 
 
+def entropy(recipe, context):
+    """The entropy manipulator heats or cools one block or one source of fluid in the world. It stays in
+    the hand, and what it works on is used up. The output is a block, a fluid, drops, or all three."""
+    read = context.read
+    source = recipe["input"]
+    if "block" in source:
+        taken = read.block(source["block"]["id"])
+    else:
+        taken = "fluid:" + source["fluid"]["id"]
+    slots = [need("ae2:entropy_manipulator"), Slot((taken,), BUCKET if taken.startswith("fluid:") else 1, True)]
+    out = recipe["output"]
+    made = [(read.block(out["block"]["id"]), 1)] if "block" in out else []
+    made += [("fluid:" + out["fluid"]["id"], BUCKET)] if "fluid" in out else []
+    made += [read.output(drop) for drop in entries(out.get("drops"))]
+    yield slots, made
+
+
 def reaction(recipe, context):
     """Advanced AE's reaction chamber. Each input is an ingredient with an amount."""
     read = context.read
@@ -46,11 +64,11 @@ def reaction(recipe, context):
 ADAPTERS = {
     "ae2:transform": transform,
     "ae2:charger": machine("ae2:charger", "ingredient", "result"),
+    "ae2:entropy": entropy,
     "advanced_ae:reaction": reaction,
 }
 IGNORED = {
     "ae2:facade",  # Its action above reads it, because the recipe has no JSON.
     "ae2:matter_cannon",  # Says how hard each kind of ammunition hits.
-    "ae2:entropy",  # The entropy manipulator changes blocks that a player has already.
     "ae2wtlib:combine", "ae2wtlib:upgrade",  # Put terminals together that are made already.
 }
