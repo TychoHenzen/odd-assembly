@@ -2,8 +2,6 @@
 whether a craft is a step in a supply chain or a toll that a player pays once."""
 from collections import Counter
 
-from .forms import FORMS, crafts_of
-
 # ASSUMPTION: 60 machines, split the way a player who automates every MV line would build them,
 # with one blast furnace, a stock of circuits and a first ME network that autocrafts for them.
 MACHINES = {
@@ -67,14 +65,11 @@ def factory_demand(cost, recipe, priced):
     return demand({**MACHINES, **REST}, cost, recipe, priced)
 
 
-def print_factory(cost, recipe, priced, reach=None):
+def print_factory(cost, recipe, priced):
     items, crafts = factory_demand(cost, recipe, priced)
-    print(f"What {sum(MACHINES.values())} MV machines, a blast furnace, 64 MV circuits and an ME network take along the cheapest recipes:")
+    print(f"What {sum(MACHINES.values())} MV machines, a blast furnace, 64 MV circuits and an ME network take "
+          "along the cheapest recipes:")
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]
             print(f"  {name}: {count:.0f} crafts for " + ", ".join(f"{items[key]:.0f} {key}" for key in made))
-    if reach is not None:
-        print("Crafts of each form of crafting (scripts/checks/forms.py):")
-        for form in FORMS:
-            print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

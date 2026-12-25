@@ -26,7 +26,7 @@ from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import factory_demand, print_factory  # noqa: E402
-from checks.forms import FORMS, GATES_TODAY, lost_quest_items  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -180,14 +180,13 @@ def without(exports, reach, keys):
 
 def form_report(reach, form):
     """Prints the quest items that a player cannot reach without the form. Returns 1 when there are none."""
-    quests = quest_tasks(read_quests(os.path.join(ROOT, "config", "ftbquests")))
-    lost = set(lost_quest_items(reach, form, lambda rules: Solver(rules, world.START, unlikely=world.NEVER_FOUND.fullmatch),
-                                [key for _, _, key in quests]))
+    quests = list(quest_tasks(read_quests(os.path.join(ROOT, "config", "ftbquests"))))
+    lost = set(lost_quest_items(reach, form, [key for _, _, key in quests]))
     print(f"Without {form}, a player loses {len(lost)} quest items:")
     for chapter, title, key in quests:
         if key in lost:
             print(f"  {chapter} / {title}: {key}")
-    return 0 if lost else 1
+    return int(not lost)
 
 
 def main():
@@ -213,7 +212,9 @@ def main():
     if options.form:
         return form_report(reach, options.form)
     if options.factory:
-        print_factory(*prices.cheapest(exports, reach), reach=reach)
+        cheapest = prices.cheapest(exports, reach)
+        print_factory(*cheapest)
+        print_form_crafts(reach, factory_demand(*cheapest)[1])
         return 0
     return check(exports, reach)
 

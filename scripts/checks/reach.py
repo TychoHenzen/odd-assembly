@@ -6,6 +6,7 @@ from .adapter import Context
 from .gregtech import TIERS, GregTech
 from .recipes import ADAPTERS, BARREL, IGNORED, MODULES
 from .rules import Reader, Rule, UnknownIngredient, merge
+from .solver import Solver
 
 
 # What players do without a recipe, from world.py and the module of each mod.
@@ -20,11 +21,10 @@ class Reach:
         context = Context(self.read, gregtech.stations(), ADAPTERS)
         self.rules = list(gregtech.setup)
         self.no_adapter = Counter()
-        # The recipe type of each recipe ID, for the checks that take away a whole form of crafting.
+        # The recipe type of each recipe ID, for the checks that take away a whole form of crafting
+        # (forms.py and stations.py).
         self.kinds = {recipe["id"]: recipe["type"] for recipe in exports.recipes}
         self.problems = []
-        # The recipe type of each recipe, so that a whole form of crafting can be taken out.
-        self.kind_of = {}
         self._bad_world_ids(exports)
         for name, inputs, outputs in [*ACTIONS, *world.fluid_container_actions(exports.buckets)]:
             self.rules.append(self.read.world_rule(name, inputs, outputs))
@@ -32,9 +32,12 @@ class Reach:
         for recipe in exports.recipes:
             self._add_recipe(recipe, gregtech, context)
 
+    def solver(self, rules=None):
+        """A solver for the rules (all of them by default) in the world that a player starts in."""
+        return Solver(self.rules if rules is None else rules, world.START, unlikely=world.NEVER_FOUND.fullmatch)
+
     def _add_recipe(self, recipe, gregtech, context):
         kind, name = recipe["type"], recipe["id"]
-        self.kind_of[name] = kind
         try:
             if kind in gregtech.types:
                 self.rules += gregtech.recipe_rules(name, recipe["json"])

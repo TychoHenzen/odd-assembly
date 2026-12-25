@@ -42,7 +42,10 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
-from test_forms import FormExportTest, FormMechanismTest, FormQuestTest, FormScriptsTest  # noqa: E402, F401  (unittest.main runs them from here)
+from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 
@@ -1080,8 +1083,8 @@ class GateTest(unittest.TestCase):
         sites, _ = world_sites()
         reach = {row[0]: sites.ground_entry(*row).get("reach") for row in sites.GROUND["world"]}
         anvils = ("gtceu:steel_plate", "gtceu:crushed_\\w+_ore", "odd:carbon_sheet")
-        self.assertEqual({item: reach[item] for item in anvils}, dict.fromkeys(anvils, 6))
-        self.assertEqual([item for item in reach if item not in anvils and reach[item]], [])
+        self.assertEqual([reach.pop(item) for item in anvils], [6, 6, 6])
+        self.assertEqual(set(reach.values()), {None})
         # The script uses the entry's reach, and 3 when the entry has none.
         with open(os.path.join(HERE, "test-turtles.ps1")) as file:
             script = file.read()

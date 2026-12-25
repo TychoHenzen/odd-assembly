@@ -43,17 +43,23 @@ def kinds_of(form):
 def rules_without(reach, form):
     """The rules of the pack with every recipe of the form taken out."""
     kinds = kinds_of(form)
-    return [rule for rule in reach.rules if reach.kind_of.get(rule.name) not in kinds]
+    return [rule for rule in reach.rules if reach.kinds.get(rule.name) not in kinds]
 
 
 def crafts_of(reach, form, crafts):
     """How many crafts of the form's recipes a factory takes, from the counts per recipe name."""
     kinds = kinds_of(form)
-    return sum(count for name, count in crafts.items() if reach.kind_of.get(name) in kinds)
+    return sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
 
 
-def lost_quest_items(reach, form, solver_for, quest_keys):
+def lost_quest_items(reach, form, quest_keys):
     """The quest items that a player can reach now and cannot reach without the form."""
-    whole = solver_for(reach.rules)
-    cut = solver_for(rules_without(reach, form))
+    whole, cut = reach.solver(), reach.solver(rules_without(reach, form))
     return [key for key in quest_keys if whole.reaches(key) and not cut.reaches(key)]
+
+
+def print_form_crafts(reach, crafts):
+    """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
+    print("Crafts of each form of crafting (scripts/checks/forms.py):")
+    for form in FORMS:
+        print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")
