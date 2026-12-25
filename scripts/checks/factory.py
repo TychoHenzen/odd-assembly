@@ -60,8 +60,13 @@ def demand(basket, cost, recipe, priced):
     return items, crafts
 
 
+def factory_demand(cost, recipe, priced):
+    """What the MV factory of MACHINES and REST takes, as (items, crafts) of demand()."""
+    return demand({**MACHINES, **REST}, cost, recipe, priced)
+
+
 def print_factory(cost, recipe, priced):
-    items, crafts = demand({**MACHINES, **REST}, cost, recipe, priced)
+    items, crafts = factory_demand(cost, recipe, priced)
     print(f"What {sum(MACHINES.values())} MV machines, a blast furnace, 64 MV circuits and an ME network take along the cheapest recipes:")
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):

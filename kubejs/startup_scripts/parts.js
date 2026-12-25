@@ -1,5 +1,6 @@
-// The parts that the pack's own gates make (docs/ROADMAP.md, section 7). The recipes are in
-// server_scripts/compact_crafting.js and server_scripts/create.js. The blocks
+// The parts that the pack's own gates make (docs/ROADMAP.md, section 7).
+// The recipes are in server_scripts/compact_crafting.js,
+// server_scripts/create.js and server_scripts/stations.js. The blocks
 // among them are in blocks.js.
 StartupEvents.registry('item', event => {
   event.create('odd:miniaturized_frame')
@@ -8,8 +9,9 @@ StartupEvents.registry('item', event => {
     .parentModel('odd:block/miniaturized_frame')
     // check_pack: end
 
-  // One mechanism for each voltage tier. Create's own item for a half finished part shows
-  // how far the assembly is. The tint tells the tiers apart.
+  // One mechanism for each voltage tier. Create's own item for a half
+  // finished part shows how far the assembly is. The tint tells the tiers
+  // apart.
   const mechanism = (tier, tint) => {
     event.create(`odd:${tier}_mechanism`)
       .displayName(`${tier.toUpperCase()} Mechanism`)
@@ -18,7 +20,8 @@ StartupEvents.registry('item', event => {
       // check_pack: end
       .color(0, tint)
     // check_pack: types
-    event.create(`odd:incomplete_${tier}_mechanism`, 'create:sequenced_assembly')
+    event.create(`odd:incomplete_${tier}_mechanism`,
+      'create:sequenced_assembly')
       // check_pack: ignore
       .displayName(`Incomplete ${tier.toUpperCase()} Mechanism`)
       .texture('create:item/incomplete_precision_mechanism')
@@ -49,6 +52,13 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
+
+  // What a vanilla station makes (docs/ROADMAP.md, section 7.10).
+  // The recipes are in server_scripts/stations.js.
+  part('carbon_slug', 'Carbon Slug')
+  part('smoked_sawdust', 'Smoked Sawdust')
+  part('tempered_rod', 'Tempered Aluminium Rod')
+  part('forged_plunger', 'Forged Plunger')
 })
 
 StartupEvents.registry('fluid', event => {

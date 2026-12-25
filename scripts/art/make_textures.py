@@ -184,6 +184,43 @@ def anchor():
     return image
 
 
+def slug():
+    """A slug of charcoal, baked hard on a campfire."""
+    image, draw = canvas()
+    bevel(draw, (3, 5, 12, 11), (52, 50, 54))
+    draw.line((4, 6, 11, 6), fill=(92, 88, 96))
+    draw.point((5, 9), fill=(150, 80, 40))
+    draw.point((10, 8), fill=(150, 80, 40))
+    return image
+
+
+def sawdust():
+    """A pinch of wood dust, brown from the smoke."""
+    image, draw = canvas()
+    for row, (left, right) in enumerate(((7, 8), (6, 9), (5, 10), (4, 11), (3, 12))):
+        draw.line((left, 6 + row, right, 6 + row), fill=(150 - 8 * row, 110 - 6 * row, 70 - 4 * row))
+    draw.line((6, 6, 9, 6), fill=(190, 150, 100))
+    return image
+
+
+def tempered_rod():
+    """An aluminium rod with the blue-grey sheen of tempered metal."""
+    image, draw = canvas()
+    draw.line((3, 12, 12, 3), fill=(120, 140, 170), width=3)
+    draw.line((3, 11, 11, 3), fill=(190, 210, 235))
+    draw.line((4, 13, 13, 4), fill=(70, 86, 112))
+    return image
+
+
+def plunger():
+    """A forged piston plunger: a rod ending in a wide head."""
+    image, draw = canvas()
+    draw.rectangle((7, 2, 8, 10), fill=(150, 154, 164))
+    bevel(draw, (3, 10, 12, 13), (120, 124, 136))
+    draw.line((7, 3, 7, 9), fill=(212, 216, 226))
+    return image
+
+
 def rivets():
     """Three tempered rivets, each a dome head on a short shank, heat-blued at the head."""
     image, draw = canvas()
@@ -210,6 +247,7 @@ def main():
         "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False), "developed_wafer": wafer((88, 96, 134), True),
         "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
         "tempered_rivets": rivets(),
+        "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
     }
     for folder, images in (("block", block), ("item", item)):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)

@@ -21,6 +21,18 @@
 			y: 3.75d
 		}
 		{
+			dependencies: ["72ADA77FDE9B23A8"]
+			description: ["Every resistor takes carbon that a campfire baked hard: one slug for every two resistors, or for every four with annealed wire. Charcoal dust on a lit campfire turns into a slug after thirty seconds, and a campfire holds four. Coal dust and carbon dust no longer make resistors. Right-click the dust onto the fire and pick the slug up when it pops out. A circuit takes two resistors, so you will bake well over a hundred." "" "To automate it, put a turtle on top of a lit campfire, with a solid block on each of the fire's other four sides, and a chest of charcoal dust on top of the turtle. Type bake 64. The turtle puts four dust on the fire, waits, collects the slugs and puts them back into the chest. A row of campfires with a turtle on each of them beats one fire. A turtle needs no fuel for this and works with no player near it. Rain does not put a campfire out, but water does."]
+			id: "6C9466962BD37912"
+			rewards: [{ count: 2, id: "6C43AA824E05E554", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 8L, id: "79338ED0929F5408", item: "odd:carbon_slug", type: "item" }]
+			title: "Carbon Slug"
+			x: 1.0d
+			y: 7.5d
+		}
+		{
 			dependencies: ["686738D917C90BCD" "3206B628780B582C"]
 			description: ["Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two tin cables and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run while you do the rest."]
 			id: "72ADA77FDE9B23A8"
@@ -52,7 +64,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "411D97FC69A9C887"]
+			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "411D97FC69A9C887" "6C9466962BD37912"]
 			description: ["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every machine from here on needs circuits." "" "This is where the odd crafts of the steam age come together. If the tubes or the boards still need your hands, fix that before you build the fifth machine."]
 			id: "68DB62E81BBE6685"
 			rewards: [{ id: "53ADF594BFFBF0C9", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -88,7 +100,7 @@
 			description: ["An ore becomes crushed ore, purified ore, purified dust and pure dust. Each step adds a byproduct, and some metals come from nowhere else." "" "There are several ways to start: raw ore in a macerator, stones under an anvil, or a sifter. There are two ways to wash: a washer keeps up with anything, and an encased fan adds nuggets." "" "Problem: a single jammed byproduct stops the whole line. Give every machine an output that can never fill up, such as a drawer with a void upgrade."]
 			id: "4233330A2A8227C3"
 			optional: true
-			rewards: [{ count: 8, id: "7EACC28E9A9F2BB9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "78E14DAED1F529B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "7EACC28E9A9F2BB9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "78E14DAED1F529B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "6980F40C198B8BB9", item: "gtceu:lv_ore_washer", type: "item" } { id: "5D84995A82E250F0", item: "gtceu:lv_centrifuge", type: "item" }]
 			title: "Twice the Metal"

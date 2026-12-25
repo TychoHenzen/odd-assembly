@@ -32,7 +32,8 @@ import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
 from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
-from checks import insulator, lychee, needs, questbook, rechiseled, waits  # noqa: E402
+from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
+from checks import stations, waits  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -43,6 +44,16 @@ from quest_data import check, command, fluid, gate, item, quest, reward  # noqa:
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
+
+
+def world_sites():
+    """Loads scripts/test-turtles/sites.py and builds the sites of the world test. Returns (module, built)."""
+    spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+    sites = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sites)
+    built = sites.Sites()
+    sites.world(built)
+    return sites, built
 
 
 def server_scripts():
@@ -370,12 +381,13 @@ class ReferenceTest(unittest.TestCase):
 
     def test_the_assembler_presses_the_slate_into_the_bare_phenolic_board(self):
         script = server_scripts()["blood_magic.js"]
+        # The wood dust is smoked first (stations.js), so only smoked sawdust goes into the assembler.
         # Without this remove GregTech's own recipe makes bare boards from wood dust and glue, slate or no slate.
         remove = "event.remove({ output: 'gtceu:phenolic_circuit_board' })"
         self.assertEqual(script.count(remove), 1)
         self.assertLess(script.index(remove), script.index("gtceu.assembler('odd:phenolic_board')"))
         assembler = script[script.index(remove):script.index("event.remove({ output: 'gtceu:phenolic_printed")]
-        for part in ("2x #forge:dusts/wood", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
+        for part in ("2x odd:smoked_sawdust", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
                      "'2x gtceu:phenolic_circuit_board'"):
             self.assertIn(part, assembler)
         etching = script[script.index("event.remove({ output: 'gtceu:phenolic_printed"):script.index("A heart valve")]
@@ -1056,16 +1068,114 @@ class GateTest(unittest.TestCase):
         self.assertIn("two stone insulators", " ".join(mv["mv_hull"]["text"]))
 
     def test_the_world_test_chisels_eight_smooth_stone_into_eight_insulators(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.world(built)
+        sites, built = world_sites()
         commands = "\n".join(built.commands)
         self.assertIn('rechiseledcreate:mechanical_chisel[facing=up', commands)
         self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
+
+    def test_the_world_test_forges_four_plungers_on_an_ae2_network(self):
+        sites, built = world_sites()
+        commands = "\n".join(built.commands)
+        for part in ("ae2:interface{config:[", "ae2:crafting_card", "ae2:pattern_provider[push_direction=east]",
+                     'out:{id:"odd:forged_plunger"}', 'recipe:"odd:smithing/forged_plunger"', "ae2:molecular_assembler",
+                     "ae2:creative_energy_cell", "ae2:1k_crafting_storage", "ae2:item_storage_cell_1k"):
+            self.assertIn(part, commands)
+        # The inputs reach the chest only after the network has formed, or the interface keeps them.
+        self.assertIn("schedule function odd_test:feed", commands)
+        self.assertEqual(len(built.later), 3)
+        wants = [chest for chest in built.chests if chest["path"] == "storage"]
+        self.assertEqual([chest["wants"] for chest in wants], [[{"item": "odd:forged_plunger", "count": 4}]])
+
+    def test_a_station_is_a_gate_when_its_recipes_hide_a_quest_item_and_the_factory_uses_it(self):
+        rules = [rule("odd:smoking/part", ["a:dust", "minecraft:smoker"], "odd:part"),
+                 rule("odd:machine", ["odd:part"], "a:machine")]
+        kinds = {"odd:smoking/part": "minecraft:smoking", "odd:machine": "minecraft:crafting_shaped"}
+        start = dict.fromkeys(("a:dust", "minecraft:smoker"), ENDLESS)
+
+        def without(drop):
+            return Solver([entry for entry in rules if entry.name not in drop], start)
+
+        gates = stations.station_gates(without, kinds, {"a:machine"})
+        found = stations.station_problems(gates, kinds, {"odd:smoking/part": 10})
+        # The three stations that this tiny pack does not use are tolls, and the smoker is a gate.
+        self.assertEqual(len(found), 6)
+        self.assertEqual([text for text in found if "smoker" in text], [])
+        # The output names the quest item that the smoker gates, and no other station.
+        self.assertEqual(stations.gate_lines(gates),
+                         ["smoker: a player loses 1 quest items without its recipes, such as a:machine"])
+
+    def test_a_station_with_a_way_around_it_or_a_few_crafts_is_a_toll(self):
+        rules = [rule("odd:smoking/part", ["a:dust"], "odd:part"), rule("odd:machine", ["odd:part"], "a:machine"),
+                 rule("bypass", ["a:dust"], "a:machine")]
+        kinds = {"odd:smoking/part": "minecraft:smoking"}
+
+        def without(drop):
+            return Solver([entry for entry in rules if entry.name not in drop], {"a:dust": ENDLESS})
+
+        gates = stations.station_gates(without, kinds, {"a:machine"})
+        found = stations.station_problems(gates, kinds, {"odd:smoking/part": 9})
+        self.assertIn("without the recipes of the smoker, a player still reaches every quest item", found)
+        self.assertIn("the MV factory takes 9 crafts of the pack's own recipes on the smoker, fewer than 10", found)
+
+    def test_each_station_makes_one_part_that_a_gtceu_recipe_takes_and_nothing_else_makes(self):
+        stations_js = server_scripts()["stations.js"]
+        for station, part in (("campfireCooking", "carbon_slug"), ("smoking", "smoked_sawdust"),
+                              ("blasting", "tempered_rod"), ("smithing", "forged_plunger")):
+            self.assertIn(f"event.{station}('odd:{part}'", stations_js)
+        for output in ("gtceu:resistor", "gtceu:mv_electric_motor", "gtceu:mv_electric_piston"):
+            self.assertIn(f"event.remove({{ output: '{output}' }})", stations_js)
+        text = " ".join(stations_js.split())
+        for part in ("odd:carbon_slug'", "odd:tempered_rod'", "odd:forged_plunger'"):
+            self.assertIn(part, text)
+        magic = " ".join(server_scripts()["blood_magic.js"].split())
+        self.assertIn("'2x odd:smoked_sawdust', 'bloodmagic:blankslate'", magic)
+        self.assertIn("event.add(clickable, 'minecraft:campfire')", stations_js)
+
+    def test_the_parts_of_the_stations_have_a_name_and_a_picture(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
+            parts = file.read()
+        for part in ("carbon_slug", "smoked_sawdust", "tempered_rod", "forged_plunger"):
+            self.assertIn(f"part('{part}'", parts)
+            pictures = os.path.join(root, "kubejs", "assets", "odd", "textures", "item")
+            self.assertTrue(os.path.isfile(os.path.join(pictures, part + ".png")))
+
+    def test_the_quest_book_has_a_gate_for_each_station_that_teaches_hand_and_automation(self):
+        lv = {q["key"]: q for q in importlib.import_module("chapters.lv").QUESTS}
+        mv = {q["key"]: q for q in importlib.import_module("chapters.mv").QUESTS}
+        for quests, key, part, words in (
+                (lv, "slug", "odd:carbon_slug", ("campfire", "turtle", "bake")),
+                (mv, "smoke", "odd:smoked_sawdust", ("smoker", "hopper")),
+                (mv, "temper", "odd:tempered_rod", ("blast furnace", "hopper")),
+                (mv, "plunger", "odd:forged_plunger", ("smithing table", "molecular assembler", "pattern"))):
+            with self.subTest(key):
+                gate = quests[key]
+                self.assertEqual(gate["shape"], "gear")
+                self.assertIn(part, json.dumps(gate["tasks"]))
+                text = " ".join(gate["text"]).lower()
+                for word in words:
+                    self.assertIn(word, text)
+                self.assertIn("to automate it", text)
+        self.assertIn("slug", lv["circuit"]["after"])
+        self.assertIn("smoke", mv["good_circuit"]["after"])
+        self.assertIn("temper", mv["mv_motor"]["after"])
+        self.assertIn("plunger", mv["mv_assembler"]["after"])
+
+    def test_the_world_test_builds_a_smoker_a_blast_furnace_and_a_campfire_and_wants_their_parts(self):
+        built = world_sites()[1]
+        commands = "\n".join(built.commands)
+        for block in ("minecraft:smoker[", "minecraft:blast_furnace[", "minecraft:campfire[lit=true]"):
+            self.assertIn(block, commands)
+        wanted = {want["item"] for chest in built.chests for want in chest["wants"]}
+        self.assertLessEqual({"odd:smoked_sawdust", "odd:tempered_rod", "odd:carbon_slug"}, wanted)
+
+    def test_the_world_test_runs_a_turtle_that_bakes_slugs_with_a_program_that_exists(self):
+        built = world_sites()[1]
+        self.assertIn("bake 4", [job for turtle in built.turtles for job in turtle["jobs"]])
+        self.assertTrue(os.path.isfile(os.path.join(os.path.dirname(HERE), "kubejs", "data", "computercraft", "lua",
+                                                    "rom", "programs", "turtle", "bake.lua")))
 
     def test_essentials_equal_what_a_ban_of_each_key_takes_away(self):
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
@@ -1115,7 +1225,7 @@ class GateTest(unittest.TestCase):
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "read_allowlist": mock.Mock(return_value={})}
+                 "station_findings": mock.Mock(return_value=({}, [])), "read_allowlist": mock.Mock(return_value={})}
         printed = io.StringIO()
         with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
