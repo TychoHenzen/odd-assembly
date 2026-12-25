@@ -18,19 +18,21 @@ RAW_ORES = {
 
 RAW = {
     # The island
-    "minecraft:cobblestone": 0.05, "minecraft:dirt": 0.1, "minecraft:grass_block": 0.2, "minecraft:gravel": 0.1,
+    "minecraft:cobblestone": 0.05, "minecraft:grass_block": 0.2, "minecraft:gravel": 0.1,
     "minecraft:sand": 0.15, "exnihilosequentia:dust": 0.2, "minecraft:clay_ball": 0.2, "minecraft:clay": 0.8, "minecraft:obsidian": 1,
     "exnihilosequentia:crushed_andesite": 0.2, "exnihilosequentia:crushed_diorite": 0.2,
     "exnihilosequentia:crushed_granite": 0.2, "minecraft:ice": 1, "minecraft:snowball": 0.1,
     "exnihilosequentia:andesite_pebble": 0.05, "exnihilosequentia:diorite_pebble": 0.05,
     "exnihilosequentia:granite_pebble": 0.05, "exnihilosequentia:stone_pebble": 0.05,
-    # Plants
+    # Plants. Dirt has no value of its own: a compost barrel turns eight leaves into one dirt, so it costs 0.1.
+    "minecraft:oak_leaves": 0.0125,
     "minecraft:oak_log": 0.4, "minecraft:spruce_log": 0.4, "minecraft:birch_log": 0.4, "minecraft:jungle_log": 0.4,
     "minecraft:acacia_log": 0.4, "minecraft:dark_oak_log": 0.4, "minecraft:cherry_log": 0.4,
     "minecraft:mangrove_log": 0.4, "minecraft:stick": 0.05, "minecraft:sugar_cane": 0.2, "minecraft:cactus": 0.3,
     "minecraft:wheat": 0.2, "minecraft:wheat_seeds": 0.05, "minecraft:kelp": 0.2, "minecraft:bamboo": 0.1,
     "minecraft:cocoa_beans": 0.3, "minecraft:bone_meal": 0.2, "minecraft:nether_wart": 0.5,
     "minecraft:brown_mushroom": 0.5, "minecraft:red_mushroom": 0.5, "minecraft:vine": 0.3,
+    "minecraft:jungle_leaves": 0.1,
     # Sieve drops without pieces
     "minecraft:flint": 0.2, "minecraft:coal": 0.6, "minecraft:charcoal": 0.6, "minecraft:redstone": 0.6,
     "minecraft:glowstone_dust": 1.5, "minecraft:blaze_powder": 2, "minecraft:gunpowder": 1, "minecraft:diamond": 10,

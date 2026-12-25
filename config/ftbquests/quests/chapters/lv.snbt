@@ -79,7 +79,7 @@
 			dependencies: ["68DB62E81BBE6685" "105C91D7A815046F"]
 			description: ["A steam turbine turns steam from your boilers into LV electricity. It is the first machine to build, because the others do nothing without it." "" "One amp of LV is 32 EU per tick. Small machines use a few of them, and the blast furnace at the end of this tier wants four times that. Plan a place where more turbines fit."]
 			id: "63AAA4E5929974CF"
-			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "5FDB99BF4AC46050", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "4B5BF7EF56706E00", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "151F2F70A3A1D0D3", item: "gtceu:lv_steam_turbine", type: "item" }]
 			title: "LV Power"
 			x: 4.0d
@@ -89,7 +89,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["It works faster than steam and also takes machines apart: a machine that you no longer need becomes dust of all its metals. Nothing you build by mistake is lost."]
 			id: "18729FD68EF30A29"
-			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "79ED7001B7D45707", item: "gtceu:lv_macerator", type: "item" }]
 			title: "LV Macerator"
 			x: 8.0d
@@ -100,7 +100,7 @@
 			description: ["An ore becomes crushed ore, purified ore, purified dust and pure dust. Each step adds a byproduct, and some metals come from nowhere else." "" "There are several ways to start: raw ore in a macerator, stones under an anvil, or a sifter. There are two ways to wash: a washer keeps up with anything, and an encased fan adds nuggets." "" "Problem: a single jammed byproduct stops the whole line. Give every machine an output that can never fill up, such as a drawer with a void upgrade."]
 			id: "4233330A2A8227C3"
 			optional: true
-			rewards: [{ count: 8, id: "7EACC28E9A9F2BB9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "78E14DAED1F529B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "7EACC28E9A9F2BB9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "78E14DAED1F529B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "6980F40C198B8BB9", item: "gtceu:lv_ore_washer", type: "item" } { id: "5D84995A82E250F0", item: "gtceu:lv_centrifuge", type: "item" }]
 			title: "Twice the Metal"
@@ -111,7 +111,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["A furnace that needs no coal. It smelts everything a vanilla furnace does, but not the bricks from your kiln."]
 			id: "5700B20E29C3BB0F"
-			rewards: [{ count: 3, id: "5B2FED1491D09FC2", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2B247CFB1B3FBD86", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "5B2FED1491D09FC2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "2B247CFB1B3FBD86", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1682EE688B7B2FB6", item: "gtceu:lv_electric_furnace", type: "item" }]
 			title: "LV Electric Furnace"
 			x: 8.0d
@@ -121,7 +121,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["By hand, one ingot makes one wire. The wiremill makes two, and it is the only good source of the fine wire that resistors and motors want."]
 			id: "5F74C76CE6970F25"
-			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "714F2403B8F74BD3", item: "gtceu:lv_wiremill", type: "item" }]
 			title: "LV Wiremill"
 			x: 6.0d
@@ -132,7 +132,7 @@
 			description: ["One ingot, one plate, no loss. An anvil is faster and loses every ninth ingot. The bender is also the way to foils, and boards and windings are covered in foil."]
 			id: "79B47D9E517F7BBE"
 			optional: true
-			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "60DD5B57183A5BD5", item: "gtceu:lv_bender", type: "item" }]
 			title: "LV Bender"
 			x: 6.0d
@@ -164,7 +164,7 @@
 			dependencies: ["4D04E53CBEF0EF61" "6F51146EC0C33085"]
 			description: ["It smelts aluminium, which every MV machine is made of. The controller sits on eleven or more heatproof casings with two rings of coils above them." "" "Aluminium needs 120 EU per tick, so give the furnace two LV energy hatches with two amps each. A muffler and a maintenance hatch belong to it as well."]
 			id: "06869B6A9C5A685E"
-			rewards: [{ count: 3, id: "4B44F58C41577452", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "289CB8CFA689C757", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "449488CD1EE16C44", table_data: { loot_size: 1, rewards: [{ count: 4, item: "gtceu:heatproof_machine_casing", type: "item" } { count: 12, item: "odd:cupronickel_winding", type: "item" } { count: 16, item: "odd:unfired_firebricks", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 3, id: "4B44F58C41577452", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "289CB8CFA689C757", item: "odd:bronze_coin", team_reward: true, type: "item" } { id: "449488CD1EE16C44", table_data: { loot_size: 1, rewards: [{ count: 4, item: "gtceu:heatproof_machine_casing", type: "item" } { count: 12, item: "odd:cupronickel_winding", type: "item" } { count: 16, item: "odd:unfired_firebricks", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "2C08F1C71CC94BE3", item: "gtceu:electric_blast_furnace", type: "item" }]
@@ -176,7 +176,7 @@
 			dependencies: ["4D04E53CBEF0EF61"]
 			description: ["Plastics, acids and etchants start here. The reactor etches a bare phenolic board with silver foil and an etchant into a printed board. The slate went into the bare board in the assembler, so the reactor takes none." "" "Build two. One of them will be busy with polyethylene for the rest of the tier."]
 			id: "5A8165C499D82609"
-			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "533FA96956E743C0", item: "gtceu:lv_chemical_reactor", type: "item" }]
 			title: "LV Chemical Reactor"
 			x: 14.0d
@@ -186,7 +186,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed blocks too." "" "Put a mesh in the second input slot. The sifter does not use the mesh up, but a better mesh gives better drops, just as it does in a sieve."]
 			id: "3AC68D892CBCAA69"
-			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "649C26FEF8AE4D51", item: "gtceu:lv_sifter", type: "item" }]
 			title: "LV Sifter"
 			x: 18.0d
@@ -210,7 +210,7 @@
 			description: ["This terminal has a crafting grid that takes its ingredients straight from your storage."]
 			id: "45383EFE04B63EB0"
 			optional: true
-			rewards: [{ id: "17EB28F6477CEC41", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "4D84A1FF89F36738", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "17EB28F6477CEC41", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4D84A1FF89F36738", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7EFB626DE7CA9DDD", item: "toms_storage:ts.crafting_terminal", type: "item" }]
 			title: "Crafting Terminal"
 			x: 20.0d
@@ -221,7 +221,7 @@
 			description: ["Link drawers to the controller with the linking tool. The controller sorts whatever you put into it, so one pipe can fill all of your drawers."]
 			id: "33D68094B87D322D"
 			optional: true
-			rewards: [{ count: 2, id: "78107F0111AEB3C6", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "78107F0111AEB3C6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "470BCEAE17BC32F8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "38F485AA54086299", item: "functionalstorage:storage_controller", type: "item" }]
 			title: "Storage Controller"
 			x: 20.0d
@@ -262,7 +262,7 @@
 			description: ["Shape an empty mold with a file to get a coin mold. A forming press with this mold turns bronze plates into bronze coins and steel plates into steel coins. The mold is not used up." "" "Each tier has its own coin, made of its own metal in a forming press of its own voltage. All coins cost about the same for their worth, so mint the metal that you have too much of."]
 			id: "5AB39FABA381B295"
 			optional: true
-			rewards: [{ count: 8, id: "215B7201F694F49C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "76AD82D63468B228", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "215B7201F694F49C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "76AD82D63468B228", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B3C9E202F7CDE19", item: "gtceu:lv_forming_press", type: "item" } { id: "032813E037F06DC1", item: "odd:coin_mold", type: "item" } { count: 8L, id: "306DE5A84CDE65D6", item: "odd:steel_coin", type: "item" }]
 			title: "Mint Your Own Coins"
 			x: 16.0d

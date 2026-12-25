@@ -67,7 +67,8 @@ def factory_demand(cost, recipe, priced):
 
 def print_factory(cost, recipe, priced):
     items, crafts = factory_demand(cost, recipe, priced)
-    print(f"What {sum(MACHINES.values())} MV machines, a blast furnace, 64 MV circuits and an ME network take along the cheapest recipes:")
+    print(f"What {sum(MACHINES.values())} MV machines, a blast furnace, 64 MV circuits and an ME network take "
+          "along the cheapest recipes:")
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]

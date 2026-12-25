@@ -345,6 +345,7 @@ Each craft is a different automation problem. `kubejs/server_scripts/lychee.js` 
 |------|-------|----------|-------------|
 | Steam | An anvil cracks compressed gravel, andesite, diorite and granite into crushed ore | - (an extra route) | Lift the anvil again |
 | Steam | An anvil flattens a metal block into 8 plates (11 metals) | - (an extra route) | The same, with spare anvils |
+| MV | An anvil flattens a coal block into 8 carbon sheets, and every craft of MV casings takes 4 | - (new part) | The same, and the coal block comes from nine coal |
 | Steam | Smoke from campfires bakes coke oven bricks, firebricks and mud | The furnace and crafting recipes of both bricks | Blocks finish at random times |
 | Steam | A pool of latex coats wood plates and thin cables, creosote soaks planks | Every other resin circuit board recipe | The pool empties by chance |
 | LV | A blast turns 2 coal blocks into a diamond | - | Exact amounts, blast-proof tools |
@@ -417,7 +418,8 @@ Each Create mechanic has its own job:
 - **Mechanical crafting** makes each voltage tier's machine casing, from
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
   needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
-  MV fills a 6x6 grid and gives three casings for 24 aluminium plates. The grid grows
+  MV fills a 6x6 grid and gives three casings for 24 aluminium plates, four steel rods and four carbon
+  sheets from a falling anvil. The grid grows
   to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a
   7x7 grid with 32 stainless steel plates and four tempered rivets (see superheated mixing)
   and gives four casings, so a casing line runs a blaze burner, a mixer and a crafter array. This differs from
@@ -636,6 +638,42 @@ builds a small ME network (a creative energy cell, a drive with a cell, a crafti
 provider holding the smithing pattern, a molecular assembler and an interface with a crafting card
 that keeps 4 plungers in stock, fed from a chest by a hopper) and expects 4 forged plungers in the
 interface. Nothing else on that network can make one.
+
+### 7.11 Ex Nihilo's tools and the falling anvil
+
+A form of crafting is a station, a tool or a mechanic in the world that has recipes of its own.
+`python scripts/check_pack.py --form NAME` takes every recipe of one form out of the pack and
+lists the quest items that a player can no longer reach. Before this section, none of the six
+below lost one: the hammer, the crook, the crucible, composting, the barrel that sets a fluid solid
+and the falling anvil were all one of two routes to the same result, or a way to a thing that nothing
+needed. Each now makes a part that a machine or a circuit takes by the dozen, and no other recipe
+makes it. `check_pack.py --factory` counts the crafts of each form in the MV factory, and
+`scripts/checks/forms.py` holds the recipe types of each. The bar is 10 crafts, because
+section 7 calls a craft that a factory needs once or twice a toll. `check_pack.py` fails when one
+of the six stops losing a player a quest item or falls under the bar, and when a form that gated
+before (`scripts/checks/old_forms.py`) stops gating.
+
+| Tier | Form | Part | Where it goes | Hand route | Automation |
+|------|------|------|---------------|------------|------------|
+| MV | Hammer | `odd:glass_wool`, 4 from a block of glass | 2 in every printed phenolic board | Break a block of glass with a hammer | A Create deployer that holds a hammer |
+| MV | Crook | `odd:plant_fibre`, 1 from every second jungle leaf | 1 in the hand recipe of an MV pump, 2 in the assembler recipe | Break jungle leaves with a crook | A deployer that holds a crook, and a replanting deployer |
+| MV | Crucible | `odd:molten_resin`, 250 mB from a sticky resin | 100 mB in every bare phenolic board | A fired crucible over a heat source | A hopper from the resin line, a pipe out |
+| ME | Barrel, fluid on fluid | `odd:salt_crust` from sea water under lava | 1 in every AE2 processor | Fill a barrel with sea water and pour lava on it | Barrels in a row, a hopper below |
+| MV | Compost barrel | 162 dirt in two `allthecompressed:dirt_2x` | 1 in every crystal bed | Compost leaves, saplings and flowers | A hopper under a sapling farm, or a turtle |
+| MV | Falling anvil | `odd:carbon_sheet`, 8 from a coal block | 4 in every craft of MV casings (3 casings) | Drop an anvil on a coal block | A piston or a deployer that lifts the anvil again |
+
+The island holds 55 dirt and 26 grass blocks that drop dirt, so `scripts/checks/world.py` counts
+81 dirt as a finite supply and not as an endless one. A crystal bed takes two blocks of 81 dirt, so
+it is out of reach without a barrel. Two ways around the
+barrel are gone: Ex Nihilo's sifting of coarse dirt into more dirt than it takes, and GregTech's
+macerator recipe that turns bio chaff into dirt. `scripts/quests/values.py` prices dirt through the
+barrel, as eight leaves, so the factory counts the barrel's crafts.
+
+The quests that teach them are gear shaped gates in the chapter of the tier that needs the part:
+Glass Wool, Molten Resin, Carbon Sheet and Plant Fibre in 5. Medium Voltage, Salt Crust in 6. ME
+Network and A Block of Soil in Crystals, Light and Chips. Each has a second paragraph that starts
+"To automate it". The automation setups are described in the quests and were not run on a test
+server, because `test-turtles.ps1` has no site for them yet.
 
 ## 8. Ores, unification and compression
 

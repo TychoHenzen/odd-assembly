@@ -36,6 +36,7 @@ GOODS = [re.compile(pattern) for pattern in (
 # reasons are in docs/ROADMAP.md, section 3, rule 2, and section 11.
 KEPT_OUT = [(re.compile(pattern), reason) for pattern, reason in (
     (r"odd:\w*coin", "buying coins with coins would make money from nothing"),
+    (r"allthecompressed:dirt_2x", "a compost barrel makes the dirt, so buying the block would skip the barrel"),
     (r"gtceu:hot_\w+_ingot",
      "it is only a step in a blast furnace and cools into the plain ingot, which the shop sells"),
     (r"gtceu:(?:vacuum_tube|diode|\w+_chip|resin_circuit_board)",

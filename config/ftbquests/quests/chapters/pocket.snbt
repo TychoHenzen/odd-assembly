@@ -12,7 +12,7 @@
 			dependencies: ["38C380486D2C79A1" "43A2258819332165" "50B9FBFE10B36CAA" "139D07D96365D992" "58C98B926297F2C6" "62E8EA65021B70F1"]
 			description: ["Four kinds of cores, developed wafers, doped junctions, heart valves, charged certus, and an emitter between two sensors. The advanced crafting table joins them into four anchors." "" "There is no new trick in this recipe. It asks whether the lines that you built are still running. If all of them are, the 25 cells fill themselves."]
 			id: "4BDCB56CCC60A9E1"
-			rewards: [{ count: 8, id: "6FB2568B198575FF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "04ACF5EFF7B30E52", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "668AF2C7B9CE96BD", table_data: { loot_size: 1, rewards: [{ count: 4, item: "compactcrafting:field_projector", type: "item" } { count: 4, item: "odd:wiring_harness", type: "item" } { count: 2, item: "computercraft:turtle_advanced", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 8, id: "6FB2568B198575FF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "04ACF5EFF7B30E52", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "668AF2C7B9CE96BD", table_data: { loot_size: 1, rewards: [{ count: 4, item: "compactcrafting:field_projector", type: "item" } { count: 4, item: "odd:wiring_harness", type: "item" } { count: 2, item: "computercraft:turtle_advanced", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "gear"
 			size: 1.5d
 			subtitle: "Everything you have built, in one item"
@@ -79,7 +79,7 @@
 			dependencies: ["2692CB3536AF1A32" "36AC2475FBB38F84"]
 			description: ["A large room is nine blocks wide, long and high. Four projectors and a small field need exactly nine by nine. This is no accident." "" "Build a field with its turtle in the room, send supplies in through one tunnel and take cores out through another. From outside, your whole miniaturization plant is a single block that turns steel into cores."]
 			id: "7DAB33A04FA2BCE3"
-			rewards: [{ count: 3, id: "59270EDEA73719E7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "51DD0B93F1A3013B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "59270EDEA73719E7", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "429AEA4AF2AA0FB5", item: "compactmachines:machine_large", type: "item" }]
@@ -117,7 +117,7 @@
 			description: ["Eleven blocks in every direction, with a diamond block in the middle of its field. The largest size of all waits for a tier that has netherite to spare."]
 			id: "50643481DA8C9E62"
 			optional: true
-			rewards: [{ count: 5, id: "403259B99A35B4CD", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "403259B99A35B4CD", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "440698F51436AEA6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2EDC0B47DA0949A2", item: "compactmachines:machine_giant", type: "item" }]
 			title: "Room for More"
 			x: 10.0d

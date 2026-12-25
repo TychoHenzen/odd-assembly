@@ -5,11 +5,14 @@
     python scripts/check_pack.py --without ITEM ...  list what a player loses without these
     python scripts/check_pack.py --gates             list what uses each part of the pack, and ways around it
     python scripts/check_pack.py --factory           count the odd crafts behind an MV factory
+    python scripts/check_pack.py --form FORM         list the quest items that a player loses without a form of crafting
 
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py).
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when one of
+the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
+factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
 scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
@@ -25,6 +28,7 @@ from checks import world  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import factory_demand, print_factory  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -81,10 +85,11 @@ def stale_sources(exports):
 
 
 def station_findings(exports, reach, quest_keys):
-    """Returns (gates, problems) of the four vanilla stations, from the recipes that the boot exported."""
+    """Returns (gates, problems) of the four vanilla stations and the forms of crafting, from the recipes
+    that the boot exported."""
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
-    return gates, station_problems(gates, reach.kinds, crafts)
+    return gates, station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
 
 
 def check(exports, reach):
@@ -176,6 +181,17 @@ def without(exports, reach, keys):
     return 0
 
 
+def form_report(reach, form):
+    """Prints the quest items that a player cannot reach without the form. Returns 1 when there are none."""
+    quests = list(quest_tasks(read_quests(os.path.join(ROOT, "config", "ftbquests"))))
+    lost = set(lost_quest_items(reach, form, [key for _, _, key in quests]))
+    print(f"Without {form}, a player loses {len(lost)} quest items:")
+    for chapter, title, key in quests:
+        if key in lost:
+            print(f"  {chapter} / {title}: {key}")
+    return int(not lost)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group()
@@ -183,6 +199,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
+    mode.add_argument("--form", choices=sorted({**FORMS, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
@@ -195,8 +212,12 @@ def main():
         return without(exports, reach, [find_key(name, exports) for name in options.without])
     if options.gates:
         return 1 if print_gates(reach.rules, solve(reach), exports.items) else 0
+    if options.form:
+        return form_report(reach, options.form)
     if options.factory:
-        print_factory(*prices.cheapest(exports, reach))
+        cheapest = prices.cheapest(exports, reach)
+        print_factory(*cheapest)
+        print_form_crafts(reach, factory_demand(*cheapest)[1])
         return 0
     return check(exports, reach)
 

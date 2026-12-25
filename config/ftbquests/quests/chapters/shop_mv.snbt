@@ -143,7 +143,7 @@
 			icon: "gtceu:basic_integrated_circuit"
 			id: "52B198A801C2C776"
 			rewards: [{ count: 4, id: "4CF8E5B5A86779D7", item: "gtceu:basic_integrated_circuit", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "0B1FE11AD9D91053", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 3L, id: "14AE0900528AF264", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "0B1FE11AD9D91053", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "14AE0900528AF264", item: "odd:bronze_coin", type: "item" }]
 			title: "4 Basic Integrated Circuits"
 			x: 3.5d
 			y: 2.0d
@@ -165,7 +165,7 @@
 			icon: "ae2:logic_processor"
 			id: "67681576FEF5F836"
 			rewards: [{ count: 4, id: "6DFB010A89C23594", item: "ae2:logic_processor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "5BDCE2CFE7F559C1", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 4L, id: "60F29B9360A9ECEE", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "5BDCE2CFE7F559C1", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "60F29B9360A9ECEE", item: "odd:steel_coin", type: "item" }]
 			title: "4 Logic Processors"
 			x: 5.5d
 			y: 2.0d
@@ -176,7 +176,7 @@
 			icon: "ae2:engineering_processor"
 			id: "3A69F97E9AC859E7"
 			rewards: [{ count: 4, id: "7BF94353E31A37BB", item: "ae2:engineering_processor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "39A6A81F803D82FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "0961FA5D608D3670", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "39A6A81F803D82FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "0961FA5D608D3670", item: "odd:steel_coin", type: "item" }]
 			title: "4 Engineering Processors"
 			x: 6.5d
 			y: 2.0d
@@ -187,7 +187,7 @@
 			icon: "ae2:calculation_processor"
 			id: "43C69646541C2557"
 			rewards: [{ count: 4, id: "35D761F5D15704E6", item: "ae2:calculation_processor", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "769B80B336EB58F8", item: "odd:aluminium_coin", type: "item" } { consume_items: true, id: "350A73B6F0DC5642", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "769B80B336EB58F8", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "350A73B6F0DC5642", item: "odd:steel_coin", type: "item" }]
 			title: "4 Calculation Processors"
 			x: 7.5d
 			y: 2.0d
@@ -198,7 +198,7 @@
 			icon: "gtceu:mv_emitter"
 			id: "6426A67DEE7187C3"
 			rewards: [{ count: 2, id: "3EA04273D75AB8B2", item: "gtceu:mv_emitter", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "38450F8445ED9852", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "38450F8445ED9852", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "53DCE5F73263F41E", item: "odd:steel_coin", type: "item" }]
 			title: "2 MV Emitters"
 			x: 8.5d
 			y: 2.0d
@@ -220,7 +220,7 @@
 			icon: "gtceu:mv_electric_pump"
 			id: "22E5826DD9749ADA"
 			rewards: [{ count: 2, id: "018A869A58919789", item: "gtceu:mv_electric_pump", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "62D583C83163BDD4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "595E2E14B3CF3CB3", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 3L, id: "62D583C83163BDD4", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "595E2E14B3CF3CB3", item: "odd:steel_coin", type: "item" }]
 			title: "2 MV Electric Pumps"
 			x: 2.5d
 			y: 3.0d
@@ -284,7 +284,7 @@
 			icon: "functionalstorage:netherite_upgrade"
 			id: "5DE9AD16113BED7C"
 			rewards: [{ id: "55E1A96F4CF93144", item: "functionalstorage:netherite_upgrade", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 5L, id: "659CA8E1EE6F1B4E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "27F7FD2195A950D5", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "659CA8E1EE6F1B4E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "27F7FD2195A950D5", item: "odd:steel_coin", type: "item" }]
 			title: "Netherite Drawer Upgrade"
 			x: 1.5d
 			y: 5.0d
@@ -295,7 +295,7 @@
 			icon: "toms_storage:ts.adv_wireless_terminal"
 			id: "383385AA691127A9"
 			rewards: [{ id: "421B7EA34C9C2404", item: "toms_storage:ts.adv_wireless_terminal", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 5L, id: "20097CFA16AF257D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "35A0B32A49E5BD67", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "20097CFA16AF257D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "35A0B32A49E5BD67", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Wireless Terminal"
 			x: 2.5d
 			y: 5.0d
@@ -306,7 +306,7 @@
 			icon: "extendedcrafting:advanced_auto_table"
 			id: "4AE26C3D8281C4DD"
 			rewards: [{ id: "25398CB247D7C28B", item: "extendedcrafting:advanced_auto_table", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 22L, id: "39EFD4535831D985", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "79F026B9FB09E5B4", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 22L, id: "39EFD4535831D985", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "79F026B9FB09E5B4", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Auto Table"
 			x: 3.5d
 			y: 5.0d
@@ -317,7 +317,7 @@
 			icon: "ae2:item_storage_cell_1k"
 			id: "7EFCFDE67429E761"
 			rewards: [{ id: "24246E8C9BC34C30", item: "ae2:item_storage_cell_1k", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "01D7DEC7249E8F4E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "25B2D11E46885482", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "01D7DEC7249E8F4E", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "25B2D11E46885482", item: "odd:steel_coin", type: "item" }]
 			title: "1k Storage Cell"
 			x: 4.5d
 			y: 5.0d
@@ -328,7 +328,7 @@
 			icon: "ae2:item_storage_cell_4k"
 			id: "3C2478D52BF49F7D"
 			rewards: [{ id: "149F89F24D6DC252", item: "ae2:item_storage_cell_4k", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 9L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "0BC26B46B4EFEEE8", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 13L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "0BC26B46B4EFEEE8", item: "odd:steel_coin", type: "item" }]
 			title: "4k Storage Cell"
 			x: 5.5d
 			y: 5.0d
@@ -350,7 +350,7 @@
 			icon: "ae2:crafting_accelerator"
 			id: "348EC8F4E1EB8229"
 			rewards: [{ id: "04D482CDDEF44DAE", item: "ae2:crafting_accelerator", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 4L, id: "6F393820027AAEBA", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "537BE4D3F5878021", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "6F393820027AAEBA", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 3L, id: "537BE4D3F5878021", item: "odd:steel_coin", type: "item" }]
 			title: "Co-Processor"
 			x: 7.5d
 			y: 5.0d
@@ -361,7 +361,7 @@
 			icon: "merequester:requester"
 			id: "7B76538A5903D693"
 			rewards: [{ id: "0604C4A30F66E7B0", item: "merequester:requester", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 12L, id: "0B0972244F0F1525", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "4272A75A4A5E2745", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 19L, id: "0B0972244F0F1525", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "4272A75A4A5E2745", item: "odd:steel_coin", type: "item" }]
 			title: "ME Requester"
 			x: 8.5d
 			y: 5.0d
@@ -372,7 +372,7 @@
 			icon: "ae2netanalyser:network_analyser"
 			id: "26EAE4027704230E"
 			rewards: [{ id: "3D67E568EF8A2EF4", item: "ae2netanalyser:network_analyser", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "05069A273FD2BE58", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "3C46CDA3680D177A", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "05069A273FD2BE58", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "3C46CDA3680D177A", item: "odd:steel_coin", type: "item" }]
 			title: "Network Analyser"
 			x: 1.5d
 			y: 6.0d

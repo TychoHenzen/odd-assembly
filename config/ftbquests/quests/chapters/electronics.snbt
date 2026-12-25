@@ -36,21 +36,33 @@
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
-			description: ["Chips are cut from silicon boules, and a boule grows on a seed crystal. The seeds come from a crystal bed: clay with silicon and quartzite dust pressed into it." "" "Put the bed below a stalactite: a block of water, a stone block under it, pointed dripstone under that, and the bed at least two blocks below the tip. Then wait."]
+			description: ["A crystal bed rests on two blocks of 81 dirt each. Your island holds 55 dirt and 26 grass blocks that drop dirt when you dig them up, which is 81 in all and one block. Only a barrel makes more: fill it with leaves, saplings or flowers and it composts into dirt. Compress nine dirt into a block, nine of those into the next." "" "To automate it, feed a barrel from a hopper under a sapling farm, and take the dirt out below. A turtle that drops leaves into a barrel and picks up the dirt does the same. A bed takes two blocks, so a dozen beds take two thousand dirt."]
+			id: "0D4640EC0F969BB9"
+			rewards: [{ count: 3, id: "738BA9243F80082C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "449FF12E0C790D2B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "6C5E5223F751F4A3", item: "allthecompressed:dirt_2x", type: "item" }]
+			title: "Two Blocks of Soil"
+			x: 1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6D61973EBE95925A" "0D4640EC0F969BB9"]
+			description: ["Chips are cut from silicon boules, and a boule grows on a seed crystal. The seeds come from a crystal bed: an assembler presses clay, silicon and quartzite dust and two blocks of soil into it." "" "Put the bed below a stalactite: a block of water, a stone block under it, pointed dripstone under that, and the bed at least two blocks below the tip. Then wait."]
 			id: "754850A8A2898560"
-			rewards: [{ count: 3, id: "62486F11EBBFEFE2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "0596B195F286DA36", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "62486F11EBBFEFE2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "0596B195F286DA36", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "687AE7ACA669CC6A", item: "odd:crystal_bed", type: "item" }]
 			title: "Something to Grow On"
 			x: 1.5d
-			y: 0.0d
+			y: 0.25d
 		}
 		{
 			dependencies: ["754850A8A2898560"]
 			description: ["Now and then a drop falls and the bed grows a cluster of crystals. Mine the cluster for two silicon seeds. The bed drops as well, so you can put it down again." "" "It takes minutes for each drop, and no machine makes it faster. Only a longer row of stalactites gives more seeds. A boule takes eight seeds and makes sixteen wafers, so start with a dozen beds."]
 			id: "40443E589CE90B5E"
-			rewards: [{ count: 3, id: "6231192E6E74725E", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3AD234850AC6B61E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "6231192E6E74725E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "3AD234850AC6B61E", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			subtitle: "Drip. Drip."
 			tasks: [{ count: 8L, id: "7CB777838823DBD4", item: "odd:silicon_seed", type: "item" }]
 			title: "Silicon Seeds"
@@ -63,7 +75,7 @@
 			icon: "minecraft:pointed_dripstone"
 			id: "6BA1FBF87169CC49"
 			optional: true
-			rewards: [{ count: 6, id: "60B6DC2A9547D4FC", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "06C09BFA9B221DFA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "60B6DC2A9547D4FC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "06C09BFA9B221DFA", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "5B7878B63504E48F", type: "checkmark" } { count: 16L, id: "55AC573F6C1C6A2F", item: "odd:silicon_seed", type: "item" }]
 			title: "The Crystal Cave"
@@ -74,7 +86,7 @@
 			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7"]
 			description: ["The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."]
 			id: "3E8496B43588A048"
-			rewards: [{ count: 2, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "3D9141B2001ACBCF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3FFB0216490D88E1", item: "gtceu:silicon_boule", type: "item" } { count: 16L, id: "21BCDB60D364ABC7", item: "gtceu:silicon_wafer", type: "item" }]
 			title: "The Boule"
 			x: 0.75d
@@ -95,7 +107,7 @@
 			description: ["A pool of photoresist coats a wafer in three seconds. The pool from your circuit boards does it with another bucket: type dip wafers. It is quick to build, and the pool still empties by chance."]
 			id: "5BCC5BAF55E8EB7D"
 			optional: true
-			rewards: [{ count: 5, id: "4DA5CE1A265E294F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "20CF77E4CB1E2639", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "4DA5CE1A265E294F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "20CF77E4CB1E2639", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "diamond"
 			tasks: [{ count: 8L, id: "3AE293919C117E20", item: "odd:resist_wafer", type: "item" }]
 			title: "Dip Them"
@@ -107,7 +119,7 @@
 			description: ["A spout over a belt coats a wafer with exactly an eighth of a bucket and never wastes a drop. It needs pipes, a pump and rotation, and it fits into a line that already runs on belts."]
 			id: "5F6A5BF7E9DF8E91"
 			optional: true
-			rewards: [{ count: 5, id: "5D7ACCCFC97063B9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "288F267629D60122", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5D7ACCCFC97063B9", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "288F267629D60122", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "diamond"
 			tasks: [{ id: "4AC635971F558D68", item: "create:spout", type: "item" } { count: 8L, id: "19E3708E7A6ECE6C", item: "odd:resist_wafer", type: "item" }]
 			title: "Pour It On"
@@ -119,7 +131,7 @@
 			dependency_requirement: "one_completed"
 			description: ["Throw coated wafers into clear water under strong light. Five seconds later the picture is there. The light level in the water has to be 12 or more." "" "The sun does it for free, and stops in the evening. Glowstone or lamps around the pool work at all hours. In the dark a wafer just lies there. It does not spoil, and it does not tell you what is wrong either." "" "A laser engraver takes nothing but developed wafers for its MV chips."]
 			id: "38C380486D2C79A1"
-			rewards: [{ count: 5, id: "4C6C3A01CB78740B", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "33B31EFF1FD7FEEA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "4C6C3A01CB78740B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "33B31EFF1FD7FEEA", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			subtitle: "Let there be light"
@@ -134,7 +146,7 @@
 			icon: "minecraft:glowstone"
 			id: "7D6CC6AA4B84784F"
 			optional: true
-			rewards: [{ count: 2, id: "3A3748A59B7C35CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "76AE82CAF9AF749E", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "53C55033D1140F47", table_data: { loot_size: 1, rewards: [{ count: 16, item: "minecraft:glowstone", type: "item" } { count: 1, item: "create:spout", type: "item" } { count: 2, item: "odd:photoresist_bucket", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 5, id: "3A3748A59B7C35CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "76AE82CAF9AF749E", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "53C55033D1140F47", table_data: { loot_size: 1, rewards: [{ count: 16, item: "minecraft:glowstone", type: "item" } { count: 1, item: "create:spout", type: "item" } { count: 2, item: "odd:photoresist_bucket", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "5AB00D53F801B0FE", type: "checkmark" } { count: 32L, id: "16800D56B633D7C7", item: "odd:developed_wafer", type: "item" }]
 			title: "Lithography"
@@ -145,7 +157,7 @@
 			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "33AB2F16A9D911C1"]
 			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up. It takes an electric piston, and a piston takes a forged plunger from a smithing table." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
 			id: "2B4259BC6FA98434"
-			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "233C0E56E442793C", item: "gtceu:mv_laser_engraver", type: "item" }]
@@ -157,7 +169,7 @@
 			dependencies: ["2B4259BC6FA98434"]
 			description: ["The red lens makes integrated logic circuits, and the green one makes memory. Cut the engraved wafer in a cutter for the chips." "" "Follow one of them back: silicon, a drip in a cave, a furnace, tree sap with silver, sunlight in water and a laser with two runes in it. This is the most expensive square centimetre on your island."]
 			id: "73AF8118DCB8E5A4"
-			rewards: [{ id: "747C4812C3D15CA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "7FAA690FE964783D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "747C4812C3D15CA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "7FAA690FE964783D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "591CEC5078CF67AA", item: "gtceu:ilc_chip", type: "item" } { count: 4L, id: "731BA0894AAF7F3B", item: "gtceu:ram_chip", type: "item" }]
 			title: "Your First Chips"
 			x: 2.25d

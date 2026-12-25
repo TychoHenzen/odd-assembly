@@ -333,7 +333,7 @@
 			dependencies: ["62E8EA65021B70F1" "2AC4DDDCB5524931"]
 			description: ["The middle of every machine core is a wiring harness: copper cables, rubber plates, small springs, four LV circuits and one MV mechanism, all in one recipe of 25 cells." "" "One harness makes four cores and so four machines. That does not sound like much until you see that it pulls on five of your lines at once. If one of them is weak, you find out here."]
 			id: "45CD048570B7E035"
-			rewards: [{ count: 9, id: "445F04EC6095934E", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "7A8386E8AB81918C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "445F04EC6095934E", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 2L, id: "7F5CD4B3D3CECF01", item: "odd:wiring_harness", type: "item" }]
@@ -347,7 +347,7 @@
 			icon: "extendedcrafting:advanced_auto_table"
 			id: "7627A5ECC854A162"
 			optional: true
-			rewards: [{ count: 3, id: "7FB39F82752FF90B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "14E61E7A4E43C134", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "7FB39F82752FF90B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "0F6DD033421C1992", type: "checkmark" } { count: 8L, id: "5BE3469F9A78DFB5", item: "odd:wiring_harness", type: "item" }]
 			title: "Feed Twenty-Five Cells"
