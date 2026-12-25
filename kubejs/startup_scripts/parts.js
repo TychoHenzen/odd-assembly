@@ -36,7 +36,9 @@ StartupEvents.registry('item', event => {
     .displayName('Incomplete Vacuum Tube')
     .texture('gtceu:item/glass_tube')
   // check_pack: end
+})
 
+StartupEvents.registry('item', event => {
   // Small parts of the MV electronics and pumps (docs/ROADMAP.md, section 7.8).
   const part = (name, displayName) => event.create(`odd:${name}`)
     .displayName(displayName)

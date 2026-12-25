@@ -10,15 +10,16 @@ QUESTS = [
                "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),
          after=["island/hammer", "steam/steel", "steam/compressor", "steam/alloy"],
-         text=["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer makes them. "
-               "Smelt sand into glass, put a block of glass on the ground and break it with a hammer. One block gives "
-               "four tufts. A crook, a pickaxe and a macerator give none, so a wooden hammer from your first day is "
-               "enough.",
+         text=["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer "
+               "makes them. Smelt sand into glass, put a block of glass on the ground and break it with a "
+               "hammer. One block gives four tufts. A crook, a pickaxe and a macerator give none, so a wooden "
+               "hammer from your first day is enough.",
                "To automate it, stand a Create deployer that holds a hammer in front of a glass block and set it to "
                "punch, then let a mechanical arm or a funnel put a new block there after each break. Feed the glass "
                "from a chest, and collect the wool with a funnel below. A line of eight deployers keeps up with an "
                "MV factory."]),
-    gate("resin", "Molten Resin", 2.75, 1.25, fluid("odd:molten_resin", 1000), after=["island/crucible", "steam/rubber"],
+    gate("resin", "Molten Resin", 2.75, 1.25, fluid("odd:molten_resin", 1000),
+         after=["island/crucible", "steam/rubber"],
          text=["The bare phenolic board is bonded with resin, and only a fired crucible melts sticky resin into a "
                "fluid. Put the crucible over a heat source, such as a torch or a lit furnace, drop sticky resin in "
                "it and take the fluid out with a bucket. One resin fills a quarter of a bucket.",
@@ -60,9 +61,9 @@ QUESTS = [
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
                 "assembler for one circuit."]),
     gate("carbon_sheet", "Carbon Sheet", 1, 10, item("odd:carbon_sheet", 8), after=["odd2/ore_anvil"],
-         text=["The four corners of an MV casing take a carbon sheet, and only a falling anvil makes one. Lift an anvil "
-               "above a block of coal and drop it. The block flattens into eight sheets. Craft the coal block from "
-               "nine coal, and break the anvil's fall with nothing but the block.",
+         text=["The four corners of an MV casing take a carbon sheet, and only a falling anvil makes one. Lift "
+               "an anvil above a block of coal and drop it. The block flattens into eight sheets. Craft the coal "
+               "block from nine coal, and break the anvil's fall with nothing but the block.",
                "To automate it, put a coal block on the floor of a shaft and let a piston or a deployer place an anvil "
                "at the top, and a turtle or a mechanical arm lifts it back. The sheets come to rest around the "
                "block, so a funnel on each side collects them."]),

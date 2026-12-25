@@ -31,7 +31,8 @@ RAW = {
     "minecraft:mangrove_log": 0.4, "minecraft:stick": 0.05, "minecraft:sugar_cane": 0.2, "minecraft:cactus": 0.3,
     "minecraft:wheat": 0.2, "minecraft:wheat_seeds": 0.05, "minecraft:kelp": 0.2, "minecraft:bamboo": 0.1,
     "minecraft:cocoa_beans": 0.3, "minecraft:bone_meal": 0.2, "minecraft:nether_wart": 0.5,
-    "minecraft:brown_mushroom": 0.5, "minecraft:red_mushroom": 0.5, "minecraft:vine": 0.3, "minecraft:jungle_leaves": 0.1,
+    "minecraft:brown_mushroom": 0.5, "minecraft:red_mushroom": 0.5, "minecraft:vine": 0.3,
+    "minecraft:jungle_leaves": 0.1,
     # Sieve drops without pieces
     "minecraft:flint": 0.2, "minecraft:coal": 0.6, "minecraft:charcoal": 0.6, "minecraft:redstone": 0.6,
     "minecraft:glowstone_dust": 1.5, "minecraft:blaze_powder": 2, "minecraft:gunpowder": 1, "minecraft:diamond": 10,

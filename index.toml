@@ -378,7 +378,7 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "c9b5eead6e66c3d3ee7fd528d03f0cff1f2b6918f84893cc310264c50030faa2"
+hash = "98abdabe51bd788b862cc8af6d499c54319afec612bd79bc700b65990608ea9d"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
@@ -426,7 +426,7 @@ hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
 file = "kubejs/server_scripts/nihilo.js"
-hash = "4079657ad1afcbda7dd85f5127fd66b061b50e0b3ee4656fd19af653a9cc40bc"
+hash = "18e152b55b99c0190474830ab1bb981e38617bd38d53261297a5913ac8800c00"
 
 [[files]]
 file = "kubejs/server_scripts/ore_factory.js"
@@ -470,7 +470,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "78183f3cf519c15b5725f333675e164c72b784dda2aeddd16a863cc1cb77ca6f"
+hash = "bbcecb91d4904e374dbfba4b9f3a98ef80417bb0ea440ab3b4fecdeee8f7394a"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

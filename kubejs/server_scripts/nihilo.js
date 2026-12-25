@@ -1,18 +1,5 @@
-// Ex Nihilo's other tools and the falling anvil (docs/ROADMAP.md, section
-// 7.11). Each of the six makes one part that a machine or a circuit needs by
-// the dozen, and no other recipe makes it, so a player has to use every tool
-// at some point between the island and MV:
-//
-//   hammer   glass            glass wool    every printed phenolic board
-//   crook    jungle leaves    plant fibre   every MV pump
-//   crucible sticky resin     molten resin  every bare phenolic board
-//   barrel   sea water, lava  salt crust    every AE2 processor
-//   compost  plant matter     dirt          every crystal bed
-//   anvil    a coal block     carbon sheet  every MV machine casing
-//
-// The recipes that take the parts are in blood_magic.js, ae2.js, lychee.js
-// and create.js. The anvil's own recipe is in lychee.js with the other anvil
-// crafts. Write an Ex Nihilo ingredient as { item: 'id' }.
+// Ex Nihilo's tools and the falling anvil (docs/ROADMAP.md, section 7.11).
+// The anvil's recipe is in lychee.js, and the parts go into other recipes.
 ServerEvents.recipes(event => {
   // Dirt comes from a compost barrel and from nothing else. Sifting coarse
   // dirt gives back more dirt than it takes, and a macerator turns bio chaff
@@ -21,7 +8,7 @@ ServerEvents.recipes(event => {
   event.remove({ id: 'gtceu:macerator/dirt_from_bio_chaff' })
 
   // A hammer cracks a block of glass into four tufts of wool. Nothing else
-  // crushes glass.
+  // crushes glass. An Ex Nihilo ingredient is written as { item: 'id' }.
   event.custom({
     type: 'exnihilosequentia:crushing',
     input: { item: 'minecraft:glass' },
