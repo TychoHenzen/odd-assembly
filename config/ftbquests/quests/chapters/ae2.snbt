@@ -40,9 +40,11 @@
 		}
 		{
 			dependencies: ["58C98B926297F2C6"]
-			description: ["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into two fluix crystals." "" "A dropper over one block of water automates this. Put the three items into it in equal numbers, and let a hopper below the water collect the crystals through a filter."]
+			description: ["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into two fluix crystals. Nothing else makes fluix, because Create's mixer and the reaction chamber of Advanced AE no longer do." "" "To automate it, put a turtle over one block of water with a glass rim, and a chest with the three items in equal numbers on top of the turtle. Type soak, and it drops them in together. A hopper below the water collects the crystals into a chest. A controller, a drive and every core of a provider or an interface take fluix, so the network asks for dozens."]
 			id: "671364ED4F8BFB2B"
 			rewards: [{ count: 2, id: "2131ED3050C97D09", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "729534B4BD2EABAF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ count: 16L, id: "7520BF951891038E", item: "ae2:fluix_crystal", type: "item" }]
 			title: "Fluix Crystals"
 			x: 6.0d
@@ -50,13 +52,25 @@
 		}
 		{
 			dependencies: ["6CED13200B9D3FDB" "41D659A53020B9E7" "56CAAC1CF43609E3"]
-			description: ["No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and glowstone dust, and a compressor turns it into sky stone. Smelt that for smooth sky stone."]
+			description: ["No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and glowstone dust, and a compressor turns it into sky stone. A furnace no longer smooths it, but an entropy manipulator does."]
 			id: "701AB3F6E90B720E"
 			rewards: [{ count: 5, id: "7251EE26AC0A19D2", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "0AF1E47AB440CC91", item: "ae2:sky_dust", type: "item" } { count: 8L, id: "74CA5A104E5111DC", item: "ae2:sky_stone_block", type: "item" }]
 			title: "Sky Stone"
 			x: 6.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["701AB3F6E90B720E" "671364ED4F8BFB2B" "1E8BF1C1E27E19CA"]
+			description: ["Craft an entropy manipulator from a fluix crystal, an energy cell, an engineering processor, two iron ingots and a crafting table. Charge it in a charger, put a block of sky stone down and heat it with a right click. Mine the block again for smooth sky stone. A controller takes twelve of them." "" "To automate it, type heat on a turtle with a pickaxe. Put the manipulator and the sky stone into the chest on top of it. The turtle places a block, heats it, mines it and puts the smooth block back. A manipulator holds about a hundred and thirty uses, so put it into a charger when its bar runs low."]
+			id: "5D71F66A9595721A"
+			rewards: [{ count: 3, id: "4897CC2BFC139593", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "71555F0404262743", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 12L, id: "41B00D559751C9ED", item: "ae2:smooth_sky_stone_block", type: "item" }]
+			title: "Smooth Sky Stone"
+			x: 8.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["77371A35CCF7E4D3"]
@@ -81,8 +95,20 @@
 			y: 6.75d
 		}
 		{
-			dependencies: ["37D7A6C9639EC6FC" "200CA562ED210424"]
-			description: ["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer from your lithography. An MV assembler then joins a print, a printed silicon, redstone dust and a crust of salt with some liquid soldering alloy." "" "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light pool were built for, and it shows at once whether they are large enough." "" "Every part of the network takes processors, so give them their own small line of machines."]
+			dependencies: ["4361E93458372BDB"]
+			description: ["Every processor takes a piece of charged redstone as its filling. Put a redstone dust into a charger, which takes power from the network or from a crank that you turn by hand, and take the charged one out again. Nothing else charges redstone, because the reaction chamber that did is gone." "" "To automate it, put a hopper above the charger with redstone dust in a chest on top of it, and a hopper below the charger over a second chest. Put an energy acceptor against the charger and a GregTech cable on the acceptor. A processor line takes one piece for each processor."]
+			id: "683A6FF0DB3E2CF6"
+			rewards: [{ id: "13DD07D807ACA770", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "4C62007AC149C254", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "3ACBB3D3D1AD4A13", item: "appflux:charged_redstone", type: "item" }]
+			title: "Charged Redstone"
+			x: 4.0d
+			y: 7.75d
+		}
+		{
+			dependencies: ["37D7A6C9639EC6FC" "200CA562ED210424" "683A6FF0DB3E2CF6"]
+			description: ["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer from your lithography. An MV assembler then joins a print, a printed silicon, a piece of charged redstone and a crust of salt with some liquid soldering alloy." "" "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light pool were built for, and it shows at once whether they are large enough." "" "Every part of the network takes processors, so give them their own small line of machines."]
 			id: "1E8BF1C1E27E19CA"
 			rewards: [{ count: 3, id: "2A656A2E888E1AD7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "0667E4B3D4F3DAED", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "40CB61A56D404B75", item: "ae2:logic_processor", type: "item" } { count: 4L, id: "0BD7B92002A318A8", item: "ae2:engineering_processor", type: "item" } { count: 4L, id: "2382AD10729BF54A", item: "ae2:calculation_processor", type: "item" }]
@@ -91,24 +117,23 @@
 			y: 6.75d
 		}
 		{
-			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "701AB3F6E90B720E" "62E8EA65021B70F1"]
+			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
 			description: ["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth sky stone, fluix, engineering processors, MV circuits and an MV machine hull." "" "You will want more than one, because each side of a controller block carries 32 channels. Put an advanced auto table under a chest to make them."]
 			id: "66523B4931953826"
 			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7DF6D1226E74028E", item: "ae2:controller", type: "item" }]
 			title: "ME Controller"
-			x: 8.0d
+			x: 10.0d
 			y: 2.25d
 		}
 		{
-			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "62E8EA65021B70F1"]
+			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
 			description: ["The drive holds ten storage cells. It is made in the advanced crafting table as well."]
-			hide_dependency_lines: true
 			id: "6F93BA517F8DC049"
 			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "650B8BD221CEF20C", item: "ae2:drive", type: "item" }]
 			title: "ME Drive"
-			x: 8.0d
+			x: 10.0d
 			y: 6.0d
 		}
 		{
@@ -118,7 +143,7 @@
 			rewards: [{ id: "4B336E4025BC7987", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "365A6E5B0D45FA2A", item: "ae2:energy_acceptor", type: "item" }]
 			title: "Power the Network"
-			x: 10.0d
+			x: 12.0d
 			y: 1.5d
 		}
 		{
@@ -128,7 +153,7 @@
 			rewards: [{ count: 7, id: "4C2489F60FE1E1E6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "44C6E0A021FD5415", item: "ae2:item_storage_cell_1k", type: "item" }]
 			title: "1k Storage Cell"
-			x: 10.0d
+			x: 12.0d
 			y: 9.75d
 		}
 		{
@@ -138,7 +163,7 @@
 			rewards: [{ count: 2, id: "26B99AFA9A4DF553", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "4A64632BB97E226A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "416A6EAFEAAB2350", item: "ae2:item_storage_cell_4k", type: "item" }]
 			title: "4k Storage Cell"
-			x: 12.0d
+			x: 14.0d
 			y: 9.75d
 		}
 		{
@@ -148,7 +173,7 @@
 			rewards: [{ id: "67AA6FF012593985", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "075F990CD08824F6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1994917E715E2CDA", item: "ae2:crafting_terminal", type: "item" } { id: "579C3714AC365449", item: "ae2:storage_bus", type: "item" }]
 			title: "ME Terminal"
-			x: 10.0d
+			x: 12.0d
 			y: 3.75d
 		}
 		{
@@ -159,7 +184,7 @@
 			rewards: [{ count: 5, id: "380D3C128069F9D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "0B4474AD67882B14", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "10FBCD4E8AA581D5", item: "ae2:item_storage_cell_16k", type: "item" }]
 			title: "16k Storage Cell"
-			x: 15.0d
+			x: 17.0d
 			y: 9.75d
 		}
 		{
@@ -169,7 +194,7 @@
 			rewards: [{ count: 2, id: "079C73D53FED1ECB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "4FE941478CBE302D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5C154A61B421CBDF", item: "ae2:1k_crafting_storage", type: "item" } { id: "53A222216DDD8ECA", item: "ae2:crafting_accelerator", type: "item" }]
 			title: "Crafting CPU"
-			x: 15.0d
+			x: 17.0d
 			y: 12.0d
 		}
 		{
@@ -179,7 +204,7 @@
 			rewards: [{ id: "6668777C09C07B18", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "00C070911C947CEF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "383977F5DA666369", item: "ae2:pattern_encoding_terminal", type: "item" } { count: 8L, id: "2CB54C2B0F982A17", item: "ae2:blank_pattern", type: "item" }]
 			title: "Patterns"
-			x: 12.0d
+			x: 14.0d
 			y: 1.5d
 		}
 		{
@@ -191,7 +216,7 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "0EFFC88513CEC7C0", item: "ae2:facade", type: "item" }]
 			title: "Facades"
-			x: 18.0d
+			x: 20.0d
 			y: 2.25d
 		}
 		{
@@ -201,7 +226,7 @@
 			rewards: [{ count: 6, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
 			title: "Molecular Assembler"
-			x: 19.0d
+			x: 21.0d
 			y: 3.75d
 		}
 		{
@@ -211,7 +236,7 @@
 			rewards: [{ id: "46CD7107D5D55497", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "2AC3CFF2B0015AC8", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6E64B6CA6FF5DF10", item: "ae2:pattern_provider", type: "item" }]
 			title: "Autocraft with GregTech"
-			x: 24.0d
+			x: 26.0d
 			y: -1.5d
 		}
 		{
@@ -221,7 +246,7 @@
 			rewards: [{ count: 4, id: "2D4FB08CC93CAB31", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "5CC846C49449A1EC", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CB090C0969C8782", item: "applied_extended_crafting:table_advanced_pattern_provider", type: "item" }]
 			title: "Autocraft in the Big Table"
-			x: 35.0d
+			x: 37.0d
 			y: 6.0d
 		}
 		{
@@ -233,7 +258,7 @@
 			shape: "hexagon"
 			tasks: [{ id: "3E71D92F7D48121C", type: "checkmark" } { count: 2L, id: "40A1A59468A7B610", item: "ae2:level_emitter", type: "item" }]
 			title: "Teach the Network Patience"
-			x: 33.0d
+			x: 35.0d
 			y: 11.25d
 		}
 		{
@@ -243,7 +268,7 @@
 			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47C79A2A8E6983BE", item: "expatternprovider:ex_pattern_provider", type: "item" }]
 			title: "Extended Pattern Provider"
-			x: 26.0d
+			x: 28.0d
 			y: -1.5d
 		}
 		{
@@ -253,7 +278,7 @@
 			rewards: [{ count: 3, id: "43731C05C94B27D2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "2B5ADE5540A0BB2D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7B7F2091201B7700", item: "merequester:requester", type: "item" }]
 			title: "ME Requester"
-			x: 25.0d
+			x: 27.0d
 			y: 10.5d
 		}
 		{
@@ -263,7 +288,7 @@
 			rewards: [{ count: 3, id: "592360C97619E5BE", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6D62954C2FFD3FC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5FCFF9ECAC51DCBB", item: "ae2netanalyser:network_analyser", type: "item" }]
 			title: "Find the Bottleneck"
-			x: 25.0d
+			x: 27.0d
 			y: 2.25d
 		}
 	]
