@@ -21,11 +21,21 @@ def balance(code):
     return sum(map(code.count, OPENING)) - sum(map(code.count, CLOSING))
 
 
+def code_lines(text):
+    """The lines of a script without their comments or their indent."""
+    return (line.split("//")[0].strip() for line in text.splitlines())
+
+
+def continues(code, depth):
+    """Whether the line belongs to the statement before it: a bracket is open, or it carries on a chain."""
+    return depth > 0 or code.startswith(".")
+
+
 def statements(text):
     """The statements of a script. Lines join while a bracket is open or the next line continues a chain."""
     current, depth = [], 0
-    for code in (line.split("//")[0].strip() for line in text.splitlines()):
-        if current and depth <= 0 and not code.startswith("."):
+    for code in code_lines(text):
+        if current and not continues(code, depth):
             yield " ".join(current)
             current, depth = [], 0
         current.append(code)
