@@ -49,8 +49,8 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
-  // Made at Blood Magic's alchemy table, alchemy array and Alchemical Reaction Chamber. Every
-  // MV motor, piston and pump takes one (server_scripts/blood_magic.js).
+  // Made at Blood Magic's alchemy table, array and reaction chamber. A motor,
+  // piston or pump takes one (server_scripts/alchemy.js).
   part('oiled_bearing', 'Oiled Bearing')
   part('etched_rod', 'Array-Etched Rod')
   part('cut_gasket', 'Cut Gasket')

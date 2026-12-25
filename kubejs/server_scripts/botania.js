@@ -61,15 +61,17 @@ ServerEvents.recipes(event => {
 
 ServerEvents.tags('item', event => {
   event.add('c:hidden_from_recipe_viewers', 'botania:mana_fluxfield')
-  // A marimorphosis turns stone into one of eight kinds, by the biome around it. Every MV
+  // A marimorphosis makes one of eight kinds of stone, by the biome. Every MV
   // hull takes a block of any of them.
-  const biomes = ['plains', 'forest', 'taiga', 'swamp', 'desert', 'mesa', 'mountain', 'fungal']
-  biomes.forEach(biome => event.add('odd:metamorphic_stones', `botania:metamorphic_${biome}_stone`))
+  const biomes = ['plains', 'forest', 'taiga', 'swamp', 'desert', 'mesa',
+    'mountain', 'fungal']
+  biomes.forEach(biome => {
+    event.add('odd:metamorphic_stones', `botania:metamorphic_${biome}_stone`)
+  })
 })
 
 // turtle.place() only clicks a block that is in this tag. With it a turtle fills the runic
-// altar and starts it with a Wand of the Forest, and puts the ingredients of a brew into the
-// brewery.
+// altar and starts it with a Wand of the Forest, and fills the brewery.
 ServerEvents.tags('block', event => {
   // check_pack: tags
   const clickable = 'computercraft:turtle_can_use' // check_pack: end

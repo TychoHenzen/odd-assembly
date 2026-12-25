@@ -46,11 +46,8 @@ ServerEvents.recipes(event => {
     F: 'gtceu:facade_cover'
   }).id(wallRecipe)
 
-  // Every way to make an MV hull takes one frame, two stone insulators from a chisel
-  // (chisel.js) and a block of metamorphic stone from a marimorphosis (botania.js). The
-  // first hulls come from the grid, where the stone takes the place of one iron plate,
-  // because the assembler recipe asks for polyethylene and the MV chemical reactor that
-  // makes it needs hulls.
+  // An MV hull takes a frame, two insulators (chisel.js) and metamorphic stone
+  // (botania.js), by hand too, as the assembler's polyethylene needs hulls.
   event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })
   event.shaped('gtceu:mv_machine_hull', ['PLM', 'CHC', 'IFI'], {
     P: '#forge:plates/wrought_iron',

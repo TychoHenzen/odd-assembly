@@ -1,8 +1,5 @@
-// Blood Magic's alchemy table, alchemy array and Alchemical Reaction Chamber
-// each make a part that an MV machine part takes (docs/ROADMAP.md, section
-// 7.6). GregTech's own recipes for the motor and the piston go, so no hand
-// route and no second route is left. The pump takes its gasket in
-// blood_magic.js.
+// Blood Magic's alchemy table, array and reaction chamber each make a part that
+// an MV motor, piston or pump takes (docs/ROADMAP.md, section 7.6).
 ServerEvents.recipes(event => {
   // The table mixes two steel rings and plant oil into four bearings. A
   // weak blood orb is enough. Every motor takes one.
