@@ -128,6 +128,7 @@ ACTIONS = [
      ["minecraft:warped_stem", "minecraft:warped_wart_block", "minecraft:shroomlight"]),
     ("silkworms on leaves", ["exnihilosequentia:silkworm", "#minecraft:leaves"],
      ["exnihilosequentia:infested_leaves"]),
+    ("bottling water", ["minecraft:glass_bottle", "250 fluid:minecraft:water"], ["minecraft:potion"]),
     ("wetting dirt", ["minecraft:dirt", "!minecraft:glass_bottle", "!1000 fluid:minecraft:water"], ["minecraft:mud"]),
 
     # Blocks that break into something else.

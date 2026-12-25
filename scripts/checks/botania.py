@@ -1,7 +1,7 @@
 """Adapters for Botania. A recipe that takes mana needs the fact "@mana", which means a
 flower that makes mana, a spreader and a pool."""
 from .adapter import crafting, entries, wrapped
-from .rules import Slot, need
+from .rules import Slot, brewed, need
 
 WAND = "botania:twig_wand"
 COLORS = ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan",
@@ -38,6 +38,18 @@ def _is_rune(entry):
     return isinstance(entry, dict) and str(entry.get("item")).startswith("botania:rune_")
 
 
+# The brewery fills an empty container with a brew, and the filled one is another item.
+BREW_CONTAINERS = {"botania:vial": "botania:brew_vial", "botania:flask": "botania:brew_flask"}
+
+
+def brew(recipe, context):
+    """A brew is the filled container with the key of the brew, written as in Reader.brewed."""
+    read = context.read
+    for empty, full in BREW_CONTAINERS.items():
+        yield ([need("botania:brewery"), need("@mana"), Slot((empty,), 1, True)]
+               + [read.slot(entry) for entry in recipe["ingredients"]], [(brewed(full, recipe["brew"]), 1)])
+
+
 def mana_infusion(recipe, context):
     slots = [need("botania:mana_pool"), need("@mana"), context.read.slot(recipe["input"])]
     if "catalyst" in recipe:
@@ -67,6 +79,7 @@ def flower(name, *needs):
 ADAPTERS = {
     "botania:petal_apothecary": petal_apothecary,
     "botania:runic_altar": runic_altar,
+    "botania:brew": brew,
     "botania:mana_infusion": mana_infusion,
     "botania:elven_trade": elven_trade,
     "botania:terra_plate": terra_plate,
@@ -86,9 +99,9 @@ ADAPTERS = {
 }
 
 # These have their logic in code and only change an item that the player already has. The
-# last three make a brew in a vial, a player's head and the elven version of the lexicon.
+# last two make a player's head and the elven version of the lexicon.
 IGNORED = {"botania:" + name for name in (
     "ancient_will_attach", "black_hole_talisman_extract", "composite_lens", "cosmetic_attach", "cosmetic_remove",
     "keep_ivy", "laputa_shard_upgrade", "lens_dye", "mana_gun_add_clip", "mana_gun_add_lens", "mana_gun_remove_lens",
     "merge_vial", "phantom_ink_apply", "spell_cloth_apply", "split_lens", "terra_pick_tipping",
-    "brew", "runic_altar_head", "elven_trade_lexicon")}
+    "runic_altar_head", "elven_trade_lexicon")}
