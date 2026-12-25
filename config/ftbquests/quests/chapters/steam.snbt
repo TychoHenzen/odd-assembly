@@ -191,13 +191,52 @@
 		}
 		{
 			dependencies: ["062B6EADDBCF3508" "55CCC34ED781E6A4"]
-			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."]
+			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam. The MV mechanism quests below show what else these machines make."]
 			id: "2BD2E154F53FAA1B"
 			rewards: [{ id: "6DE0003146718931", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "66DB755489248841", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4F7D4A082DF7AEA3", item: "create:mechanical_press", type: "item" } { id: "259551DF2A8D2004", item: "create:mechanical_mixer", type: "item" } { id: "4F940E31D9B1C171", item: "create:basin", type: "item" }]
 			title: "Press and Mixer"
 			x: 14.0d
 			y: 15.75d
+		}
+		{
+			dependencies: ["21C950BFB3BE1AF5" "1D6BBF4E789C2DC9" "6EDE6E1AF8E53AD8"]
+			description: ["An iron ingot between crushing wheels, or andesite alloy in a millstone, makes the grit used in every MV mechanism. Put the item into a millstone by hand, or drop it between the wheels." "" "To automate it, feed a millstone from a chest with a funnel and carry the grit away on a belt. For crushing wheels, run a belt between the wheels and use funnels to feed and collect the grit."]
+			hide_dependency_lines: true
+			id: "5669960207733C0A"
+			rewards: [{ count: 9, id: "5F52E99D68B9E8F5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "1DEAEE3DFD1E8591", item: "create:crushing_wheel", type: "item" } { id: "372D2F2135E16139", item: "create:millstone", type: "item" } { id: "2F9A92758000C6BA", item: "odd:mv_grit", type: "item" }]
+			title: "Crushing Wheels and Millstone"
+			x: 25.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["5669960207733C0A"]
+			description: ["By hand, put two MV mechanism grits into a basin to compact them into a core. Then press the core with a mechanical press. Both steps use rotation, not steam." "" "To automate it, feed grit from a belt into the basin, then move the compacted core under a press. Use a funnel to take the pressed core off the belt."]
+			hide_dependency_lines: true
+			id: "60A0CF29808E31FC"
+			rewards: [{ id: "1AD16E1121F6F18A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "621E873993742E0A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "5580546D85D0586D", item: "create:mechanical_press", type: "item" } { id: "4C5E4C6DD12CDB26", item: "create:basin", type: "item" } { id: "5049CB1CD82A655E", item: "odd:mv_pressed_core", type: "item" }]
+			title: "Press and Basin Compaction"
+			x: 27.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["60A0CF29808E31FC"]
+			description: ["By hand, a mechanical mixer turns a pressed MV mechanism core and steel dust into the blended core that each MV mechanism takes. Put both ingredients in a basin under the mixer and give it rotation." "" "To automate it, feed the ingredients into the basin with funnels and use a funnel to return the blended cores to a belt."]
+			hide_dependency_lines: true
+			id: "0BC755D98AF93F2C"
+			rewards: [{ count: 7, id: "1912F351A9C263CA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "5149E28B06D03014", item: "create:mechanical_mixer", type: "item" } { id: "52762E31FCDC8DB4", item: "odd:mv_blended_core", type: "item" }]
+			title: "Mechanical Mixer"
+			x: 29.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["062B6EADDBCF3508"]

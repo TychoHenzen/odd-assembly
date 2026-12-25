@@ -61,6 +61,12 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
+  // The Create processing chain used in each MV mechanism
+  // (server_scripts/create.js).
+  part('mv_grit', 'MV Mechanism Grit')
+  part('mv_compacted_core', 'Compacted MV Mechanism Core')
+  part('mv_pressed_core', 'Pressed MV Mechanism Core')
+  part('mv_blended_core', 'Blended MV Mechanism Core')
 
   // What a vanilla station makes (docs/ROADMAP.md, section 7.10).
   // The recipes are in server_scripts/stations.js.

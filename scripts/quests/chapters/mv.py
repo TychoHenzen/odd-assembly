@@ -5,7 +5,8 @@ ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
+    quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16),
+          after=["lv/ebf", "steam/create_mixer"], shape="gear",
           text="The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes "
                "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),

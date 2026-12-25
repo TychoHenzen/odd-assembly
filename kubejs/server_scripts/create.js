@@ -53,6 +53,34 @@ ServerEvents.recipes(event => {
   turtle('normal', 'iron')
   turtle('advanced', 'gold')
 
+  event.custom({
+    type: 'create:crushing',
+    ingredients: [{ item: 'minecraft:iron_ingot' }],
+    processingTime: 100,
+    results: [{ item: 'odd:mv_grit' }]
+  }).id('odd:create/mv_grit_crushing')
+  event.custom({
+    type: 'create:milling',
+    ingredients: [{ item: 'create:andesite_alloy' }],
+    processingTime: 100,
+    results: [{ item: 'odd:mv_grit' }]
+  }).id('odd:create/mv_grit_milling')
+  event.custom({
+    type: 'create:compacting',
+    ingredients: [{ item: 'odd:mv_grit' }, { item: 'odd:mv_grit' }],
+    results: [{ item: 'odd:mv_compacted_core' }]
+  }).id('odd:create/mv_compacted_core')
+  event.custom({
+    type: 'create:pressing',
+    ingredients: [{ item: 'odd:mv_compacted_core' }],
+    results: [{ item: 'odd:mv_pressed_core' }]
+  }).id('odd:create/mv_pressed_core')
+  event.custom({
+    type: 'create:mixing',
+    ingredients: [{ item: 'odd:mv_pressed_core' }, { item: 'gtceu:steel_dust' }],
+    results: [{ item: 'odd:mv_blended_core', count: 4 }]
+  }).id('odd:create/mv_blended_core')
+
   // One mechanism per voltage tier, made on a line of deployers with a press
   // at its end. A later tier sends the part around the line more often.
   // GregTech has no stainless steel small spring, so HV takes the steel one.
@@ -63,16 +91,18 @@ ServerEvents.recipes(event => {
     const deploying = 'create:deploying'
     const pressing = 'create:pressing'
     // check_pack: end
+    const sequence = [
+      step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
+      step(deploying, [{ tag: `forge:small_springs/${spring}` }]),
+      step(deploying, [{ item: `gtceu:${cable}_single_cable` }])
+    ]
+    if (tier === 'mv') sequence.push(step(deploying, [{ item: 'odd:mv_blended_core' }]))
+    sequence.push(step(pressing, []))
     event.custom({
       type: 'create:sequenced_assembly',
       ingredient: { tag: `forge:plates/${metal}` },
       transitionalItem: incomplete,
-      sequence: [
-        step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
-        step(deploying, [{ tag: `forge:small_springs/${spring}` }]),
-        step(deploying, [{ item: `gtceu:${cable}_single_cable` }]),
-        step(pressing, [])
-      ],
+      sequence: sequence,
       results: [{ item: `odd:${tier}_mechanism` }],
       loops: loops
     }).id(`odd:create/${tier}_mechanism`)

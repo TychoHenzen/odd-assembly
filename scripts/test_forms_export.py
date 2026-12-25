@@ -1,4 +1,4 @@
-"""Tests of the parts of the six forms against the recipes that the last server boot exported.
+"""Tests of the parts of the nine forms against the recipes that the last server boot exported.
 
 They run only when that boot left its export behind. That each form gates a quest item and that the
 factory takes 10 crafts of it, and that every older form still gates, is check_pack.py's job
@@ -8,9 +8,11 @@ import os
 import unittest
 
 from checks import exports, forms
+from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
 from form_fixtures import GATES, GATED_INSTEAD, ROOT
+import prices
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, exports.EXPORT_DIR, "recipes.json")),
@@ -32,3 +34,9 @@ class FormExportTest(unittest.TestCase):
         for form, part, _, _, _, thing in GATES:
             self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
+
+    def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
+        crafts = factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        for form in ("crushing wheels and millstone", "mechanical press and basin compacting", "mechanical mixer"):
+            self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
+            self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches("gtceu:mv_robot_arm"), form)

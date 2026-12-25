@@ -415,6 +415,16 @@ Each Create mechanic has its own job:
   module needs its mechanism, for example `gtceu:hv_robot_arm`. In the robot arm it takes
   the place of one cable, which it contains. The precision mechanism goes into CC:
   Tweaked turtles, which ties Create to the turtle theme from the start.
+- **Crushing wheels and the millstone** make the grit for every MV mechanism.
+  Either machine grinds the input by hand, and belts, funnels and a chest automate
+  the line. The Steam Age quest teaches both routes.
+- **Basin compacting and the mechanical press** turn that grit into a pressed
+  core. A basin compacts two grits; a press finishes the core. Both outputs are
+  needed for each MV mechanism, so an automated line has to carry items between
+  the basin and press.
+- **Mechanical mixing** blends the pressed core with steel dust. Every MV
+  mechanism takes the resulting core, so a basin and mixer line supplies the
+  mechanism line. The Steam Age quest teaches the hand setup and automation.
 - **Mechanical crafting** makes each voltage tier's machine casing, from
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
   needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
