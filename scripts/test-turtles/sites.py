@@ -259,13 +259,18 @@ def basic(sites):
 
 # What the test must find lying on the ground: (item pattern, "x y z") and
 # optionally, as a third value, "total" for the exact count of items that the
-# pattern matches and "only" for the rule that nothing else lies within 3
-# blocks.
+# pattern matches, "only" for the rule that nothing else lies within the reach,
+# and "reach" for the radius in blocks around the point, 3 when it is left out.
+# The drops of a falling anvil slide to the north, 1.6 to 3.9 blocks from the
+# block that it crushed in 10 measured drops. A reach of 3 around the corner of
+# the block lost two of the three anvils in one world run and one in the next,
+# so the anvils take 6.
+ANVIL = {"reach": 6}
 GROUND = {
     "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
     "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4080 101 4003"],
-              ["gtceu:steel_plate", "4084 100 4003"], ["gtceu:crushed_\\w+_ore", "4088 100 4003"],
-              ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8}],
+              ["gtceu:steel_plate", "4084 100 4003", ANVIL], ["gtceu:crushed_\\w+_ore", "4088 100 4003", ANVIL],
+              ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
 GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000 4143 4015"),

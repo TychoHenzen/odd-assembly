@@ -1076,6 +1076,18 @@ class GateTest(unittest.TestCase):
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
 
+    def test_the_world_test_looks_six_blocks_around_an_anvil_and_three_around_the_rest(self):
+        sites, _ = world_sites()
+        reach = {row[0]: sites.ground_entry(*row).get("reach") for row in sites.GROUND["world"]}
+        anvils = ("gtceu:steel_plate", "gtceu:crushed_\\w+_ore", "odd:carbon_sheet")
+        self.assertEqual({item: reach[item] for item in anvils}, dict.fromkeys(anvils, 6))
+        self.assertEqual([item for item in reach if item not in anvils and reach[item]], [])
+        # The script uses the entry's reach, and 3 when the entry has none.
+        with open(os.path.join(HERE, "test-turtles.ps1")) as file:
+            script = file.read()
+        self.assertIn("$reach = if ($spot.reach) { $spot.reach } else { 3 }", script)
+        self.assertIn("distance=..$reach]", script)
+
     def test_the_world_test_forges_four_plungers_on_an_ae2_network(self):
         sites, built = world_sites()
         commands = "\n".join(built.commands)
