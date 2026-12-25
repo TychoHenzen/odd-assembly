@@ -70,12 +70,14 @@ class FormMechanismTest(unittest.TestCase):
         reach = FakeReach()
         reach.rules.append(Rule("t:create/unrelated", [need("t:glass")], [("t:unrelated", 1)]))
         reach.kinds["t:create/unrelated"] = "create:sequenced_assembly"
-        with mock.patch.dict(forms.GATES_TODAY, {"test Create form": {"create:sequenced_assembly"}}), \
+        with mock.patch.dict(forms.GATES_TODAY, {"sequenced assembly": {"create:sequenced_assembly"}}), \
                 mock.patch.object(forms, "FACTORY_ITEMS", {"t:window"}):
             problems = list(forms.form_problems(
                 reach, {"t:create/unrelated": 1}, ["t:unrelated"]))
-        self.assertIn("the form test Create form gates no MV factory item, because a player reaches them all without its recipes",
-                      problems)
+        self.assertIn(
+            "the form sequenced assembly gates no MV factory item, because a player reaches them all without its recipes",
+            problems,
+        )
 
     def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
         gates = {"smoker": ["a:machine"]}
