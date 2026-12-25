@@ -33,10 +33,10 @@ QUESTS = [
          text=["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into "
                "two fluix crystals. Nothing else makes fluix, because Create's mixer and the reaction chamber of "
                "Advanced AE no longer do.",
-               "To automate it, put a turtle over one block of water with a glass rim, and a chest with the three "
-               "items in equal numbers on top of the turtle. Type soak, and it drops them in together. A hopper "
-               "below the water collects the crystals into a chest. A controller, a drive and every core of a "
-               "provider or an interface take fluix, so the network asks for dozens."]),
+               "To automate it, put a turtle over one block of water in a pit of stone, and a chest with the three "
+               "items in equal numbers on top of the turtle. Type soak, and it drops them in together, picks the "
+               "crystals up and puts them into the chest. A controller, a drive and every core of a provider or an "
+               "interface take fluix, so the network asks for dozens."]),
     quest("sky_stone", "Sky Stone", 6, 0, [item("ae2:sky_dust", 8), item("ae2:sky_stone_block", 8)],
           after=["mv/good_circuit", "mv/mv_pump", "miniature/core_stock"],
           text="No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and "
