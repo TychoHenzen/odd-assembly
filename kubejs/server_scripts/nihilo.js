@@ -1,5 +1,5 @@
 // Ex Nihilo's other tools and the falling anvil (docs/ROADMAP.md, section
-// 7.10). Each of the six makes one part that a machine or a circuit needs by
+// 7.11). Each of the six makes one part that a machine or a circuit needs by
 // the dozen, and no other recipe makes it, so a player has to use every tool
 // at some point between the island and MV:
 //

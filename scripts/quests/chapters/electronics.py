@@ -91,8 +91,10 @@ QUESTS = [
                     "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey "
                     "wafers. Build a filter that can sound an alarm."],
               choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
-    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"), after=["develop", "mv/mv_emitter"],
-         text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up.",
+    gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"),
+         after=["develop", "mv/mv_emitter", "mv/plunger"],
+         text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up. "
+               "It takes an electric piston, and a piston takes a forged plunger from a smithing table.",
                "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is "
                "green, sapphire from crushed diorite is blue and a diamond is light blue."]),
     quest("chips", "Your First Chips", 2.25, 16, [item("gtceu:ilc_chip", 8), item("gtceu:ram_chip", 4)], after=["engraver"],

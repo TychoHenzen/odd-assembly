@@ -26,13 +26,14 @@ ServerEvents.recipes(event => {
 
   // Every phenolic board takes blood. A blank slate costs 1000 life essence,
   // and the assembler presses one slate into two bare boards, twice what
-  // GregTech's own recipe makes from wood pulp and glue. The bare board comes
-  // from no other recipe, so no hand route is left.
+  // GregTech's own recipe makes from wood pulp and glue. The sawdust has to
+  // be smoked first (stations.js). The bare board comes from no other recipe,
+  // so no hand route is left.
   // ASSUMPTION: no circuit configuration, so the recipe needs only what the
   // issue lists.
   event.remove({ output: 'gtceu:phenolic_circuit_board' })
   event.recipes.gtceu.assembler('odd:phenolic_board')
-    .itemInputs('2x #forge:dusts/wood', 'bloodmagic:blankslate')
+    .itemInputs('2x odd:smoked_sawdust', 'bloodmagic:blankslate')
     .inputFluids('gtceu:glue 100', 'odd:molten_resin 100')
     .itemOutputs('2x gtceu:phenolic_circuit_board')
     .duration(300)

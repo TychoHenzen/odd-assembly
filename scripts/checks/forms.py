@@ -1,7 +1,7 @@
 """Forms of crafting that the pack makes a player use, and what a player loses without one.
 
 A form is a station, a tool or a mechanic in the world that has recipes of its own
-(docs/ROADMAP.md, section 7.10). It is a gate when a player who has none of its recipes cannot
+(docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
 reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes.
 """
 

@@ -21,6 +21,18 @@
 			y: 3.75d
 		}
 		{
+			dependencies: ["72ADA77FDE9B23A8"]
+			description: ["Every resistor takes carbon that a campfire baked hard: one slug for every two resistors, or for every four with annealed wire. Charcoal dust on a lit campfire turns into a slug after thirty seconds, and a campfire holds four. Coal dust and carbon dust no longer make resistors. Right-click the dust onto the fire and pick the slug up when it pops out. A circuit takes two resistors, so you will bake well over a hundred." "" "To automate it, put a turtle on top of a lit campfire, with a solid block on each of the fire's other four sides, and a chest of charcoal dust on top of the turtle. Type bake 64. The turtle puts four dust on the fire, waits, collects the slugs and puts them back into the chest. A row of campfires with a turtle on each of them beats one fire. A turtle needs no fuel for this and works with no player near it. Rain does not put a campfire out, but water does."]
+			id: "6C9466962BD37912"
+			rewards: [{ count: 2, id: "6C43AA824E05E554", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 8L, id: "79338ED0929F5408", item: "odd:carbon_slug", type: "item" }]
+			title: "Carbon Slug"
+			x: 1.0d
+			y: 7.5d
+		}
+		{
 			dependencies: ["686738D917C90BCD" "3206B628780B582C"]
 			description: ["Every LV machine starts with a hull. A hull takes a casing from your mechanical crafters, two tin cables and two stone insulators from your chisel. You will build dozens, so let the wall of crafters and the chisel run while you do the rest."]
 			id: "72ADA77FDE9B23A8"
@@ -52,7 +64,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "411D97FC69A9C887"]
+			dependencies: ["72ADA77FDE9B23A8" "6F0DFA5E2D54B552" "4C48A9006289BA2F" "411D97FC69A9C887" "6C9466962BD37912"]
 			description: ["Two vacuum tubes from your deployer line, resistors, and a board that came out of a latex pool. Every machine from here on needs circuits." "" "This is where the odd crafts of the steam age come together. If the tubes or the boards still need your hands, fix that before you build the fifth machine."]
 			id: "68DB62E81BBE6685"
 			rewards: [{ id: "53ADF594BFFBF0C9", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -120,7 +132,7 @@
 			description: ["One ingot, one plate, no loss. An anvil is faster and loses every ninth ingot. The bender is also the way to foils, and boards and windings are covered in foil."]
 			id: "79B47D9E517F7BBE"
 			optional: true
-			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "06E3CD08A638CE29", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "24922B99CED038E8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "60DD5B57183A5BD5", item: "gtceu:lv_bender", type: "item" }]
 			title: "LV Bender"
 			x: 6.0d

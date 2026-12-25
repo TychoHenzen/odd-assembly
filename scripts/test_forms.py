@@ -14,7 +14,7 @@ ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 
 from checks import exports, forms, world  # noqa: E402
-from checks.factory import factory_crafts  # noqa: E402
+from checks.factory import factory_demand  # noqa: E402
 from checks.reach import Reach  # noqa: E402
 from checks.references import quest_tasks, read_quests  # noqa: E402
 from checks.rules import Rule, need  # noqa: E402
@@ -206,7 +206,7 @@ class FormExportTest(unittest.TestCase):
     def test_each_form_takes_at_least_ten_crafts_in_the_mv_factory(self):
         # E1: the factory of the tier that the form gates takes at least 10 crafts of it.
         from prices import cheapest
-        _, crafts = factory_crafts(*cheapest(self.exports, self.reach))
+        _, crafts = factory_demand(*cheapest(self.exports, self.reach))
         for form in forms.FORMS:
             self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
 

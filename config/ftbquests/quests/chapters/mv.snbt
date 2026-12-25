@@ -39,12 +39,48 @@
 			size: 1.5d
 			tasks: [{ amount: 1000L, fluid: "odd:molten_resin", id: "6DD9D34B7753C36D", type: "fluid" }]
 			title: "Molten Resin"
-			x: 2.25d
-			y: 5.0d
+			x: 2.75d
+			y: 1.25d
 		}
 		{
-			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7"]
-			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, wood pulp, glue and a little molten resin into two bare boards. One slate makes two boards. The etching then takes two tufts of glass wool." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
+			dependencies: ["6D61973EBE95925A"]
+			description: ["The phenolic board of every good circuit takes sawdust that a smoker has cured: two for every pair of boards. Put wood dust and fuel into a smoker. It is quick, five seconds for each dust. Plain wood dust no longer goes into the board." "" "To automate it, put a hopper on top of a smoker and a chest of wood dust on that hopper. Put a second hopper below the smoker, with a chest below that for the smoked dust, and feed fuel from a hopper at the side. It needs no player near it. A row of smokers beside one belt of hoppers keeps up with a circuit line."]
+			id: "4010C6916AF87441"
+			rewards: [{ count: 2, id: "197F4E283D51B203", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "1A55EB5969F8D998", item: "odd:smoked_sawdust", type: "item" }]
+			title: "Smoked Sawdust"
+			x: 1.75d
+			y: 4.75d
+		}
+		{
+			dependencies: ["6D61973EBE95925A"]
+			description: ["Every MV motor takes one aluminium rod that a blast furnace tempered. A blast furnace is a furnace with five iron ingots and three smooth stone around it. Put an aluminium rod and fuel into it and take out the tempered rod after five seconds. A plain furnace does not do it, and neither does the electric blast furnace of GregTech." "" "To automate it, put a hopper on top of the blast furnace with a chest of aluminium rods on it, a second hopper below with a chest for the tempered rods, and fuel from a hopper at the side. Motors go into pistons, pumps, conveyors and robot arms, so this line runs all the time."]
+			id: "3142E144DBAF3E30"
+			rewards: [{ count: 5, id: "3A7F8BFC27FF0428", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3E1B423D2E70A9D5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "2134D9F6C38A28E4", item: "odd:tempered_rod", type: "item" }]
+			title: "Tempered Rod"
+			x: 0.25d
+			y: 8.5d
+		}
+		{
+			dependencies: ["6D61973EBE95925A"]
+			description: ["Every MV electric piston takes a plunger from a smithing table. Put a steel bolt in the left slot, an aluminium rod in the middle and an aluminium plate on the right. A smithing table is two iron ingots and four planks. A plain crafting table cannot do it." "" "A smithing table has no inventory, so no hopper and no turtle can use it. To automate it, use an AE2 pattern. That is the intended route, and it is tested on a server. Encode a smithing pattern in the pattern encoding terminal, put it into a pattern provider that touches a molecular assembler, and ask the network for plungers. The assembler forges them from the bolts, rods and plates in the network with no player near it."]
+			id: "33AB2F16A9D911C1"
+			rewards: [{ id: "17D3958531085A9D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "2837BD89B941D76B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "2D4907DAA81B41B8", item: "odd:forged_plunger", type: "item" }]
+			title: "Forged Plunger"
+			x: -0.25d
+			y: 3.0d
+		}
+		{
+			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441"]
+			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, smoked sawdust, glue and a little molten resin into two bare boards. One slate makes two boards. The etching then takes two tufts of glass wool." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
 			hide_dependency_lines: true
 			id: "6CED13200B9D3FDB"
 			rewards: [{ count: 3, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -62,8 +98,8 @@
 			size: 1.5d
 			tasks: [{ count: 8L, id: "08E045EBC0AE90C2", item: "odd:carbon_sheet", type: "item" }]
 			title: "Carbon Sheet"
-			x: 0.0d
-			y: 8.75d
+			x: 1.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0"]
@@ -110,7 +146,7 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["6D61973EBE95925A" "445AA35D082E50A5"]
+			dependencies: ["6D61973EBE95925A" "445AA35D082E50A5" "3142E144DBAF3E30"]
 			description: ["The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla coil. Motors go into everything, so make them in batches of sixteen."]
 			id: "029E2A0CE0A24B69"
 			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -142,11 +178,11 @@
 			y: 10.0d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "33AB2F16A9D911C1"]
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			hide_dependency_lines: true
 			id: "4E04E8E9E5E420F4"
-			rewards: [{ count: 4, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]

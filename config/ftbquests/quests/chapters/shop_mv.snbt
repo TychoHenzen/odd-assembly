@@ -143,7 +143,7 @@
 			icon: "gtceu:basic_integrated_circuit"
 			id: "52B198A801C2C776"
 			rewards: [{ count: 4, id: "4CF8E5B5A86779D7", item: "gtceu:basic_integrated_circuit", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "0B1FE11AD9D91053", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "14AE0900528AF264", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "0B1FE11AD9D91053", item: "odd:steel_coin", type: "item" }]
 			title: "4 Basic Integrated Circuits"
 			x: 3.5d
 			y: 2.0d
@@ -328,7 +328,7 @@
 			icon: "ae2:item_storage_cell_4k"
 			id: "3C2478D52BF49F7D"
 			rewards: [{ id: "149F89F24D6DC252", item: "ae2:item_storage_cell_4k", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 11L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "0BC26B46B4EFEEE8", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 12L, id: "6596D9DDE98896DD", item: "odd:aluminium_coin", type: "item" }]
 			title: "4k Storage Cell"
 			x: 5.5d
 			y: 5.0d
