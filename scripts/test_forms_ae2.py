@@ -24,7 +24,7 @@ class Ae2FormsTest(unittest.TestCase):
         self.assertIn("result: { item: 'appflux:charged_redstone' }", recipe.group(1))
 
     def test_every_processor_takes_charged_redstone_as_its_filling(self):
-        text = script("ae2.js")
+        text = " ".join(script("ae2.js").split())
         self.assertIn("`ae2:printed_${kind}_processor`, 'appflux:charged_redstone')", text)
         self.assertNotIn("_processor`, '#forge:dusts/redstone')", text)
 
