@@ -386,11 +386,11 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "d7edb6fcdf1c3c47a84acb87dbf649168b3b01ef0e7bccfd84bfa6ef9d7e808c"
+hash = "27d73b412294884329feae96f0bb23288caf26a791788b9ebfeb1eda900f7e8c"
 
 [[files]]
 file = "kubejs/server_scripts/ae2_forms.js"
-hash = "8f91837a4070a69cef79c1108f9fb0710fec856b0dbac37567c146be5d28d9c8"
+hash = "882baea6e44e66d13708a67dd83c752b91ab3e6f942700d93057d63a7399373c"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
