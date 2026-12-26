@@ -195,17 +195,17 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F"]
+			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919"]
 			description: ["A molecular assembler next to a pattern provider makes everything that a crafting table can make." "" "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. Let an exporting bus stock their supply chests and a storage bus watch what comes out."]
 			id: "27160E01BD1F4846"
-			rewards: [{ count: 6, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
 			title: "Molecular Assembler"
 			x: 19.0d
 			y: 3.75d
 		}
 		{
-			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F"]
+			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919"]
 			description: ["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes the ingredients of its processing patterns in." "" "The result has to come back into the network. Let the machine eject into the provider, or put an import bus or an interface on the output bus." "" "Set the programmed circuit in the machine itself and give each circuit setting its own machine. GregTech's own ME buses arrive at EV."]
 			id: "496AA7496B4B78C6"
 			rewards: [{ id: "46CD7107D5D55497", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "2AC3CFF2B0015AC8", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -240,7 +240,7 @@
 			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9"]
 			description: ["ExtendedAE's provider holds more patterns than the plain one, and it has more sides to push from. It takes a pattern provider, two capacity cards and an HV circuit." "" "One of these on a machine with many recipes replaces a row of plain providers, so give it the machine that has the most circuit settings."]
 			id: "2CDA6836B7FFDFFB"
-			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47C79A2A8E6983BE", item: "expatternprovider:ex_pattern_provider", type: "item" }]
 			title: "Extended Pattern Provider"
 			x: 26.0d

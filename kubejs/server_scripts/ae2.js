@@ -170,12 +170,13 @@ ServerEvents.recipes(event => {
   const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'
   // check_pack: end
   event.remove({ id: providerRecipe })
-  event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'], {
+  event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aga'], {
     a: '#forge:ingots/iron',
     b: 'minecraft:crafting_table',
     c: 'ae2:annihilation_core',
     d: 'ae2:formation_core',
-    f: 'ae2:facade'
+    f: 'ae2:facade',
+    g: 'odd:pyrolyse_oven_liner'
   }).id(providerRecipe)
 
   // An addon's part takes a circuit of its tier where the mod asks for a cheap AE2 part.
