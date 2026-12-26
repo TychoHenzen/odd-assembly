@@ -1,0 +1,27 @@
+ServerEvents.recipes(event => {
+  event.remove({ output: 'odd:coke_oven_coke' })
+  event.recipes.gtceu.coke_oven('odd:coke_oven/coke')
+    .itemInputs('minecraft:coal')
+    .itemOutputs('odd:coke_oven_coke')
+    .duration(3200)
+
+  event.remove({ output: 'odd:crushed_rock' })
+  event.recipes.gtceu.rock_breaker('odd:rock_breaker/crushed_rock')
+    .itemInputs('minecraft:cobblestone')
+    .itemOutputs('odd:crushed_rock')
+    .duration(100)
+    .EUt(1)
+
+  event.remove({ output: 'odd:forged_steel_plate' })
+  event.recipes.gtceu.forge_hammer('odd:forge_hammer/forged_steel_plate')
+    .itemInputs('gtceu:steel_ingot', 'odd:coke_oven_coke', 'odd:crushed_rock')
+    .itemOutputs('odd:forged_steel_plate')
+    .duration(100)
+    .EUt(1)
+
+  event.recipes.gtceu.pyrolyse_oven('odd:pyrolyse_oven/liner')
+    .itemInputs('gtceu:charcoal_dust', 'gtceu:iron_plate')
+    .itemOutputs('odd:pyrolyse_oven_liner')
+    .duration(200)
+    .EUt(30)
+})

@@ -111,12 +111,12 @@ QUESTS = [
                "provider next to the assembler hand them over.",
                "A facade clipped onto a cable hides the cable behind that block's look."]),
     quest("assembler", "Molecular Assembler", 19, 3.75, [item("ae2:pattern_provider"), item("ae2:molecular_assembler")],
-          after=["patterns", "cpu", "facades"],
+          after=["patterns", "cpu", "facades", "mv/pyrolyse_liner"],
           text=["A molecular assembler next to a pattern provider makes everything that a crafting table can make.",
                 "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. "
                 "Let an exporting bus stock their supply chests and a storage bus watch what comes out."]),
     quest("autocraft", "Autocraft with GregTech", 24, -1.5, item("ae2:pattern_provider", 4),
-          after=["patterns", "cpu", "facades"],
+          after=["patterns", "cpu", "facades", "mv/pyrolyse_liner"],
           text=["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes "
                 "the ingredients of its processing patterns in.",
                 "The result has to come back into the network. Let the machine eject into the provider, or put an "

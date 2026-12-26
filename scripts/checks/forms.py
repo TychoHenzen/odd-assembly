@@ -20,13 +20,20 @@ FORMS = {
     "falling anvil": {"lychee:block_crushing"},
 }
 
+GREGTECH_MACHINES = {
+    "steam forge hammer": {"gtceu:forge_hammer"},
+    "steam rock crusher": {"gtceu:rock_breaker"},
+    "coke oven": {"gtceu:coke_oven"},
+    "pyrolyse oven": {"gtceu:pyrolyse_oven"},
+}
+
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.
 MIN_CRAFTS = 10
 
 def kinds_of(form):
     """The recipe types of a form, new or old."""
-    return FORMS.get(form) or GATES_TODAY[form]
+    return FORMS.get(form) or GREGTECH_MACHINES.get(form) or GATES_TODAY[form]
 
 
 def rules_without(reach, form):
@@ -79,6 +86,16 @@ def form_problems(reach, crafts, quest_keys):
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
 
+def machine_gate_problems(reach, crafts, quest_keys):
+    whole = reach.solver(reach.rules)
+    for form in GREGTECH_MACHINES:
+        if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
+            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+        count = crafts_of(reach, form, crafts)
+        if count < MIN_CRAFTS:
+            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
+
+
 def create_factory_gate_problems(reach, crafts):
     """Report existing Create mechanics that no longer gate an MV factory item."""
     for form in CREATE_FACTORY_GATES:
@@ -91,5 +108,5 @@ def create_factory_gate_problems(reach, crafts):
 def print_form_crafts(reach, crafts):
     """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
     print("Crafts of each form of crafting (scripts/checks/forms.py):")
-    for form in FORMS:
+    for form in {**FORMS, **GREGTECH_MACHINES}:
         print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

@@ -55,10 +55,11 @@ def runs_under(needed, quest, other):
 
 
 def under_problems(key, quests, lines):
-    for needed, quest, _ in lines:
-        for other in quests:
-            if runs_under(needed, quest, other):
-                yield f"{key}/{quest['key']}: the line from {needed['key']} runs under {other['key']}"
+    for needed, quest, visible in lines:
+        if visible:
+            for other in quests:
+                if runs_under(needed, quest, other):
+                    yield f"{key}/{quest['key']}: the line from {needed['key']} runs under {other['key']}"
 
 
 def crossing_problems(key, lines):

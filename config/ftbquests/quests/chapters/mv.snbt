@@ -102,8 +102,8 @@
 			y: 10.0d
 		}
 		{
-			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0"]
-			description: ["The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
+			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0" "5DC37CEA86CB5E40" "0E587362AC194314"]
+			description: ["The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 23 aluminium plates, one forged steel plate, four carbon sheets, four steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			hide_dependency_lines: true
 			id: "4850463FB4AC2292"
 			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -118,7 +118,7 @@
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
 			description: ["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the insulator, because the hulls take dozens of them." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
-			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
@@ -308,6 +308,30 @@
 			title: "Platinum"
 			x: 0.0d
 			y: 13.75d
+		}
+		{
+			dependencies: ["0B2EED99251D0B43" "029E2A0CE0A24B69" "41D659A53020B9E7" "2B0B6EFF8B0B9EA1" "33AB2F16A9D911C1"]
+			description: ["The pyrolyse oven needs MV power, an MV pump, an MV electric piston and a thermal core."]
+			hide_dependency_lines: true
+			id: "399B07250D33EB3A"
+			rewards: [{ count: 3, id: "693BFEEE616CFD8A", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "02EB0C03306DD78E", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "73442B5BC36470E4", item: "gtceu:pyrolyse_oven", type: "item" }]
+			title: "Pyrolyse Oven"
+			x: 10.5d
+			y: 15.0d
+		}
+		{
+			dependencies: ["399B07250D33EB3A"]
+			description: ["Only the pyrolyse oven makes a liner. It takes charcoal dust and an iron plate, one liner per craft. The MV factory uses one in every pattern provider." "" "To automate it, feed charcoal dust and iron plates through an input bus into an MV pyrolyse oven, then take the liners from its output bus. Keep the input stocked: the oven must run for each provider."]
+			hide_dependency_lines: true
+			id: "25EFC33FF8735919"
+			rewards: [{ count: 2, id: "47AEFF9F1003CFA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "496F83BFBA78015E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "7F4C02BC4074CA98", item: "odd:pyrolyse_oven_liner", type: "item" }]
+			title: "Pyrolyse Oven Liner"
+			x: 12.5d
+			y: 15.0d
 		}
 		{
 			dependencies: ["6CED13200B9D3FDB" "6D61973EBE95925A" "629D418B0CB05AB5" "5BDDA830E972FF55"]
