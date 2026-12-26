@@ -1,8 +1,5 @@
-"""Tests for the HV parts that Create makes: the mechanism, the tempered rivets and the casing.
-
-They read the recipes from kubejs/server_scripts/create.js and the quests from the HV chapter.
-test_checks.py imports HvCreatePartsTest, so `python scripts/test_checks.py` runs these too.
-"""
+"""Tests for the HV mechanism, tempered rivets and casing in Create's recipes and quests.
+test_checks.py imports HvCreatePartsTest, so `python scripts/test_checks.py` runs these too."""
 import os
 import re
 import sys
@@ -25,7 +22,8 @@ class HvCreatePartsTest(unittest.TestCase):
 
     def casing(self, tier):
         """The count, the rows of the grid and the key of the casing recipe of a tier."""
-        found = re.search(rf"casing\('{tier}', (\d+), \[([^\]]*)\],\s*\{{(.*?)\n  \}}\)", self.script, re.DOTALL)
+        found = re.search(rf"casing\('{tier}'\)\((\d+), \[([^\]]*)\],\s*\{{(.*?)\n  \}}\)",
+                          self.script, re.DOTALL)
         if found is None:
             self.fail(f"create.js has no {tier.upper()} casing")
         return int(found.group(1)), re.findall(r"'([^']*)'", found.group(2)), found.group(3)
@@ -43,11 +41,11 @@ class HvCreatePartsTest(unittest.TestCase):
         # The helper that builds the arm and the conveyor reads the part from the tier, so HV takes odd:hv_mechanism.
         self.assertIn("const part = `odd:${tier}_mechanism`", self.script)
 
-    def test_the_lv_and_mv_mechanisms_and_casings_keep_their_recipes(self):
+    def test_the_lv_and_mv_mechanisms_stay_and_the_casings_take_their_quenched_plate(self):
         self.assertIn("mechanism('lv', 'steel', 'steel', 'tin', 1)", self.script)
         self.assertIn("mechanism('mv', 'aluminium', 'aluminium', 'copper', 2)", self.script)
-        self.assertEqual(self.casing("lv")[:2], (2, ["PPPPP", "PR RP", "P C P", "PR RP", "PPPPP"]))
-        self.assertEqual(self.casing("mv")[:2], (3, ["PPPPPP", "PPRRPP", "PFCCFP", "PFCCFP", "PPRRPP", "PPPPPP"]))
+        self.assertEqual(self.casing("lv")[:2], (2, ["SPPPP", "PR RP", "P C P", "PR RP", "PPPPP"]))
+        self.assertEqual(self.casing("mv")[:2], (3, ["SPPPPP", "PPRRPP", "PFCCFP", "PFCCFP", "PPRRPP", "PPPPPP"]))
 
     def test_the_rivets_need_a_superheated_basin(self):
         found = re.search(r"event\.custom\(\{(?:(?!event\.custom).)*?\}\)\.id\('odd:create/tempered_rivets'\)",

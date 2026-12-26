@@ -66,14 +66,31 @@ class FormMechanismTest(unittest.TestCase):
         self.assertEqual(self.problems_of(reach, "hammer"),
                          ["the form hammer gates no quest item, because a player reaches them all without its recipes"])
 
+    def test_a_create_form_that_gates_an_unrelated_quest_item_but_not_the_factory_is_a_problem(self):
+        reach = FakeReach()
+        reach.rules.append(Rule("t:create/unrelated", [need("t:glass")], [("t:unrelated", 1)]))
+        reach.kinds["t:create/unrelated"] = "create:sequenced_assembly"
+        with mock.patch.dict(forms.GATES_TODAY, {"sequenced assembly": {"create:sequenced_assembly"}}), \
+                mock.patch.object(forms, "FACTORY_ITEMS", {"t:window"}):
+            problems = list(forms.form_problems(
+                reach, {"t:create/unrelated": 1}, ["t:unrelated"]))
+        self.assertIn(
+            "the form sequenced assembly gates no MV factory item, because a player reaches them all "
+            "without its recipes",
+            problems,
+        )
+
     def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
         gates = {"smoker": ["a:machine"]}
         with mock.patch.object(check_pack.prices, "cheapest", return_value=()), \
                 mock.patch.object(check_pack, "factory_demand", return_value=(None, {"x": 1})), \
                 mock.patch.object(check_pack, "station_gates", return_value=gates), \
                 mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
-                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems:
+                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
+                mock.patch.object(check_pack, "casing_line_problems",
+                                  return_value=iter(["a casing line"])) as casings:
             found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
-        self.assertEqual(found, (gates, ["a station", "a form"]))
+        self.assertEqual(found, (gates, ["a station", "a form", "a casing line"]))
         self.assertEqual(stations.call_args.args[2], {"x": 1})
         self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))
