@@ -435,6 +435,13 @@ Each Create mechanic has its own job:
   makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
   picked when that tier is built. HV makes tempered rivets from four stainless steel bolts
   and one blaze powder (four rivets), and a basin over a plain burner does nothing with them.
+- **Mechanical saws** cut aluminium rods into the shafts every MV motor needs.
+  The saw has a hand route on a depot and a belt-fed automation route.
+- **Deployers** place gold foil on every phenolic printed circuit board.
+  **Item drains** empty glue buckets and leave glue beads for those
+  boards. Each has a hand route and a belt-fed automation route.
+- **Fan haunting** turns certus quartz dust into the silica used by printed
+  boards, with soul fire under the fan.
 - **Contraptions** with mechanical saws and harvesters run the jungle and
   sapling farms that the latex chain and the sieves depend on.
 - **Item vaults** are the pack's large chests (section 10).
