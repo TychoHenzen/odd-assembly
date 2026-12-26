@@ -8,7 +8,10 @@ from checks.old_forms import GATES_TODAY
 from checks.factory import MACHINES, REST
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-CREATE_FACTORY_GATES = ("sequenced assembly", "create item application")
+CREATE_FACTORY_GATES = (
+    'sequenced assembly', 'create item application', 'mechanical saw', 'deployer',
+    'item drain', 'fan haunting',
+)
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -18,6 +21,10 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
+    "mechanical saw": {"create:cutting"},
+    "deployer": {"create:deploying"},
+    "item drain": {"create:emptying"},
+    "fan haunting": {"create:haunting"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
