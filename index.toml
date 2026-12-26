@@ -414,7 +414,7 @@ hash = "ab0a73fee1f72241def2f8fddd081e0e75782eac8e9275478e751a13418f5968"
 
 [[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
-hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
+hash = "dac5f8f8a03e0e7007d012f185b65c9f5c4b2992958bc0d8f906417c33192787"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
@@ -457,6 +457,10 @@ file = "kubejs/server_scripts/stations.js"
 hash = "b09bb300bc6db22977ad32a2f8ef78fc43bb96d0110a6e30b2d03dae5c9a27ab"
 
 [[files]]
+file = "kubejs/server_scripts/steam_machines.js"
+hash = "fb97b61642235e062f610c8592117c78f763b8ca1f463f1f9068e1da90e54168"
+
+[[files]]
 file = "kubejs/server_scripts/storage.js"
 hash = "154f7a63799df59fe8b39961432e5ea893310db8ba215619352504039a649dd8"
 
@@ -486,7 +490,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "05bbc6b64b2d9a30af22022d11aba27b9b4eca3702f67a69582588672024bc15"
+hash = "276de68deae76e42dc90c182be483e4155b8aaceb8e0b920fd19b004d7fe2e9a"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

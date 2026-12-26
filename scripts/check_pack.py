@@ -32,6 +32,8 @@ from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
 from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
+from checks.machine_gates import print_crafts as print_machine_crafts  # noqa: E402
+from checks.machine_gates import problems as machine_gate_problems  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import References, quest_problems, quest_tasks, read_quests  # noqa: E402
@@ -93,6 +95,7 @@ def station_findings(exports, reach, quest_keys):
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
     problems = station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
     problems += list(casing_line_problems(reach, crafts, {*MACHINES, *REST}))
+    problems += list(machine_gate_problems(reach, crafts, quest_keys))
     return gates, problems
 
 
@@ -224,6 +227,7 @@ def main():
         crafts = factory_demand(*cheapest)[1]
         print_form_crafts(reach, crafts)
         print_casing_line_crafts(crafts)
+        print_machine_crafts(reach, crafts)
         return 0
     return check(exports, reach)
 

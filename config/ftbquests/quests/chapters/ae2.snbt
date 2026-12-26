@@ -62,7 +62,7 @@
 			dependencies: ["77371A35CCF7E4D3"]
 			description: ["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A press is four steel plates and one plate of silicon, gold, diamond or certus quartz." "" "The same machine then prints with them. The press stays in its slot, so one forming press for each kind of print can run forever."]
 			id: "37D7A6C9639EC6FC"
-			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "61F6C72F20C093A4", item: "gtceu:mv_forming_press", type: "item" } { id: "26A0EA3F4BA91EC9", item: "ae2:silicon_press", type: "item" } { id: "5DB44A3ED3436735", item: "ae2:logic_processor_press", type: "item" } { id: "492D982A0D274A1B", item: "ae2:engineering_processor_press", type: "item" } { id: "6EFF8807DD428B6C", item: "ae2:calculation_processor_press", type: "item" }]
 			title: "Processor Presses"
 			x: 4.0d
@@ -94,7 +94,7 @@
 			dependencies: ["1E8BF1C1E27E19CA" "671364ED4F8BFB2B" "701AB3F6E90B720E" "62E8EA65021B70F1"]
 			description: ["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth sky stone, fluix, engineering processors, MV circuits and an MV machine hull." "" "You will want more than one, because each side of a controller block carries 32 channels. Put an advanced auto table under a chest to make them."]
 			id: "66523B4931953826"
-			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7DF6D1226E74028E", item: "ae2:controller", type: "item" }]
 			title: "ME Controller"
 			x: 8.0d
@@ -105,7 +105,7 @@
 			description: ["The drive holds ten storage cells. It is made in the advanced crafting table as well."]
 			hide_dependency_lines: true
 			id: "6F93BA517F8DC049"
-			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "650B8BD221CEF20C", item: "ae2:drive", type: "item" }]
 			title: "ME Drive"
 			x: 8.0d

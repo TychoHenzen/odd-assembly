@@ -31,7 +31,7 @@ import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
-from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
+from checks import coil, essentials, exports, factory, gates, graph, machine_gates  # noqa: E402
 from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
 from checks import stations, waits  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
@@ -961,6 +961,53 @@ PIECES_WITHOUT_MESH = ("the quest 1. One / Iron Pieces cannot be done without a:
 
 
 class GateTest(unittest.TestCase):
+    def test_the_four_machine_gates_supply_the_mv_hulls_and_teach_automation(self):
+        scripts = server_scripts()
+        machines = scripts["steam_machines.js"]
+        for recipe in ("gtceu.rock_breaker", "gtceu.forge_hammer", "odd:crushed_rock", "odd:forged_steel_plate"):
+            self.assertIn(recipe, machines)
+        hull = scripts["compact_crafting.js"]
+        self.assertIn("odd:forged_steel_plate", hull)
+        self.assertIn("odd:crushed_rock", machines)
+        steam = {entry["key"]: entry for entry in importlib.import_module("chapters.steam").QUESTS}
+        mv = {entry["key"]: entry for entry in importlib.import_module("chapters.mv").QUESTS}
+        for quests, key, part, words in (
+                (steam, "coke_oven", "gtceu:coke_gem", ("item input", "creosote", "output bus")),
+                (steam, "forge_hammer", "odd:forged_steel_plate", ("hoppers", "coke", "MV machine hull")),
+                (steam, "rock_crusher", "odd:crushed_rock", ("cobblestone", "hopper", "without a player")),
+                (mv, "pyrolyse_oven", "gtceu:charcoal_dust", ("sugar dust", "input bus", "output bus"))):
+            with self.subTest(key):
+                self.assertEqual(quests[key]["shape"], "gear")
+                self.assertIn(part, json.dumps(quests[key]["tasks"]))
+                text = " ".join(quests[key]["text"]).lower()
+                for word in words:
+                    self.assertIn(word.lower(), text)
+
+    def test_each_gregtech_machine_must_gate_a_quest_item_and_serve_the_factory(self):
+        rules = []
+        kinds = {
+            'steam forge hammer': 'gtceu:forge_hammer',
+            'steam rock crusher': 'gtceu:rock_breaker',
+            'coke oven': 'gtceu:coke_oven',
+            'pyrolyse oven': 'gtceu:pyrolyse_oven',
+        }
+        quest_keys = set()
+        crafts = {}
+        for machine, kind in kinds.items():
+            part = 'odd:' + machine.replace(' ', '_')
+            quest_item = 'a:' + machine.replace(' ', '_')
+            rules.extend((rule(machine + ':part', ['a:raw'], part),
+                          rule(machine + ':quest', [part], quest_item)))
+            quest_keys.add(quest_item)
+            crafts[machine + ':part'] = 10
+        reach = types.SimpleNamespace(
+            rules=rules,
+            kinds={machine + ':part': kind for machine, kind in kinds.items()},
+            solver=lambda subset: Solver(subset, {'a:raw': ENDLESS}))
+        self.assertEqual(list(machine_gates.problems(reach, crafts, quest_keys)), [])
+        crafts['steam forge hammer:part'] = 9
+        self.assertIn('the MV factory takes 9 crafts of the steam forge hammer, fewer than 10',
+                      list(machine_gates.problems(reach, crafts, quest_keys)))
     def test_finds_the_recipe_that_goes_around_a_gate(self):
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
                  rule("bypass", ["a:dirt"], "a:machine"), rule("idle", ["a:dirt"], "odd:idle")]

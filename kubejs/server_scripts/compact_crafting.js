@@ -46,11 +46,11 @@ ServerEvents.recipes(event => {
     F: 'gtceu:facade_cover'
   }).id(wallRecipe)
 
-  // Every way to make an MV hull takes one frame and two stone insulators
-  // from a chisel (chisel.js).
+  // Every way to make an MV hull takes two forged plates, one frame and two
+  // stone insulators from a chisel (chisel.js).
   event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })
   event.shaped('gtceu:mv_machine_hull', ['PLP', 'CHC', 'IFI'], {
-    P: '#forge:plates/wrought_iron',
+    P: 'odd:forged_steel_plate',
     L: '#forge:plates/aluminium',
     C: 'gtceu:copper_single_cable',
     H: 'gtceu:mv_machine_casing',
@@ -60,7 +60,7 @@ ServerEvents.recipes(event => {
   ;['copper', 'annealed_copper'].forEach(metal => {
     event.recipes.gtceu.assembler(`odd:mv_machine_hull_${metal}`)
       .itemInputs('gtceu:mv_machine_casing', `2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame',
-        '2x odd:stone_insulator')
+        '2x odd:stone_insulator', '2x odd:forged_steel_plate')
       .inputFluids('gtceu:polyethylene 288')
       .itemOutputs('gtceu:mv_machine_hull')
       .duration(50)

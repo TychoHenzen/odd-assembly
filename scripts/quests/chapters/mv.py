@@ -8,6 +8,12 @@ QUESTS = [
     quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
           text="The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes "
                "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
+    gate("pyrolyse_oven", "Pyrolyse Oven", -2, 7.75, item("gtceu:charcoal_dust", 16),
+         after=["miniature/thermal_core"],
+         text=["Only the pyrolyse oven turns sugar dust into the charcoal dust that the MV factory needs by the stack. "
+               "Build the oven with a circuit set to 1, feed sugar dust through its input bus, and collect charcoal "
+               "dust from the output bus. Hoppers or a belt can feed and empty the buses; route the water byproduct "
+               "away so the output does not back up."]),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),
          after=["island/hammer", "steam/steel", "steam/compressor", "steam/alloy"],
          text=["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer "
@@ -79,7 +85,7 @@ QUESTS = [
                 "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs "
                 "no slot covers."]),
     gate("mv_hull", "MV Machine Hull", 3.75, 7.75,item("gtceu:mv_machine_hull"),
-         after=["mv_casing", "miniature/first_craft"],
+         after=["mv_casing", "miniature/first_craft", "steam/forge_hammer", "steam/rock_crusher"],
          text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "
                "the frames before you build many machines, and set a mechanical chisel to the insulator, because the "
                "hulls take dozens of them.",

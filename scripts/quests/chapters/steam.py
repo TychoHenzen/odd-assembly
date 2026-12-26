@@ -10,10 +10,12 @@ QUESTS = [
           text="GregTech recipes need tools in the crafting grid: a hammer, a file, a wrench and a mortar."),
     quest("wrench", "Wrench", 2, 4.5, item("gtceu:bronze_wrench"), after=["odd2/plate_anvil"],
           text="Wrench machines to rotate them, set their output side or pick them up."),
-    quest("coke_oven", "Coke Oven", 4, 5.25, item("gtceu:coke_oven"), after=["tools", "odd2/coke_bricks"],
+    gate("coke_oven", "Coke Oven", 4, 5.25, item("gtceu:coke_gem", 16), after=["tools", "odd2/coke_bricks"],
           text=["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its "
                 "bricks bake over campfires, not in a furnace.",
-                "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]),
+                "A steel plate for every MV machine needs coke from this oven. Feed coal or logs through its item input "
+                "bus and take coke from the output bus. Pipe creosote into a tank: a liquid boiler burns it, and it "
+                "turns planks into treated wood."]),
     quest("pbf", "Primitive Blast Furnace", 8, 3, item("gtceu:primitive_blast_furnace"), after=["coke_oven", "odd2/firebricks"],
           text="Iron and coke go in, steel comes out, slowly. Build a second one next to it as soon as you can. They may "
                "share a wall, and firebricks are cheap once the kiln runs."),
@@ -30,9 +32,18 @@ QUESTS = [
           text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
     quest("alloy", "Steam Alloy Smelter", 12, 5.25, item("gtceu:lp_steam_alloy_smelter"), after=["odd2/plate_anvil"],
           text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
-    quest("forge_hammer", "Steam Forge Hammer", 10, 11.25, item("gtceu:lp_steam_forge_hammer"),
-          after=["odd2/ore_anvil"],
-          text="It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."),
+    gate("forge_hammer", "Steam Forge Hammer", 6.5, 5.25, item("odd:forged_steel_plate", 16),
+         after=["coke_oven", "odd2/ore_anvil"],
+         text=["Every MV machine hull takes one forged steel plate. The steam forge hammer makes it from a steel ingot "
+               "and coke. To automate it, feed both items from chests with hoppers or a belt, and take the plates from "
+               "the output side with a hopper or a filtered funnel.",
+               "It also crushes gravel into sand and sand into dust, without your arm. For whole blocks of metal, a "
+               "falling anvil does better."]),
+    gate("rock_crusher", "Steam Rock Crusher", 8, 5.25, item("odd:crushed_rock", 16),
+         after=["forge_hammer"],
+         text=["Every MV machine hull takes crushed rock from the steam rock crusher. Feed it cobblestone from a chest "
+               "with a hopper or a belt, and collect the crushed rock from its output side with a hopper or a filtered "
+               "funnel. This line can run without a player."]),
     quest("compressor", "Steam Compressor", 10, 4.5, item("gtceu:lp_steam_compressor"),
           after=["boiler", "sifting/dust"],
           text="It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."),

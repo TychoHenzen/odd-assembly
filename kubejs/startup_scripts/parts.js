@@ -68,6 +68,8 @@ StartupEvents.registry('item', event => {
   part('smoked_sawdust', 'Smoked Sawdust')
   part('tempered_rod', 'Tempered Aluminium Rod')
   part('forged_plunger', 'Forged Plunger')
+  part('crushed_rock', 'Crushed Rock').texture('minecraft:item/gravel')
+  part('forged_steel_plate', 'Forged Steel Plate').texture('gtceu:item/steel_plate')
 })
 
 StartupEvents.registry('item', event => {

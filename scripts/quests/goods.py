@@ -41,6 +41,8 @@ KEPT_OUT = [(re.compile(pattern), reason) for pattern, reason in (
      "it is only a step in a blast furnace and cools into the plain ingot, which the shop sells"),
     (r"gtceu:(?:vacuum_tube|diode|\w+_chip|resin_circuit_board)",
      "an unusual craft makes it, from wafers, junctions or latex, so buying it would skip that craft"),
+    (r"gtceu:coke_gem", "a coke oven is a required steam-age machine, so buying its coke would skip the gate"),
+    (r"gtceu:charcoal_dust", "a pyrolyse oven is a required MV machine, so buying its charcoal dust would skip the gate"),
 )]
 
 

@@ -88,7 +88,8 @@ class FormMechanismTest(unittest.TestCase):
                 mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
                 mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
                 mock.patch.object(check_pack, "casing_line_problems",
-                                  return_value=iter(["a casing line"])) as casings:
+                                  return_value=iter(["a casing line"])) as casings, \
+                mock.patch.object(check_pack, "machine_gate_problems", return_value=iter([])):
             found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
         self.assertEqual(found, (gates, ["a station", "a form", "a casing line"]))
         self.assertEqual(stations.call_args.args[2], {"x": 1})

@@ -30,10 +30,12 @@
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "38C32FC95160558F"]
-			description: ["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its bricks bake over campfires, not in a furnace." "" "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]
+			description: ["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its bricks bake over campfires, not in a furnace." "" "A steel plate for every MV machine needs coke from this oven. Feed coal or logs through its item input bus and take coke from the output bus. Pipe creosote into a tank: a liquid boiler burns it, and it turns planks into treated wood."]
 			id: "19B1FEC87F8466DC"
 			rewards: [{ id: "529843B80C87295F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "547D313298BE3C4D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "1EBB009B6D51D8DE", item: "gtceu:coke_oven", type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "1EBB009B6D51D8DE", item: "gtceu:coke_gem", type: "item" }]
 			title: "Coke Oven"
 			x: 4.0d
 			y: 5.25d
@@ -91,14 +93,28 @@
 			y: 5.25d
 		}
 		{
-			dependencies: ["671EB110CF0DC168"]
-			description: ["It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."]
+			dependencies: ["19B1FEC87F8466DC" "671EB110CF0DC168"]
+			description: ["Every MV machine hull takes one forged steel plate. The steam forge hammer makes it from a steel ingot and coke. To automate it, feed both items from chests with hoppers or a belt, and take the plates from the output side with a hopper or a filtered funnel." "" "It also crushes gravel into sand and sand into dust, without your arm. For whole blocks of metal, a falling anvil does better."]
 			id: "0E587362AC194314"
 			rewards: [{ count: 4, id: "7AE03CC018AED37A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "42E9D8F64346AD7E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "4172CB5FB290D588", item: "gtceu:lp_steam_forge_hammer", type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "4172CB5FB290D588", item: "odd:forged_steel_plate", type: "item" }]
 			title: "Steam Forge Hammer"
-			x: 10.0d
-			y: 11.25d
+			x: 6.5d
+			y: 5.25d
+		}
+		{
+			dependencies: ["0E587362AC194314"]
+			description: ["Every MV machine hull takes crushed rock from the steam rock crusher. Feed it cobblestone from a chest with a hopper or a belt, and collect the crushed rock from its output side with a hopper or a filtered funnel. This line can run without a player."]
+			id: "5DC37CEA86CB5E40"
+			rewards: [{ count: 2, id: "54979560834486E2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "51918B70A6A0AF71", item: "odd:crushed_rock", type: "item" }]
+			title: "Steam Rock Crusher"
+			x: 8.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1" "26CBE480BBF08692"]

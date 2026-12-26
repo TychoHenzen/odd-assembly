@@ -20,6 +20,18 @@
 			y: 5.5d
 		}
 		{
+			dependencies: ["2B0B6EFF8B0B9EA1"]
+			description: ["Only the pyrolyse oven turns sugar dust into the charcoal dust that the MV factory needs by the stack. Build the oven with a circuit set to 1, feed sugar dust through its input bus, and collect charcoal dust from the output bus. Hoppers or a belt can feed and empty the buses; route the water byproduct away so the output does not back up."]
+			id: "399B07250D33EB3A"
+			rewards: [{ count: 4, id: "693BFEEE616CFD8A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "73442B5BC36470E4", item: "gtceu:charcoal_dust", type: "item" }]
+			title: "Pyrolyse Oven"
+			x: -2.0d
+			y: 7.75d
+		}
+		{
 			dependencies: ["29C19571C60D932E" "05FCCF8A0957FDD0" "240396A5FEBC867D" "2DEC5088A9E3E903"]
 			description: ["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer makes them. Smelt sand into glass, put a block of glass on the ground and break it with a hammer. One block gives four tufts. A crook, a pickaxe and a macerator give none, so a wooden hammer from your first day is enough." "" "To automate it, stand a Create deployer that holds a hammer in front of a glass block and set it to punch, then let a mechanical arm or a funnel put a new block there after each break. Feed the glass from a chest, and collect the wool with a funnel below. A line of eight deployers keeps up with an MV factory."]
 			id: "2A8D1402954997E2"
@@ -115,10 +127,10 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
+			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235" "0E587362AC194314" "5DC37CEA86CB5E40"]
 			description: ["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the insulator, because the hulls take dozens of them." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
-			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
@@ -206,7 +218,7 @@
 			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4"]
 			description: ["Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, such as kanthal. Everything else runs faster."]
 			id: "0546D23282BC6B5C"
-			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "7FE1828F893AF395", item: "gtceu:mv_energy_input_hatch", type: "item" }]
 			title: "A Stronger Furnace"
 			x: 10.0d
@@ -216,7 +228,7 @@
 			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
-			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
@@ -252,7 +264,7 @@
 			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in junction diodes."]
 			hide_dependency_lines: true
 			id: "734ED3DF5668075F"
-			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02CD53747BF08B08", item: "gtceu:mv_chemical_reactor", type: "item" }]
 			title: "MV Chemical Reactor"
 			x: 10.0d
@@ -283,7 +295,7 @@
 			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
-			rewards: [{ count: 4, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
 			x: 12.0d
