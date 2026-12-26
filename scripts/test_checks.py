@@ -1010,6 +1010,15 @@ class GateTest(unittest.TestCase):
         for text, part in parts:
             self.assertIn(part, text)
 
+    def test_the_lv_and_mv_casing_gate_quests_teach_the_create_line(self):
+        steam = {q["key"]: q for q in importlib.import_module("chapters.steam").QUESTS}
+        mv = {q["key"]: q for q in importlib.import_module("chapters.mv").QUESTS}
+        for casing_quest in (steam["lv_casing"], mv["mv_casing"]):
+            self.assertEqual(casing_quest["shape"], "gear")
+            text = " ".join(casing_quest["text"]).lower()
+            for word in ("crafter", "spout", "fan", "belt", "lava"):
+                self.assertIn(word, text)
+
     def test_the_insulator_scan_sees_every_way_to_make_it_but_the_chisel(self):
         makers = [
             "event.shaped('odd:stone_insulator', ['A'], { A: 'x' })",

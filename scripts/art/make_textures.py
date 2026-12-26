@@ -237,6 +237,23 @@ def sheet():
     return image
 
 
+def casing_plate(metal, quenched):
+    """A metal casing plate, first heated with lava and then quenched by a washing fan."""
+    image, draw = canvas()
+    bevel(draw, (2, 3, 13, 12), metal)
+    hot = (244, 104, 32)
+    if quenched:
+        draw.rectangle((3, 4, 12, 11), outline=(74, 124, 160))
+        draw.line((4, 5, 11, 5), fill=(178, 220, 244))
+        draw.point((5, 7), fill=(214, 240, 255))
+        draw.point((10, 9), fill=(214, 240, 255))
+        return image
+    draw.line((3, 5, 12, 5), fill=hot, width=2)
+    draw.line((5, 6, 5, 10), fill=shade(hot, 18), width=2)
+    draw.line((10, 6, 10, 11), fill=shade(hot, -18), width=2)
+    return image
+
+
 def slug():
     """A slug of charcoal, baked hard on a campfire."""
     image, draw = canvas()
@@ -300,6 +317,10 @@ def main():
         "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False), "developed_wafer": wafer((88, 96, 134), True),
         "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
         "glass_wool": wool(), "plant_fibre": fibre(), "salt_crust": crust(), "carbon_sheet": sheet(),
+        "heated_lv_casing_plate": casing_plate((154, 160, 172), False),
+        "quenched_lv_casing_plate": casing_plate((154, 160, 172), True),
+        "heated_mv_casing_plate": casing_plate((202, 212, 228), False),
+        "quenched_mv_casing_plate": casing_plate((202, 212, 228), True),
         "tempered_rivets": rivets(), "field_catalyst": catalyst(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
     }

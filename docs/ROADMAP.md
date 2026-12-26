@@ -427,9 +427,12 @@ Each Create mechanic has its own job:
   Tweaked turtles, which ties Create to the turtle theme from the start.
 - **Mechanical crafting** makes each voltage tier's machine casing, from
   `gtceu:lv_machine_casing` up, which every single-block GregTech machine
-  needs. LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
+  needs. Before the LV and MV crafter walls, a spout heats one steel or aluminium
+  plate with 100 mB of lava and an encased fan quenches it through water.
+  LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
   MV fills a 6x6 grid and gives three casings for 24 aluminium plates, four steel rods and four carbon
-  sheets from a falling anvil. The grid grows
+  sheets from a falling anvil. Because each craft consumes one quenched plate, removing filling or washing
+  stops both casing recipes. The grid grows
   to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a
   7x7 grid with 32 stainless steel plates and four tempered rivets (see superheated mixing)
   and gives four casings, so a casing line runs a blaze burner, a mixer and a crafter array. This differs from

@@ -141,10 +141,28 @@ ServerEvents.recipes(event => {
   movingParts('mv', 'aluminium', 'copper')
   movingParts('hv', 'stainless_steel', 'gold')
 
-  // Machine casings only come from mechanical crafters, and the grid grows with the tier.
-  // Each casing still takes eight plates, which is what GregTech's recycling returns,
-  // so a craft of three takes 24, and a craft of two takes 16.
-  const casing = (tier, count, pattern, key) => {
+  // The LV and MV casing lines heat one plate with lava and quench it in the
+  // washing fan before it enters the crafter wall. Counting that plate, each casing still
+  // takes eight plates, which is what GregTech's recycling returns.
+  const casingPlate = (tier, metal) => {
+    const heated = `odd:heated_${tier}_casing_plate`
+    const quenched = `odd:quenched_${tier}_casing_plate`
+    event.custom({
+      type: 'create:filling',
+      ingredients: [
+        { tag: `forge:plates/${metal}` },
+        { fluid: 'minecraft:lava', nbt: {}, amount: 100 }
+      ],
+      results: [{ item: heated }]
+    }).id(`odd:create/heat_${tier}_casing_plate`)
+    event.custom({
+      type: 'create:splashing',
+      ingredients: [{ item: heated }],
+      results: [{ item: quenched }]
+    }).id(`odd:create/wash_${tier}_casing_plate`)
+    return { item: quenched }
+  }
+  const casing = tier => (count, pattern, key) => {
     event.remove({ id: `gtceu:shaped/casing_${tier}` })
     event.remove({ id: `gtceu:assembler/casing_${tier}` })
     event.custom({
@@ -155,27 +173,29 @@ ServerEvents.recipes(event => {
       result: { item: `gtceu:${tier}_machine_casing`, count: count }
     }).id(`odd:create/${tier}_machine_casing`)
   }
-  casing('lv', 2, ['PPPPP', 'PR RP', 'P C P', 'PR RP', 'PPPPP'], {
+  casing('lv')(2, ['SPPPP', 'PR RP', 'P C P', 'PR RP', 'PPPPP'], {
     P: { tag: 'forge:plates/steel' },
     R: { tag: 'forge:rods/iron' },
+    S: casingPlate('lv', 'steel'),
     C: { item: 'create:andesite_casing' }
   })
   // Four steel rods of an MV craft give way to a carbon sheet, which only a
   // falling anvil makes (lychee.js). The 24 plates stay, so three casings
   // recycle into the aluminium that went in.
-  casing('mv', 3, [
-    'PPPPPP', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
+  casing('mv')(3, [
+    'SPPPPP', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
   ], {
     F: { item: 'odd:carbon_sheet' },
     P: { tag: 'forge:plates/aluminium' },
     R: { tag: 'forge:rods/steel' },
+    S: casingPlate('mv', 'aluminium'),
     C: { item: 'create:brass_casing' }
   })
   // HV also needs tempered rivets, which only a mixer over a superheated
   // burner makes. A casing line therefore runs a blaze burner, a mixer and a
   // crafter array together. Four casings take 32 plates, the same eight each
   // as before.
-  casing('hv', 4, [
+  casing('hv')(4, [
     'PPPPPPP', 'PR   RP', 'P PPP P', 'P P P P', 'P PPP P', 'PR   RP', 'PPPPPPP'
   ], {
     P: { tag: 'forge:plates/stainless_steel' },

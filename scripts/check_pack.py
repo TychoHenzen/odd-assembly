@@ -26,9 +26,11 @@ import sys
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
 import prices  # noqa: E402
 from checks import world  # noqa: E402
+from checks.casing_line import print_crafts as print_casing_line_crafts  # noqa: E402
+from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
-from checks.factory import factory_demand, print_factory  # noqa: E402
+from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
 from checks.field_core import field_core_problems  # noqa: E402
 from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
@@ -91,7 +93,9 @@ def station_findings(exports, reach, quest_keys):
     that the boot exported."""
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
-    return gates, station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
+    problems = station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
+    problems += list(casing_line_problems(reach, crafts, {*MACHINES, *REST}))
+    return gates, problems
 
 
 def check(exports, reach):
@@ -220,7 +224,9 @@ def main():
     if options.factory:
         cheapest = prices.cheapest(exports, reach)
         print_factory(*cheapest)
-        print_form_crafts(reach, factory_demand(*cheapest)[1])
+        crafts = factory_demand(*cheapest)[1]
+        print_form_crafts(reach, crafts)
+        print_casing_line_crafts(crafts)
         return 0
     return check(exports, reach)
 
