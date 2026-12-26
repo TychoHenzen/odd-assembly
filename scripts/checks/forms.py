@@ -18,6 +18,9 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
+    "crushing wheels and millstone": {"create:crushing", "create:milling"},
+    "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
+    "mechanical mixer": {"create:mixing"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"

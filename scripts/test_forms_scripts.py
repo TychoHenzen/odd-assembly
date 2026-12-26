@@ -10,7 +10,8 @@ from form_fixtures import ROOT, script
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js"}
+        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "mv_grit": "create.js",
+        "mv_compacted_core": "create.js", "mv_pressed_core": "create.js", "mv_blended_core": "create.js"}
 
 
 def making(part, name):
@@ -19,7 +20,7 @@ def making(part, name):
 
 
 class FormScriptsTest(unittest.TestCase):
-    def test_the_six_recipes_each_make_their_part_in_their_own_form(self):
+    def test_each_of_the_ex_nihilo_recipes_makes_its_part_in_its_own_form(self):
         # E1: one recipe of each form makes the part, and the type is the form's own.
         text = script("nihilo.js")
         makers = {"hammer": ("exnihilosequentia:crushing", "odd:glass_wool"),
@@ -35,6 +36,25 @@ class FormScriptsTest(unittest.TestCase):
         anvil = script("lychee.js")
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
+
+    def test_create_makes_the_mv_mechanism_core_with_each_gated_mechanic(self):
+        text = script("create.js")
+        recipes = {
+            "crushing wheels and millstone": {"create:crushing", "create:milling"},
+            "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
+            "mechanical mixer": {"create:mixing"},
+        }
+        outputs = {"create:crushing": "mv_grit", "create:milling": "mv_grit",
+                   "create:compacting": "mv_compacted_core", "create:pressing": "mv_pressed_core",
+                   "create:mixing": "mv_blended_core"}
+        statements = list(form_scripts.statements(text))
+        for form, kinds in recipes.items():
+            self.assertEqual(forms.FORMS[form], kinds)
+            for kind in kinds:
+                self.assertTrue(any(f"type: '{kind}'" in statement and form_scripts.makes(statement, outputs[kind])
+                                    for statement in statements), kind)
+        mechanism = text.split("const mechanism =", 1)[1].split("mechanism('lv'", 1)[0]
+        self.assertIn("odd:mv_blended_core", mechanism)
 
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
@@ -65,7 +85,9 @@ class FormScriptsTest(unittest.TestCase):
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
         consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
                      "odd:molten_resin": ("blood_magic.js", 1), "odd:salt_crust": ("ae2.js", 1),
-                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1)}
+                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
+                     "odd:mv_grit": ("create.js", 1), "odd:mv_compacted_core": ("create.js", 1),
+                     "odd:mv_pressed_core": ("create.js", 1), "odd:mv_blended_core": ("create.js", 1)}
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
         self.assertIn("S: 'odd:plant_fibre'", script("blood_magic.js"))

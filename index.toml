@@ -62,15 +62,15 @@ hash = "daeae455cfdffe11cdce92b9e5395b80e65f3515359f50baaa2184d307fc92d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "7ccded29ce37362b47297de40d9f1fb3f0777376187eb356d6695c7a5d6e31c7"
+hash = "99dfb7a96f828cf9824bf45fa96ad6e5215f06332f5506f53bfe88b0d6430c1d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "5401a2a39bcdf407a4db00f336122cac99a8b45fccc7a5089c71f2b8719c8620"
+hash = "ae92c0428cb0c5cbd5a19f2ce35ccf6ece3ebbfb77f68c2201a1096f5b009162"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "39358d2bb34909d2899490efd38e38e0bfa731a11beb88a860cf1e26dc2fefcb"
+hash = "ea16a242f8c6f44409247b9e80aba6b39968dbf6960dde29b1a1936de32c0576"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
@@ -98,7 +98,7 @@ hash = "43332a61d1c6b3bf3fb6cd02b29172b30d381288fe91affae3ea682177d5a897"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "5bb04017b895405977ca4980b0b6356a655c9f800085b840d78f11636498d557"
+hash = "9daabc1efcd05bc4cccb3ca9e8f3d70e9d8bd4487662ff12a7b2220a69d5e5bb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -418,7 +418,7 @@ hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "318f122ff0f4a992d55a99d183e8530924d51827047a0937bf71fea192c9075e"
+hash = "9e78215c4a9aa3fc92ea3bf71a5e29b6ce4d6e33099b6c06852b89bf2bad4215"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -486,7 +486,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "05bbc6b64b2d9a30af22022d11aba27b9b4eca3702f67a69582588672024bc15"
+hash = "3c3a5dc2776ae655b01e03b169b1cd27aab4500eb052cf8189557e31a4d13418"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

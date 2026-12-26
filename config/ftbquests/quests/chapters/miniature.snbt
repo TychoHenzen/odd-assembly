@@ -114,7 +114,7 @@
 			dependencies: ["0D74A2ED54DA457A" "3F631616230EA548" "662B0D0CEC994868"]
 			description: ["For furnaces, alloy smelters, arc furnaces, extruders, turbines and the pyrolyse oven." "" "It takes ten blocks of clad steel, eight of firebricks and four cupronickel coils, and blaze powder is the catalyst. A blast, a kiln and another field all work for this one, so make it the last of the four that you automate."]
 			id: "2B0B6EFF8B0B9EA1"
-			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3DDD8DDFE5361739", item: "odd:thermal_core", type: "item" }]
 			title: "Thermal Core"
 			x: 6.0d
@@ -144,7 +144,7 @@
 			dependencies: ["62B9DBF5A7206C47" "2B0B6EFF8B0B9EA1" "6D274176DE8899D8" "008042C53A23E80F"]
 			description: ["Keep four of each kind in stock and a new machine is only ever a crafting table away." "" "A level emitter on a drawer or a requester can tell the turtles when to start. A redstone signal is all a startup file has to look at."]
 			id: "56CAAC1CF43609E3"
-			rewards: [{ count: 24, id: "03EB30DE1C8D2E1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "630CB9DE55AA32C1", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "0C0A0A5F79D7D943", table_data: { loot_size: 1, rewards: [{ count: 4, item: "gtceu:good_electronic_circuit", type: "item" } { count: 2, item: "odd:wiring_harness", type: "item" } { count: 16, item: "odd:clad_steel", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 24, id: "03EB30DE1C8D2E1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "630CB9DE55AA32C1", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "0C0A0A5F79D7D943", table_data: { loot_size: 1, rewards: [{ count: 4, item: "gtceu:good_electronic_circuit", type: "item" } { count: 2, item: "odd:wiring_harness", type: "item" } { count: 16, item: "odd:clad_steel", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "3828EA053B413366", item: "odd:forge_core", type: "item" } { count: 4L, id: "5275789B9E1F6D0E", item: "odd:thermal_core", type: "item" } { count: 4L, id: "2F804D1A3F9F70F1", item: "odd:reaction_core", type: "item" } { count: 4L, id: "13C84C923B1EACD7", item: "odd:logic_core", type: "item" }]
