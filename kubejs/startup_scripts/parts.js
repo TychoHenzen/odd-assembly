@@ -61,6 +61,10 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
+  part('sawn_aluminium_rod', 'Sawn Aluminium Rod')
+  part('deployed_board', 'Deployed Circuit Board')
+  part('glue_bead', 'Glue Bead')
+  part('haunted_silica', 'Haunted Silica')
 
   // What a vanilla station makes (docs/ROADMAP.md, section 7.10).
   // The recipes are in server_scripts/stations.js.

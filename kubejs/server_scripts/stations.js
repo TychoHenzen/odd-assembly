@@ -50,12 +50,12 @@ ServerEvents.recipes(event => {
   event.shaped('gtceu:mv_electric_motor', ['CWR', 'WMW', 'TWC'], {
     C: 'gtceu:copper_single_cable',
     W: 'gtceu:cupronickel_double_wire',
-    R: '#forge:rods/aluminium',
+    R: 'odd:sawn_aluminium_rod',
     T: 'odd:tempered_rod',
     M: '#forge:rods/magnetic_steel'
   }).id('odd:blasting/mv_electric_motor')
   event.recipes.gtceu.assembler('odd:mv_electric_motor')
-    .itemInputs('2x gtceu:copper_single_cable', '#forge:rods/aluminium',
+    .itemInputs('2x gtceu:copper_single_cable', 'odd:sawn_aluminium_rod',
       'odd:tempered_rod', '#forge:rods/magnetic_steel',
       '4x gtceu:cupronickel_double_wire')
     .itemOutputs('gtceu:mv_electric_motor')
@@ -72,13 +72,13 @@ ServerEvents.recipes(event => {
   event.shaped('gtceu:mv_electric_piston', ['PPP', 'CRU', 'CMG'], {
     P: '#forge:plates/aluminium',
     C: 'gtceu:copper_single_cable',
-    R: '#forge:rods/aluminium',
+    R: 'odd:sawn_aluminium_rod',
     U: 'odd:forged_plunger',
     G: '#forge:small_gears/aluminium',
     M: 'gtceu:mv_electric_motor'
   }).id('odd:smithing/mv_electric_piston')
   event.recipes.gtceu.assembler('odd:mv_electric_piston')
-    .itemInputs('#forge:rods/aluminium', 'odd:forged_plunger',
+    .itemInputs('odd:sawn_aluminium_rod', 'odd:forged_plunger',
       '2x gtceu:copper_single_cable', '3x #forge:plates/aluminium',
       '#forge:small_gears/aluminium', 'gtceu:mv_electric_motor')
     .itemOutputs('gtceu:mv_electric_piston')

@@ -79,11 +79,63 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441"]
+			dependencies: ["01B7796DA39E541F"]
+			description: ["Every MV motor takes an aluminium rod cut by Create's mechanical saw. Put an aluminium rod on a depot in front of a powered saw and take the sawn rod from the belt." "" "To automate it, feed rods onto a belt under a powered mechanical saw and collect the sawn rods with a funnel."]
+			hide_dependency_lines: true
+			id: "1BC1E03EE91EC2AD"
+			rewards: [{ count: 5, id: "71958DC34246A881", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "78F811276771BD92", item: "create:mechanical_saw", type: "item" }]
+			title: "Sawn Motor Rod"
+			x: -2.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["01B7796DA39E541F"]
+			description: ["A deployer presses gold foil onto a phenolic circuit board. Put a board on a depot and feed a gold foil to a deployer with rotation." "" "To automate it, run boards under a powered deployer and feed gold foil from a funnel. Collect the plated boards from the belt."]
+			hide_dependency_lines: true
+			id: "33F480236F96075D"
+			rewards: [{ id: "074C1B3FB54DA3A1", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "62220ABA6D90F218", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "0914AF8FA4EC87AA", item: "create:deployer", type: "item" }]
+			title: "Deployed Circuit Board"
+			x: 1.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["01B7796DA39E541F" "3D0EDC49A85EE8B4"]
+			description: ["An item drain empties a bucket of glue and leaves a glue bead. Put the filled bucket on a belt under the drain and take the bead and glue from the outputs." "" "To automate it, feed filled buckets to a powered item drain, pipe the glue away, and use funnels to collect the beads and return the empty buckets."]
+			hide_dependency_lines: true
+			id: "510F7AF3BE23A246"
+			rewards: [{ count: 2, id: "1B4A15B867352789", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "0C87CF325C8ECD38", item: "create:item_drain", type: "item" }]
+			title: "Glue Bead"
+			x: 3.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3D0EDC49A85EE8B4"]
+			description: ["A fan haunts certus quartz dust over soul fire into haunted silica. Put quartz dust on a belt in front of an encased fan blowing across soul fire." "" "To automate it, feed quartz dust onto the belt, keep the soul fire under the fan and collect the haunted silica with a funnel."]
+			hide_dependency_lines: true
+			id: "5C0CB68E1F9B7459"
+			rewards: [{ count: 5, id: "7A1144D627B72796", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "407FDC4F4A35D49E", item: "create:encased_fan", type: "item" }]
+			title: "Haunted Silica"
+			x: 7.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441" "510F7AF3BE23A246"]
 			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, smoked sawdust, glue and a little molten resin into two bare boards. One slate makes two boards. The etching then takes two tufts of glass wool." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
 			hide_dependency_lines: true
 			id: "6CED13200B9D3FDB"
-			rewards: [{ count: 3, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
 			x: 4.0d
@@ -130,7 +182,7 @@
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
 			description: ["An assembler makes the emitter, and an LV assembler is enough. It takes a rune of fire and a rune of air."]
 			id: "50B9FBFE10B36CAA"
-			rewards: [{ count: 6, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "65FDD7B03D7EDCDE", item: "gtceu:mv_emitter", type: "item" }]
 			title: "MV Emitter"
 			x: 12.0d
@@ -141,7 +193,7 @@
 			description: ["The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands."]
 			hide_dependency_lines: true
 			id: "139D07D96365D992"
-			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "17FD598FC045255C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "17FD598FC045255C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0523B90BD56ED505", item: "gtceu:mv_sensor", type: "item" }]
 			title: "MV Sensor"
 			x: 12.0d
@@ -216,7 +268,7 @@
 			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
-			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
@@ -240,7 +292,7 @@
 			icon: "gtceu:good_integrated_circuit"
 			id: "68B88FD6F949E5A5"
 			optional: true
-			rewards: [{ id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 2, id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "73303435E87451A9", type: "checkmark" } { count: 16L, id: "24D7E19D6F6AB0BF", item: "gtceu:good_integrated_circuit", type: "item" }]
 			title: "The Circuit Plant"
@@ -283,7 +335,7 @@
 			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
-			rewards: [{ count: 4, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
 			x: 12.0d

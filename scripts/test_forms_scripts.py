@@ -1,4 +1,4 @@
-"""Tests that each part of a form has one maker, in the form's own recipe type, and a recipe that needs it."""
+"""Tests that each part of a crafting form has one maker and a recipe that needs it."""
 import os
 import re
 import unittest
@@ -9,8 +9,11 @@ from form_fixtures import ROOT, script
 
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
-MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js"}
+MADE = {
+    "glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
+    "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "sawn_aluminium_rod": "create.js",
+    "deployed_board": "create.js", "glue_bead": "create.js", "haunted_silica": "create.js",
+}
 
 
 def making(part, name):
@@ -19,7 +22,7 @@ def making(part, name):
 
 
 class FormScriptsTest(unittest.TestCase):
-    def test_the_six_recipes_each_make_their_part_in_their_own_form(self):
+    def test_ex_nihilo_recipes_make_their_parts_in_their_own_forms(self):
         # E1: one recipe of each form makes the part, and the type is the form's own.
         text = script("nihilo.js")
         makers = {"hammer": ("exnihilosequentia:crushing", "odd:glass_wool"),
@@ -35,6 +38,20 @@ class FormScriptsTest(unittest.TestCase):
         anvil = script("lychee.js")
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
+
+    def test_create_gates_make_their_parts_in_their_own_forms(self):
+        create = script("create.js")
+        gates = {
+            "mechanical saw": ("create:cutting", "odd:sawn_aluminium_rod"),
+            "deployer": ("create:deploying", "odd:deployed_board"),
+            "item drain": ("create:emptying", "odd:glue_bead"),
+            "fan haunting": ("create:haunting", "odd:haunted_silica"),
+        }
+        for form, (kind, part) in gates.items():
+            with self.subTest(form):
+                self.assertIn(kind, forms.FORMS[form])
+                self.assertIn(f"type: '{kind}'", create)
+                self.assertIn(part, create)
 
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
@@ -63,9 +80,13 @@ class FormScriptsTest(unittest.TestCase):
         self.assertFalse(form_scripts.makes("event.shaped(arm, ['G'], { G: 'odd:plant_fibre' })", "plant_fibre"))
 
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
-        consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
-                     "odd:molten_resin": ("blood_magic.js", 1), "odd:salt_crust": ("ae2.js", 1),
-                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1)}
+        consumers = {
+            "odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
+            "odd:molten_resin": ("blood_magic.js", 1), "odd:salt_crust": ("ae2.js", 1),
+            "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
+            "odd:sawn_aluminium_rod": ("stations.js", 1), "odd:deployed_board": ("blood_magic.js", 1),
+            "odd:glue_bead": ("blood_magic.js", 1), "odd:haunted_silica": ("blood_magic.js", 1),
+        }
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
         self.assertIn("S: 'odd:plant_fibre'", script("blood_magic.js"))
