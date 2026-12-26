@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "ee9ce95bcfdd14636bf55785c3a99bf26a9cbaada834bf2d15dee353feb79f15"
+hash = "7b6befdbbfb0f63b7c7bfb03efe85d55a4e61cd81102dc64198f4360516c8613"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -86,7 +86,7 @@ hash = "2f5a9fbb95b7aeb221a603171378aec3f1f0b2d3f12ddc3b3c39f83efbf8afb6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "2fe118a03c579ad7eafeba4d8e6722cc153ae00b9158118f0e9ac01dd478f00a"
+hash = "061f8fd8bce892cad7d76c169d9b387fd26e3c7d3b4f8138e911b450669d7db4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -321,12 +321,20 @@ file = "kubejs/data/computercraft/lua/rom/programs/turtle/frames.lua"
 hash = "463c59a96a3a675f27c1c217749c006ecf2debca64b753805bf49fa5cd190c9d"
 
 [[files]]
+file = "kubejs/data/computercraft/lua/rom/programs/turtle/heat.lua"
+hash = "3666e3ae6db9d0f89bd4321cf0c6792525962d98a0f93c59e7aa58ee53d7a08c"
+
+[[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/latex.lua"
 hash = "8565058c71b119b150e30174942eb6160e32de8d221a88fbad6533976a93f773"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/runes.lua"
 hash = "fd157cd6250f95abb37ae9782e246c889a84fc733db5c5919542cc751380ee9f"
+
+[[files]]
+file = "kubejs/data/computercraft/lua/rom/programs/turtle/soak.lua"
+hash = "478699fa0593d07dab4b88839433f9c1e2e7327c112fbd85efa2e1797f36def0"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/strike.lua"
@@ -394,7 +402,11 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "98abdabe51bd788b862cc8af6d499c54319afec612bd79bc700b65990608ea9d"
+hash = "27d73b412294884329feae96f0bb23288caf26a791788b9ebfeb1eda900f7e8c"
+
+[[files]]
+file = "kubejs/server_scripts/ae2_forms.js"
+hash = "882baea6e44e66d13708a67dd83c752b91ab3e6f942700d93057d63a7399373c"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"

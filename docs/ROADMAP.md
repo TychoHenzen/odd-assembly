@@ -524,7 +524,8 @@ their tier.
 - **MV:** the first network. The ME Controller and Drive come from the 5x5
   table, and processors are made in the GregTech forming press and assembler
   instead of the inscriber, which is removed. The silicon print goes on an
-  `odd:developed_wafer`, so each processor takes one. 1k and 4k cells are available.
+  `odd:developed_wafer`, so each processor takes one, and a piece of charged redstone from the charger
+  (section 7.12). 1k and 4k cells are available.
   Autocrafting works by putting pattern providers next to GregTech machines' ordinary
   input buses. A void world has no meteorites, so a mixer makes sky stone dust and a
   forming press makes the processor presses.
@@ -581,6 +582,9 @@ after a recipe change.
 | Smoked sawdust | 116 (two in every pair of phenolic boards) | Hoppers around a smoker |
 | Tempered rods | 186 (one in every MV motor) | Hoppers around a blast furnace |
 | Forged plungers | 50 (one in every MV piston) | A molecular assembler with a smithing pattern |
+| Charged redstone | 140 (one in every processor) | Hoppers around a charger |
+| Fluix crystals grown in water | 38 crafts of 2, with 34 more for certus quartz | `soak`, a turtle over a pit of water |
+| Smooth sky stone | 24 (12 in every controller) | `heat`, a turtle with a charged entropy manipulator |
 
 Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
 runs. Until then each LV circuit takes two, and only a deployer line makes them.
@@ -653,7 +657,7 @@ needed. Each now makes a part that a machine or a circuit takes by the dozen, an
 makes it. `check_pack.py --factory` counts the crafts of each form in the MV factory, and
 `scripts/checks/forms.py` holds the recipe types of each. The bar is 10 crafts, because
 section 7 calls a craft that a factory needs once or twice a toll. `check_pack.py` fails when one
-of the six stops losing a player a quest item or falls under the bar, and when a form that gated
+of the forms in `forms.py` (six here, three in section 7.12) stops losing a player a quest item or falls under the bar, and when a form that gated
 before (`scripts/checks/old_forms.py`) stops gating.
 
 | Tier | Form | Part | Where it goes | Hand route | Automation |
@@ -677,6 +681,43 @@ Glass Wool, Molten Resin, Carbon Sheet and Plant Fibre in 5. Medium Voltage, Sal
 Network and A Block of Soil in Crystals, Light and Chips. Each has a second paragraph that starts
 "To automate it". The automation setups are described in the quests and were not run on a test
 server, because `test-turtles.ps1` has no site for them yet.
+
+### 7.12 AE2's charger, its crafts in water and the entropy manipulator
+
+Three more forms of crafting gate the ME network at MV, with the same rule as section 7.11: each
+makes a part that the network takes by the dozen, and no other recipe makes it. They are
+`charger`, `crafts in water` and `entropy manipulator` in `scripts/checks/forms.py`, and
+`scripts/checks/ae2.py` reads the entropy manipulator's recipes, which no check read before.
+The recipes are in `kubejs/server_scripts/ae2_forms.js`.
+
+| Tier | Form | Part | Where it goes | Hand route | Automation |
+|------|------|------|---------------|------------|------------|
+| MV | Charger | `appflux:charged_redstone`, 1 from a redstone dust | 1 in every AE2 processor, so 140 | Put a dust into a charger, powered from the network or a crank | Hoppers above and below a charger on a powered network |
+| MV | Crafts in water | `ae2:fluix_crystal`, 2 from a charged certus, a redstone and a nether quartz | 4 in a drive and 4 in a controller, and fluix dust in every core of a provider or an interface | Throw the three items into water | `soak`, a turtle over a pit of water |
+| MV | Entropy manipulator | `ae2:smooth_sky_stone_block`, heated from a block of sky stone | 12 in every controller | Place a block of sky stone, right click it with a charged manipulator, mine it | `heat`, a turtle with a pickaxe and a chest of manipulator and blocks |
+
+What changed for a player:
+
+- Processors take charged redstone in place of redstone dust. Applied Flux's own charger recipe
+  from a redstone crystal stays, and the HV energy processor still takes it.
+- The charged certus of section 7.7 stays with lightning at MV and the polarizer at HV, so the
+  charger gates something else.
+- Three recipes made fluix without the water: Create's mixer and the two reaction chamber
+  recipes of Advanced AE. They are removed. The reaction chamber's recipe for charged redstone is
+  removed as well. Its charged certus recipe stays, because charged certus is not part of this
+  section.
+- A furnace no longer smooths sky stone. The entropy manipulator heats a block of sky stone into
+  smooth sky stone with a right click, which a turtle can do. A manipulator holds about 130 uses and
+  a charger fills it again. The manipulator takes a fluix crystal and an engineering processor, so
+  a player has used the water and the processors first.
+- AE2's recipe that cools a block of grass into dirt is removed, because it made dirt without a
+  compost barrel (section 7.11). The other entropy recipes stay, and `check_pack.py --factory`
+  counts them with the form, which is why cobblestone heated into stone shows up under it.
+
+The quests are gear shaped gates in 6. ME Network: Fluix Crystals, Charged Redstone and Smooth
+Sky Stone. Each has a second paragraph that starts "To automate it". The world group of
+`scripts/test-turtles.ps1` runs all three setups with no player online: a charger between two
+hoppers, `soak` and `heat`.
 
 ## 8. Ores, unification and compression
 
