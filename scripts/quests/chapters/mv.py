@@ -67,9 +67,14 @@ QUESTS = [
                "To automate it, put a coal block on the floor of a shaft and let a piston or a deployer place an anvil "
                "at the top, and a turtle or a mechanical arm lifts it back. The sheets come to rest around the "
                "block, so a funnel on each side collects them."]),
-    gate("mv_casing", "MV Machine Casing", 2, 7, item("gtceu:mv_machine_casing", 3),
+    gate("mv_casing", "MV Machine Casing", 2, 7,
+          [item("gtceu:mv_machine_casing", 3), item("gtceu:mv_extruder")],
           after=["aluminium", "steam/lv_casing", "carbon_sheet"], hide_lines=True,
-          text=["The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
+          text=["Every MV machine casing takes four steel rods, and only an extruder makes them from steel ingots. "
+                "The lathe, cutter, smelting and hand-crafting routes are gone.",
+                "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with "
+                "a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. Keep it powered.",
+                "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
                 "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and "
                 "four brass casings, and gives three casings.",
                 "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing "

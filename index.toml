@@ -429,6 +429,10 @@ file = "kubejs/server_scripts/extended_crafting.js"
 hash = "7ee295907ff73f12436532d7bd6046a421a2c2019447845f882438bd8027e30c"
 
 [[files]]
+file = "kubejs/server_scripts/gregtech_gates.js"
+hash = "eb8d8b7b1ab879b49a90b41ae7cd8b1ddfe226c7bd5a9afdfe3e680feb9e4c07"
+
+[[files]]
 file = "kubejs/server_scripts/latex.js"
 hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 

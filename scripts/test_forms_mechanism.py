@@ -7,7 +7,7 @@ from unittest import mock
 import check_pack
 from checks import forms
 from checks.rules import Rule, need
-from form_fixtures import GATES, FakeReach
+from form_fixtures import GATES, MACHINE_GATES, FakeReach
 
 
 class FormMechanismTest(unittest.TestCase):
@@ -38,7 +38,7 @@ class FormMechanismTest(unittest.TestCase):
             self.assertTrue(kinds)
             self.assertFalse(seen & kinds)
             seen |= kinds
-        self.assertEqual(set(forms.FORMS), {gate[0] for gate in GATES})
+        self.assertEqual(set(forms.FORMS), {gate[0] for gate in GATES + MACHINE_GATES})
 
     def test_the_report_lists_every_quest_item_that_the_form_takes_with_it(self):
         # quest_tasks yields once, so a report that reads it twice lists nothing the second time.

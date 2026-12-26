@@ -27,6 +27,12 @@ GATES = [
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
 GATED_INSTEAD = {"composting": "odd:crystal_bed"}
 
+MACHINE_GATES = [
+    ("bender", "aluminium plates", "bender", "lv", "gtceu:mv_machine_casing", "gtceu:lv_bender"),
+    ("wiremill", "cupronickel double wire", "wiremill", "lv", "gtceu:mv_electric_motor", "gtceu:lv_wiremill"),
+    ("extruder", "steel rods", "mv_casing", "mv", "gtceu:mv_machine_casing", "gtceu:mv_extruder"),
+]
+
 
 def script(name):
     """The text of one KubeJS server script."""
