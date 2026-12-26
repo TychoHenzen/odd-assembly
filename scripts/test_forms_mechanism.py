@@ -59,6 +59,14 @@ class FormMechanismTest(unittest.TestCase):
                          ["the MV factory takes 9 crafts of the form falling anvil, and a gate needs 10"])
         self.assertEqual(self.problems_of(FakeReach(), "hammer"), [])
 
+    def test_a_machine_gate_uses_its_own_recipe_types_and_factory_count(self):
+        reach = FakeReach()
+        reach.kinds["t:hammer/wool"] = "gtceu:forge_hammer"
+        with mock.patch.dict(forms.GREGTECH_MACHINES,
+                             {"steam forge hammer": {"gtceu:forge_hammer"}}, clear=True):
+            self.assertEqual(list(forms.machine_gate_problems(
+                reach, {"t:hammer/wool": 12}, ["t:wool", "t:pump"])), [])
+
     def test_a_form_with_a_way_around_it_is_a_problem_of_the_pack(self):
         reach = FakeReach()
         reach.rules.append(Rule("t:bypass", [need("t:glass")], [("t:wool", 1)]))
@@ -87,10 +95,12 @@ class FormMechanismTest(unittest.TestCase):
                 mock.patch.object(check_pack, "station_gates", return_value=gates), \
                 mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
                 mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
+                mock.patch.object(check_pack, "machine_gate_problems", return_value=iter(["a machine gate"])) as machine, \
                 mock.patch.object(check_pack, "casing_line_problems",
                                   return_value=iter(["a casing line"])) as casings:
             found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
-        self.assertEqual(found, (gates, ["a station", "a form", "a casing line"]))
+        self.assertEqual(found, (gates, ["a station", "a form", "a machine gate", "a casing line"]))
         self.assertEqual(stations.call_args.args[2], {"x": 1})
         self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(machine.call_args.args[1:], ({"x": 1}, {"k"}))
         self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))

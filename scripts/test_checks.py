@@ -507,12 +507,46 @@ class ReferenceTest(unittest.TestCase):
         script = server_scripts()["ae2.js"]
         self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
         self.assertIn("event.remove({ id: providerRecipe })", script)
-        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aga'],"
         table = self.shaped_recipe(script, head, "providerRecipe")
         for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
                                 ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
-                                ("f", "ae2:facade")):
+                                ("f", "ae2:facade"), ("g", "odd:pyrolyse_oven_liner")):
             self.assertIn(f"{key}: '{ingredient}'", table)
+
+    def test_the_four_gregtech_machine_recipes_gate_their_quest_items(self):
+        from checks import forms
+        expected = {
+            "steam forge hammer": "gtceu:forge_hammer",
+            "steam rock crusher": "gtceu:rock_breaker",
+            "coke oven": "gtceu:coke_oven",
+            "pyrolyse oven": "gtceu:pyrolyse_oven",
+        }
+        for form, recipe_type in expected.items():
+            self.assertEqual(forms.GREGTECH_MACHINES[form], {recipe_type})
+
+        self.assertEqual(factory.REST["ae2:pattern_provider"], 16)
+        script = server_scripts()["steam_machines.js"]
+        for recipe in ("gtceu.rock_breaker", "gtceu.forge_hammer", "gtceu.coke_oven", "gtceu.pyrolyse_oven"):
+            self.assertIn(f"event.recipes.{recipe}", script)
+        self.assertIn("event.remove({ output: 'odd:crushed_rock' })", script)
+        self.assertIn("event.remove({ output: 'odd:coke_oven_coke' })", script)
+        self.assertIn("event.remove({ output: 'odd:forged_steel_plate' })", script)
+        create = server_scripts()["create.js"]
+        self.assertIn("'SPPPPG'", create)
+        self.assertIn("G: { item: 'odd:forged_steel_plate' }", create)
+        self.assertIn("'gtceu:charcoal_dust', 'gtceu:iron_plate'", script)
+        self.assertNotIn("itemOutputs('gtceu:charcoal_dust')", script)
+
+        from chapters import ae2, mv, steam
+        quests = {entry["key"]: entry for entry in steam.QUESTS}
+        self.assertEqual(quests["forge_hammer"]["after"], ["coke_oven", "rock_crusher", "steel", "odd2/diamonds"])
+        mv_quests = {entry["key"]: entry for entry in mv.QUESTS}
+        self.assertEqual(mv_quests["pyrolyse_oven"]["after"], ["mv_power", "mv_motor", "mv_pump", "miniature/thermal_core", "plunger"])
+        self.assertEqual(mv_quests["pyrolyse_liner"]["after"], ["pyrolyse_oven"])
+        ae2_quests = {entry["key"]: entry for entry in ae2.QUESTS}
+        for key in ("assembler", "autocraft"):
+            self.assertIn("mv/pyrolyse_liner", ae2_quests[key]["after"])
 
     def test_a_wall_takes_a_facade_cover(self):
         # E2: eight walls, a facade cover in the middle of the polished deepslate.
@@ -533,6 +567,12 @@ class ReferenceTest(unittest.TestCase):
                 self.assertNotIn(crafted, script, name)
             for facade in ("ae2:facade'", "gtceu:facade_cover'"):
                 self.assertNotRegex(script, r"remove\(\{[^}]*" + re.escape(facade), name)
+        folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
+        if os.path.exists(os.path.join(folder, "recipes.json")):
+            shipped = exports.load_exports(os.path.dirname(HERE))
+            shipped.load_recipes()
+            self.assertIn("ae2:network/blocks/pattern_providers_interface_part",
+                          {entry["id"] for entry in shipped.recipes})
 
     def test_only_the_provider_and_the_wall_take_a_facade_or_a_cover(self):
         # Keeps: every MV machine recipe stays as it is, with its core and no new cover. Each facade item may
@@ -589,7 +629,6 @@ class ReferenceTest(unittest.TestCase):
 
     def test_the_create_guide_opens_after_the_water_wheel_and_teaches_nine_parts(self):
         module, quests = self.guide("create")
-        book = importlib.import_module("chapters")
         self.assertEqual((module.TITLE, module.GROUP), ("Create", "guides"))
         self.assertEqual(book.GROUPS[book.GROUPS.index(("milestone2", "The Main Line: High Voltage")) + 1][0], "guides")
         self.assertIn("guide_create", book.CHAPTERS)
@@ -810,6 +849,15 @@ class GeneratorTest(unittest.TestCase):
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
 
+    def test_a_hidden_prerequisite_line_may_pass_under_another_quest(self):
+        self.modules["one"].QUESTS = [
+            quest("start", "Start", 0, 0, check(), text="T"),
+            quest("middle", "Middle", 2, 2, check(), text="T"),
+            quest("hidden", "Hidden", 4, 4, check(), after=["start"], text="T", hide_lines=True),
+        ]
+        modules = {"one": self.modules["one"]}
+        self.assertEqual(list(layout.layout_problems(modules)), [])
+
     def test_refuses_lines_that_cross_unless_the_book_hides_them(self):
         crossing = [quest("a", "A", 0, 4, check(), text="T"), quest("b", "B", 0, 6, check(), text="T"),
                     quest("c", "C", 4, 6, check(), after=["a"], text="T"),
@@ -831,7 +879,6 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(self.run_generator()[0], 0)
 
     def test_the_real_chapters_keep_the_layout_rules(self):
-        book = importlib.import_module("chapters")
         modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
         self.assertEqual(list(layout.layout_problems(modules)), [])
         self.assertEqual(modules["electronics"].DIRECTION, "down")

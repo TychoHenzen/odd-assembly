@@ -11,7 +11,7 @@ The check fails when a script or quest names an ID that does not exist, or when 
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
 reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when one of
-the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
+the forms of crafting stops gating a quest item or one of its new gates falls under 10 crafts in the MV
 factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
@@ -30,7 +30,7 @@ from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
-from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, GREGTECH_MACHINES, form_problems, lost_quest_items, machine_gate_problems, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -92,6 +92,7 @@ def station_findings(exports, reach, quest_keys):
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
     problems = station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
+    problems += list(machine_gate_problems(reach, crafts, quest_keys))
     problems += list(casing_line_problems(reach, crafts, {*MACHINES, *REST}))
     return gates, problems
 
@@ -203,7 +204,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
-    mode.add_argument("--form", choices=sorted({**FORMS, **GATES_TODAY}))
+    mode.add_argument("--form", choices=sorted({**FORMS, **GREGTECH_MACHINES, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
