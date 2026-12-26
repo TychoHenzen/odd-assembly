@@ -86,7 +86,7 @@
 			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7"]
 			description: ["The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."]
 			id: "3E8496B43588A048"
-			rewards: [{ count: 4, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "3D9141B2001ACBCF", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3FFB0216490D88E1", item: "gtceu:silicon_boule", type: "item" } { count: 16L, id: "21BCDB60D364ABC7", item: "gtceu:silicon_wafer", type: "item" }]
 			title: "The Boule"
 			x: 0.75d
@@ -107,7 +107,7 @@
 			description: ["A pool of photoresist coats a wafer in three seconds. The pool from your circuit boards does it with another bucket: type dip wafers. It is quick to build, and the pool still empties by chance."]
 			id: "5BCC5BAF55E8EB7D"
 			optional: true
-			rewards: [{ id: "4DA5CE1A265E294F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "20CF77E4CB1E2639", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "4DA5CE1A265E294F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "20CF77E4CB1E2639", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "diamond"
 			tasks: [{ count: 8L, id: "3AE293919C117E20", item: "odd:resist_wafer", type: "item" }]
 			title: "Dip Them"

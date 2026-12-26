@@ -309,6 +309,7 @@ def main():
         "quenched_mv_casing_plate": casing_plate((202, 212, 228), True),
         "tempered_rivets": rivets(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
+        "electrolyzed_silicon": seed(), "separated_magnetite": canvas((76, 80, 90), 10, 47)[0],
     }
     for folder, images in (("block", block), ("item", item)):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)

@@ -132,7 +132,7 @@
 			dependencies: ["6C18B08476F5D493"]
 			description: ["Sand gives gold, silver, salt and saltpeter with a flint mesh. An iron mesh adds nether quartz and apatite."]
 			id: "18C0521307082B6B"
-			rewards: [{ id: "253F2D233DD294AF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "26C18D4848F8BAB6", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "253F2D233DD294AF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "5839C4588D16521A", item: "exnihilosequentia:gold_pieces", type: "item" } { count: 4L, id: "1425E0232BBDAA56", item: "exnihilosequentia:silver_pieces", type: "item" }]
 			title: "Precious Sand"
 			x: 4.0d

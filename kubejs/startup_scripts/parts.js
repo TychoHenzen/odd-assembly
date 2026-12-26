@@ -68,6 +68,8 @@ StartupEvents.registry('item', event => {
   part('smoked_sawdust', 'Smoked Sawdust')
   part('tempered_rod', 'Tempered Aluminium Rod')
   part('forged_plunger', 'Forged Plunger')
+  part('electrolyzed_silicon', 'Electrolyzed Silicon')
+  part('separated_magnetite', 'Separated Magnetite')
 })
 
 StartupEvents.registry('item', event => {

@@ -69,7 +69,7 @@
 			dependencies: ["0F192517B4FD370E"]
 			description: ["A coke oven takes 25 blocks of bricks, and its controller takes four more. This is your first real batch, so lay it out as a wide floor of campfires and bake it in one go." "" "Rain puts no campfire out, but water does. Do not stand on them either."]
 			id: "38C32FC95160558F"
-			rewards: [{ count: 9, id: "1060ED222E008169", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "756844F575B72FDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "1060ED222E008169", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "756844F575B72FDC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 26L, id: "2B7F093AE9EA06A9", item: "gtceu:coke_oven_bricks", type: "item" }]
@@ -81,7 +81,7 @@
 			dependencies: ["0F192517B4FD370E" "55CCC34ED781E6A4"]
 			description: ["Fireclay is brick dust and clay dust. A compressor presses it, four pieces make an unfired block, and the kiln bakes it." "" "You need them for the primitive blast furnace now, and for much longer than that. Every batch of heating coils takes three blocks, and every batch of thermal machine cores takes more. Do not tear the kiln down."]
 			id: "6EDE6E1AF8E53AD8"
-			rewards: [{ count: 6, id: "19821E3060C78734", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "69E614C36F0320C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "19821E3060C78734", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "69E614C36F0320C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 32L, id: "319C3930176C5E24", item: "gtceu:firebricks", type: "item" }]
 			title: "Firebricks"
 			x: 10.0d
@@ -93,7 +93,7 @@
 			icon: "odd:unfired_firebricks"
 			id: "2FE036C5DF6B3166"
 			optional: true
-			rewards: [{ id: "69D4FC5748C3914C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "3A9CBF7E7BDB4D01", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "69D4FC5748C3914C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "3A9CBF7E7BDB4D01", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "797AEB65578DC2DC", type: "checkmark" } { count: 64L, id: "6D1F2F753E53CF9F", item: "gtceu:firebricks", type: "item" }]
 			title: "A Kiln That Runs Itself"
@@ -210,7 +210,7 @@
 			dependencies: ["66A17F27DEF397F7" "7CEE3C7926847FDA"]
 			description: ["Use an advanced turtle, because a blast destroys a normal one. Put it in front of the open side of the hole, facing it, and put one chest behind the turtle. Leave the other sides of the turtle free, because the blast reaches a little around it." "" "Put a flint and steel, coal blocks and powderbarrels into the chest. Open the turtle and type blast diamonds, or blast diamonds 10 to stop after ten blasts. The diamonds go into the same chest."]
 			id: "30D715116DC4C3D3"
-			rewards: [{ count: 3, id: "0B6D58F200772BD3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "3030295C42826E40", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "0B6D58F200772BD3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "3030295C42826E40", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7BDDF206D6DA72CA", item: "computercraft:turtle_advanced", type: "item" }]
 			title: "Automate the Diamonds"
 			x: 12.0d
@@ -293,7 +293,7 @@
 			dependencies: ["55CCC34ED781E6A4"]
 			description: ["Extended Crafting has tables for recipes that do not fit a normal crafting table. The basic table is a 3x3 grid, and every bigger table is built from the one before it."]
 			id: "5DC4FBA39A858FBB"
-			rewards: [{ count: 8, id: "658181C28A7C7725", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "4A70E605A7BB9275", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "658181C28A7C7725", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "4A70E605A7BB9275", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "696B6A5D17AE932B", item: "extendedcrafting:basic_table", type: "item" }]
 			title: "Bigger Crafting Tables"
 			x: 2.0d

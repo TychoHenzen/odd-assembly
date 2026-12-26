@@ -1,10 +1,17 @@
 // MV electronics (docs/ROADMAP.md, section 7.8). Chips and diodes pass through Lychee, Create
 // and Botania on their way. lychee.js has the crystal bed, the coating and the developing.
 ServerEvents.recipes(event => {
+  event.remove({ id: 'gtceu:electrolyzer/decomposition_electrolyzing_silicon_dioxide' })
+  event.recipes.gtceu.electrolyzer('odd:electrolyzed_silicon')
+    .itemInputs('3x #forge:dusts/silicon_dioxide')
+    .itemOutputs('gtceu:silicon_dust', 'odd:electrolyzed_silicon')
+    .duration(60)
+    .EUt(30)
+
   // The boule grows on eight seed crystals in place of gallium arsenide.
   event.remove({ id: 'gtceu:electric_blast_furnace/silicon_boule' })
   event.recipes.gtceu.electric_blast_furnace('odd:silicon_boule')
-    .itemInputs('32x #forge:dusts/silicon', '8x odd:silicon_seed')
+    .itemInputs('32x #forge:dusts/silicon', '8x odd:silicon_seed', 'odd:electrolyzed_silicon')
     .circuit(2)
     .itemOutputs('gtceu:silicon_boule')
     .duration(9000)

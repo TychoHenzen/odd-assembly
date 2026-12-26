@@ -55,6 +55,18 @@ class FormExportTest(unittest.TestCase):
                 self.assertTrue(any(not without.reaches(item) for item in factory_items))
                 self.assertGreater(forms.crafts_of(self.reach, form, crafts), 0)
 
+    def test_each_gregtech_machine_gates_a_quest_item_and_takes_ten_factory_crafts(self):
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        gates = {
+            "electrolyzer": "odd:electrolyzed_silicon",
+            "electromagnetic separator": "odd:separated_magnetite",
+            "thermal centrifuge": "gtceu:refined_lapis_ore",
+        }
+        for form, item in gates.items():
+            with self.subTest(form):
+                self.assertIn(item, self.lost(form))
+                self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS)
+
     def maker_kinds(self, casing):
         return {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling
                 and any(item == casing for item, _ in rule.outputs)}

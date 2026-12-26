@@ -66,7 +66,7 @@
 			icon: "gtceu:tin_single_cable"
 			id: "1C5A70347844C8CB"
 			rewards: [{ count: 16, id: "510379644C5FB39D", item: "gtceu:tin_single_cable", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "270F89AD71782B6D", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 8L, id: "121CA0DD22CCB786", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "270F89AD71782B6D", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "121CA0DD22CCB786", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Tin Cables"
 			x: 1.5d
 			y: 2.0d
@@ -152,7 +152,7 @@
 			icon: "computercraft:turtle_normal"
 			id: "25CDF19B21286469"
 			rewards: [{ id: "0F70FEC7D3B92B27", item: "computercraft:turtle_normal", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 9L, id: "00D083A7BF79788F", item: "odd:steel_coin", type: "item" } { consume_items: true, id: "061C962BD1F002B9", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "00D083A7BF79788F", item: "odd:steel_coin", type: "item" }]
 			title: "Turtle"
 			x: 4.5d
 			y: 4.0d

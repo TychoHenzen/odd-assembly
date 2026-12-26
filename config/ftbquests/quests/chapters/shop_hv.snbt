@@ -97,7 +97,7 @@
 			icon: "expatternprovider:ex_pattern_provider"
 			id: "75AD3F48F808383A"
 			rewards: [{ count: 4, id: "71646D9530838E7C", item: "expatternprovider:ex_pattern_provider", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "0069EF796F666BB1", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 2L, id: "26DD8A30AA023AB8", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "0069EF796F666BB1", item: "odd:stainless_steel_coin", type: "item" } { consume_items: true, count: 3L, id: "26DD8A30AA023AB8", item: "odd:aluminium_coin", type: "item" }]
 			title: "4 Extended Pattern Providers"
 			x: 2.5d
 			y: 4.0d

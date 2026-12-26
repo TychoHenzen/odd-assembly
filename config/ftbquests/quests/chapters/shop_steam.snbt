@@ -24,7 +24,7 @@
 			icon: "exnihilosequentia:iron_pieces"
 			id: "6A1180759EF088EE"
 			rewards: [{ count: 16, id: "0DA4D735A8E71456", item: "exnihilosequentia:iron_pieces", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 4L, id: "0F40B1255705A251", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "5D5141E204BA649A", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "0F40B1255705A251", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 4L, id: "5D5141E204BA649A", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Iron Pieces"
 			x: 1.5d
 			y: 0.0d
@@ -35,7 +35,7 @@
 			icon: "exnihilosequentia:copper_pieces"
 			id: "34FFD6990333738D"
 			rewards: [{ count: 16, id: "450634BC91C83F9F", item: "exnihilosequentia:copper_pieces", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 4L, id: "77DFCB88D3D6D011", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "2710A17FA0E97A7E", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "77DFCB88D3D6D011", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 4L, id: "2710A17FA0E97A7E", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Copper Pieces"
 			x: 2.5d
 			y: 0.0d
@@ -57,7 +57,7 @@
 			icon: "exnihilosequentia:lead_pieces"
 			id: "29261B1E699235AC"
 			rewards: [{ count: 16, id: "66FCFCC9DDBB745E", item: "exnihilosequentia:lead_pieces", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "47674CDDEC107ABA", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "284D29F3B16D6FBE", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "47674CDDEC107ABA", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 8L, id: "284D29F3B16D6FBE", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Lead Pieces"
 			x: 4.5d
 			y: 0.0d
@@ -68,7 +68,7 @@
 			icon: "exnihilosequentia:nickel_pieces"
 			id: "735DE8BF54D6B4B8"
 			rewards: [{ count: 16, id: "0EC48885AE16E92A", item: "exnihilosequentia:nickel_pieces", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "6EA77ED3EBB1C8C0", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "6226B9FF597A4B84", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "6EA77ED3EBB1C8C0", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 8L, id: "6226B9FF597A4B84", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Nickel Pieces"
 			x: 5.5d
 			y: 0.0d
@@ -79,7 +79,7 @@
 			icon: "exnihilosequentia:gold_pieces"
 			id: "1FFC1BC1872A1167"
 			rewards: [{ count: 8, id: "2CC309E4606556B2", item: "exnihilosequentia:gold_pieces", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "179A21A0D52B04D3", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "0C22D6AD81CAE48D", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "179A21A0D52B04D3", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "0C22D6AD81CAE48D", item: "odd:bronze_coin", type: "item" }]
 			title: "8 Gold Pieces"
 			x: 6.5d
 			y: 0.0d
@@ -90,7 +90,7 @@
 			icon: "exnihilosequentia:silver_pieces"
 			id: "7B68FEB021920A20"
 			rewards: [{ count: 8, id: "5F71C8977BD94047", item: "exnihilosequentia:silver_pieces", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "0FC984E79F3EB0E1", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "1DC1A9F3CC6457C3", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 6L, id: "0FC984E79F3EB0E1", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "1DC1A9F3CC6457C3", item: "odd:bronze_coin", type: "item" }]
 			title: "8 Silver Pieces"
 			x: 7.5d
 			y: 0.0d
@@ -156,7 +156,7 @@
 			icon: "allthecompressed:gravel_1x"
 			id: "362744D1E17BDF43"
 			rewards: [{ count: 8, id: "6D0B7012C823E31D", item: "allthecompressed:gravel_1x", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "70F770F38C6CD3B0", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 2L, id: "7D5F5E2FCFBD6E69", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "70F770F38C6CD3B0", item: "odd:steel_coin", type: "item" } { consume_items: true, id: "7D5F5E2FCFBD6E69", item: "odd:bronze_coin", type: "item" }]
 			title: "8 Compressed Gravel"
 			x: 5.5d
 			y: 1.0d
@@ -222,7 +222,7 @@
 			icon: "odd:compressed_dust"
 			id: "5C95FD598404F6F9"
 			rewards: [{ count: 8, id: "5800387EE581BF69", item: "odd:compressed_dust", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "49AE24D7BB1C1211", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "71F0236C6ACBD8F1", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, id: "49AE24D7BB1C1211", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "71F0236C6ACBD8F1", item: "odd:steel_coin", type: "item" }]
 			title: "8 Compressed Dust"
 			x: 3.5d
 			y: 2.0d
@@ -233,7 +233,7 @@
 			icon: "odd:compressed_crushed_granite"
 			id: "590163A91C9B06C3"
 			rewards: [{ count: 8, id: "0A22652D7CC1685F", item: "odd:compressed_crushed_granite", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "4A1A13F89B2CF0F8", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "7D4CC5BA17D3D031", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, id: "4A1A13F89B2CF0F8", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "7D4CC5BA17D3D031", item: "odd:steel_coin", type: "item" }]
 			title: "8 Compressed Crushed Granite"
 			x: 4.5d
 			y: 2.0d
@@ -341,7 +341,7 @@
 			icon: "gtceu:bronze_plate"
 			id: "27B433231D8C0D09"
 			rewards: [{ count: 16, id: "5BBB9462423FE6D4", item: "gtceu:bronze_plate", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 9L, id: "5C0410D900114E5D", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 7L, id: "7A95A117B3FE2165", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 9L, id: "5C0410D900114E5D", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "7A95A117B3FE2165", item: "odd:bronze_coin", type: "item" }]
 			title: "16 Bronze Plates"
 			x: 1.5d
 			y: 5.0d
@@ -372,7 +372,7 @@
 			icon: "exnihilosequentia:iron_mesh"
 			id: "3BE8352F3F6F1BBD"
 			rewards: [{ id: "5075ED2A5B1F1A3E", item: "exnihilosequentia:iron_mesh", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "3368F3F0B519B4C5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 9L, id: "4243B9D35D8C8115", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "3368F3F0B519B4C5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 8L, id: "4243B9D35D8C8115", item: "odd:bronze_coin", type: "item" }]
 			title: "Iron Mesh"
 			x: 1.5d
 			y: 7.0d
@@ -383,7 +383,7 @@
 			icon: "exnihilosequentia:diamond_mesh"
 			id: "716237F7DA771E29"
 			rewards: [{ id: "75639ADAFE543CDA", item: "exnihilosequentia:diamond_mesh", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "6CAF83A5047029FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 6L, id: "4B09F4B5BD84BDD8", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "6CAF83A5047029FD", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 5L, id: "4B09F4B5BD84BDD8", item: "odd:steel_coin", type: "item" }]
 			title: "Diamond Mesh"
 			x: 2.5d
 			y: 7.0d
@@ -427,7 +427,7 @@
 			icon: "functionalstorage:diamond_upgrade"
 			id: "7313D42FA8848B3B"
 			rewards: [{ id: "1A9C1926F4E2B274", item: "functionalstorage:diamond_upgrade", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, id: "5920616548F54447", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "25BF2797E766CC40", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, id: "5920616548F54447", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "25BF2797E766CC40", item: "odd:steel_coin", type: "item" }]
 			title: "Diamond Drawer Upgrade"
 			x: 6.5d
 			y: 7.0d
@@ -438,7 +438,7 @@
 			icon: "toms_storage:ts.storage_terminal"
 			id: "6D971DD29D79F759"
 			rewards: [{ id: "73179C7B1B7CFF89", item: "toms_storage:ts.storage_terminal", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "748A0067422ED8DC", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "72B6B6DE9CE89DFB", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "748A0067422ED8DC", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "72B6B6DE9CE89DFB", item: "odd:bronze_coin", type: "item" }]
 			title: "Storage Terminal"
 			x: 7.5d
 			y: 7.0d

@@ -62,7 +62,7 @@
 			dependencies: ["77371A35CCF7E4D3"]
 			description: ["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A press is four steel plates and one plate of silicon, gold, diamond or certus quartz." "" "The same machine then prints with them. The press stays in its slot, so one forming press for each kind of print can run forever."]
 			id: "37D7A6C9639EC6FC"
-			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "61F6C72F20C093A4", item: "gtceu:mv_forming_press", type: "item" } { id: "26A0EA3F4BA91EC9", item: "ae2:silicon_press", type: "item" } { id: "5DB44A3ED3436735", item: "ae2:logic_processor_press", type: "item" } { id: "492D982A0D274A1B", item: "ae2:engineering_processor_press", type: "item" } { id: "6EFF8807DD428B6C", item: "ae2:calculation_processor_press", type: "item" }]
 			title: "Processor Presses"
 			x: 4.0d
@@ -240,7 +240,7 @@
 			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9"]
 			description: ["ExtendedAE's provider holds more patterns than the plain one, and it has more sides to push from. It takes a pattern provider, two capacity cards and an HV circuit." "" "One of these on a machine with many recipes replaces a row of plain providers, so give it the machine that has the most circuit settings."]
 			id: "2CDA6836B7FFDFFB"
-			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47C79A2A8E6983BE", item: "expatternprovider:ex_pattern_provider", type: "item" }]
 			title: "Extended Pattern Provider"
 			x: 26.0d

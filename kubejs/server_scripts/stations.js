@@ -10,6 +10,13 @@
 //   smithing       forged plunger  in every MV electric piston
 
 ServerEvents.recipes(event => {
+  event.remove({ id: 'gtceu:electromagnetic_separator/separate_magnetite_pure_dust_to_dust' })
+  event.recipes.gtceu.electromagnetic_separator('odd:separated_magnetite')
+    .itemInputs('gtceu:magnetite_dust')
+    .itemOutputs('odd:separated_magnetite')
+    .duration(200)
+    .EUt(24)
+
   // Campfire: charcoal dust baked hard. A campfire holds four items and takes
   // thirty seconds for each, so a line of campfires beats one.
   event.campfireCooking('odd:carbon_slug', '#forge:dusts/charcoal', 0, 600)
@@ -47,15 +54,16 @@ ServerEvents.recipes(event => {
   event.blasting('odd:tempered_rod', '#forge:rods/aluminium', 0, 100)
     .id('odd:blasting/tempered_rod')
   event.remove({ output: 'gtceu:mv_electric_motor' })
-  event.shaped('gtceu:mv_electric_motor', ['CWR', 'WMW', 'TWC'], {
+  event.shaped('gtceu:mv_electric_motor', ['CWR', 'WPM', 'TWC'], {
     C: 'gtceu:copper_single_cable',
     W: 'gtceu:cupronickel_double_wire',
     R: '#forge:rods/aluminium',
     T: 'odd:tempered_rod',
+    P: 'odd:separated_magnetite',
     M: '#forge:rods/magnetic_steel'
   }).id('odd:blasting/mv_electric_motor')
   event.recipes.gtceu.assembler('odd:mv_electric_motor')
-    .itemInputs('2x gtceu:copper_single_cable', '#forge:rods/aluminium',
+    .itemInputs('2x gtceu:copper_single_cable', '#forge:rods/aluminium', 'odd:separated_magnetite',
       'odd:tempered_rod', '#forge:rods/magnetic_steel',
       '4x gtceu:cupronickel_double_wire')
     .itemOutputs('gtceu:mv_electric_motor')

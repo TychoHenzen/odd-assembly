@@ -74,7 +74,7 @@
 			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
 			description: ["Every HV robot arm and every HV conveyor module takes one HV mechanism, and in the arm it takes the place of one gold cable. The assembler below needs both parts." "" "Start with a stainless steel plate. Deployers add a small stainless steel gear, a small steel spring (GregTech has no stainless one) and a gold cable, and then a press closes it. The part goes through all of this three times, one more than at MV." "" "To automate it, take the line of three deployers and a press from the MV mechanism. Put a pattern provider next to the first deployer's belt so that it hands out plates, let the belt bring the part back to the first deployer until it has been round three times, and let a funnel with a filter take the finished mechanisms off."]
 			id: "3E5AB71FA5DB5760"
-			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "46BFE4215D5047F4", item: "odd:hv_mechanism", type: "item" }]
@@ -121,7 +121,7 @@
 			dependencies: ["4D8FE9AB7EA02656"]
 			description: ["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten aluminium coins are worth one of these, and an ATM changes one for the other, so a coin costs about what the aluminium behind it costs." "" "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens once you have made the item yourself."]
 			id: "735F961825C32F87"
-			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2B30F38E86FACDC6", item: "odd:stainless_steel_coin", type: "item" }]
 			title: "Stainless Steel Coin"
 			x: 12.5d

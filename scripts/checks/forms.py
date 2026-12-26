@@ -19,6 +19,11 @@ FORMS = {
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
 }
+MACHINE_FORMS = {
+    "electrolyzer": {"gtceu:electrolyzer"},
+    "electromagnetic separator": {"gtceu:electromagnetic_separator"},
+    "thermal centrifuge": {"gtceu:thermal_centrifuge"},
+}
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.
@@ -26,7 +31,7 @@ MIN_CRAFTS = 10
 
 def kinds_of(form):
     """The recipe types of a form, new or old."""
-    return FORMS.get(form) or GATES_TODAY[form]
+    return FORMS.get(form) or MACHINE_FORMS.get(form) or GATES_TODAY[form]
 
 
 def rules_without(reach, form):
@@ -69,11 +74,11 @@ def factory_gate_problem(reach, form):
 def form_problems(reach, crafts, quest_keys):
     """Report forms that gate no quest item or factory item, and new forms below MIN_CRAFTS."""
     whole = reach.solver(reach.rules)
-    for form in {**FORMS, **GATES_TODAY}:
+    for form in {**FORMS, **MACHINE_FORMS, **GATES_TODAY}:
         if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
     yield from create_factory_gate_problems(reach, crafts)
-    for form in FORMS:
+    for form in {**FORMS, **MACHINE_FORMS}:
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
@@ -91,5 +96,5 @@ def create_factory_gate_problems(reach, crafts):
 def print_form_crafts(reach, crafts):
     """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
     print("Crafts of each form of crafting (scripts/checks/forms.py):")
-    for form in FORMS:
+    for form in {**FORMS, **MACHINE_FORMS}:
         print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

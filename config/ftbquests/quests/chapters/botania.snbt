@@ -92,7 +92,7 @@
 			dependencies: ["37FE44D4EED11E54"]
 			description: ["Throw the ingredients on the altar and point a mana spreader at it. When the altar has enough mana, throw one livingrock on it and click it with the wand."]
 			id: "2EEDF4E48BE441BF"
-			rewards: [{ id: "5FE9F2D176850AD6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4A7686A9F066AC6E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5FE9F2D176850AD6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "28D6D250B819769A", item: "botania:runic_altar", type: "item" }]
 			title: "Runic Altar"
 			x: 14.0d
