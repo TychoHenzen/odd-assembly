@@ -121,16 +121,20 @@ QUESTS = [
           after=["mechanical_press"],
           text="A saw cuts whole trees when it moves on a contraption, and it cuts wood when it stands still. A "
                "deployer uses an item just as a player does."),
-    gate("lv_casing", "LV Machine Casing", 22, 6, item("gtceu:lv_machine_casing", 2),
-          after=["crafters", "steel"],
-          text=["Every LV machine has a casing inside, and in this pack only mechanical crafters make casings. One "
-                "craft gives two of them for sixteen steel plates, so each costs eight plates.",
+    gate("lv_casing", "LV Machine Casing", 25.75, 15.75, item("gtceu:lv_machine_casing", 2),
+          after=["crafters", "steel", "fan", "island/crucible"], hide_lines=True,
+          text=["Every LV machine has a casing inside. The casing line uses a spout, an encased fan and a five by five "
+                "wall of mechanical crafters. One craft gives two casings for sixteen steel plates, so each still "
+                "costs eight plates.",
+                "Feed a belt of steel plates under a spout supplied with 100 mB of lava, then through the fan's air "
+                "stream over water. The washed plate is quenched and ready for the crafter array.",
                 "Build a wall of five by five crafters, and point them all along one path that ends at a chest. The "
-                "recipe leaves four cells empty. Put a crafter slot cover on each of those.",
+                "recipe leaves four cells empty. Put a crafter slot cover on each of those, and put one quenched plate "
+                "in the top-left recipe cell.",
                 "The wall needs 50 stress units for each RPM. Four water wheels run it at 8 RPM, and it also works "
                 "more slowly on one.",
-                "To automate it, let belts with funnels or hoppers feed the crafters from behind. A crafter with a "
-                "filled slot takes nothing more, so the wall starts by itself when every cell is full."]),
+                "To automate it, use funnels to feed the spout belt and route its quenched plates back to the crafter "
+                "array. Feed the other crafter cells from behind; the wall starts when every cell is full."]),
     quest("precision", "Precision Mechanism", 18, 10.5, item("create:precision_mechanism"), after=["saw_deployer"],
           text=["Turtles need precision mechanisms here, and turtles run most of the odd machines in this pack.",
                 "Start with a gold plate. A deployer has to put a cogwheel, a large cogwheel and an iron nugget on it, "

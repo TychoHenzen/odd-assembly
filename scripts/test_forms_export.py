@@ -7,12 +7,12 @@ factory takes 10 crafts of it, and that every older form still gates, is check_p
 import os
 import unittest
 
-from checks import exports, forms
+import prices
+from checks import casing_line, exports, factory, forms
 from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
 from form_fixtures import GATES, GATED_INSTEAD, ROOT
-import prices
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, exports.EXPORT_DIR, "recipes.json")),
@@ -40,3 +40,31 @@ class FormExportTest(unittest.TestCase):
         for form in ("crushing wheels and millstone", "mechanical press and basin compacting", "mechanical mixer"):
             self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches("gtceu:mv_robot_arm"), form)
+    def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        factory_items = {*factory.MACHINES, *factory.REST}
+        for mechanic, kinds in casing_line.MECHANICS.items():
+            without = self.reach.solver(forms.rules_without_kinds(self.reach, kinds))
+            with self.subTest(mechanic):
+                self.assertFalse(without.reaches("gtceu:lv_machine_casing"))
+                self.assertFalse(without.reaches("gtceu:mv_machine_casing"))
+                self.assertTrue(any(not without.reaches(item) for item in factory_items))
+                self.assertGreaterEqual(casing_line.crafts_of(mechanic, crafts), forms.MIN_CRAFTS)
+
+    def test_the_existing_create_gates_still_gate_the_factory(self):
+        factory_items = {*factory.MACHINES, *factory.REST}
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        for form in ("sequenced assembly", "create item application"):
+            without = self.reach.solver(forms.rules_without(self.reach, form))
+            with self.subTest(form):
+                self.assertTrue(self.lost(form), form)
+                self.assertTrue(any(not without.reaches(item) for item in factory_items))
+                self.assertGreater(forms.crafts_of(self.reach, form, crafts), 0)
+
+    def maker_kinds(self, casing):
+        return {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling
+                and any(item == casing for item, _ in rule.outputs)}
+
+    def test_only_mechanical_crafting_makes_lv_and_mv_casings(self):
+        self.assertEqual(self.maker_kinds("gtceu:lv_machine_casing"), {"create:mechanical_crafting"})
+        self.assertEqual(self.maker_kinds("gtceu:mv_machine_casing"), {"create:mechanical_crafting"})

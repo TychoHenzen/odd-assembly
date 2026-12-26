@@ -30,6 +30,7 @@ GATES_TODAY = {
     "botania twig wand": {"botania:twig_wand"},
     "turtles": {"computercraft:turtle"},
     "create filling": {"create:filling"},
+    "fan washing": {"create:splashing"},
     "create item application": {"create:item_application"},
     "sandpaper polishing": {"create:sandpaper_polishing"},
     "rolling mill": {"createaddition:rolling"},

@@ -68,14 +68,17 @@ QUESTS = [
                "To automate it, put a coal block on the floor of a shaft and let a piston or a deployer place an anvil "
                "at the top, and a turtle or a mechanical arm lifts it back. The sheets come to rest around the "
                "block, so a funnel on each side collects them."]),
-    quest("mv_casing", "MV Machine Casing", 2, 7, item("gtceu:mv_machine_casing", 3),
+    gate("mv_casing", "MV Machine Casing", 2, 7, item("gtceu:mv_machine_casing", 3),
           after=["aluminium", "steam/lv_casing", "carbon_sheet"], hide_lines=True,
-          text=["MV casings need a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four "
-                "carbon sheets, four steel rods and four brass casings, and gives three casings.",
+          text=["The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
+                "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and "
+                "four brass casings, and gives three casings.",
+                "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing "
+                "across water. Route each quenched plate back to the crafter array's top-left recipe cell.",
                 "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but "
                 "a second wall lets you make both casings at once.",
-                "Feed it from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot "
-                "covers."]),
+                "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs "
+                "no slot covers."]),
     gate("mv_hull", "MV Machine Hull", 3.75, 7.75,item("gtceu:mv_machine_hull"),
          after=["mv_casing", "miniature/first_craft"],
          text=["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for "
@@ -92,7 +95,7 @@ QUESTS = [
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
     quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2),
-          after=["aluminium", "odd2/magnet_supply", "temper"],
+          after=["odd2/magnet_supply", "temper"],
           text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
                "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
     gate("plant_fibre", "Plant Fibre", 4.5, 11.75, item("odd:plant_fibre", 8), after=["island/crook", "island/string_mesh"],

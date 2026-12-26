@@ -76,6 +76,19 @@ StartupEvents.registry('item', event => {
   part('forged_plunger', 'Forged Plunger')
 })
 
+StartupEvents.registry('item', event => {
+  const plate = (name, displayName) => event
+    .create(`odd:${name}`)
+    .displayName(displayName)
+    // check_pack: ignore
+    .texture(`odd:item/${name}`)
+    // check_pack: end
+  plate('heated_lv_casing_plate', 'Heated Steel Casing Plate')
+  plate('quenched_lv_casing_plate', 'Quenched Steel Casing Plate')
+  plate('heated_mv_casing_plate', 'Heated Aluminium Casing Plate')
+  plate('quenched_mv_casing_plate', 'Quenched Aluminium Casing Plate')
+})
+
 StartupEvents.registry('fluid', event => {
   event.create('odd:photoresist')
     .displayName('Photoresist')

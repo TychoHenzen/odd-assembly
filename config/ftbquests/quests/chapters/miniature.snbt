@@ -114,7 +114,7 @@
 			dependencies: ["0D74A2ED54DA457A" "3F631616230EA548" "662B0D0CEC994868"]
 			description: ["For furnaces, alloy smelters, arc furnaces, extruders, turbines and the pyrolyse oven." "" "It takes ten blocks of clad steel, eight of firebricks and four cupronickel coils, and blaze powder is the catalyst. A blast, a kiln and another field all work for this one, so make it the last of the four that you automate."]
 			id: "2B0B6EFF8B0B9EA1"
-			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3DDD8DDFE5361739", item: "odd:thermal_core", type: "item" }]
 			title: "Thermal Core"
 			x: 6.0d

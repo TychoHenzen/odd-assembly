@@ -58,15 +58,15 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "c3c4396c5028bb1162ffe2dd12223b8c5e6daffcf4dbd28e7ab43e8ee2d2e6f2"
+hash = "daeae455cfdffe11cdce92b9e5395b80e65f3515359f50baaa2184d307fc92d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "5ff28c341bc37277dcde493030fa112a7e62178909b88e0a903a903eec737d69"
+hash = "99dfb7a96f828cf9824bf45fa96ad6e5215f06332f5506f53bfe88b0d6430c1d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "997062846d0fc0a9079ea531925b18ca8bb1d0321a65434ff8e06f6fd3f2180b"
+hash = "ae92c0428cb0c5cbd5a19f2ce35ccf6ece3ebbfb77f68c2201a1096f5b009162"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -98,7 +98,7 @@ hash = "43332a61d1c6b3bf3fb6cd02b29172b30d381288fe91affae3ea682177d5a897"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "efdbb195f715de86eafebf6604cd6d2bdafdbf267436a1f4ee6c2e9b490b8cfb"
+hash = "9daabc1efcd05bc4cccb3ca9e8f3d70e9d8bd4487662ff12a7b2220a69d5e5bb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -237,12 +237,28 @@ file = "kubejs/assets/odd/textures/item/heart_valve.png"
 hash = "e5a89141a82d219d94bd169c80d202aec9a4eb005f74b483d30a4711279729a9"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/heated_lv_casing_plate.png"
+hash = "6b112a0fce0ff17ac17ff422ee19ca5d71bf277f12585802a53edf7b35328c32"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/heated_mv_casing_plate.png"
+hash = "7eac7937912cc53b8189237e8483e8eb0e0c28df9737597c88cacb1ba3132117"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/plant_fibre.png"
 hash = "450ec831f65af7687660dc84f86fdb7b505709adae6b11028e5267c2a8e037fc"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/pocket_anchor.png"
 hash = "5cbbdb8d5c152788ec0e0acc08e1bc2133acea5c0b3367af70a0763fde868558"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/quenched_lv_casing_plate.png"
+hash = "09abfb3f3759741a8ee5f021f5fb5b5a43644c121f610b56e615f7fbabebfefb"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/quenched_mv_casing_plate.png"
+hash = "f3627aa82d80e759b162147512430e687ee12b41a03447592be4865aef3c686a"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/resist_wafer.png"
@@ -402,7 +418,7 @@ hash = "85fd51f2f72c8685a45d60e2ba241777615138b3b41fe8807f0ddb93d1475ab6"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "fb68bd5345c6dbbda03251cb0a3d6deabdd5c058c0d4014c5e67719b8243701e"
+hash = "9e78215c4a9aa3fc92ea3bf71a5e29b6ce4d6e33099b6c06852b89bf2bad4215"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -470,7 +486,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "24548dde831c8190276afc24daadb41f6c966e39cff9f4df5c68c988d2fa619a"
+hash = "3c3a5dc2776ae655b01e03b169b1cd27aab4500eb052cf8189557e31a4d13418"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
