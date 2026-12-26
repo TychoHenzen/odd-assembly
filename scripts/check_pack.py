@@ -10,7 +10,8 @@
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when one of
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when a recipe
+for an HV or higher field generator takes no field core (scripts/checks/field_core.py), or when one of
 the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
 factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
@@ -30,6 +31,7 @@ from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
+from checks.field_core import field_core_problems  # noqa: E402
 from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
@@ -109,6 +111,7 @@ def check(exports, reach):
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
     quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
+    problems += [(text, None) for text in field_core_problems(reach.rules)]
     gates, station_trouble = station_findings(exports, reach, quest_keys)
     problems += [(text, None) for text in station_trouble]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)

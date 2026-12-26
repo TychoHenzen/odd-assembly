@@ -1,0 +1,94 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 3,
+  "craftingTime": 400,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "M",
+          "M",
+          "M"
+        ],
+        [
+          "M",
+          "H",
+          "M"
+        ],
+        [
+          "M",
+          "M",
+          "M"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "H",
+          "E",
+          "H"
+        ],
+        [
+          "E",
+          "X",
+          "E"
+        ],
+        [
+          "H",
+          "E",
+          "H"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "M",
+          "M",
+          "M"
+        ],
+        [
+          "M",
+          "H",
+          "M"
+        ],
+        [
+          "M",
+          "M",
+          "M"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "M": {
+      "type": "compactcrafting:block",
+      "block": "botania:manasteel_block"
+    },
+    "H": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:hv_machine_hull"
+    },
+    "E": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:hv_machine_casing"
+    },
+    "X": {
+      "type": "compactcrafting:block",
+      "block": "odd:wiring_harness"
+    }
+  },
+  "catalyst": {
+    "id": "odd:field_catalyst"
+  },
+  "outputs": [
+    {
+      "id": "odd:field_core",
+      "Count": 4
+    }
+  ]
+}

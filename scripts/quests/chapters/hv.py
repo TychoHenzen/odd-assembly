@@ -1,3 +1,4 @@
+from field_quests import FIELD_QUESTS
 from quest_data import gate, item, quest
 
 TITLE = "7. High Voltage"
@@ -6,7 +7,6 @@ GROUP = "milestone2"
 # The rewards of this chapter may use the stainless steel coin, which no earlier chapter pays.
 COIN = "odd:stainless_steel_coin"
 
-# The slices that add gates (the field cores, Botania and Blood Magic in HV parts) put their quests here as well.
 QUESTS = [
     gate("hv_hull", "HV Machine Hull", 5.5, 3, item("gtceu:hv_machine_hull"),
          after=["stainless", "hv_casing", "mv/milestone"],
@@ -97,4 +97,4 @@ QUESTS = [
                 "about what the aluminium behind it costs.",
                 "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens "
                 "once you have made the item yourself."]),
-]
+] + FIELD_QUESTS

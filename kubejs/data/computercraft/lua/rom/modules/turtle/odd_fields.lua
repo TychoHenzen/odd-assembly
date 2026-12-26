@@ -106,6 +106,21 @@ return {
       { "CLC", "LLL", "CLC" },
     },
   },
+  field_core = {
+    catalyst = "odd:field_catalyst",
+    product = "odd:field_core",
+    blocks = {
+      M = "botania:manasteel_block",
+      H = "gtceu:hv_machine_hull",
+      E = "gtceu:hv_machine_casing",
+      X = "odd:wiring_harness",
+    },
+    layers = {
+      { "MMM", "MHM", "MMM" },
+      { "HEH", "EXE", "HEH" },
+      { "MMM", "MHM", "MMM" },
+    },
+  },
   machine_tiny = {
     catalyst = "odd:pocket_anchor",
     product = "compactmachines:machine_tiny",
