@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      checkout_ref:
+        description: Commit to check out for the server recipe export
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -48,6 +53,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
 
       - name: Set up Java
         id: java
@@ -89,18 +96,27 @@ jobs:
           restore-keys: server-
 
       - name: Boot the server
+        id: boot
         shell: pwsh
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
         run: scripts/test-server.ps1 -MaxMemoryMB 5120 -TimeoutSeconds 900
 
       - name: Check recipes and progression
-        run: python scripts/check_pack.py
+        run: python scripts/check_pack.py --factory
 
       - name: Check that the quest files are current
         run: |
           python scripts/quests/gen_quests.py .
           git diff --exit-code --stat
+
+      - name: Upload the server recipe export
+        if: always() && steps.boot.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: server-recipe-export
+          path: .run/server/kubejs/exported/
+          if-no-files-found: error
 
       - name: Upload the server logs
         if: failure()
