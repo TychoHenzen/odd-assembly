@@ -74,10 +74,11 @@ QUESTS = [
           text=["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. "
                 "Ordinary steel rods still have their early crafting routes.",
                 "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with "
-                "a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. Keep it powered.",
+                "a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. "
+                "Keep it powered.",
                 "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
-                "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four long steel rods and "
-                "four brass casings, and gives three casings.",
+                "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, "
+                "four long steel rods and four brass casings, and gives three casings.",
                 "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing "
                 "across water. Route each quenched plate back to the crafter array's top-left recipe cell.",
                 "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but "

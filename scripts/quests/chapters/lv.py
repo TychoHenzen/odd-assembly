@@ -68,12 +68,14 @@ QUESTS = [
          text=["Every MV electric motor takes four cupronickel double wires, and only the wiremill makes them. "
                "The packer's and crafting-grid routes are gone, so the motor line waits for this machine.",
                "To automate it, feed cupronickel ingots from a chest with a hopper or conveyor, and point the output "
-               "side into a chest with a filtered pipe. Keep the wiremill powered; the LV machine can make the MV wire."]),
+               "side into a chest with a filtered pipe. Keep the wiremill powered; "
+               "the LV machine can make the MV wire."]),
     gate("bender", "LV Bender", 6, 0, item("gtceu:lv_bender"), after=["power"],
          text=["Every MV machine casing takes aluminium plates, and only a bender makes them from aluminium ingots. "
                "The cutter, extruder, fluid solidifier, forge hammer and crafting-grid routes are gone.",
                "To automate it, feed aluminium ingots from a chest with a hopper or conveyor, then point the bender's "
-               "output into a chest with a filtered pipe. Keep it powered; the LV machine can run this MV supply line."]),
+               "output into a chest with a filtered pipe. Keep it powered; "
+               "the LV machine can run this MV supply line."]),
     gate("assembler", "LV Assembler", 12, 5.25, item("gtceu:lv_assembler"),
          after=["power", "steam/lv_mechanism"],
          text=["The assembler makes better circuits and most machine parts. Its two robot arms and two conveyor "

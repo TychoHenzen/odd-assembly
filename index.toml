@@ -430,7 +430,7 @@ hash = "7ee295907ff73f12436532d7bd6046a421a2c2019447845f882438bd8027e30c"
 
 [[files]]
 file = "kubejs/server_scripts/gregtech_gates.js"
-hash = "c67d08c639e6311d2a7667bfc2c7a1c5e6218669181f741cb7690957412eeaba"
+hash = "ae587c1aa97b3d610acd1c1a17c46e2a7661ebac69628a22cfa254cbd9062000"
 
 [[files]]
 file = "kubejs/server_scripts/latex.js"
