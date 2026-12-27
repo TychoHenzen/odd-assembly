@@ -58,6 +58,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Select game checks for the pull request
+        id: games
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: scripts/ci-games.ps1 >> $env:GITHUB_OUTPUT
 
       - name: Set up Java
         id: java
@@ -110,6 +118,17 @@ jobs:
       - name: Check that the pack index is current
         run: git diff --exit-code --stat -- index.toml pack.toml
 
+      - name: Join the test world on a virtual display
+        if: inputs.client || steps.games.outputs.client == 'True'
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+          ALSOFT_DRIVERS: "null"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          pwsh -File scripts/install-test-client.ps1
+          test -f .run/server/world/level.dat
+          xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism"
+
       - name: Check recipes and progression
         run: python scripts/check_pack.py
 
@@ -121,23 +140,26 @@ jobs:
           python scripts/quests/gen_quests.py .
           git diff --exit-code --stat
 
-      - name: Join the test world on a virtual display
-        if: inputs.client
-        env:
-          JAVA17_HOME: ${{ steps.java.outputs.path }}
-          ALSOFT_DRIVERS: "null"
-          LIBGL_ALWAYS_SOFTWARE: "1"
-        run: |
-          pwsh -File scripts/install-test-client.ps1
-          xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism"
-
-      - name: Test the selected turtle group
-        if: inputs.turtles && inputs.turtles != 'none'
+      - name: Test the basic turtles
+        if: inputs.turtles == 'basic' || steps.games.outputs.basic == 'true'
         shell: pwsh
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
-          GROUP: ${{ inputs.turtles }}
-        run: scripts/test-turtles.ps1 -Group $env:GROUP
+        run: scripts/test-turtles.ps1 -Group basic
+
+      - name: Test the miniaturization fields
+        if: inputs.turtles == 'fields' || steps.games.outputs.fields == 'true'
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+        run: scripts/test-turtles.ps1 -Group fields
+
+      - name: Test the world recipes
+        if: inputs.turtles == 'world' || steps.games.outputs.world == 'true'
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+        run: scripts/test-turtles.ps1 -Group world
 
       - name: Upload the game logs
         if: failure()

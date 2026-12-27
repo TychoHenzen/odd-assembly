@@ -1,6 +1,6 @@
 """Tests for the checking tools. They need no server export.
 
-Usage: python scripts/test_checks.py
+Usage: python scripts/test_checks.py [--offline]
 """
 import collections
 import contextlib
@@ -48,6 +48,11 @@ from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main 
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
+
+OFFLINE = "--offline" in sys.argv
+if OFFLINE:
+    sys.argv.remove("--offline")
+    FormExportTest = unittest.skip("offline run, CI checks the fresh export")(FormExportTest)
 
 
 def world_sites():
@@ -483,7 +488,7 @@ class ReferenceTest(unittest.TestCase):
         for name, script in server_scripts().items():
             self.assertNotIn("compat/ae2/charged_certus_quartz", script, name)
         folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
-        if os.path.exists(os.path.join(folder, "recipes.json")):
+        if not OFFLINE and os.path.exists(os.path.join(folder, "recipes.json")):
             # The exported recipes are the ones the last server boot ended with.
             shipped = exports.load_exports(os.path.dirname(HERE))
             shipped.load_recipes()

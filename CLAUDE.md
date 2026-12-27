@@ -85,25 +85,29 @@ works through them. An idea enters through `dod-guard:add-backlog-idea` as a Bac
 `submit-draft-pr` opens the pull request, `review-pr` reviews it, and only `complete-pr`
 merges. Nobody pushes to `main`.
 
-Before a pull request is ready for review, a change must pass these checks:
+Archon pushes after implementation. Before that push, run `python scripts/test_checks.py --offline`,
+`ruff check scripts` and `packwiz refresh`. Commit on the issue branch and let Archon push.
+Do not start a local game or block the build on an unpublished commit. Report
+which hosted checks are pending. Once pushed, use the pull request's required
+server job to verify the following before merge:
 
 1. `test_checks.py` and `ruff check scripts`, always.
 2. `test-server.ps1`, then `gen_quests.py .` and `check_pack.py`, after a change to `kubejs/`,
    `config/`, `defaultconfigs/`, `mods/` or `scripts/quests/`. Commit the quest files.
-   Automated builds use GitHub Actions for game checks. Push the work branch with this
-   workflow and run `gh workflow run ci.yml --ref <branch>`. Add the inputs below as needed.
-   Verify the dispatched run's `headSha` is the published commit you need, then download
-   `server-recipe-export-<sha>` from that run to `.run/server/kubejs/exported/` with
-   `gh run download <run-id> -n server-recipe-export-<sha> -D .run/server/kubejs/exported`.
+   The job boots every PR, runs export-backed tests and checks generated files.
+   For stale quests or missing game checks on a published branch,
+   run `gh workflow run ci.yml --ref <branch>`. Add the inputs below as needed.
+   Run `pwsh -File scripts/hosted-export.ps1 -RunId <run-id>` to install the export for HEAD.
    Use dispatch, not pull request CI, for exports from the branch itself: pull request CI
    boots the prospective merge commit. The export can help fix stale quests or pack metadata
    even when CI is red. Run `packwiz refresh` after regenerating quests, then verify the new
    pushed commit. An export alone never counts as passing CI.
 3. `test-turtles.ps1` for each group that the change touches, after a change to a recipe in the
-   world, a field or a turtle program. Dispatch with `-f turtles=world`, `-f turtles=fields`
-   or `-f turtles=basic` for each affected group. Put its last line in the pull request.
+   world, a field or a turtle program. `scripts/ci-games.ps1` selects groups by changed path.
+   For any group it misses dispatch with `-f turtles=world`, `-f turtles=fields`
+   or `-f turtles=basic`. Put its last line in the pull request.
 4. `test-client.ps1` after a change to `mods/`, `kubejs/startup_scripts/` or `kubejs/assets/`.
-   Dispatch with `-f client=true` to join the server world on a virtual display. Require
+   CI joins the server world on a virtual display. To repeat, dispatch with `-f client=true`. Require
    the client to reach `Reloaded EMI in`. A skipped game step proves nothing.
 
 - The CI job `quality-guard` also wants each pull request to remove one old finding from the files it
