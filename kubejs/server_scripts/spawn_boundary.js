@@ -1,4 +1,7 @@
 const SPAWN_BOUNDARY_KEY = 'odd_spawn_boundary_level'
+// check_pack: ignore (dimension)
+const SPAWN_DIMENSION = 'minecraft:overworld'
+// check_pack: end
 const SPAWN_BOUNDARY_CENTER_X = 'odd_spawn_boundary_center_x'
 const SPAWN_BOUNDARY_CENTER_Z = 'odd_spawn_boundary_center_z'
 const SPAWN_BOUNDARY_TIERS = {
@@ -33,7 +36,7 @@ function drawSpawnBoundary(server, level, block, replace) {
     for (let y = bottom; y <= top; y += 200) {
       const endY = Math.min(y + 199, top)
       server.runCommandSilent(
-        `execute in minecraft:overworld run fill ${x1} ${y} ${z1} ${x2} ${endY} ${z2} ${block} replace ${replace}`
+        `execute in ${SPAWN_DIMENSION} run fill ${x1} ${y} ${z1} ${x2} ${endY} ${z2} ${block} replace ${replace}`
       )
     }
   }
@@ -88,13 +91,13 @@ ServerEvents.commandRegistry(event => {
 })
 
 BlockEvents.placed(event => {
-  if (String(event.level.dimension) !== 'minecraft:overworld') return
+  if (String(event.level.dimension) !== SPAWN_DIMENSION) return
   if (!event.player || event.player.isCreative()) return
   if (!isInsideSpawnBoundary(event.player.server, event.block.pos)) event.cancel()
 })
 
 BlockEvents.broken(event => {
-  if (String(event.level.dimension) !== 'minecraft:overworld') return
+  if (String(event.level.dimension) !== SPAWN_DIMENSION) return
   if (!event.player) return
   if (!isInsideSpawnBoundary(event.player.server, event.block.pos)
     || event.block.id === 'compactmachines:wall') event.cancel()
