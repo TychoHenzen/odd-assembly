@@ -68,10 +68,8 @@ function Enter-GameLock {
     $script:gameLock = New-Object System.Threading.Mutex($false, 'Global\OddAssemblyGame')
     try {
         if ($script:gameLock.WaitOne(0)) { return }
-        Write-Host 'Another test server or client is running. Waiting for it, for at most 6 minutes.'
-        if (-not $script:gameLock.WaitOne([TimeSpan]::FromMinutes(6))) {
-            throw 'BUSY: another test server or client is still running. Nothing was tested. Run this again.'
-        }
+        Write-Host 'Another test server or client is running. Waiting for it to finish.'
+        $script:gameLock.WaitOne()
     }
     catch [System.Threading.AbandonedMutexException] {
         # Its owner died, and the lock is ours now.

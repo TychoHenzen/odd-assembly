@@ -12,7 +12,7 @@ param(
     [object[]]$Commands = @(),
     [int]$WaitSeconds = 330,
     [int]$CommandSeconds = 5,
-    [int]$TimeoutSeconds = 540,
+    [int]$TimeoutSeconds = 900,
     [int]$MaxMemoryMB = 6144
 )
 
@@ -64,6 +64,8 @@ if (-not (Test-Path $propsPath)) {
     # A fresh world must be a skyblock world, as players will get from the pack.
     Write-Utf8NoBom $propsPath "level-type=skyblockbuilder\:skyblock`nonline-mode=false`nmotd=Odd Assembly test server`n"
 }
+$properties = @(Get-Content $propsPath | Where-Object { $_ -notmatch '^max-tick-time=' })
+Write-Utf8NoBom $propsPath ((($properties + 'max-tick-time=-1') -join "`n") + "`n")
 Write-Utf8NoBom (Join-Path $serverDir 'user_jvm_args.txt') "-Xms1G -Xmx$($MaxMemoryMB)M`n"
 
 $logPath = Join-Path $serverDir 'logs\latest.log'

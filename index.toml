@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = ".editorconfig"
+hash = "dc16a11408df803928efbb5218f5c58e6e257304f901dee0cff1231db93c4ee2"
+
+[[files]]
 file = "config/almostunified/unify.json"
 hash = "35daff5b6299cf2a92ace34d6c42e14db5c46d5246a1b39d2afef7fa68df3116"
 
@@ -50,7 +54,7 @@ hash = "17f38a4a0d3b9699705ba5b28f0417e05510dc4e7b82eac026a9ce3edc35a67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "3698fd8272c2c416837a28e2d15d640ed6d432c322fb95e3deb75e0fb0837e8f"
+hash = "6a78e1cd94975ae546ebeccd8f7b4f30ec07b5225c68ef27157c1714e819ea5d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -294,7 +298,7 @@ hash = "562bf6cc9810d2d902fab277f02f6d86bcc1e2b5ad22cfc90ff71bff2c4b0868"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/bake.lua"
-hash = "ce4743adcd9950478d4c09ccb84218f2b2cc0f895f6a2a475876abc166e9c70a"
+hash = "ea92eb423e69ee092cc5111791f257462122fe88c1dcefce3b679d4372926268"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/blast.lua"

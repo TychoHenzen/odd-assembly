@@ -573,7 +573,7 @@ after a recipe change.
 | Machine cores | 60 (15 fields) | `field forge_core` and so on |
 | Wiring harnesses | 15 | Advanced auto table |
 | MV mechanisms | 63 | Deployer line |
-| Doped junctions | 137 (34 piles, 136000 mana) | Dropper and hopper on a mana pool |
+| Doped junctions | 137 (35 piles, 140000 mana) | Dropper and hopper on a mana pool |
 | Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
 | Developed wafers | 161 | Create spout and a lit stream, or two pools |
 | Silicon seeds | 80 (40 grown clusters) | `tend crystals` |

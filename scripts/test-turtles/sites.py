@@ -225,7 +225,7 @@ def world(sites):
     sites.chest(4086, 100, 4007, [("gtceu:steel_rod", 16), ("minecraft:coal", 1)])
     sites.turtle(4086, 100, 4008, ["strike steel 1"])
     sites.expect(4086, 100, 4007, ("gtceu:magnetic_steel_rod", 16))
-    sites.add("schedule function odd_test:storm 22s")
+    sites.add("schedule function odd_test:storm 2s")
     chisel_site(sites, 4092, 4011)
     station_site(sites, 4034, 4012)
     smithing_site(sites, 4050, 4013)

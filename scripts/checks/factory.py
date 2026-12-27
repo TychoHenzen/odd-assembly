@@ -1,6 +1,7 @@
 """Works out what an MV factory takes from each of the pack's own crafts. The numbers show
 whether a craft is a step in a supply chain or a toll that a player pays once."""
 from collections import Counter
+from math import ceil
 
 # ASSUMPTION: 60 machines, split the way a player who automates every MV line would build them,
 # with one blast furnace, a stock of circuits and a first ME network that autocrafts for them.
@@ -72,4 +73,4 @@ def print_factory(cost, recipe, priced):
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]
-            print(f"  {name}: {count:.0f} crafts for " + ", ".join(f"{items[key]:.0f} {key}" for key in made))
+            print(f"  {name}: {ceil(count)} crafts for " + ", ".join(f"{items[key]:.0f} {key}" for key in made))

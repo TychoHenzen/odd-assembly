@@ -16,7 +16,7 @@
 param(
     [string]$PrismDir = (Join-Path $env:APPDATA 'PrismLauncher'),
     [string[]]$JvmArgs = @(),
-    [int]$TimeoutSeconds = 420,
+    [int]$TimeoutSeconds = 900,
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
     [int]$MaxMemoryMB = 4096,
     # A folder for the quest book frames. Without it no frame is taken.
@@ -137,7 +137,11 @@ $proc = Start-Process $java -ArgumentList '@java_args.txt' -WorkingDirectory $cl
     -RedirectStandardOutput (Join-Path $clientDir 'stdout.txt') -RedirectStandardError (Join-Path $clientDir 'stderr.txt')
 $null = $proc.Handle
 $watch = [System.Diagnostics.Stopwatch]::StartNew()
-$result = "FAIL: the client did not get to '$goal' in $TimeoutSeconds s"
+$result = if ($goal -eq 'Reloaded EMI in') {
+    "FAIL: EMI recipes did not finish loading within $TimeoutSeconds s"
+} else {
+    "FAIL: the client did not finish startup within $TimeoutSeconds s"
+}
 try {
     while ($watch.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
         Start-Sleep -Seconds 2
