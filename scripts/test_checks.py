@@ -748,6 +748,31 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual((stall["progression_mode"], buy["dependencies"]), ("linear", [first["id"]]))
         self.assertEqual((buy["rewards"][0]["team_reward"], buy["tasks"][0]["consume_items"]), (True, True))
 
+    def test_spawn_expansion_rewards_follow_the_tier_coin_rewards(self):
+        modules = {}
+        for (chapter, key), tier in gen_quests.SPAWN_EXPANSION_QUESTS.items():
+            source = importlib.import_module(f"chapters.{chapter}")
+            self.assertEqual([entry["key"] for entry in source.QUESTS].count(key), 1)
+            modules.setdefault(chapter, types.SimpleNamespace(QUESTS=[]))
+            modules[chapter].QUESTS.append({"key": key, "rewards": [reward("a:coin")]})
+
+        gen_quests.add_spawn_expansion_rewards(modules)
+
+        for (chapter, key), tier in gen_quests.SPAWN_EXPANSION_QUESTS.items():
+            rewards = next(entry["rewards"] for entry in modules[chapter].QUESTS if entry["key"] == key)
+            self.assertEqual(rewards[0], reward("a:coin"))
+            self.assertEqual(rewards[1]["command"], f"/execute as {{p}} run odd_spawn_expand {tier}")
+            identity = {"key": key}
+            generated = " ".join(gen_quests.quest_snbt(chapter, {
+                "key": key, "title": key, "x": 0, "y": 0, "tasks": [], "text": [],
+                "after": [], "rewards": rewards, "choice": [], "icon": None, "repeat": False,
+                "cooldown": 0, "any_of": False, "subtitle": None, "shape": None, "size": None,
+                "hide_lines": False, "optional": False, "hidden": False
+            }))
+            self.assertIn(f'id: "{gen_quests.part_id(chapter, identity, "reward", 0)}"', generated)
+            self.assertIn(f'id: "{gen_quests.part_id(chapter, identity, "reward", 1)}"', generated)
+            self.assertIn(f'command: "/execute as {{p}} run odd_spawn_expand {tier}"', generated)
+
     def test_writes_nothing_for_a_part_that_no_shop_sells(self):
         self.modules["one"].QUESTS.append(quest("emitter", "MV Emitter", 4, 0, item("gtceu:mv_emitter"), text="T"))
         gen_quests.load_exports = lambda root: types.SimpleNamespace(**dict(vars(fake_exports()), items={
