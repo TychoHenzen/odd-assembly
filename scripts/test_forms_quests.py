@@ -26,7 +26,9 @@ class FormQuestTest(unittest.TestCase):
             self.assertNotIn("To automate it", text[0], form)
 
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
-        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
+        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke", "brewery", "fermenter",
+                                                "gas_collector", "air_scrubber"],
+                   ("mv", "mv_pump"): ["plant_fibre"],
                    ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt"],
                    ("electronics", "crystal_bed"): ["soil"]}
         for (chapter, key), gates in needing.items():

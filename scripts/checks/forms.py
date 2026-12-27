@@ -18,6 +18,10 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
+    "brewery": {"gtceu:brewery"},
+    "fermenter": {"gtceu:fermenter"},
+    "gas collector": {"gtceu:gas_collector"},
+    "air scrubber": {"gtceu:air_scrubber"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"

@@ -34,7 +34,7 @@ ServerEvents.recipes(event => {
   event.remove({ output: 'gtceu:phenolic_circuit_board' })
   event.recipes.gtceu.assembler('odd:phenolic_board')
     .itemInputs('2x odd:smoked_sawdust', 'bloodmagic:blankslate')
-    .inputFluids('gtceu:glue 100', 'odd:molten_resin 100')
+    .inputFluids('gtceu:glue 100', 'odd:molten_resin 100', 'odd:fermented_mash 100', 'odd:scrubbed_air 100')
     .itemOutputs('2x gtceu:phenolic_circuit_board')
     .duration(300)
     .EUt(30)

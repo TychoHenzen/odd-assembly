@@ -398,7 +398,7 @@ hash = "98abdabe51bd788b862cc8af6d499c54319afec612bd79bc700b65990608ea9d"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "1b230cd991f6d51ffbe2b799aa3b133e4eb67ee506f7a3e72e8f78daae6c2b4d"
+hash = "cf0380dd35a26f8f9b037fed37a831916a6e1673e6096c5f7d31067e1d1fff55"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
@@ -439,6 +439,10 @@ hash = "5fd3765118109b05b86147b8b2e3acebb8ce6b06b3b0657ff17b00d1487cfb11"
 [[files]]
 file = "kubejs/server_scripts/materials.js"
 hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
+
+[[files]]
+file = "kubejs/server_scripts/mv_machine_gates.js"
+hash = "44bd74d85e488e703e16e3222a93eaec9a500d02ad6eb0247e971b217f153ad9"
 
 [[files]]
 file = "kubejs/server_scripts/nihilo.js"
@@ -486,7 +490,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "05bbc6b64b2d9a30af22022d11aba27b9b4eca3702f67a69582588672024bc15"
+hash = "33becf2fff24fe183bbc69547234c17bb6d874411e6a9e12f880e8034cd2c4da"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

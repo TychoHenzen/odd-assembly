@@ -85,3 +85,21 @@ class FormScriptsTest(unittest.TestCase):
         # Keeps: the crystal bed has no shaped recipe, so the dirt block cannot be skipped.
         self.assertNotIn("event.shaped('odd:crystal_bed'", script("lychee.js"))
         self.assertIn("event.recipes.gtceu.assembler('odd:crystal_bed')", script("lychee.js"))
+
+    def test_the_four_gregtech_forms_feed_the_phenolic_board_line(self):
+        text = script("mv_machine_gates.js")
+        expected = {
+            "brewery": "odd:brewery_mash",
+            "fermenter": "odd:fermented_mash",
+            "gas_collector": "odd:collected_air",
+            "air_scrubber": "odd:scrubbed_air",
+        }
+        for machine, output in expected.items():
+            with self.subTest(machine):
+                self.assertIn(f"event.recipes.gtceu.{machine}('odd:{output.split(':')[1]}'", text)
+                self.assertIn(f".outputFluids('{output} 100')", text)
+        self.assertIn(".itemInputs('minecraft:oak_log')", text)
+        self.assertIn(".itemInputs('gtceu:fluid_filter')", text)
+        self.assertIn(".itemInputs('gtceu:charcoal_dust')", text)
+        board = script("blood_magic.js")
+        self.assertIn("'odd:fermented_mash 100', 'odd:scrubbed_air 100'", board)

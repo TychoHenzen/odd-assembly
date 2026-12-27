@@ -51,9 +51,33 @@ QUESTS = [
                "the pattern encoding terminal, put it into a pattern provider that touches a molecular "
                "assembler, and ask the network for plungers. The assembler forges them from the bolts, rods "
                "and plates in the network with no player near it."]),
-    quest("good_circuit", "Good Circuit", 4, 4.75, item("gtceu:good_electronic_circuit", 2),
+    gate("brewery", "Brewery Mash", 7.5, 14, fluid("odd:brewery_mash", 1000),
+         after=["mv_pump"],
+         text=["The brewery turns oak logs and water into mash for the phenolic circuit-board line. Run the recipe in an MV "
+               "brewery; every batch of boards needs it before the fermenter can do its part.",
+               "To automate it, feed oak logs from a chest and water through a fluid pipe, then pipe the mash into an MV "
+               "fermenter. Keep the output in a tank so the board assembler never waits for it."]),
+    gate("fermenter", "Fermented Mash", 9.5, 14, fluid("odd:fermented_mash", 1000),
+         after=["brewery"],
+         text=["The fermenter turns brewery mash into the substrate used by every phenolic circuit-board batch. A brewery "
+               "cannot make this fluid on its own.",
+               "To automate it, pipe brewery mash into an MV fermenter and route the fermented mash to the board "
+               "assembler. A tank between them buffers both machines."]),
+    gate("gas_collector", "Collected Air", 7.5, 17, fluid("odd:collected_air", 1000),
+         after=["mv_pump"],
+         text=["The gas collector takes air from the overworld and supplies the phenolic-board line. It needs to run in "
+               "the overworld; an imported tank is not a substitute for collecting it.",
+               "To automate it, supply a fluid filter from a chest, power an MV gas collector, and pipe its output into "
+               "an MV air scrubber. Keep the collector and scrubber loaded with the board line."]),
+    gate("air_scrubber", "Scrubbed Air", 9.5, 17, fluid("odd:scrubbed_air", 1000),
+         after=["gas_collector"],
+         text=["The air scrubber uses charcoal dust to clean collected air. The phenolic-board assembler needs the "
+               "scrubbed output, not raw air.",
+               "To automate it, pipe collected air into an MV air scrubber, feed charcoal dust from a chest, and send "
+               "the scrubbed air to the board assembler."]),
+    quest("good_circuit", "Good Circuit", 12, 6.25, item("gtceu:good_electronic_circuit", 2),
           after=["blood/slate", "lv/assembler", "electronics/diodes", "lv/chem", "glass_wool", "resin",
-                 "smoke"],
+                 "smoke", "brewery", "fermenter", "gas_collector", "air_scrubber"],
           hide_lines=True,
           text=["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, "
                 "smoked sawdust, glue and a little molten resin into two bare boards. One slate makes two boards. The "
@@ -85,11 +109,11 @@ QUESTS = [
                "hulls take dozens of them.",
                "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls "
                "go into each field of cores. The chapter Miniaturization goes on from here."]),
-    quest("mv_emitter", "MV Emitter", 12, 0.25, item("gtceu:mv_emitter"),
+    quest("mv_emitter", "MV Emitter", 14, 0.25, item("gtceu:mv_emitter"),
           after=["botania/elemental_runes", "good_circuit"],
           text="An assembler makes the emitter, and an LV assembler is enough. It takes a rune of fire and a rune of "
                "air."),
-    quest("mv_sensor", "MV Sensor", 12, 7, item("gtceu:mv_sensor"),
+    quest("mv_sensor", "MV Sensor", 14, 7, item("gtceu:mv_sensor"),
           after=["botania/elemental_runes", "good_circuit", "aluminium"],
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
@@ -107,17 +131,17 @@ QUESTS = [
           after=["mv_motor", "blood/heart_valve", "plant_fibre"],
           text="An MV pump beats with two heart valves from the blood altar, and two bundles of plant fibre seal it. "
                "Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."),
-    gate("mv_assembler", "MV Assembler", 8, 4.75, item("gtceu:mv_assembler"), hide_lines=True,
+    gate("mv_assembler", "MV Assembler", 15, 3.25, item("gtceu:mv_assembler"), hide_lines=True,
          after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "plunger"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you "
                "craft anything by hand from here on."]),
-    quest("mv_power", "MV Power", 6, 8.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
+    quest("mv_power", "MV Power", 15, 8.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
           text=["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good "
                 "enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that "
                 "has too little power loses its progress, so watch the first long recipes."]),
-    quest("ebf_mv", "A Stronger Furnace", 10, 5.5, item("gtceu:mv_energy_input_hatch", 2),
+    quest("ebf_mv", "A Stronger Furnace", 17, 5.5, item("gtceu:mv_energy_input_hatch", 2),
           after=["mv_power", "electronics/engraver", "mv_assembler"],
           text="Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, "
                "such as kanthal. Everything else runs faster."),
@@ -141,21 +165,21 @@ QUESTS = [
                     "Failure: a network that orders all circuits at once drains every buffer, and then the slowest line "
                     "decides. Keep a stock and refill it, instead of ordering when you need them."],
               choice=[reward("ae2:logic_processor", 8), reward("odd:developed_wafer", 8), reward("bloodmagic:blankslate", 16)]),
-    quest("mv_chem", "MV Chemical Reactor", 10, 7.75, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"], hide_lines=True,
+    quest("mv_chem", "MV Chemical Reactor", 15, 10.5, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"], hide_lines=True,
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
                "saves half of the glue in hulls and three quarters of the gallium in junction diodes."),
-    quest("polyethylene", "Polyethylene", 6, 2.5, item("gtceu:polyethylene_plate", 8),
+    quest("polyethylene", "Polyethylene", 14, 2.5, item("gtceu:polyethylene_plate", 8),
           after=["miniature/core_stock", "good_circuit"],
           text=["Ethylene and oxygen in a chemical reactor. Ethylene comes from ethanol, which wood tar and plants give, or "
                 "from oil.",
                 "The fluid insulates hulls and diodes, and the sheets go into pipes and casings. This is where the "
                 "pack changes from smithing to chemistry."]),
-    quest("milestone", "Milestone 1 Complete", 16, 7.75, check(), shape="gear", size=2,
+    quest("milestone", "Milestone 1 Complete", 18, 12, check(), shape="gear", size=2,
           after=["ae2/autocraft", "integrated", "mv_chem", "mv_motor", "mv_sensor", "miniature/automate", "pocket/large_room"],
           text=["Look around. There is a kiln, a cave of crystals, a pool that eats latex, a rod that waits for a storm, an "
                 "altar, and a factory inside a box.",
                 "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
-    quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"),
+    quest("drilling_rig", "Oil from the Void", 17, 9.25, item("gtceu:mv_fluid_drilling_rig"),
           after=["mv_chem", "mv_assembler"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
@@ -170,7 +194,7 @@ QUESTS = [
           after=["mv_ores", "sifting/diamond_mesh", "sifting/rocks"],
           text="In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, "
                "because the pieces are rare."),
-    quest("mv_storage", "Advanced Storage", 5.75, 1,
+    quest("mv_storage", "Advanced Storage", 14, 1,
           [item("functionalstorage:netherite_upgrade"), item("toms_storage:ts.adv_wireless_terminal")],
           after=["good_circuit", "aluminium", "steam/steel_drawers", "sifting/terminal"], optional=True,
           text="The last drawer upgrade and the long range wireless terminal need aluminium plates and MV "

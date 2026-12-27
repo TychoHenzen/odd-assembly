@@ -22,10 +22,20 @@ GATES = [
     ("barrel solidifying", "odd:salt_crust", "salt", "ae2", "ae2.js", "ae2:logic_processor"),
     ("composting", "allthecompressed:dirt_2x", "soil", "electronics", "lychee.js", "odd:crystal_bed"),
     ("falling anvil", "odd:carbon_sheet", "carbon_sheet", "mv", "create.js", "gtceu:mv_machine_casing"),
+    ("brewery", "fluid:odd:brewery_mash", "brewery", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("fermenter", "fluid:odd:fermented_mash", "fermenter", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("gas collector", "fluid:odd:collected_air", "gas_collector", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("air scrubber", "fluid:odd:scrubbed_air", "air_scrubber", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
-GATED_INSTEAD = {"composting": "odd:crystal_bed"}
+GATED_INSTEAD = {
+    "composting": "odd:crystal_bed",
+    "brewery": "gtceu:good_electronic_circuit",
+    "fermenter": "gtceu:good_electronic_circuit",
+    "gas collector": "gtceu:good_electronic_circuit",
+    "air scrubber": "gtceu:good_electronic_circuit",
+}
 
 
 def script(name):
