@@ -42,6 +42,7 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_plastic_etching import PlasticEtchingTest  # noqa: E402, F401
 from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -78,42 +79,6 @@ def fake_exports():
         recipes=[{"id": "a:stone_recipe", "json": {}}, {"id": "odd:macerator/new", "json": {}},
                  {"id": "a:macerate_stone", "json": {"category": "gtceu:macerator_recycling"}}],
         removed_recipe_ids={"a:old", "a:stone_recipe", "a:macerate_stone"}, recipe_types={"a:crushing"})
-
-
-class PlasticEtchingTest(unittest.TestCase):
-    def recipe(self, items):
-        return {
-            "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
-            "json": {
-                "inputs": {"item": [
-                    {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
-                    for item in items]},
-                "outputs": {"item": [
-                    {"content": {"type": "gtceu:sized", "count": 1,
-                                 "ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
-            }
-        }
-
-    def problems(self, recipes):
-        return check_pack.plastic_etching_problems(types.SimpleNamespace(recipes=recipes))
-
-    def test_every_final_plastic_etching_recipe_takes_a_bare_board_and_no_slate(self):
-        recipe = self.recipe(("gtceu:plastic_circuit_board", "gtceu:silver_foil", "odd:glass_wool"))
-        self.assertEqual(self.problems([recipe]), [])
-
-    def test_rejects_a_plastic_etching_recipe_that_takes_a_slate(self):
-        recipe = self.recipe(("gtceu:plastic_circuit_board", "bloodmagic:reinforcedslate"))
-        self.assertEqual(self.problems([recipe]), ["the plastic printed-board recipe "
-                                                  "gtceu:chemical_reactor/plastic_printed_circuit_board takes a slate"])
-
-    def test_rejects_a_plastic_etching_recipe_without_a_bare_board(self):
-        recipe = self.recipe(("gtceu:silver_foil", "odd:glass_wool"))
-        self.assertEqual(self.problems([recipe]), ["the plastic printed-board recipe "
-                                                  "gtceu:chemical_reactor/plastic_printed_circuit_board does not take a "
-                                                  "bare plastic board"])
-
-    def test_requires_a_final_plastic_etching_recipe(self):
-        self.assertEqual(self.problems([]), ["no recipe etches a plastic board into a plastic printed board"])
 
 
 class SolverTest(unittest.TestCase):
@@ -453,21 +418,18 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("'botania:rune_water', 'botania:rune_earth'", script)
 
     def test_every_plastic_board_recipe_takes_a_reinforced_slate(self):
-        script = server_scripts()["blood_magic.js"]
+        script = server_scripts()["plastic_boards.js"]
         remove = "event.remove({ output: 'gtceu:plastic_circuit_board' })"
         self.assertEqual(script.count(remove), 1)
-        plastic = script[script.index(remove):script.index("The printed board takes")]
-        self.assertIn("'bloodmagic:reinforcedslate'", plastic)
-        self.assertIn("'8x #forge:foils/copper'", plastic)
-        self.assertIn("'#forge:sulfuric_acid 500'", plastic)
-        self.assertIn("'2x gtceu:plastic_circuit_board'", plastic)
-        self.assertIn("['chemical_reactor', 'large_chemical_reactor']", plastic)
+        self.assertIn("'bloodmagic:reinforcedslate'", script)
+        self.assertIn("'8x #forge:foils/copper'", script)
+        self.assertIn("'#forge:sulfuric_acid 500'", script)
+        self.assertIn("'2x gtceu:plastic_circuit_board'", script)
+        self.assertIn("['chemical_reactor', 'large_chemical_reactor']", script)
         for material in ("polyethylene", "polyvinyl_chloride", "polybenzimidazole",
                          "polytetrafluoroethylene"):
-            self.assertIn(material, plastic)
-            self.assertIn("`2x #forge:plates/${plastic}`", plastic)
-        printed = script[script.index("The printed board takes"):script.index("A heart valve")]
-        self.assertNotIn("reinforcedslate", printed)
+            self.assertIn(material, script)
+            self.assertIn("`2x #forge:plates/${plastic}`", script)
 
     def test_the_quests_put_the_slate_in_the_bare_board(self):
         wanted = {("mv", "good_circuit"): ("assembler", "two"), ("blood", "slate_line"): ("assembler", "two"),
