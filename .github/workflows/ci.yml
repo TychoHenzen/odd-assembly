@@ -72,11 +72,6 @@ jobs:
           go install github.com/packwiz/packwiz@170b22d78595
           go env GOPATH | sed 's|$|/bin|' >> "$GITHUB_PATH"
 
-      - name: Check that the pack index is current
-        run: |
-          packwiz refresh
-          git diff --exit-code --stat
-
       # The mods and Forge's libraries take most of the job, and they change only with these files.
       - name: Restore the server's downloads
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -93,6 +88,17 @@ jobs:
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
         run: scripts/test-server.ps1 -MaxMemoryMB 5120 -TimeoutSeconds 900
+
+      - name: Upload the server recipe export
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: server-recipe-export-${{ github.sha }}
+          path: .run/server/kubejs/exported/*.json
+          include-hidden-files: true
+          if-no-files-found: error
+
+      - name: Check that the pack index is current
+        run: git diff --exit-code --stat -- index.toml pack.toml
 
       - name: Check recipes and progression
         run: python scripts/check_pack.py

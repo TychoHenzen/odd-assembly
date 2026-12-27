@@ -85,11 +85,20 @@ works through them. An idea enters through `dod-guard:add-backlog-idea` as a Bac
 `submit-draft-pr` opens the pull request, `review-pr` reviews it, and only `complete-pr`
 merges. Nobody pushes to `main`.
 
-Before you push, a change must pass the same checks as CI (`.github/workflows/ci.yml`):
+Before a pull request is ready for review, a change must pass these checks:
 
 1. `test_checks.py` and `ruff check scripts`, always.
 2. `test-server.ps1`, then `gen_quests.py .` and `check_pack.py`, after a change to `kubejs/`,
    `config/`, `defaultconfigs/`, `mods/` or `scripts/quests/`. Commit the quest files.
+   For headless server checks, use GitHub Actions when the local machine is busy. Push to
+   a branch that includes the current CI workflow and run `gh workflow run ci.yml --ref <branch>`.
+   Verify the dispatched run's `headSha` is the published commit you need, then download
+   `server-recipe-export-<sha>` from that run to `.run/server/kubejs/exported/` with
+   `gh run download <run-id> -n server-recipe-export-<sha> -D .run/server/kubejs/exported`.
+   Use dispatch, not pull request CI, for exports from the branch itself: pull request CI
+   boots the prospective merge commit. The export can help fix stale quests or pack metadata
+   even when CI is red. Run `packwiz refresh` after regenerating quests, then verify the new
+   pushed commit. An export alone never counts as passing CI.
 3. `test-turtles.ps1` for each group that the change touches, after a change to a recipe in the
    world, a field or a turtle program. CI does not run it, so put its last line in the pull request.
 4. `test-client.ps1` after a change to `mods/`, `kubejs/startup_scripts/` or `kubejs/assets/`. CI
@@ -99,8 +108,9 @@ Before you push, a change must pass the same checks as CI (`.github/workflows/ci
   touches, and it reports every new `TestCase` class as dead code. Add tests to a class in
   `test_checks.py` that exists.
 - A worktree works without setup. The scripts copy Forge and the mods from the main checkout.
-- One game runs at a time on this machine. The scripts wait for each other, and one that
-  prints BUSY tested nothing, so run it again.
+- Keep local test games sequential. If the owner is playing another pack, use the hosted
+  server export rather than asking them to close Minecraft. A local `BUSY` tested nothing.
+  The hosted export does not replace the required turtle or client checks.
 - `index.toml`, the hash in `pack.toml` and the files in `config/ftbquests/quests/` are generated.
   On a merge conflict in them, take either side and run `packwiz refresh` and `gen_quests.py`
   (after a boot) again. Never merge them by hand.
