@@ -29,7 +29,7 @@ changes the design, update the roadmap in the same commit.
 - `python scripts/check_pack.py` checks that every ID in `kubejs/` and the quest
   files exists and that a player can reach every item a quest asks for. It exits
   with 1 on a problem and prints the nearest missing ingredients. Run it before
-  every commit that touches recipes or quests.
+  marking recipe or quest changes ready for review. A draft branch may be pushed to get a fresh export.
   - It also refuses a quest that does not come after the quests whose items it cannot be done
     without (`scripts/checks/needs.py`). The line names the quest, the item and the quest it lacks. Add
     the missing quest to the `after` of the quest. The shop chapters are left out.
@@ -90,8 +90,8 @@ Before a pull request is ready for review, a change must pass these checks:
 1. `test_checks.py` and `ruff check scripts`, always.
 2. `test-server.ps1`, then `gen_quests.py .` and `check_pack.py`, after a change to `kubejs/`,
    `config/`, `defaultconfigs/`, `mods/` or `scripts/quests/`. Commit the quest files.
-   For headless server checks, use GitHub Actions when the local machine is busy. Push to
-   a branch that includes the current CI workflow and run `gh workflow run ci.yml --ref <branch>`.
+   Automated builds use GitHub Actions for game checks. Push the work branch with this
+   workflow and run `gh workflow run ci.yml --ref <branch>`. Add the inputs below as needed.
    Verify the dispatched run's `headSha` is the published commit you need, then download
    `server-recipe-export-<sha>` from that run to `.run/server/kubejs/exported/` with
    `gh run download <run-id> -n server-recipe-export-<sha> -D .run/server/kubejs/exported`.
@@ -100,17 +100,18 @@ Before a pull request is ready for review, a change must pass these checks:
    even when CI is red. Run `packwiz refresh` after regenerating quests, then verify the new
    pushed commit. An export alone never counts as passing CI.
 3. `test-turtles.ps1` for each group that the change touches, after a change to a recipe in the
-   world, a field or a turtle program. CI does not run it, so put its last line in the pull request.
-4. `test-client.ps1` after a change to `mods/`, `kubejs/startup_scripts/` or `kubejs/assets/`. CI
-   does not run this either.
+   world, a field or a turtle program. Dispatch with `-f turtles=world`, `-f turtles=fields`
+   or `-f turtles=basic` for each affected group. Put its last line in the pull request.
+4. `test-client.ps1` after a change to `mods/`, `kubejs/startup_scripts/` or `kubejs/assets/`.
+   Dispatch with `-f client=true` to join the server world on a virtual display. Require
+   the client to reach `Reloaded EMI in`. A skipped game step proves nothing.
 
 - The CI job `quality-guard` also wants each pull request to remove one old finding from the files it
   touches, and it reports every new `TestCase` class as dead code. Add tests to a class in
   `test_checks.py` that exists.
 - A worktree works without setup. The scripts copy Forge and the mods from the main checkout.
-- Keep local test games sequential. If the owner is playing another pack, use the hosted
-  server export rather than asking them to close Minecraft. A local `BUSY` tested nothing.
-  The hosted export does not replace the required turtle or client checks.
+- Keep local test games sequential. Leave other packs running. On `BUSY` or a paging
+  failure (errno 1455), use the hosted checks above. Never ask the owner to close Minecraft.
 - `index.toml`, the hash in `pack.toml` and the files in `config/ftbquests/quests/` are generated.
   On a merge conflict in them, take either side and run `packwiz refresh` and `gen_quests.py`
   (after a boot) again. Never merge them by hand.
@@ -125,9 +126,6 @@ Before a pull request is ready for review, a change must pass these checks:
   the owner's screen and hangs. The scripts run it through the bootstrap jar.
 - `scripts\deploy-prism.ps1` writes to `%APPDATA%\PrismLauncher`, so run it in
   the owner's terminal with `run_in_terminal`, not in the sandboxed shell.
-- If the owner's Minecraft is running, a second JVM can fail with "paging file
-  too small" (errno 1455). When a boot fails that way, ask the owner to close
-  the game rather than retrying.
 - `.gitattributes` sets `* -text`, so files stay byte-exact and packwiz
   hashes match on every clone. Never convert line endings.
 - Some mods block automatic downloads through the CurseForge API. Their jars
