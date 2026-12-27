@@ -42,7 +42,7 @@ changes the design, update the roadmap in the same commit.
   - `scripts/checks/recipes.py` holds one adapter per recipe type. Create, Botania,
     Blood Magic and Lychee have a module of their own next to it, which also lists
     what players do with the mod without a recipe. Add an adapter for each type that
-    the check says it has no adapter for, and a test in `scripts/test_checks.py`.
+    the check says it has no adapter for, and a test in the matching `scripts/test_checks_*.py` module.
   - `scripts/checks/world.py` lists the starting resources and what players can do
     without a recipe, such as farming and mob drops.
   - `scripts/checks/allowlist.txt` holds accepted exceptions, each with a reason.
