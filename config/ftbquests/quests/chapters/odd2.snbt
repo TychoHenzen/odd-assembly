@@ -33,7 +33,7 @@
 		}
 		{
 			dependencies: ["5408D9ED68E91279" "240396A5FEBC867D"]
-			description: ["An anvil that lands on a block of metal flattens it into eight plates, and one ingot of the nine is lost. A hammer in your hand wastes half of the metal. The anvil is made of plates itself, so press the first ones in the steam compressor." "" "It works for iron, wrought iron, copper, tin, bronze, steel, lead, silver, gold, invar and aluminium. Your first bronze and steel machines need plates by the stack, long before you own a bender."]
+			description: ["An anvil that lands on a block of metal flattens it into eight plates, and one ingot of the nine is lost. A hammer in your hand wastes half of the metal. The anvil is made of plates itself, so press the first ones in the steam compressor." "" "It works for iron, wrought iron, copper, tin, bronze, steel, lead, silver, gold and invar. Your first bronze and steel machines need plates by the stack. Aluminium plates need an LV bender instead."]
 			id: "55CCC34ED781E6A4"
 			rewards: [{ count: 2, id: "5CB82375B4AE27AA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "0F0063F893359F2A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "12D1199E092DFC37", item: "gtceu:bronze_block", type: "item" } { count: 16L, id: "2C0F3DE47E8E046D", item: "gtceu:bronze_plate", type: "item" }]
