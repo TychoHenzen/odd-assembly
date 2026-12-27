@@ -38,6 +38,20 @@ ServerEvents.recipes(event => {
     .itemOutputs('2x gtceu:phenolic_circuit_board')
     .duration(300)
     .EUt(30)
+  // Every plastic grade keeps its chemistry and reactor choices, but takes one reinforced
+  // slate and makes two bare boards from twice GregTech's other inputs.
+  event.remove({ output: 'gtceu:plastic_circuit_board' })
+  const plasticPlates = ['polyethylene', 'polyvinyl_chloride', 'polybenzimidazole', 'polytetrafluoroethylene']
+  plasticPlates.forEach(plastic => {
+    ;['chemical_reactor', 'large_chemical_reactor'].forEach(machine => {
+      event.recipes.gtceu[machine](`odd:plastic_board_${plastic}_${machine}`)
+        .itemInputs(`2x #forge:plates/${plastic}`, '8x #forge:foils/copper', 'bloodmagic:reinforcedslate')
+        .inputFluids('#forge:sulfuric_acid 500')
+        .itemOutputs('2x gtceu:plastic_circuit_board')
+        .duration(500)
+        .EUt(30)
+    })
+  })
   // The printed board takes GregTech's own amounts and no slate, and two
   // tufts of glass wool from a hammer (nihilo.js) for the fibre. Removing
   // every recipe for it leaves one etching recipe for each etchant and

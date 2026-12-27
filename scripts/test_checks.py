@@ -401,6 +401,38 @@ class ReferenceTest(unittest.TestCase):
                      "'gtceu:phenolic_printed_circuit_board'"):
             self.assertIn(part, etching)
 
+    def test_hv_emitters_and_sensors_take_the_seasonal_runes(self):
+        script = server_scripts()["botania.js"]
+        for part_name, runes in (
+                ("emitter", ("botania:rune_spring", "botania:rune_summer")),
+                ("sensor", ("botania:rune_autumn", "botania:rune_winter"))):
+            remove = f"event.remove({{ output: 'gtceu:hv_{part_name}' }})"
+            recipe = f"gtceu.assembler('odd:hv_{part_name}')"
+            self.assertEqual(script.count(remove), 1)
+            self.assertLess(script.index(remove), script.index(recipe))
+            section = script[script.index(remove):script.index(recipe) + 500]
+            for rune in runes:
+                self.assertIn(rune, section)
+        self.assertIn("'botania:rune_fire', 'botania:rune_air'", script)
+        self.assertIn("'botania:rune_water', 'botania:rune_earth'", script)
+
+    def test_every_plastic_board_recipe_takes_a_reinforced_slate(self):
+        script = server_scripts()["blood_magic.js"]
+        remove = "event.remove({ output: 'gtceu:plastic_circuit_board' })"
+        self.assertEqual(script.count(remove), 1)
+        plastic = script[script.index(remove):script.index("The printed board takes")]
+        self.assertIn("'bloodmagic:reinforcedslate'", plastic)
+        self.assertIn("'8x #forge:foils/copper'", plastic)
+        self.assertIn("'#forge:sulfuric_acid 500'", plastic)
+        self.assertIn("'2x gtceu:plastic_circuit_board'", plastic)
+        self.assertIn("['chemical_reactor', 'large_chemical_reactor']", plastic)
+        for material in ("polyethylene", "polyvinyl_chloride", "polybenzimidazole",
+                         "polytetrafluoroethylene"):
+            self.assertIn(material, plastic)
+            self.assertIn("`2x #forge:plates/${plastic}`", plastic)
+        printed = script[script.index("The printed board takes"):script.index("A heart valve")]
+        self.assertNotIn("reinforcedslate", printed)
+
     def test_the_quests_put_the_slate_in_the_bare_board(self):
         wanted = {("mv", "good_circuit"): ("assembler", "two"), ("blood", "slate_line"): ("assembler", "two"),
                   ("lv", "chem"): ("reactor takes none",)}

@@ -23,6 +23,21 @@ ServerEvents.recipes(event => {
     .itemOutputs('gtceu:mv_sensor')
     .duration(100)
     .EUt(30)
+  // The HV machines keep using Botania's runes after MV.
+  event.remove({ output: 'gtceu:hv_emitter' })
+  event.recipes.gtceu.assembler('odd:hv_emitter')
+    .itemInputs('4x #forge:rods/chromium', '2x gtceu:gold_single_cable', '2x #gtceu:circuits/hv',
+      '#forge:gems/ender_eye', 'botania:rune_spring', 'botania:rune_summer')
+    .itemOutputs('gtceu:hv_emitter')
+    .duration(100)
+    .EUt(30)
+  event.remove({ output: 'gtceu:hv_sensor' })
+  event.recipes.gtceu.assembler('odd:hv_sensor')
+    .itemInputs('#forge:rods/chromium', '4x #forge:plates/stainless_steel', '#gtceu:circuits/hv',
+      '#forge:gems/ender_eye', 'botania:rune_autumn', 'botania:rune_winter')
+    .itemOutputs('gtceu:hv_sensor')
+    .duration(100)
+    .EUt(30)
   event.shaped('gtceu:mv_sensor', ['PWG', 'PRE', 'XPP'], {
     P: '#forge:plates/aluminium',
     R: '#forge:rods/electrum',
