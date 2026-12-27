@@ -66,6 +66,45 @@ def find_key(name, exports):
     sys.exit(f"FAIL: there is no item or fluid {name}")
 
 
+def plastic_etching_problems(exports):
+    """Checks the final GregTech recipes that turn plastic boards into printed boards."""
+    printed_board = "gtceu:plastic_printed_circuit_board"
+    bare_board = "gtceu:plastic_circuit_board"
+    recipes = []
+    for recipe in exports.recipes:
+        data = recipe.get("json", recipe)
+        if printed_board in recipe_item_names(data.get("outputs", {})):
+            recipes.append(recipe)
+
+    if not recipes:
+        return ["no recipe etches a plastic board into a plastic printed board"]
+
+    problems = []
+    for recipe in recipes:
+        data = recipe.get("json", recipe)
+        input_names = recipe_item_names(data.get("inputs", {}))
+        if bare_board not in input_names:
+            problems.append(f"the plastic printed-board recipe {recipe['id']} does not take a bare plastic board")
+        if any("slate" in name for name in input_names):
+            problems.append(f"the plastic printed-board recipe {recipe['id']} takes a slate")
+    return problems
+
+
+def recipe_item_names(value):
+    """Finds item and tag names inside GregTech's sized and wrapped recipe ingredients."""
+    names = set()
+    if isinstance(value, dict):
+        for key in ("item", "tag"):
+            if isinstance(value.get(key), str):
+                names.add(value[key])
+        for nested in value.values():
+            names.update(recipe_item_names(nested))
+    elif isinstance(value, list):
+        for nested in value:
+            names.update(recipe_item_names(nested))
+    return names
+
+
 def print_missing(solver, key):
     nearest, roots = solver.missing_for(key)
     if nearest:
@@ -107,6 +146,7 @@ def check(exports, reach):
     references.check_scripts(os.path.join(ROOT, "kubejs"))
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    problems += [(text, None) for text in plastic_etching_problems(exports)]
     quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
     gates, station_trouble = station_findings(exports, reach, quest_keys)

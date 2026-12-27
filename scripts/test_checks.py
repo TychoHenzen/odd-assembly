@@ -80,6 +80,42 @@ def fake_exports():
         removed_recipe_ids={"a:old", "a:stone_recipe", "a:macerate_stone"}, recipe_types={"a:crushing"})
 
 
+class PlasticEtchingTest(unittest.TestCase):
+    def recipe(self, items):
+        return {
+            "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
+            "json": {
+                "inputs": {"item": [
+                    {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
+                    for item in items]},
+                "outputs": {"item": [
+                    {"content": {"type": "gtceu:sized", "count": 1,
+                                 "ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
+            }
+        }
+
+    def problems(self, recipes):
+        return check_pack.plastic_etching_problems(types.SimpleNamespace(recipes=recipes))
+
+    def test_every_final_plastic_etching_recipe_takes_a_bare_board_and_no_slate(self):
+        recipe = self.recipe(("gtceu:plastic_circuit_board", "gtceu:silver_foil", "odd:glass_wool"))
+        self.assertEqual(self.problems([recipe]), [])
+
+    def test_rejects_a_plastic_etching_recipe_that_takes_a_slate(self):
+        recipe = self.recipe(("gtceu:plastic_circuit_board", "bloodmagic:reinforcedslate"))
+        self.assertEqual(self.problems([recipe]), ["the plastic printed-board recipe "
+                                                  "gtceu:chemical_reactor/plastic_printed_circuit_board takes a slate"])
+
+    def test_rejects_a_plastic_etching_recipe_without_a_bare_board(self):
+        recipe = self.recipe(("gtceu:silver_foil", "odd:glass_wool"))
+        self.assertEqual(self.problems([recipe]), ["the plastic printed-board recipe "
+                                                  "gtceu:chemical_reactor/plastic_printed_circuit_board does not take a "
+                                                  "bare plastic board"])
+
+    def test_requires_a_final_plastic_etching_recipe(self):
+        self.assertEqual(self.problems([]), ["no recipe etches a plastic board into a plastic printed board"])
+
+
 class SolverTest(unittest.TestCase):
     def test_finite_supply_limits_what_it_can_make(self):
         rules = [Rule("wall", [Slot(("rock",), 4, True)], [("wall", 1)]),
@@ -1277,7 +1313,15 @@ class GateTest(unittest.TestCase):
     def run_check(self, files):
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text)."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
-        pack = types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[])
+        pack = types.SimpleNamespace(
+            items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
+            recipes=[{
+                "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
+                "json": {
+                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_circuit_board"}}}]},
+                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
+                }
+            }])
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
