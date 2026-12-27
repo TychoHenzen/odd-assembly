@@ -68,6 +68,21 @@ StartupEvents.registry('item', event => {
   part('smoked_sawdust', 'Smoked Sawdust')
   part('tempered_rod', 'Tempered Aluminium Rod')
   part('forged_plunger', 'Forged Plunger')
+  event.create('odd:phenolic_board_fibre')
+    .displayName('Fibre-Pressed Phenolic Blank')
+    // check_pack: ignore
+    .texture('gtceu:item/phenolic_circuit_board')
+    // check_pack: end
+  event.create('odd:phenolic_board_bonded')
+    .displayName('Resin-Bonded Phenolic Blank')
+    // check_pack: ignore
+    .texture('gtceu:item/phenolic_circuit_board')
+    // check_pack: end
+  event.create('odd:phenolic_board_fermented')
+    .displayName('Fermented Phenolic Blank')
+    // check_pack: ignore
+    .texture('gtceu:item/phenolic_circuit_board')
+    // check_pack: end
 })
 
 StartupEvents.registry('item', event => {

@@ -102,4 +102,28 @@ class FormScriptsTest(unittest.TestCase):
         self.assertIn(".itemInputs('gtceu:fluid_filter')", text)
         self.assertIn(".itemInputs('gtceu:charcoal_dust')", text)
         board = script("blood_magic.js")
-        self.assertIn("'odd:fermented_mash 100', 'odd:scrubbed_air 100'", board)
+        steps = [
+            ("fibre", "gtceu:glue", 100, "2x odd:smoked_sawdust", "2x odd:phenolic_board_fibre"),
+            ("bonded", "odd:molten_resin", 250, "2x odd:phenolic_board_fibre",
+             "2x odd:phenolic_board_bonded"),
+            ("fermented", "odd:fermented_mash", 100, "2x odd:phenolic_board_bonded",
+             "2x odd:phenolic_board_fermented"),
+            ("", "odd:scrubbed_air", 100, "2x odd:phenolic_board_fermented",
+             "2x gtceu:phenolic_circuit_board"),
+        ]
+        for suffix, fluid, amount, ingredient, output in steps:
+            recipe = "odd:phenolic_board" + (f"_{suffix}" if suffix else "")
+            match = re.search(r"event\.recipes\.gtceu\.assembler\('" + re.escape(recipe) +
+                              r"'\)(.*?)(?=event\.recipes|$)", board, re.S)
+            with self.subTest(recipe=recipe):
+                self.assertIsNotNone(match, recipe)
+                statement = match.group(1)
+                self.assertIn(f".inputFluids('{fluid} {amount}')", statement)
+                self.assertEqual(statement.count(".inputFluids("), 1)
+                self.assertIn(ingredient, statement)
+                self.assertIn(f".itemOutputs('{output}')", statement)
+                self.assertIn(".EUt(16)", statement)
+        with open(os.path.join(ROOT, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
+            parts = file.read()
+        for part in ("phenolic_board_fibre", "phenolic_board_bonded", "phenolic_board_fermented"):
+            self.assertIn(f"event.create('odd:{part}')", parts)

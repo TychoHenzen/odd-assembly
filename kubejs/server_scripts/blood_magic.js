@@ -24,20 +24,34 @@ ServerEvents.recipes(event => {
     D: 'bloodmagic:ritualdiviner'
   }).id('bloodmagic:ritual_diviner_1')
 
-  // Every phenolic board takes blood. A blank slate costs 1000 life essence,
-  // and the assembler presses one slate into two bare boards, twice what
-  // GregTech's own recipe makes from wood pulp and glue. The sawdust has to
-  // be smoked first (stations.js). The bare board comes from no other recipe,
-  // so no hand route is left.
-  // ASSUMPTION: no circuit configuration, so the recipe needs only what the
-  // issue lists.
+  // Every pair of phenolic boards takes blood. Each assembler step uses one
+  // fluid, as GregTech assemblers have one fluid input. The LV steps keep the
+  // original slate, sawdust, glue, resin and machine-made fluids in the line.
   event.remove({ output: 'gtceu:phenolic_circuit_board' })
-  event.recipes.gtceu.assembler('odd:phenolic_board')
+  event.recipes.gtceu.assembler('odd:phenolic_board_fibre')
     .itemInputs('2x odd:smoked_sawdust', 'bloodmagic:blankslate')
-    .inputFluids('gtceu:glue 100', 'odd:molten_resin 100', 'odd:fermented_mash 100', 'odd:scrubbed_air 100')
+    .inputFluids('gtceu:glue 100')
+    .itemOutputs('2x odd:phenolic_board_fibre')
+    .duration(300)
+    .EUt(16)
+  event.recipes.gtceu.assembler('odd:phenolic_board_bonded')
+    .itemInputs('2x odd:phenolic_board_fibre')
+    .inputFluids('odd:molten_resin 250')
+    .itemOutputs('2x odd:phenolic_board_bonded')
+    .duration(300)
+    .EUt(16)
+  event.recipes.gtceu.assembler('odd:phenolic_board_fermented')
+    .itemInputs('2x odd:phenolic_board_bonded')
+    .inputFluids('odd:fermented_mash 100')
+    .itemOutputs('2x odd:phenolic_board_fermented')
+    .duration(300)
+    .EUt(16)
+  event.recipes.gtceu.assembler('odd:phenolic_board')
+    .itemInputs('2x odd:phenolic_board_fermented')
+    .inputFluids('odd:scrubbed_air 100')
     .itemOutputs('2x gtceu:phenolic_circuit_board')
     .duration(300)
-    .EUt(30)
+    .EUt(16)
   // The printed board takes GregTech's own amounts and no slate, and two
   // tufts of glass wool from a hammer (nihilo.js) for the fibre. Removing
   // every recipe for it leaves one etching recipe for each etchant and

@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "ee9ce95bcfdd14636bf55785c3a99bf26a9cbaada834bf2d15dee353feb79f15"
+hash = "f311a7109f82a769ebef78b3ca64191bec6a28e59b3038b7800334fd27f7bfd8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -66,7 +66,7 @@ hash = "7ccded29ce37362b47297de40d9f1fb3f0777376187eb356d6695c7a5d6e31c7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "5401a2a39bcdf407a4db00f336122cac99a8b45fccc7a5089c71f2b8719c8620"
+hash = "ec3f46edfd8e1d1b860d231bfeb486fe805d2574df3da9d87654f395ce496570"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -86,7 +86,7 @@ hash = "2f5a9fbb95b7aeb221a603171378aec3f1f0b2d3f12ddc3b3c39f83efbf8afb6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "2fe118a03c579ad7eafeba4d8e6722cc153ae00b9158118f0e9ac01dd478f00a"
+hash = "35044af121f3a3f28e74e9c04132d1ff8cae02d5e3faf7480a0147696553411f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -398,7 +398,7 @@ hash = "98abdabe51bd788b862cc8af6d499c54319afec612bd79bc700b65990608ea9d"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "cf0380dd35a26f8f9b037fed37a831916a6e1673e6096c5f7d31067e1d1fff55"
+hash = "727cb5c34fc35106b8b40fe7e9b43619f4a9969a8a416a4c1b78fd3e6986ffd9"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
@@ -490,7 +490,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "33becf2fff24fe183bbc69547234c17bb6d874411e6a9e12f880e8034cd2c4da"
+hash = "165a87fae1daab76c28bbac9a59ae0204a44f6d565a19859b2a4c1a3d31d0a15"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
