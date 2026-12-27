@@ -27,8 +27,8 @@ QUESTS = [
           text=["An anvil that lands on a block of metal flattens it into eight plates, and one ingot of the nine is lost. A "
                 "hammer in your hand wastes half of the metal. The anvil is made of plates itself, so press the first "
                 "ones in the steam compressor.",
-                "It works for iron, wrought iron, copper, tin, bronze, steel, lead, silver, gold, invar and aluminium. Your "
-                "first bronze and steel machines need plates by the stack, long before you own a bender."]),
+                "It works for iron, wrought iron, copper, tin, bronze, steel, lead, silver, gold and invar. Your first "
+                "bronze and steel machines need plates by the stack. Aluminium plates need an LV bender instead."]),
     challenge("anvil_line", "A Drop Hammer", 8, 3, check(), after=["steam/mechanical_press"],
               icon="create:sticky_mechanical_piston",
               text=["Problem: the anvil has to go up again after every blow, and a new block has to slide in under it.",
