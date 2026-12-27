@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "0ea13d963893e4154c7a28ba245392603afe07d305bf0b40c50598ff662e22fe"
+hash = "fb4b669cfadfe5a374720b3eb000c12535cd02dc0350341b625fb9a7fc0d3ef0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -34,7 +34,7 @@ hash = "d7312f134cbc6789866c827b918e04dc40c953d7d1a10d7aa75598bd283f957f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "c125f5c65fa04c581fbf1a4d2c3e8639beaf708ded7a34b327651505d69da276"
+hash = "71c7882d355cec6dde544ac6e16e30167a39f4f49ffd70d96727cbe3f5d36db3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -66,7 +66,7 @@ hash = "2fdfbd2dc944d00ca3b0fb899318dc165c3872e335c7b2f6a7bda03bb5d29ab2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "c608646812989e7c249b7ed5f9746329d5c84feb69e908bca9e83df47513ced9"
+hash = "95498ea530d587e74aef18044cec8bb52c19518ef980c1791ba1f6987aee3f47"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -86,7 +86,7 @@ hash = "4d195445921d12dc534f462fad8fed06d8dcd1d0b3786f0dc9fffe8daf71639f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "833c719c47ca8bb94a4482d8e6cb4faacbca119461eb47c180468fc271a62fe0"
+hash = "ac7d883bb416a7d064e9f786007d33189f79d24df2a54f16c96d4fb4a33d24ca"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -430,7 +430,7 @@ hash = "318f122ff0f4a992d55a99d183e8530924d51827047a0937bf71fea192c9075e"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
-hash = "eb1e05908937428ce76357ebaf8625a1d9bee3f71f3ac5fab2d4e7c036632ce3"
+hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
@@ -449,6 +449,10 @@ file = "kubejs/server_scripts/materials.js"
 hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
+file = "kubejs/server_scripts/mv_machine_inputs.js"
+hash = "5f52f2e063491b428cf1f43f7d07ab3d3eca6e7e1f5cd0b22872f5948fa0e75c"
+
+[[files]]
 file = "kubejs/server_scripts/nihilo.js"
 hash = "18e152b55b99c0190474830ab1bb981e38617bd38d53261297a5913ac8800c00"
 
@@ -462,7 +466,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
-hash = "7b6ba1a4f108a49656d9c21fe487dc3a10ea0ff3e88e2e5144e0cbf7e57b4cfa"
+hash = "b35e1241f4099d855ce9a6e611481bae988ba8fbfc8f2da7b8c3689d84217af0"
 
 [[files]]
 file = "kubejs/server_scripts/storage.js"

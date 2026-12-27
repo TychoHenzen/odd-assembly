@@ -9,8 +9,8 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["06869B6A9C5A685E"]
-			description: ["The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."]
+			dependencies: ["06869B6A9C5A685E" "3EA27568207D89F4"]
+			description: ["The thermal centrifuge supplies sodalite for aluminium. Smelt the dust in the electric blast furnace."]
 			id: "6D61973EBE95925A"
 			rewards: [{ id: "6BEAF1E658AD34FB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
@@ -148,8 +148,8 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["445AA35D082E50A5" "3142E144DBAF3E30"]
-			description: ["The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a Tesla coil. Motors go into everything, so make them in batches of sixteen."]
+			dependencies: ["445AA35D082E50A5" "3142E144DBAF3E30" "77E30711E5FD55D7"]
+			description: ["Each motor needs a steel rod magnetized by lightning or a Tesla coil and a dose of separated magnetite. Make them in batches of sixteen."]
 			id: "029E2A0CE0A24B69"
 			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "6CC5AFF44BB0ECD8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "24FCEB84FB977264", item: "gtceu:mv_electric_motor", type: "item" }]
@@ -321,6 +321,7 @@
 			y: 1.0d
 		}
 		{
+			dependencies: ["63AAA4E5929974CF"]
 			description: ["An electrolyzer splits silicon dioxide into silicon dust. Every silicon boule starts with this electrolyzed silicon, so the factory needs a steady supply." "" "Feed silicon dioxide into an LV electrolyzer and pipe the silicon dust and electrolyzed silicon out to a chest. A hopper or item pipe can keep it running without a player nearby."]
 			id: "3395914A9B6A76D6"
 			rewards: [{ count: 4, id: "2883294099F7321A", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2BE3FF428C1D7BEC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -328,10 +329,11 @@
 			size: 1.5d
 			tasks: [{ id: "1DC1EAB4C80E4AB6", item: "gtceu:lv_electrolyzer", type: "item" } { count: 8L, id: "052176ABF1A5ECDE", item: "odd:electrolyzed_silicon", type: "item" }]
 			title: "Electrolyzer"
-			x: 22.0d
+			x: 2.5d
 			y: 14.0d
 		}
 		{
+			dependencies: ["63AAA4E5929974CF" "4D5D35534587B254"]
 			description: ["The electromagnetic separator turns magnetite dust into separated magnetite. Every MV electric motor takes separated magnetite." "" "Feed magnetite dust into an LV electromagnetic separator and send the output to storage. A hopper or item pipe can feed and empty it while the motor line runs."]
 			id: "77E30711E5FD55D7"
 			rewards: [{ count: 9, id: "058C1F0DE6D1CD37", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -339,10 +341,11 @@
 			size: 1.5d
 			tasks: [{ id: "67DC59541F5EC9E6", item: "gtceu:lv_electromagnetic_separator", type: "item" } { count: 16L, id: "05ED4DDCBF5660FC", item: "odd:separated_magnetite", type: "item" }]
 			title: "Electromagnetic Separator"
-			x: 25.0d
-			y: 14.0d
+			x: 2.5d
+			y: 11.0d
 		}
 		{
+			dependencies: ["63AAA4E5929974CF"]
 			description: ["The thermal centrifuge refines crushed lapis ore, which the factory processes by the thousands. It also extracts the sodalite dust used to make silicon and aluminium." "" "Feed crushed lapis ore into an LV thermal centrifuge and pipe the refined ore and byproducts out to separate buffers. Keep the inputs and outputs moving so the factory cannot jam."]
 			id: "3EA27568207D89F4"
 			rewards: [{ count: 5, id: "0AC67D2586BAEAE3", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "08360A67B54E54FC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -350,8 +353,8 @@
 			size: 1.5d
 			tasks: [{ id: "4896134885C28299", item: "gtceu:lv_thermal_centrifuge", type: "item" } { count: 16L, id: "5B429591801254C6", item: "gtceu:refined_lapis_ore", type: "item" }]
 			title: "Thermal Centrifuge"
-			x: 28.0d
-			y: 14.0d
+			x: -4.0d
+			y: 5.5d
 		}
 	]
 	title: "5. Medium Voltage"

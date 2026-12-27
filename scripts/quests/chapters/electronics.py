@@ -57,9 +57,9 @@ QUESTS = [
                     "Failure: drops only fall while the chunk is loaded. The chunk controller is worth more here than "
                     "anywhere else, because this farm earns while you sleep."]),
     quest("boule", "The Boule", 0.75, 4, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
-          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump"],
-          text="The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half "
-               "minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."),
+          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump", "mv/electrolyzer"],
+          text="The electric blast furnace pulls 32 silicon dust, eight seeds and electrolyzed silicon into a boule. "
+               "It takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers."),
 
     # Light
     quest("photoresist", "Photoresist", 1.5, 8, item("odd:photoresist_bucket"), after=["steam/latex", "mv/aluminium"],

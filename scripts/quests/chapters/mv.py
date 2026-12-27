@@ -5,9 +5,9 @@ ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
-          text="The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes "
-               "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
+    quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16),
+          after=["lv/ebf", "thermal_centrifuge"], shape="gear",
+          text="The thermal centrifuge supplies sodalite for aluminium. Smelt the dust in the electric blast furnace."),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),
          after=["island/hammer", "steam/steel", "steam/compressor", "steam/alloy"],
          text=["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer "
@@ -94,9 +94,9 @@ QUESTS = [
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
     quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2),
-          after=["odd2/magnet_supply", "temper"],
-          text="The steel rod inside has to be magnetic, and only lightning can do that at this tier, from the sky or from a "
-               "Tesla coil. Motors go into everything, so make them in batches of sixteen."),
+          after=["odd2/magnet_supply", "temper", "electromagnetic_separator"],
+          text="Each motor needs a steel rod magnetized by lightning or a Tesla coil and a dose of separated magnetite. "
+               "Make them in batches of sixteen."),
     gate("plant_fibre", "Plant Fibre", 4.5, 11.75, item("odd:plant_fibre", 8), after=["island/crook", "island/string_mesh"],
          text=["A pump seals with plant fibre, and only a crook strips it. Break a jungle leaf block with a crook: "
                "one leaf in two gives a fibre. The crook from your first day is enough, and shears do nothing.",
@@ -175,20 +175,23 @@ QUESTS = [
           after=["good_circuit", "aluminium", "steam/steel_drawers", "sifting/terminal"], optional=True,
           text="The last drawer upgrade and the long range wireless terminal need aluminium plates and MV "
                "circuits here."),
-    gate("electrolyzer", "Electrolyzer", 22, 14,
+    gate("electrolyzer", "Electrolyzer", 2.5, 14,
          [item("gtceu:lv_electrolyzer"), item("odd:electrolyzed_silicon", 8)],
+         after=["lv/power"],
          text=["An electrolyzer splits silicon dioxide into silicon dust. Every silicon boule starts with this "
                "electrolyzed silicon, so the factory needs a steady supply.",
                "Feed silicon dioxide into an LV electrolyzer and pipe the silicon dust and electrolyzed silicon "
                "out to a chest. A hopper or item pipe can keep it running without a player nearby."]),
-    gate("electromagnetic_separator", "Electromagnetic Separator", 25, 14,
+    gate("electromagnetic_separator", "Electromagnetic Separator", 2.5, 11,
          [item("gtceu:lv_electromagnetic_separator"), item("odd:separated_magnetite", 16)],
+         after=["lv/power", "steam/lv_mechanism"],
          text=["The electromagnetic separator turns magnetite dust into separated magnetite. "
                "Every MV electric motor takes separated magnetite.",
                "Feed magnetite dust into an LV electromagnetic separator and send the output to storage. "
                "A hopper or item pipe can feed and empty it while the motor line runs."]),
-    gate("thermal_centrifuge", "Thermal Centrifuge", 28, 14,
+    gate("thermal_centrifuge", "Thermal Centrifuge", -4, 5.5,
          [item("gtceu:lv_thermal_centrifuge"), item("gtceu:refined_lapis_ore", 16)],
+         after=["lv/power"],
          text=["The thermal centrifuge refines crushed lapis ore, which the factory processes by the thousands. "
                "It also extracts the sodalite dust used to make silicon and aluminium.",
                "Feed crushed lapis ore into an LV thermal centrifuge and pipe the refined ore and byproducts "
