@@ -1,5 +1,5 @@
-// Every plastic grade keeps its chemistry and reactor choices, but takes one
-// reinforced slate and makes two bare boards from twice GregTech's other inputs.
+// Each plastic grade keeps its chemistry and reactor choices, but takes one
+// reinforced slate and makes two bare boards from GregTech's other inputs twice.
 ServerEvents.recipes(event => {
   event.remove({ output: 'gtceu:plastic_circuit_board' })
   const plastics = [

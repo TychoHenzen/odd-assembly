@@ -21,6 +21,7 @@ fluid:minecraft:water. Exit code 0 means no problems.
 import argparse
 import os
 import sys
+from itertools import chain
 
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
 import prices  # noqa: E402
@@ -70,17 +71,19 @@ def plastic_etching_problems(exports):
     """Checks the final GregTech recipes that turn plastic boards into printed boards."""
     printed_board = "gtceu:plastic_printed_circuit_board"
     bare_board = "gtceu:plastic_circuit_board"
-    recipes = [
-        recipe for recipe in exports.recipes
-        if printed_board in recipe_item_names(recipe_data(recipe).get("outputs", {}))
-    ]
+    recipes = plastic_etching_recipes(exports.recipes, printed_board)
     if not recipes:
         return ["no recipe etches a plastic board into a plastic printed board"]
 
+    return list(chain.from_iterable(
+        plastic_etching_recipe_problems(recipe, bare_board) for recipe in recipes
+    ))
+
+
+def plastic_etching_recipes(recipes, printed_board):
     return [
-        problem
-        for recipe in recipes
-        for problem in plastic_etching_recipe_problems(recipe, bare_board)
+        recipe for recipe in recipes
+        if printed_board in recipe_item_names(recipe_data(recipe).get("outputs", {}))
     ]
 
 
@@ -104,15 +107,26 @@ def recipe_item_names(value):
     pending = [value]
     while pending:
         current = pending.pop()
-        if isinstance(current, dict):
-            names.update(
-                current[key] for key in ("item", "tag")
-                if isinstance(current.get(key), str)
-            )
-            pending.extend(current.values())
-        elif isinstance(current, list):
-            pending.extend(current)
+        names.update(recipe_value_names(current))
+        pending.extend(recipe_children(current))
     return names
+
+
+def recipe_value_names(value):
+    if not isinstance(value, dict):
+        return set()
+    return {
+        value[key] for key in ("item", "tag")
+        if isinstance(value.get(key), str)
+    }
+
+
+def recipe_children(value):
+    if isinstance(value, dict):
+        return value.values()
+    if isinstance(value, list):
+        return value
+    return ()
 
 
 def print_missing(solver, key):
