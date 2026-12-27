@@ -458,7 +458,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary.js"
-hash = "95d18c80044488fc900f43d4c067f1a73b6b5e0c61e49fa66e2bcaaf1436e956"
+hash = "8555e3f38078e98c566c6dfe3ac01c199b1b208a3bc6500f4d8b7cdb697835eb"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"

@@ -21,39 +21,26 @@ function boundaryCenter(server) {
   }
 }
 
-function drawSpawnBoundary(server, level, block = 'compactmachines:wall', replace = 'air') {
+function drawSpawnBoundary(server, level, block, replace) {
   const center = boundaryCenter(server)
-  const minChunkX = center.x - level
-  const maxChunkX = center.x + level
-  const minChunkZ = center.z - level
-  const maxChunkZ = center.z + level
-  const minX = minChunkX * 16
-  const maxX = (maxChunkX + 1) * 16 - 1
-  const minZ = minChunkZ * 16
-  const maxZ = (maxChunkZ + 1) * 16 - 1
+  const minX = (center.x - level) * 16
+  const maxX = (center.x + level + 1) * 16 - 1
+  const minZ = (center.z - level) * 16
+  const maxZ = (center.z + level + 1) * 16 - 1
   const bottom = server.overworld().getMinBuildHeight()
   const top = server.overworld().getMaxBuildHeight() - 1
-  const fill = (x1, z1, x2, z2, placedBlock, replaceBlock) => {
+  const fill = (x1, z1, x2, z2) => {
     for (let y = bottom; y <= top; y += 200) {
       const endY = Math.min(y + 199, top)
-      const replaceFilter = replaceBlock ? ` replace ${replaceBlock}` : ''
       server.runCommandSilent(
-        `execute in minecraft:overworld run fill ${x1} ${y} ${z1} ${x2} ${endY} ${z2} ${placedBlock}${replaceFilter}`
+        `execute in minecraft:overworld run fill ${x1} ${y} ${z1} ${x2} ${endY} ${z2} ${block} replace ${replace}`
       )
     }
   }
-  const wall = (radius, placedBlock, replaceBlock) => {
-    const oldMinX = (center.x - radius) * 16
-    const oldMaxX = (center.x + radius + 1) * 16 - 1
-    const oldMinZ = (center.z - radius) * 16
-    const oldMaxZ = (center.z + radius + 1) * 16 - 1
-    fill(oldMinX - 1, oldMinZ - 1, oldMinX - 1, oldMaxZ + 1, placedBlock, replaceBlock)
-    fill(oldMaxX + 1, oldMinZ - 1, oldMaxX + 1, oldMaxZ + 1, placedBlock, replaceBlock)
-    fill(oldMinX, oldMinZ - 1, oldMaxX, oldMinZ - 1, placedBlock, replaceBlock)
-    fill(oldMinX, oldMaxZ + 1, oldMaxX, oldMaxZ + 1, placedBlock, replaceBlock)
-  }
-
-  wall(level, block, replace)
+  fill(minX - 1, minZ - 1, minX - 1, maxZ + 1)
+  fill(maxX + 1, minZ - 1, maxX + 1, maxZ + 1)
+  fill(minX, minZ - 1, maxX, minZ - 1)
+  fill(minX, maxZ + 1, maxX, maxZ + 1)
 }
 
 function advanceSpawnBoundary(server, tier) {
@@ -64,7 +51,7 @@ function advanceSpawnBoundary(server, tier) {
   if (target <= current) return false
   drawSpawnBoundary(server, current, 'air', 'compactmachines:wall')
   data.putInt(SPAWN_BOUNDARY_KEY, target)
-  drawSpawnBoundary(server, target)
+  drawSpawnBoundary(server, target, 'compactmachines:wall', 'air')
   return true
 }
 
@@ -77,7 +64,8 @@ function isInsideSpawnBoundary(server, pos) {
 
 PlayerEvents.loggedIn(event => {
   const server = event.player.server
-  drawSpawnBoundary(server, server.persistentData.getInt(SPAWN_BOUNDARY_KEY))
+  const level = server.persistentData.getInt(SPAWN_BOUNDARY_KEY)
+  drawSpawnBoundary(server, level, 'compactmachines:wall', 'air')
 })
 
 ServerEvents.commandRegistry(event => {
