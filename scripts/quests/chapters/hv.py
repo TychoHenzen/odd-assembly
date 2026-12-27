@@ -1,4 +1,4 @@
-from quest_data import gate, item, quest
+from quest_data import gate, item, quest  # noqa: F401
 
 TITLE = "7. High Voltage"
 ICON = "gtceu:hv_machine_hull"
@@ -77,7 +77,7 @@ QUESTS = [
     # and the press fill the rows between the hull and the motor, so only the end of the row, after the coin, is clear.
     gate("ore_factory", "Ore Factory", 19, 1.5,
          [item("gtceu:raw_ilmenite"), item("gtceu:raw_scheelite")],
-         after=["hv_hull", "hv_motor", "sifting/compressed_rest"], hide_lines=True,
+         after=["hv_hull", "hv_motor", "sifting/compressed_rest"],
          text=["The ore factory is a 3 by 3 by 3 cube of clean stainless steel casing around a stainless steel "
                "gearbox, with the controller in the middle of the front. Its controller takes an HV hull, two HV "
                "motors, an HV circuit, two stainless steel plates and three stainless steel gears. Put at least "

@@ -69,6 +69,17 @@ def crossing_problems(key, lines):
                    f"{second[0]['key']} to {second[1]['key']}")
 
 
+def unnecessary_hidden_lines(key, lines):
+    shown = [(needed, quest) for needed, quest, visible in lines if visible]
+    hidden = {}
+    for needed, quest, visible in lines:
+        if not visible:
+            hidden.setdefault(quest["key"], []).append((needed, quest))
+    for quest, hidden_lines in hidden.items():
+        if not any(cross(line, shown_line) for line in hidden_lines for shown_line in shown):
+            yield f"{key}/{quest}: hides prerequisite lines that cross nothing"
+
+
 def order_problems(key, lines, direction):
     axis, word = READING[direction]
     for needed, quest, _ in lines:
@@ -85,6 +96,7 @@ def chapter_problems(key, module):
     yield from overlap_problems(key, module.QUESTS)
     yield from under_problems(key, module.QUESTS, lines)
     yield from crossing_problems(key, lines)
+    yield from unnecessary_hidden_lines(key, lines)
     yield from order_problems(key, lines, direction)
 
 

@@ -1,4 +1,4 @@
-from quest_data import challenge, check, gate, item, quest, reward
+from quest_data import challenge, check, gate, item, quest, reward  # noqa: F401
 
 TITLE = "Pocket Dimensions"
 ICON = "compactmachines:machine_large"

@@ -1,4 +1,4 @@
-from quest_data import challenge, check, item, quest, reward
+from quest_data import challenge, check, item, quest, reward  # noqa: F401
 
 TITLE = "Botania"
 ICON = "botania:pure_daisy"

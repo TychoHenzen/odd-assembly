@@ -1,4 +1,4 @@
-from quest_data import check, item, quest
+from quest_data import check, item, quest  # noqa: F401
 
 TITLE = "Blood Magic"
 ICON = "bloodmagic:altar"

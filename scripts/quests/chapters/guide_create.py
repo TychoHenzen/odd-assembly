@@ -1,4 +1,4 @@
-from quest_data import item, quest
+from quest_data import item, quest  # noqa: F401
 
 TITLE = "Create"
 ICON = "create:mechanical_arm"
