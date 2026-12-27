@@ -50,7 +50,7 @@ hash = "17f38a4a0d3b9699705ba5b28f0417e05510dc4e7b82eac026a9ce3edc35a67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "3698fd8272c2c416837a28e2d15d640ed6d432c322fb95e3deb75e0fb0837e8f"
+hash = "83b3b203d05f0b1b18ede7f5eb58ba2d6f6a91dba221ae1f1a46a366580d3f56"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -58,7 +58,7 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "2156e328fab4af7fabea9793f6856b3c9e3bf40784b6587982c1dfe2366d2ea2"
+hash = "38895183c63a00cad807899be0c07ce945b9774af69c2ea2120744e07d9c3f8e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
@@ -66,7 +66,7 @@ hash = "84e151fa8810574de19b98c3b54ea040e7ab46ed32f88fe567a39dcf4dc0e7b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "a402bcb1e6d1ce342fe60a27f8358b0c162a99aff0b8ae73a78f00325f2379d3"
+hash = "df2635b31cd23067b82ff28278aedfa52f34993b93948bf42daf202455149bc8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -98,7 +98,7 @@ hash = "43332a61d1c6b3bf3fb6cd02b29172b30d381288fe91affae3ea682177d5a897"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "5bb04017b895405977ca4980b0b6356a655c9f800085b840d78f11636498d557"
+hash = "a7e838810afea09579aaf57204621af245f5b1f4913ee619c62622fa7d096ab7"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -455,6 +455,10 @@ hash = "6a92a6cd021d2d4a15d2ca33c2d20b59036305c9466938cdc311d33ac85084de"
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
 hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
+
+[[files]]
+file = "kubejs/server_scripts/spawn_boundary.js"
+hash = "95d18c80044488fc900f43d4c067f1a73b6b5e0c61e49fa66e2bcaaf1436e956"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"

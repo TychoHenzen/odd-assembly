@@ -40,12 +40,7 @@ function Read-Meta([string]$Uid, [string]$Version) {
     Get-Content $path -Raw | ConvertFrom-Json
 }
 
-# group:name:version[:classifier] becomes group/name/version/name-version[-classifier].jar
-function Get-LibraryPath([string]$Name) {
-    $part = $Name -split ':'
-    $file = (@($part[1], $part[2]) + @($part | Select-Object -Skip 3)) -join '-'
-    Join-Path $libraries (($part[0] -replace '\.', '\') + "\$($part[1])\$($part[2])\$file.jar")
-}
+. (Join-Path $PSScriptRoot 'client-libraries.ps1')
 
 # A skyblock world counts as experimental, and the game asks about that before it opens one.
 # This sets the flag that a click on "Yes" would set. The flag is one byte after its name.
@@ -73,8 +68,7 @@ $lwjgl = Read-Meta 'org.lwjgl3' $minecraft.requires[0].suggests
 # A later component replaces the same library of an earlier one, as Prism does it.
 $chosen = [ordered]@{}
 foreach ($library in @($lwjgl.libraries) + @($minecraft.libraries) + @($forge.libraries)) {
-    $systems = @($library.rules | Where-Object { $_.os } | ForEach-Object { $_.os.name })
-    if ($systems.Count -gt 0 -and $systems -notcontains 'windows') { continue }
+    if (-not (Test-LibraryAllowed $library)) { continue }
     $part = $library.name -split ':'
     $chosen[(@($part[0], $part[1]) + @($part | Select-Object -Skip 3)) -join ':'] = Get-LibraryPath $library.name
 }
@@ -131,7 +125,8 @@ $values = @{
 foreach ($key in $values.Keys) { $gameArgs = $gameArgs.Replace("`${$key}", $values[$key]) }
 
 $argsPath = Join-Path $clientDir 'java_args.txt'
-$lines = $JvmArgs + @("-Xms1G", "-Xmx$($MaxMemoryMB)M", '-cp', "`"$($classPath -join ';')`"", $forge.mainClass, $gameArgs, $quickPlay)
+$classpathText = $classPath -join [IO.Path]::PathSeparator
+$lines = $JvmArgs + @("-Xms1G", "-Xmx$($MaxMemoryMB)M", '-cp', "`"$classpathText`"", $forge.mainClass, $gameArgs, $quickPlay)
 Write-Utf8NoBom $argsPath (($lines -join "`n") -replace '\\', '/')
 
 $logPath = Join-Path $clientDir 'logs\latest.log'

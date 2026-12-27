@@ -196,7 +196,7 @@
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1"]
 			description: ["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good enough for the first machines." "" "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that has too little power loses its progress, so watch the first long recipes."]
 			id: "0B2EED99251D0B43"
-			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" } { command: "/execute as {p} run odd_spawn_expand mv", elevate_perms: true, id: "5CE17A27F197B36B", type: "command" }]
 			tasks: [{ id: "24718ED370C2CF4F", item: "gtceu:mv_steam_turbine", type: "item" }]
 			title: "MV Power"
 			x: 6.0d
