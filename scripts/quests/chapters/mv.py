@@ -108,11 +108,11 @@ QUESTS = [
           text="An MV pump beats with two heart valves from the blood altar, and two bundles of plant fibre seal it. "
                "Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."),
     gate("mv_assembler", "MV Assembler", 8, 4.75, item("gtceu:mv_assembler"), hide_lines=True,
-         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "plunger"],
+         after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "plunger", "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you "
                "craft anything by hand from here on."]),
-    quest("mv_power", "MV Power", 6, 8.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
+    quest("mv_power", "MV Power", 6, 8.5, item("gtceu:mv_steam_turbine"), after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core", "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
           text=["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good "
                 "enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that "
@@ -141,7 +141,7 @@ QUESTS = [
                     "Failure: a network that orders all circuits at once drains every buffer, and then the slowest line "
                     "decides. Keep a stock and refill it, instead of ordering when you need them."],
               choice=[reward("ae2:logic_processor", 8), reward("odd:developed_wafer", 8), reward("bloodmagic:blankslate", 16)]),
-    quest("mv_chem", "MV Chemical Reactor", 10, 7.75, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"], hide_lines=True,
+    quest("mv_chem", "MV Chemical Reactor", 10, 7.75, item("gtceu:mv_chemical_reactor"), after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core", "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"], hide_lines=True,
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
                "saves half of the glue in hulls and three quarters of the gallium in junction diodes."),
     quest("polyethylene", "Polyethylene", 6, 2.5, item("gtceu:polyethylene_plate", 8),
@@ -156,7 +156,7 @@ QUESTS = [
                 "altar, and a factory inside a box.",
                 "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
     quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"),
-          after=["mv_chem", "mv_assembler"],
+          after=["mv_chem", "mv_assembler", "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
                 "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. "

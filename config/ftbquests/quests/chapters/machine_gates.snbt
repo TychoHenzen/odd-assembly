@@ -1,0 +1,51 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "machine_gates"
+	group: "2CEB74892D9E55A2"
+	icon: "gtceu:lv_packer"
+	id: "0FBAA0888A7ECC0E"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["72ADA77FDE9B23A8" "6EE834116B2BD019" "19372318AE35A161" "411D97FC69A9C887" "01B7796DA39E541F" "4D5D35534587B254" "6C9466962BD37912" "105C91D7A815046F" "68DB62E81BBE6685" "63AAA4E5929974CF" "6F0DFA5E2D54B552"]
+			description: ["Every MV core needs six packed core lids. Only the LV packer turns clad steel, a fluid tank or a redstone block into one." "" "To automate it, feed core material from a chest or belt into the packer's input bus and route its output bus to a drawer. Keep enough material moving for each field."]
+			hide_dependency_lines: true
+			id: "4F4711C46E82811F"
+			rewards: [{ id: "66589008BFB1329A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6E97906F0E8B65DC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 6L, id: "46BBBB6DE112A66A", item: "odd:packed_core_lid", type: "item" }]
+			title: "Packed Core Lid"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["72ADA77FDE9B23A8" "6EE834116B2BD019" "19372318AE35A161" "411D97FC69A9C887" "01B7796DA39E541F" "4D5D35534587B254" "6C9466962BD37912" "105C91D7A815046F" "68DB62E81BBE6685" "63AAA4E5929974CF" "6F0DFA5E2D54B552"]
+			description: ["The canner needs steam for every canned core corner, and only the LV fluid heater makes this core steam." "" "To automate it, pipe water into the fluid heater and pipe core steam from its output to the canner. Keep the fluid line loaded while the cores are being made."]
+			hide_dependency_lines: true
+			id: "20A9E12A218A41C7"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ amount: 1000L, fluid: "odd:core_steam", id: "15F18F36A99D52FC", type: "fluid" }]
+			title: "Core Steam"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["72ADA77FDE9B23A8" "6EE834116B2BD019" "19372318AE35A161" "411D97FC69A9C887" "01B7796DA39E541F" "4D5D35534587B254" "6C9466962BD37912" "105C91D7A815046F" "68DB62E81BBE6685" "63AAA4E5929974CF" "6F0DFA5E2D54B552" "662B0D0CEC994868" "20A9E12A218A41C7"]
+			description: ["Every MV core needs four canned core corners. Only the LV canner seals a steel frame, firebricks, a cupronickel coil block, mana glass or quartz glass with core steam." "" "To automate it, feed core material from a chest or belt, pipe in core steam from the fluid heater, and send the output bus to a drawer. The machine needs four corners for each field."]
+			hide_dependency_lines: true
+			id: "0358DE3394FFBA5B"
+			rewards: [{ id: "3F0650E31F5C57BF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 4L, id: "5BC04E29CD0356FC", item: "odd:canned_core_corner", type: "item" }]
+			title: "Canned Core Corner"
+			x: 3.0d
+			y: 3.0d
+		}
+	]
+	title: "GregTech Machine Gates"
+}

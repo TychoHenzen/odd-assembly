@@ -1,4 +1,4 @@
-"""What the tests of the six forms of crafting share: their table, a script reader and a small reach.
+"""What the tests of the gate forms of crafting share: their table, a script reader and a small reach.
 
 The tests are in test_forms_mechanism.py, test_forms_scripts.py, test_forms_quests.py and
 test_forms_export.py. test_checks.py imports them, so `python scripts/test_checks.py` runs them too.
@@ -22,6 +22,9 @@ GATES = [
     ("barrel solidifying", "odd:salt_crust", "salt", "ae2", "ae2.js", "ae2:logic_processor"),
     ("composting", "allthecompressed:dirt_2x", "soil", "electronics", "lychee.js", "odd:crystal_bed"),
     ("falling anvil", "odd:carbon_sheet", "carbon_sheet", "mv", "create.js", "gtceu:mv_machine_casing"),
+    ("packer", "odd:packed_core_lid", "packer", "machine_gates", "machine_gates.js", "odd:forge_core"),
+    ("fluid heater", "fluid:odd:core_steam", "fluid_heater", "machine_gates", "machine_gates.js", "odd:thermal_core"),
+    ("canner", "odd:canned_core_corner", "canner", "machine_gates", "machine_gates.js", "odd:thermal_core"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.

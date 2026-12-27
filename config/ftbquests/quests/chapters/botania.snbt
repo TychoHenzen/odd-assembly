@@ -5,7 +5,7 @@
 	group: "31DCC8E2D9C456C5"
 	icon: "botania:pure_daisy"
 	id: "4F5660F36BEBD8DF"
-	order_index: 10
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{

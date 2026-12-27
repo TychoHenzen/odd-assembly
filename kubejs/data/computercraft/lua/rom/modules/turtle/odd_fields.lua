@@ -48,8 +48,8 @@ return {
     blocks = {
       H = "gtceu:mv_machine_hull",
       X = "odd:wiring_harness",
-      L = "odd:clad_steel",
-      C = "gtceu:steel_frame",
+      L = "odd:packed_core_lid",
+      C = "odd:canned_core_corner",
       P = "gtceu:steel_gearbox",
     },
     layers = {
@@ -64,8 +64,8 @@ return {
     blocks = {
       H = "gtceu:mv_machine_hull",
       X = "odd:wiring_harness",
-      L = "odd:clad_steel",
-      C = "gtceu:firebricks",
+      L = "odd:packed_core_lid",
+      C = "odd:canned_core_corner",
       P = "gtceu:cupronickel_coil_block",
     },
     layers = {
@@ -80,8 +80,8 @@ return {
     blocks = {
       H = "gtceu:mv_machine_hull",
       X = "odd:wiring_harness",
-      L = "create:fluid_tank",
-      C = "botania:mana_glass",
+      L = "odd:packed_core_lid",
+      C = "odd:canned_core_corner",
       P = "gtceu:solid_machine_casing",
     },
     layers = {
@@ -96,8 +96,8 @@ return {
     blocks = {
       H = "gtceu:mv_machine_hull",
       X = "odd:wiring_harness",
-      L = "minecraft:redstone_block",
-      C = "ae2:quartz_glass",
+      L = "odd:packed_core_lid",
+      C = "odd:canned_core_corner",
       P = "computercraft:computer_normal",
     },
     layers = {

@@ -75,11 +75,11 @@
     },
     "L": {
       "type": "compactcrafting:block",
-      "block": "minecraft:redstone_block"
+      "block": "odd:packed_core_lid"
     },
     "C": {
       "type": "compactcrafting:block",
-      "block": "ae2:quartz_glass"
+      "block": "odd:canned_core_corner"
     },
     "P": {
       "type": "compactcrafting:block",

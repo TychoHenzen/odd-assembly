@@ -11,7 +11,7 @@ class FormQuestTest(unittest.TestCase):
         return {entry["key"]: entry for entry in module.QUESTS}[key]
 
     def test_every_form_has_a_gear_quest_for_its_part(self):
-        # E1: the quest book has a gate quest, the gear shaped kind, for each of the six.
+        # E1: the quest book has a gate quest, the gear shaped kind, for each of the nine.
         for form, part, key, chapter, _, _ in GATES:
             entry = self.quest_of(chapter, key)
             self.assertEqual(entry["shape"], "gear", form)
@@ -28,7 +28,11 @@ class FormQuestTest(unittest.TestCase):
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
         needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
                    ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt"],
-                   ("electronics", "crystal_bed"): ["soil"]}
+                   ("electronics", "crystal_bed"): ["soil"],
+                   ("miniature", "forge_core"): ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"],
+                   ("miniature", "thermal_core"): ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"],
+                   ("miniature", "reaction_core"): ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"],
+                   ("miniature", "logic_core"): ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"]}
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]
             for gate in gates:

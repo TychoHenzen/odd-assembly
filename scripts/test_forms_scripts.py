@@ -10,7 +10,9 @@ from form_fixtures import ROOT, script
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js"}
+        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js",
+        "packed_core_lid": "machine_gates.js", "canned_core_corner": "machine_gates.js",
+        "core_steam": "machine_gates.js"}
 
 
 def making(part, name):
@@ -19,7 +21,7 @@ def making(part, name):
 
 
 class FormScriptsTest(unittest.TestCase):
-    def test_the_six_recipes_each_make_their_part_in_their_own_form(self):
+    def test_the_form_recipes_make_their_parts_in_their_own_form(self):
         # E1: one recipe of each form makes the part, and the type is the form's own.
         text = script("nihilo.js")
         makers = {"hammer": ("exnihilosequentia:crushing", "odd:glass_wool"),
@@ -35,6 +37,15 @@ class FormScriptsTest(unittest.TestCase):
         anvil = script("lychee.js")
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
+
+    def test_the_three_gregtech_machines_make_their_core_parts(self):
+        text = script("machine_gates.js")
+        recipes = {"packer": "odd:packed_core_lid", "fluid_heater": "odd:core_steam",
+                   "canner": "odd:canned_core_corner"}
+        for form, part in recipes.items():
+            statements = [statement for statement in form_scripts.statements(text) if form_scripts.makes(statement, part.split(":")[-1])]
+            self.assertEqual(len(statements), 1, form)
+            self.assertIn(f"event.recipes.gtceu.{form}(", statements[0])
 
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
@@ -61,6 +72,17 @@ class FormScriptsTest(unittest.TestCase):
         text = "event.recipes.gtceu.assembler('x')\n.itemInputs('2x odd:glass_wool')\n.itemOutputs('minecraft:glass')"
         self.assertEqual([form_scripts.makes(s, "glass_wool") for s in form_scripts.statements(text)], [False])
         self.assertFalse(form_scripts.makes("event.shaped(arm, ['G'], { G: 'odd:plant_fibre' })", "plant_fibre"))
+
+    def test_the_two_core_parts_are_placeable_field_blocks(self):
+        with open(os.path.join(ROOT, "kubejs", "startup_scripts", "blocks.js"), encoding="utf-8") as file:
+            blocks = file.read()
+        for part in ("packed_core_lid", "canned_core_corner"):
+            self.assertIn(f"block(\x27{part}\x27", blocks)
+
+    def test_each_new_machine_part_is_required_by_its_machine_core(self):
+        fields = open(os.path.join(ROOT, "scripts", "gen_fields.py"), encoding="utf-8").read()
+        for part in ("odd:packed_core_lid", "odd:canned_core_corner"):
+            self.assertIn(part, fields)
 
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
         consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),

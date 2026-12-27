@@ -40,10 +40,10 @@ StartupEvents.registry('item', event => {
 
 StartupEvents.registry('item', event => {
   // Small parts of the MV electronics and pumps (docs/ROADMAP.md, section 7.8).
-  const part = (name, displayName) => event.create(`odd:${name}`)
+  const part = (name, displayName, texture) => event.create(`odd:${name}`)
     .displayName(displayName)
     // check_pack: ignore
-    .texture(`odd:item/${name}`)
+    .texture(texture || `odd:item/${name}`)
     // check_pack: end
   part('silicon_seed', 'Silicon Seed Crystal')
   part('resist_wafer', 'Resist-Coated Wafer')
@@ -93,4 +93,8 @@ StartupEvents.registry('fluid', event => {
     .displayName('Molten Resin')
     .thickTexture(0xC88A2E)
     .bucketColor(0xC88A2E)
+  event.create('odd:core_steam')
+    .displayName('Core Steam')
+    .thickTexture(0xB8DCE8)
+    .bucketColor(0xB8DCE8)
 })

@@ -642,18 +642,18 @@ provider holding the smithing pattern, a molecular assembler and an interface wi
 that keeps 4 plungers in stock, fed from a chest by a hopper) and expects 4 forged plungers in the
 interface. Nothing else on that network can make one.
 
-### 7.11 Ex Nihilo's tools and the falling anvil
+### 7.11 More forms of crafting
 
 A form of crafting is a station, a tool or a mechanic in the world that has recipes of its own.
 `python scripts/check_pack.py --form NAME` takes every recipe of one form out of the pack and
-lists the quest items that a player can no longer reach. Before this section, none of the six
+lists the quest items that a player can no longer reach. Before this change, none of the six existing forms
 below lost one: the hammer, the crook, the crucible, composting, the barrel that sets a fluid solid
 and the falling anvil were all one of two routes to the same result, or a way to a thing that nothing
-needed. Each now makes a part that a machine or a circuit takes by the dozen, and no other recipe
+needed. All nine now make a part that a machine or a circuit takes by the dozen, and no other recipe
 makes it. `check_pack.py --factory` counts the crafts of each form in the MV factory, and
 `scripts/checks/forms.py` holds the recipe types of each. The bar is 10 crafts, because
 section 7 calls a craft that a factory needs once or twice a toll. `check_pack.py` fails when one
-of the six stops losing a player a quest item or falls under the bar, and when a form that gated
+of the nine stops losing a player a quest item or falls under the bar, and when a form that gated
 before (`scripts/checks/old_forms.py`) stops gating.
 
 | Tier | Form | Part | Where it goes | Hand route | Automation |
@@ -664,6 +664,10 @@ before (`scripts/checks/old_forms.py`) stops gating.
 | ME | Barrel, fluid on fluid | `odd:salt_crust` from sea water under lava | 1 in every AE2 processor | Fill a barrel with sea water and pour lava on it | Barrels in a row, a hopper below |
 | MV | Compost barrel | 162 dirt in two `allthecompressed:dirt_2x` | 1 in every crystal bed | Compost leaves, saplings and flowers | A hopper under a sapling farm, or a turtle |
 | MV | Falling anvil | `odd:carbon_sheet`, 8 from a coal block | 4 in every craft of MV casings (3 casings) | Drop an anvil on a coal block | A piston or a deployer that lifts the anvil again |
+| LV → MV | Packer | `odd:packed_core_lid`, from clad steel, a fluid tank or a redstone block | 6 in every MV core | Compact the core material in an LV packer | Feed its input bus from a chest or belt and route its output bus to a drawer |
+| LV → MV | Fluid heater | `odd:core_steam`, 1000 mB from water | 1000 mB for every canned core corner | Heat water in an LV fluid heater | Pipe water in and core steam out to the canner |
+| LV → MV | Canner | `odd:canned_core_corner`, from frames, firebricks, a coil block or glass with core steam | 4 in every MV core | Can core material with 1000 mB of core steam | Feed materials by chest or belt, pipe in steam and route the output bus to a drawer |
+
 
 The island holds 55 dirt and 26 grass blocks that drop dirt, so `scripts/checks/world.py` counts
 81 dirt as a finite supply and not as an endless one. A crystal bed takes two blocks of 81 dirt, so

@@ -1,4 +1,4 @@
-"""Tests of the parts of the six forms against the recipes that the last server boot exported.
+"""Tests of the parts of the gate forms against the recipes that the last server boot exported.
 
 They run only when that boot left its export behind. That each form gates a quest item and that the
 factory takes 10 crafts of it, and that every older form still gates, is check_pack.py's job
@@ -33,6 +33,12 @@ class FormExportTest(unittest.TestCase):
         for form, part, _, _, _, thing in GATES:
             self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
+
+    def test_the_mv_factory_uses_each_gregtech_gate_machine_at_least_ten_times(self):
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        for form in ("packer", "canner", "fluid heater"):
+            with self.subTest(form):
+                self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS)
 
     def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
         crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
