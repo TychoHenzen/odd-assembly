@@ -5,9 +5,10 @@ ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
 
 QUESTS = [
-    quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16), after=["lv/ebf"], shape="gear",
-          text="The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes "
-               "about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."),
+    quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16),
+          after=["lv/ebf", "lv/bender"], shape="gear",
+          text="The electric blast furnace smelts aluminium dust into ingots. Feed those to an LV bender for plates. "
+               "One MV hull takes about nine ingots, and one field of machine cores takes four hulls."),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),
          after=["island/hammer", "steam/steel", "steam/compressor", "steam/alloy"],
          text=["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer "
@@ -68,14 +69,14 @@ QUESTS = [
                "at the top, and a turtle or a mechanical arm lifts it back. The sheets come to rest around the "
                "block, so a funnel on each side collects them."]),
     gate("mv_casing", "MV Machine Casing", 2, 7,
-          [item("gtceu:mv_machine_casing", 3), item("gtceu:mv_extruder")],
+          [item("gtceu:mv_machine_casing", 3), item("gtceu:lv_extruder")],
           after=["aluminium", "steam/lv_casing", "carbon_sheet"], hide_lines=True,
-          text=["Every MV machine casing takes four steel rods, and only an extruder makes them from steel ingots. "
-                "The lathe, cutter, smelting and hand-crafting routes are gone.",
+          text=["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. "
+                "Ordinary steel rods still have their early crafting routes.",
                 "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with "
                 "a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. Keep it powered.",
                 "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
-                "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and "
+                "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four long steel rods and "
                 "four brass casings, and gives three casings.",
                 "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing "
                 "across water. Route each quenched plate back to the crafter array's top-left recipe cell.",

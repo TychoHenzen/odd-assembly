@@ -29,7 +29,8 @@ class FormQuestTest(unittest.TestCase):
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
         needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
                    ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt"],
-                   ("electronics", "crystal_bed"): ["soil"]}
+                   ("electronics", "crystal_bed"): ["soil"], ("miniature", "coil_field"): ["lv/wiremill"],
+                   ("mv", "aluminium"): ["lv/bender"]}
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]
             for gate in gates:
