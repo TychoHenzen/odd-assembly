@@ -127,6 +127,9 @@ jobs:
         run: |
           pwsh -File scripts/install-test-client.ps1
           test -f .run/server/world/level.dat
+          # Avoid concurrent initial load and file-watcher reload in ExtendedAE.
+          mkdir -p .run/client/config
+          cp .run/server/config/expatternprovider-common.toml .run/client/config/
           xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism"
 
       - name: Check recipes and progression

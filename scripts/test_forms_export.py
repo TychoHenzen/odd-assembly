@@ -28,6 +28,11 @@ class FormExportTest(unittest.TestCase):
     def lost(self, form):
         return forms.lost_quest_items(self.reach, form, self.keys)
 
+    def test_the_coil_still_charges_certus(self):
+        recipe = "createaddition:compat/ae2/charged_certus_quartz"
+        self.assertIn(recipe, {entry["id"] for entry in self.exports.recipes})
+        self.assertNotIn(recipe, self.exports.removed_recipe_ids)
+
     def test_without_each_form_a_player_cannot_reach_its_part_or_what_the_part_makes(self):
         # E1: removing every recipe of the form leaves a quest item out of reach.
         for form, part, _, _, _, thing in GATES:
