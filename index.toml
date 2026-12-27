@@ -398,11 +398,11 @@ hash = "98abdabe51bd788b862cc8af6d499c54319afec612bd79bc700b65990608ea9d"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "5c00be769c8a3cafbdcf1e88983ee0fdbbdffe85447d371f0823bad2888b1aa6"
+hash = "1b230cd991f6d51ffbe2b799aa3b133e4eb67ee506f7a3e72e8f78daae6c2b4d"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
-hash = "e5215b9e305e4ee9678f441752cee9ca948caeac5c9faea800bed0dd1cdfcad0"
+hash = "f1f4f6a4839e0ed73894388f93b099a7a5e05127f0e922dbc81803d9a96f32a1"
 
 [[files]]
 file = "kubejs/server_scripts/chisel.js"
@@ -451,6 +451,10 @@ hash = "18e152b55b99c0190474830ab1bb981e38617bd38d53261297a5913ac8800c00"
 [[files]]
 file = "kubejs/server_scripts/ore_factory.js"
 hash = "6a92a6cd021d2d4a15d2ca33c2d20b59036305c9466938cdc311d33ac85084de"
+
+[[files]]
+file = "kubejs/server_scripts/plastic_boards.js"
+hash = "12d8eaa7f2637fee63a6de2331f898c611dad7c9dd9240c3b79d74210cf09c92"
 
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
