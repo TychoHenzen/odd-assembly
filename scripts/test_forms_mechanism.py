@@ -66,17 +66,14 @@ class FormMechanismTest(unittest.TestCase):
         self.assertEqual(self.problems_of(reach, "hammer"),
                          ["the form hammer gates no quest item, because a player reaches them all without its recipes"])
 
-    def test_a_create_form_that_gates_an_unrelated_quest_item_but_not_the_factory_is_a_problem(self):
+    def test_an_existing_form_that_only_gates_an_unrelated_quest_item_is_a_problem(self):
         reach = FakeReach()
-        reach.rules.append(Rule("t:create/unrelated", [need("t:glass")], [("t:unrelated", 1)]))
-        reach.kinds["t:create/unrelated"] = "create:sequenced_assembly"
-        with mock.patch.dict(forms.GATES_TODAY, {"sequenced assembly": {"create:sequenced_assembly"}}), \
-                mock.patch.object(forms, "FACTORY_ITEMS", {"t:window"}):
-            problems = list(forms.form_problems(
-                reach, {"t:create/unrelated": 1}, ["t:unrelated"]))
+        reach.rules.append(Rule("t:pool/unrelated", [need("t:glass")], [("t:unrelated", 1)]))
+        reach.kinds["t:pool/unrelated"] = "lychee:item_inside"
+        with mock.patch.object(forms, "FACTORY_ITEMS", {"t:window"}):
+            problems = list(forms.form_problems(reach, {}, ["t:unrelated"]))
         self.assertIn(
-            "the form sequenced assembly gates no MV factory item, because a player reaches them all "
-            "without its recipes",
+            "the form pools gates no MV factory item, because a player reaches them all without its recipes",
             problems,
         )
 
