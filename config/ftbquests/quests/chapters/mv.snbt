@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["06869B6A9C5A685E" "79B47D9E517F7BBE"]
+			dependencies: ["06869B6A9C5A685E" "79B47D9E517F7BBE" "0BC755D98AF93F2C"]
 			description: ["The electric blast furnace smelts aluminium dust into ingots. Feed those to an LV bender for plates. One MV hull takes about nine ingots, and one field of machine cores takes four hulls."]
 			id: "6D61973EBE95925A"
 			rewards: [{ id: "6BEAF1E658AD34FB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -216,7 +216,7 @@
 			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
-			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
@@ -252,7 +252,7 @@
 			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in junction diodes."]
 			hide_dependency_lines: true
 			id: "734ED3DF5668075F"
-			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02CD53747BF08B08", item: "gtceu:mv_chemical_reactor", type: "item" }]
 			title: "MV Chemical Reactor"
 			x: 10.0d

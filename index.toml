@@ -62,11 +62,11 @@ hash = "2156e328fab4af7fabea9793f6856b3c9e3bf40784b6587982c1dfe2366d2ea2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "84e151fa8810574de19b98c3b54ea040e7ab46ed32f88fe567a39dcf4dc0e7b3"
+hash = "4055e6a3e7d3dc87d956542787732fc07f7c0d086a649388cfae0e16b2264f90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "a402bcb1e6d1ce342fe60a27f8358b0c162a99aff0b8ae73a78f00325f2379d3"
+hash = "8dbc81a8a5729041cae44e0527bca365f10649ebb3f9d0b1574d69b6b2a089ac"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
