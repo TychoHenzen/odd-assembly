@@ -302,7 +302,7 @@ hash = "0d8c381b315cc83e7b9f8a20482bf3935533a1d506792784eafdad4b87b84c2f"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/bake.lua"
-hash = "ce4743adcd9950478d4c09ccb84218f2b2cc0f895f6a2a475876abc166e9c70a"
+hash = "38fb6595a5bcce9ac05f442da3260f34088975fe2c292c5bec32a9aa2cd18d82"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/blast.lua"
