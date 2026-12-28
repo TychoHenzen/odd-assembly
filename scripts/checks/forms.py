@@ -8,7 +8,14 @@ from checks.old_forms import GATES_TODAY
 from checks.factory import MACHINES, REST
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-CREATE_FACTORY_GATES = ("sequenced assembly", "create item application")
+MV_FACTORY_GATES = {
+    "barrel mixing", "barrel solidifying", "blood altar", "botania alternation", "botania apothecary",
+    "botania pure daisy", "botania runic altar", "botania twig wand", "clamp kiln", "composting",
+    "create filling", "create item application", "crook", "crucible", "dripstone", "explosions",
+    "extended crafting", "falling anvil", "fan washing", "hammer", "heat sources", "lightning",
+    "mana pool", "mechanical crafting", "miniaturization", "pools", "precipitation", "sandpaper polishing",
+    "sequenced assembly", "sieve", "tree tap",
+}
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -21,6 +28,9 @@ FORMS = {
     "charger": {"ae2:charger"},
     "crafts in water": {"ae2:transform"},
     "entropy manipulator": {"ae2:entropy"},
+    "bender": {"gtceu:bender"},
+    "wiremill": {"gtceu:wiremill"},
+    "extruder": {"gtceu:extruder"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
@@ -62,33 +72,28 @@ def lost_quest_items(reach, form, quest_keys):
     return lost_between(reach.solver(reach.rules), reach.solver(rules_without(reach, form)), quest_keys)
 
 
-def factory_gate_problem(reach, form):
-    without = reach.solver(rules_without(reach, form))
-    if any(not without.reaches(item) for item in FACTORY_ITEMS):
-        return None
-    return f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
+def factory_gate_problems(without, form):
+    if all(without.reaches(item) for item in FACTORY_ITEMS):
+        yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
+
+
+def lost_gate_problems(reach, quest_keys):
+    whole = reach.solver(reach.rules)
+    for form in {**FORMS, **GATES_TODAY}:
+        without = reach.solver(rules_without(reach, form))
+        if not lost_between(whole, without, quest_keys):
+            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+        if form in MV_FACTORY_GATES:
+            yield from factory_gate_problems(without, form)
 
 
 def form_problems(reach, crafts, quest_keys):
-    """Report forms with no quest-item or MV-factory-item gate, and forms below MIN_CRAFTS."""
-    whole = reach.solver(reach.rules)
-    for form in {**FORMS, **GATES_TODAY}:
-        if not lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys):
-            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
-    yield from create_factory_gate_problems(reach, crafts)
+    """Report forms that gate no quest item or factory item, and new forms below MIN_CRAFTS."""
+    yield from lost_gate_problems(reach, quest_keys)
     for form in FORMS:
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
-
-
-def create_factory_gate_problems(reach, crafts):
-    """Report existing Create mechanics that no longer gate an MV factory item."""
-    for form in CREATE_FACTORY_GATES:
-        if crafts_of(reach, form, crafts):
-            problem = factory_gate_problem(reach, form)
-            if problem:
-                yield problem
 
 
 def print_form_crafts(reach, crafts):

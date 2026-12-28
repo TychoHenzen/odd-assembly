@@ -118,6 +118,9 @@ SYMBOLS = {
     "thermal": ((236, 78, 44), ("...x....", "..xx..x.", ".xxx.xx.", ".xoxxxx.", "xxooxoxx", "xooooox.", ".xoooxx.", "..xxxx..")),
     "reaction": ((74, 206, 150), ("..xxxx..", "...--...", "...--...", "..x..x..", ".xooo.x.", ".xoooox.", "xoooooox", ".xxxxxx.")),
     "logic": ((90, 160, 250), ("x.x..x.x", ".xxxxxx.", "xx-oo-xx", ".xoxxox.", ".xoxxox.", "xx-oo-xx", ".xxxxxx.", "x.x..x.x")),
+    # The field core of HV: a manasteel blue ring around a lit middle.
+    "field": ((86, 170, 255), (
+        "..xxxx..", ".x....x.", "x..oo..x", "x.oxxo.x", "x.oxxo.x", "x..oo..x", ".x....x.", "..xxxx..")),
 }
 
 
@@ -171,6 +174,17 @@ def valve():
     for line in ((8, 8, 8, 3), (8, 8, 4, 11), (8, 8, 12, 11)):
         draw.line(line, fill=(212, 84, 84))
     draw.arc((3, 3, 12, 12), 190, 260, fill=(232, 120, 118))
+    return image
+
+
+def catalyst():
+    """The field catalyst: a lit blue diamond inside a dark one, with a violet point at each tip."""
+    image, draw = canvas()
+    draw.polygon(((8, 1), (14, 8), (8, 14), (2, 8)), fill=(36, 44, 76), outline=(88, 160, 230))
+    draw.polygon(((8, 4), (11, 8), (8, 11), (5, 8)), fill=(96, 190, 255), outline=(190, 235, 255))
+    draw.point((8, 8), fill=(255, 255, 255))
+    for x, y in ((8, 0), (15, 8), (8, 15), (0, 8)):
+        draw.point((x, y), fill=(150, 90, 200))
     return image
 
 
@@ -307,7 +321,7 @@ def main():
         "quenched_lv_casing_plate": casing_plate((154, 160, 172), True),
         "heated_mv_casing_plate": casing_plate((202, 212, 228), False),
         "quenched_mv_casing_plate": casing_plate((202, 212, 228), True),
-        "tempered_rivets": rivets(),
+        "tempered_rivets": rivets(), "field_catalyst": catalyst(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
     }
     for folder, images in (("block", block), ("item", item)):

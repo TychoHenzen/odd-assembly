@@ -9,8 +9,8 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["06869B6A9C5A685E"]
-			description: ["The electric blast furnace smelts aluminium dust into ingots. MV machines are made of it. One hull takes about nine, and one field of machine cores takes four hulls, so keep the furnace running day and night."]
+			dependencies: ["06869B6A9C5A685E" "79B47D9E517F7BBE"]
+			description: ["The electric blast furnace smelts aluminium dust into ingots. Feed those to an LV bender for plates. One MV hull takes about nine ingots, and one field of machine cores takes four hulls."]
 			id: "6D61973EBE95925A"
 			rewards: [{ id: "6BEAF1E658AD34FB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
@@ -103,13 +103,13 @@
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0"]
-			description: ["The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
+			description: ["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. Ordinary steel rods still have their early crafting routes." "" "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. Keep it powered." "" "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four long steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			hide_dependency_lines: true
 			id: "4850463FB4AC2292"
-			rewards: [{ id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
-			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" }]
+			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" } { id: "6FF911472A2DE4F1", item: "gtceu:lv_extruder", type: "item" }]
 			title: "MV Machine Casing"
 			x: 2.0d
 			y: 7.0d
@@ -118,7 +118,7 @@
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235"]
 			description: ["Every MV hull takes an MV casing, a miniaturized frame and two stone insulators. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the insulator, because the hulls take dozens of them." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
-			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
@@ -283,7 +283,7 @@
 			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
-			rewards: [{ count: 4, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
 			x: 12.0d
