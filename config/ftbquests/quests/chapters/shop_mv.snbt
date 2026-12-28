@@ -264,7 +264,7 @@
 			icon: "gtceu:magnetic_steel_rod"
 			id: "454872B997C1BD8F"
 			rewards: [{ count: 8, id: "71F12C349827E8B5", item: "gtceu:magnetic_steel_rod", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 4L, id: "3AFC3BD4EFCE2FF5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 5L, id: "72B2B7D308A05887", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "3AFC3BD4EFCE2FF5", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 4L, id: "72B2B7D308A05887", item: "odd:bronze_coin", type: "item" }]
 			title: "8 Magnetic Steel Rods"
 			x: 6.5d
 			y: 3.0d
