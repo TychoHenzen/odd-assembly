@@ -1,8 +1,4 @@
-"""Forms of crafting that the pack makes a player use, and what a player loses without one.
-
-A form is a station, a tool or a mechanic in the world that has recipes of its own
-(docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
-reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes."""
+"""Crafting forms and what becomes unreachable without them."""
 from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
 from checks.factory import MACHINES, REST, chance_crafts
 
@@ -72,6 +68,11 @@ def lost_quest_items(reach, form, quest_keys):
     return lost_between(reach.solver(reach.rules), reach.solver(rules_without(reach, form)), quest_keys)
 
 
+def factory_gate_problems(without, form):
+    if all(without.reaches(item) for item in FACTORY_ITEMS):
+        yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
+
+
 def lost_gate_problems(reach, quest_keys):
     whole = reach.solver(reach.rules)
     for form in {**FORMS, **GATES_TODAY}:
@@ -79,8 +80,7 @@ def lost_gate_problems(reach, quest_keys):
         if not lost_between(whole, without, quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
         if form in MV_FACTORY_GATES:
-            if all(without.reaches(item) for item in FACTORY_ITEMS):
-                yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
+            yield from factory_gate_problems(without, form)
 
 
 def form_problems(reach, crafts, quest_keys):
