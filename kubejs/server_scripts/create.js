@@ -77,7 +77,10 @@ ServerEvents.recipes(event => {
   }).id('odd:create/mv_pressed_core')
   event.custom({
     type: 'create:mixing',
-    ingredients: [{ item: 'odd:mv_pressed_core' }, { item: 'gtceu:steel_dust' }],
+    ingredients: [
+      { item: 'odd:mv_pressed_core' },
+      { item: 'gtceu:steel_dust' }
+    ],
     results: [{ item: 'odd:mv_blended_core', count: 4 }]
   }).id('odd:create/mv_blended_core')
 
@@ -96,7 +99,9 @@ ServerEvents.recipes(event => {
       step(deploying, [{ tag: `forge:small_springs/${spring}` }]),
       step(deploying, [{ item: `gtceu:${cable}_single_cable` }])
     ]
-    if (tier === 'mv') sequence.push(step(deploying, [{ item: 'odd:mv_blended_core' }]))
+    if (tier === 'mv') {
+      sequence.push(step(deploying, [{ item: 'odd:mv_blended_core' }]))
+    }
     sequence.push(step(pressing, []))
     event.custom({
       type: 'create:sequenced_assembly',
@@ -272,7 +277,7 @@ ServerEvents.recipes(event => {
 ServerEvents.tags('item', event => {
   event.add('c:hidden_from_recipe_viewers', 'createaddition:alternator')
 
-  // Slice & Dice lets its slicer hold every item of this tag, which Forge does not have on
-  // 1.20.1. Without the tag the slicer accepts no tool at all.
+  // Slice & Dice lets its slicer hold every item of this tag, which Forge
+  // does not have on 1.20.1. Without the tag the slicer accepts no tool at all.
   event.add('forge:tools/axes', '#minecraft:axes')
 })

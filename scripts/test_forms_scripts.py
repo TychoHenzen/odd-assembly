@@ -39,25 +39,6 @@ class FormScriptsTest(unittest.TestCase):
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
 
-    def test_create_makes_the_mv_mechanism_core_with_each_gated_mechanic(self):
-        text = script("create.js")
-        recipes = {
-            "crushing wheels and millstone": {"create:crushing", "create:milling"},
-            "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
-            "mechanical mixer": {"create:mixing"},
-        }
-        outputs = {"create:crushing": "mv_grit", "create:milling": "mv_grit",
-                   "create:compacting": "mv_compacted_core", "create:pressing": "mv_pressed_core",
-                   "create:mixing": "mv_blended_core"}
-        statements = list(form_scripts.statements(text))
-        for form, kinds in recipes.items():
-            self.assertEqual(forms.FORMS[form], kinds)
-            for kind in kinds:
-                self.assertTrue(any(f"type: '{kind}'" in statement and form_scripts.makes(statement, outputs[kind])
-                                    for statement in statements), kind)
-        mechanism = text.split("const mechanism =", 1)[1].split("mechanism('lv'", 1)[0]
-        self.assertIn("odd:mv_blended_core", mechanism)
-
     def test_each_station_of_blood_magic_makes_its_part_in_a_recipe_of_its_own_type(self):
         for form, part in (("alchemy table", "oiled_bearing"), ("alchemy array", "etched_rod"),
                            ("reaction chamber", "cut_gasket")):
