@@ -60,7 +60,11 @@ try {
     Assert-Result 'SURVIVAL_CLIENT_CONNECTED' ($LASTEXITCODE -eq 0) 'offline client connected to the dedicated server'
 
     $joined = Select-String -Path $serverLog -Pattern 'OddTester joined the game' -Quiet
-    Assert-Result 'NON_OPERATOR_JOINED' $joined 'server log confirms OddTester joined before gameplay assertions'
+    $operatorsPath = Join-Path $serverDir 'ops.json'
+    $operators = if (Test-Path $operatorsPath) { @(Get-Content $operatorsPath -Raw | ConvertFrom-Json) } else { @() }
+    $notOperator = -not ($operators | Where-Object { $_.name -eq 'OddTester' })
+    Assert-Result 'NON_OPERATOR_JOINED' ($joined -and $notOperator) `
+        'server log confirms the offline survival player joined and ops.json does not grant operator status'
 
     $serverProcess.StandardInput.WriteLine('stop')
     $serverProcess.WaitForExit()
