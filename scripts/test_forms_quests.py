@@ -71,7 +71,7 @@ class FormQuestTest(unittest.TestCase):
         # The motor, the pump and the piston each take a part of a vanilla station or a tool and a part of a
         # station of Blood Magic or Botania, and the quest has to say both.
         parts = {"mv_motor": {"temper": "tempered rod", "bearing": "oiled bearing"},
-                 "mv_pump": {"plant_fibre": "plant fibre", "gasket": "gasket", "brewed_vial": "brew of speed"},
+                 "mv_pump": {"plant_fibre": "plant fibre", "gasket": "gasket"},
                  "mv_assembler": {"plunger": "forged plunger", "etched_rod": "etched rod"},
                  "mv_hull": {"metamorphic": "metamorphic stone"}, "gasket": {"bearing": "gasket"}}
         for key, gates in parts.items():

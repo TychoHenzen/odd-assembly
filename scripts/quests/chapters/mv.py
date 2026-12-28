@@ -114,7 +114,7 @@ QUESTS = [
                "plant the saplings back with a second deployer. A tree in a loaded chunk gives about as much fibre as "
                "a pump line takes."]),
     quest("mv_pump", "MV Pump", 6, 10, item("gtceu:mv_electric_pump"),
-          after=["mv_motor", "blood/heart_valve", "plant_fibre", "gasket", "brewed_vial"],
+          after=["mv_motor", "blood/heart_valve", "plant_fibre", "gasket"],
           text="An MV pump beats with two heart valves from the blood altar. Two bundles of plant fibre and a cut "
                "gasket seal it, and a vial of the brew of speed primes it. Only an assembler makes it. "
                "Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."),

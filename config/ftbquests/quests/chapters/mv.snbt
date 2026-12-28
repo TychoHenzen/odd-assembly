@@ -170,7 +170,7 @@
 			y: 11.75d
 		}
 		{
-			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C" "4CA04A59F2ABC5AD" "07E5CE02952608EF" "48E25FDA5F3ECC8B"]
+			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C" "4CA04A59F2ABC5AD" "07E5CE02952608EF"]
 			description: ["An MV pump beats with two heart valves from the blood altar. Two bundles of plant fibre and a cut gasket seal it, and a vial of the brew of speed primes it. Only an assembler makes it. Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."]
 			id: "41D659A53020B9E7"
 			rewards: [{ count: 3, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" }]
