@@ -42,7 +42,12 @@ class FormExportTest(unittest.TestCase):
 
     def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
         crafts = factory_demand(*prices.cheapest(self.exports, self.reach))[1]
-        for form in ("crushing wheels and millstone", "mechanical press and basin compacting", "mechanical mixer"):
+        forms_to_check = (
+            "crushing wheels and millstone",
+            "mechanical press and basin compacting",
+            "mechanical mixer",
+        )
+        for form in forms_to_check:
             self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches("gtceu:mv_robot_arm"), form)
     def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
