@@ -15,6 +15,8 @@
 
 param(
     [string]$PrismDir = (Join-Path $env:APPDATA 'PrismLauncher'),
+    [string]$MultiplayerAddress = '',
+    [switch]$SkipLock,
     [string[]]$JvmArgs = @(),
     [int]$TimeoutSeconds = 420,
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
@@ -27,7 +29,7 @@ param(
 
 $clientDir = Join-Path $RepoRoot '.run\client'
 New-Item -ItemType Directory -Force $clientDir | Out-Null
-Enter-GameLock
+Enter-GameLock -AlreadyHeld:$SkipLock
 Copy-MainDownloads $clientDir
 Update-PackIndex
 $versions = Get-PackVersions
@@ -80,11 +82,14 @@ Copy-ManualMods (Join-Path $clientDir 'mods')
 Invoke-PackwizInstaller -GameDir $clientDir -Side 'client'
 
 $quickPlay = ''
-$goal = 'Sound engine started'
+$goal = if ($MultiplayerAddress) { 'Connected to server' } else { 'Sound engine started' }
 $world = Join-Path $RepoRoot '.run\server\world'
 $save = Join-Path $clientDir 'saves\test'
-if (Test-Path $save) { Remove-Item -Recurse -Force $save }
-if (Test-Path $world) {
+if ($MultiplayerAddress) {
+    $quickPlay = "--quickPlayMultiplayer $MultiplayerAddress"
+}
+elseif (Test-Path $save) { Remove-Item -Recurse -Force $save }
+if (-not $MultiplayerAddress -and (Test-Path $world)) {
     New-Item -ItemType Directory -Force (Split-Path $save) | Out-Null
     Copy-Item -Recurse $world $save
     Confirm-ExperimentalWorld (Join-Path $save 'level.dat')

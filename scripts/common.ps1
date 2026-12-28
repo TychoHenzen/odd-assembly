@@ -62,7 +62,8 @@ function Initialize-Bootstrap {
     }
 }
 
-function Enter-GameLock {
+function Enter-GameLock([switch]$AlreadyHeld) {
+    if ($AlreadyHeld) { return }
     # Two games at once would share a port and run this machine out of memory, and worktrees
     # build in parallel. The lock ends with this PowerShell process.
     $script:gameLock = New-Object System.Threading.Mutex($false, 'Global\OddAssemblyGame')
