@@ -31,6 +31,10 @@ GATES = [
     ("crafts in water", "ae2:fluix_crystal", "fluix", "ae2", "ae2_forms.js", "ae2:controller"),
     ("entropy manipulator", "ae2:smooth_sky_stone_block", "smooth_sky_stone", "ae2", "ae2_forms.js",
      "ae2:controller"),
+    ("crushing wheels and millstone", "odd:mv_grit", "create_grinding", "steam", "create.js", "gtceu:mv_robot_arm"),
+    ("mechanical press and basin compacting", "odd:mv_pressed_core", "create_press", "steam", "create.js",
+     "gtceu:mv_robot_arm"),
+    ("mechanical mixer", "odd:mv_blended_core", "create_mixer", "steam", "create.js", "gtceu:mv_robot_arm"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
@@ -40,6 +44,16 @@ MACHINE_GATES = [
     ("bender", "aluminium plates", "bender", "lv", "gtceu:mv_machine_casing", "gtceu:lv_bender"),
     ("wiremill", "cupronickel double wire", "wiremill", "lv", "gtceu:mv_electric_motor", "gtceu:lv_wiremill"),
     ("extruder", "long steel rods", "mv_casing", "mv", "gtceu:mv_machine_casing", "gtceu:lv_extruder"),
+]
+
+# The stations of Blood Magic and Botania that gate an MV machine part: the form, its quest, the chapter of
+# the quest, the station that the quest asks for, and the quest item that a player loses without the form.
+STATION_GATES = [
+    ("alchemy table", "bearing", "mv", "bloodmagic:alchemytable", "gtceu:mv_electric_motor"),
+    ("alchemy array", "etched_rod", "mv", "bloodmagic:arcaneashes", "gtceu:mv_assembler"),
+    ("reaction chamber", "gasket", "mv", "bloodmagic:alchemicalreactionchamber", "gtceu:mv_electric_pump"),
+    ("botania brewery", "brewed_vial", "botania", "botania:brewery", "gtceu:mv_electric_pump"),
+    ("botania marimorphosis", "metamorphic", "mv", "botania:marimorphosis", "gtceu:mv_machine_hull"),
 ]
 
 

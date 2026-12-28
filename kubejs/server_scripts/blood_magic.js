@@ -71,22 +71,16 @@ ServerEvents.recipes(event => {
     event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
     event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
   })
-  // A pump seals with plant fibre, which only a crook gives (nihilo.js). The
-  // fibre packs the gland in place of a screw.
-  event.shaped('gtceu:mv_electric_pump', ['SXV', 'dPw', 'VMC'], {
-    S: 'odd:plant_fibre',
-    X: '#forge:rotors/bronze',
-    V: 'odd:heart_valve',
-    P: 'gtceu:steel_normal_fluid_pipe',
-    M: 'gtceu:mv_electric_motor',
-    C: 'gtceu:copper_single_cable',
-    d: '#gtceu:tools/crafting_screwdrivers',
-    w: '#gtceu:tools/crafting_wrenches'
-  }).id('odd:blood_magic/mv_electric_pump')
+  // A pump seals with plant fibre, which only a crook gives (nihilo.js), and
+  // with a gasket from the reaction chamber (alchemy.js). A vial of the brew
+  // of speed from the brewery primes it. The grid has no room for them all,
+  // so only an assembler makes a pump. Its nine slots are all in use.
+  const speed = Item.of('botania:brew_vial', '{brewKey:"botania:speed"}')
   event.recipes.gtceu.assembler('odd:mv_electric_pump')
-    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe', '#forge:screws/bronze',
-      '#forge:rotors/bronze', '2x odd:heart_valve', 'gtceu:mv_electric_motor',
-      '2x odd:plant_fibre')
+    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe',
+      '#forge:screws/bronze', '#forge:rotors/bronze', '2x odd:heart_valve',
+      'gtceu:mv_electric_motor', '2x odd:plant_fibre', 'odd:cut_gasket',
+      speed.weakNBT())
     .itemOutputs('gtceu:mv_electric_pump')
     .duration(100)
     .EUt(30)

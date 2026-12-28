@@ -9,9 +9,10 @@ import unittest
 
 import prices
 from checks import casing_line, exports, factory, forms
+from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
-from form_fixtures import GATES, GATED_INSTEAD, MACHINE_GATES, ROOT
+from form_fixtures import GATES, GATED_INSTEAD, MACHINE_GATES, ROOT, STATION_GATES
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, exports.EXPORT_DIR, "recipes.json")),
@@ -42,6 +43,17 @@ class FormExportTest(unittest.TestCase):
                 self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
 
+    def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
+        crafts = factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        forms_to_check = (
+            "crushing wheels and millstone",
+            "mechanical press and basin compacting",
+            "mechanical mixer",
+        )
+        for form in forms_to_check:
+            self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
+            without_form = self.reach.solver(forms.rules_without(self.reach, form))
+            self.assertFalse(without_form.reaches("gtceu:mv_robot_arm"), form)
     def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
         crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
         factory_items = {*factory.MACHINES, *factory.REST}
@@ -70,6 +82,14 @@ class FormExportTest(unittest.TestCase):
             with self.subTest(form):
                 self.assertIn(gated_item, self.lost(form))
                 self.assertFalse(without.reaches(gated_item))
+                self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS)
+
+    def test_each_station_gate_takes_its_machine_part_away_and_ten_factory_crafts(self):
+        # The marimorphosis has no price, so its crafts are the stones that the hulls use up (factory.chance_crafts).
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        for form, _, _, _, lost in STATION_GATES:
+            with self.subTest(form):
+                self.assertIn(lost, self.lost(form))
                 self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS)
 
     def maker_kinds(self, casing):

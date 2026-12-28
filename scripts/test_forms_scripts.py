@@ -11,8 +11,12 @@ SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {
     "glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-    "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "sawn_aluminium_rod": "create.js",
+    "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js",
+    "sawn_aluminium_rod": "create.js",
     "deployed_board": "create.js", "glue_bead": "create.js", "haunted_silica": "create.js",
+    "mv_grit": "create.js", "mv_compacted_core": "create.js",
+    "mv_pressed_core": "create.js", "mv_blended_core": "create.js",
+    "oiled_bearing": "alchemy.js", "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js",
 }
 
 
@@ -53,6 +57,13 @@ class FormScriptsTest(unittest.TestCase):
                 self.assertIn(f"type: '{kind}'", create)
                 self.assertIn(part, create)
 
+    def test_each_station_of_blood_magic_makes_its_part_in_a_recipe_of_its_own_type(self):
+        for form, part in (("alchemy table", "oiled_bearing"), ("alchemy array", "etched_rod"),
+                           ("reaction chamber", "cut_gasket")):
+            (kind,) = forms.FORMS[form]
+            (maker,) = making(part, "alchemy.js")
+            self.assertIn(f"type: '{kind}'", maker, form)
+
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
             for name in [name for name in sorted(os.listdir(SCRIPTS)) if name != maker]:
@@ -86,10 +97,15 @@ class FormScriptsTest(unittest.TestCase):
             "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
             "odd:sawn_aluminium_rod": ("stations.js", 1), "odd:deployed_board": ("blood_magic.js", 1),
             "odd:glue_bead": ("blood_magic.js", 1), "odd:haunted_silica": ("blood_magic.js", 1),
+            "odd:oiled_bearing": ("stations.js", 1), "odd:etched_rod": ("stations.js", 1),
+            "odd:cut_gasket": ("blood_magic.js", 1),
+            "odd:mv_grit": ("create.js", 1), "odd:mv_compacted_core": ("create.js", 1),
+            "odd:mv_pressed_core": ("create.js", 1), "odd:mv_blended_core": ("create.js", 1),
         }
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
-        self.assertIn("S: 'odd:plant_fibre'", script("blood_magic.js"))
+        # The pump has no grid recipe since it also takes a gasket and a brew, so only the assembler takes fibre.
+        self.assertNotIn("event.shaped('gtceu:mv_electric_pump'", script("blood_magic.js"))
         self.assertIn("'2x odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("F: { item: 'odd:carbon_sheet' }", script("create.js"))
         self.assertIn("'2x allthecompressed:dirt_2x'", script("lychee.js"))
