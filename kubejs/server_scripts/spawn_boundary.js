@@ -10,6 +10,12 @@ const SPAWN_BOUNDARY_TIERS = {
   mv: 3,
   hv: 4
 }
+const SPAWN_BOUNDARY_CLAIM_COINS = {
+  steam: [['odd:bronze_coin', 9]],
+  lv: [['odd:steel_coin', 4], ['odd:bronze_coin', 6]],
+  mv: [['odd:aluminium_coin', 2], ['odd:steel_coin', 4]],
+  hv: [['odd:aluminium_coin', 2], ['odd:steel_coin', 9]]
+}
 
 function boundaryCenter(server) {
   const data = server.persistentData
@@ -65,6 +71,15 @@ function isInsideSpawnBoundary(server, pos) {
     && Math.abs(Math.floor(pos.z / 16) - center.z) <= radius
 }
 
+function claimSpawnBoundary(server, player, tier) {
+  const coins = SPAWN_BOUNDARY_CLAIM_COINS[tier]
+  if (!coins) return false
+  coins.forEach(([item, count]) => {
+    server.runCommandSilent(`give ${player.name.string} ${item} ${count}`)
+  })
+  return advanceSpawnBoundary(server, tier)
+}
+
 PlayerEvents.loggedIn(event => {
   const server = event.player.server
   const level = server.persistentData.getInt(SPAWN_BOUNDARY_KEY)
@@ -88,6 +103,24 @@ ServerEvents.commandRegistry(event => {
     }))
   })
   event.register(command.requires(source => source.hasPermission(2)))
+
+  let claim = commands.literal('odd_spawn_claim')
+  Object.keys(SPAWN_BOUNDARY_CLAIM_COINS).forEach(tier => {
+    claim = claim.then(commands.literal(tier).executes(context => {
+      const player = context.source.entity
+      if (!player || !player.isPlayer()) return 0
+      const changed = claimSpawnBoundary(context.source.server, player, tier)
+      const width = 2 * context.source.server.persistentData.getInt(SPAWN_BOUNDARY_KEY) + 1
+      context.source.sendSuccess(
+        Text.of(changed
+          ? `Tier reward claimed. Spawn footprint expanded to ${width} by ${width} chunks.`
+          : `Tier reward claimed. Spawn footprint remains ${width} by ${width} chunks.`),
+        false
+      )
+      return 1
+    }))
+  })
+  event.register(claim.requires(source => source.hasPermission(2)))
 })
 
 BlockEvents.placed(event => {

@@ -37,14 +37,21 @@ SPAWN_EXPANSION_QUESTS = {
 
 
 def add_spawn_expansion_rewards(modules):
-    """Adds boundary commands after generated coin rewards so their saved IDs stay stable."""
+    """Make each named tier reward grant its coins and expand the boundary in one claim."""
     for (chapter, key), tier in SPAWN_EXPANSION_QUESTS.items():
         if chapter not in modules:
             continue
         matching = [entry for entry in modules[chapter].QUESTS if entry["key"] == key]
         if len(matching) != 1:
             raise ValueError(f"{chapter}/{key}: expected one spawn expansion quest, found {len(matching)}")
-        matching[0]["rewards"].append(command(f"/execute as {{p}} run odd_spawn_expand {tier}"))
+        quest = matching[0]
+        coin_rewards = [entry for entry in quest["rewards"]
+                        if entry["type"] == "item" and entry["item"].startswith("odd:")
+                        and entry["item"].endswith("_coin")]
+        if not coin_rewards:
+            raise ValueError(f"{chapter}/{key}: expected a generated coin reward")
+        quest["rewards"] = [entry for entry in quest["rewards"] if entry not in coin_rewards]
+        quest["rewards"].append(command(f"/execute as {{p}} run odd_spawn_claim {tier}"))
 
 
 def qid(*parts):
