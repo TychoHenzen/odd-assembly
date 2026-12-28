@@ -43,3 +43,12 @@ GATES_TODAY = {
     "sieve": {"exnihilosequentia:sifting"},
     "tree tap": {"treetap:tap_extract"},
 }
+
+MV_FACTORY_GATES = {
+    "barrel mixing", "barrel solidifying", "blood altar", "botania alternation", "botania apothecary",
+    "botania pure daisy", "botania runic altar", "botania twig wand", "clamp kiln", "composting",
+    "create filling", "create item application", "crook", "crucible", "dripstone", "explosions",
+    "extended crafting", "falling anvil", "fan washing", "hammer", "heat sources", "lightning",
+    "mana pool", "mechanical crafting", "miniaturization", "pools", "precipitation", "sandpaper polishing",
+    "sequenced assembly", "sieve", "tree tap",
+}

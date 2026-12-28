@@ -140,8 +140,12 @@ def station_site(sites, x, z):
                   f"setblock {at} 100 {z} minecraft:hopper[facing=down]")
         sites.chest(at, 99, z, [])
         sites.expect(at, 99, z, (product, 4))
-    # Stone on the other four sides of the fire, so that a slug cannot pop out sideways.
+    # Enclose the space above the fire so slugs cannot pop over the fire's side walls.
     sites.add(f"fill {x + 7} 100 {z - 1} {x + 9} 100 {z + 1} minecraft:stone",
+              f"fill {x + 7} 101 {z - 1} {x + 9} 102 {z - 1} minecraft:glass",
+              f"fill {x + 7} 101 {z + 1} {x + 9} 102 {z + 1} minecraft:glass",
+              f"fill {x + 7} 101 {z} {x + 7} 102 {z} minecraft:glass",
+              f"fill {x + 9} 101 {z} {x + 9} 102 {z} minecraft:glass",
               f"setblock {x + 8} 100 {z} minecraft:campfire[lit=true]")
     sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])
     sites.turtle(x + 8, 101, z, ["bake 4"])
