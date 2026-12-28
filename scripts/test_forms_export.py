@@ -1,4 +1,4 @@
-"""Tests of the parts of the six forms against the recipes that the last server boot exported.
+"""Tests of the parts of the forms against the recipes that the last server boot exported.
 
 They run only when that boot left its export behind. That each form gates a quest item and that the
 factory takes 10 crafts of it, and that every older form still gates, is check_pack.py's job

@@ -12,7 +12,7 @@ class FormQuestTest(unittest.TestCase):
         return {entry["key"]: entry for entry in module.QUESTS}[key]
 
     def test_every_form_has_a_gear_quest_for_its_part(self):
-        # E1: the quest book has a gate quest, the gear shaped kind, for each of the six.
+        # E1: the quest book has a gate quest, the gear shaped kind, for each form.
         for form, part, key, chapter, _, _ in GATES:
             entry = self.quest_of(chapter, key)
             self.assertEqual(entry["shape"], "gear", form)
@@ -28,8 +28,11 @@ class FormQuestTest(unittest.TestCase):
 
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
         needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
-                   ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt"],
-                   ("electronics", "crystal_bed"): ["soil"], ("miniature", "coil_field"): ["lv/wiremill"],
+                   ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt", "charged_redstone"],
+                   ("electronics", "crystal_bed"): ["soil"], ("ae2", "controller"): ["smooth_sky_stone"],
+                   ("ae2", "drive"): ["smooth_sky_stone"],
+                   ("ae2", "smooth_sky_stone"): ["sky_stone", "fluix", "processors"],
+                   ("miniature", "coil_field"): ["lv/wiremill"],
                    ("mv", "aluminium"): ["lv/bender"]}
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]

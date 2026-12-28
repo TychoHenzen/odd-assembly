@@ -2,12 +2,9 @@
 
 A form is a station, a tool or a mechanic in the world that has recipes of its own
 (docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
-reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes.
-"""
-from checks.old_forms import GATES_TODAY
-from checks.old_forms import MV_FACTORY_GATES
-from checks.factory import MACHINES, REST
-from checks.factory import chance_crafts
+reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes."""
+from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
+from checks.factory import MACHINES, REST, chance_crafts
 
 FACTORY_ITEMS = {*MACHINES, *REST}
 
@@ -19,6 +16,9 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
+    "charger": {"ae2:charger"},
+    "crafts in water": {"ae2:transform"},
+    "entropy manipulator": {"ae2:entropy"},
     "bender": {"gtceu:bender"},
     "wiremill": {"gtceu:wiremill"},
     "extruder": {"gtceu:extruder"},
@@ -94,7 +94,7 @@ def form_problems(reach, crafts, quest_keys):
 
 
 def print_form_crafts(reach, crafts):
-    """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
+    """Prints the crafts of each form of FORMS that a factory takes, from the counts per recipe name."""
     print("Crafts of each form of crafting (scripts/checks/forms.py):")
     for form in FORMS:
         print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")
