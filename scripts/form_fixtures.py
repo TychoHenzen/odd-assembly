@@ -44,7 +44,7 @@ STATION_GATES = [
     ("alchemy table", "bearing", "mv", "bloodmagic:alchemytable", "gtceu:mv_electric_motor"),
     ("alchemy array", "etched_rod", "mv", "bloodmagic:arcaneashes", "gtceu:mv_assembler"),
     ("reaction chamber", "gasket", "mv", "bloodmagic:alchemicalreactionchamber", "gtceu:mv_electric_pump"),
-    ("botania brewery", "brewed_vial", "mv", "botania:brewery", "gtceu:mv_electric_pump"),
+    ("botania brewery", "brewed_vial", "botania", "botania:brewery", "gtceu:mv_electric_pump"),
     ("botania marimorphosis", "metamorphic", "mv", "botania:marimorphosis", "gtceu:mv_machine_hull"),
 ]
 

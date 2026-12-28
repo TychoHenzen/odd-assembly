@@ -114,7 +114,7 @@ QUESTS = [
                "plant the saplings back with a second deployer. A tree in a loaded chunk gives about as much fibre as "
                "a pump line takes."]),
     quest("mv_pump", "MV Pump", 6, 10, item("gtceu:mv_electric_pump"),
-          after=["mv_motor", "blood/heart_valve", "plant_fibre", "gasket"],
+          after=["mv_motor", "blood/heart_valve", "plant_fibre", "gasket", "botania/brewed_vial"],
           text="An MV pump beats with two heart valves from the blood altar. Two bundles of plant fibre and a cut "
                "gasket seal it, and a vial of the brew of speed primes it. Only an assembler makes it. "
                "Chemical reactors, mixers, centrifuges and ore washers take pumps, and so does the drilling rig."),
@@ -218,16 +218,6 @@ QUESTS = [
                "A circle works once, so something has to draw it again for every rod. A turtle can do that: it places "
                "the ashes on the floor below it and then drops the rod and the vial down onto the circle. A second "
                "turtle or a hopper collects the rod. Keep a stock of ashes, because every craft wears them down."]),
-    gate("brewed_vial", "Brewed Speed", 8.5, 12.5, [item("botania:brewery"), check()],
-         after=["botania/elemental_runes"],
-         text=["Every MV pump takes a vial of the brew of speed, and the pack has no other recipe for it. "
-               "Make vials of mana glass, point a mana spreader at the brewery, and put one vial, a nether wart, "
-               "sugar and redstone dust into it. When the mana is there, the vial holds the brew. Tick this quest "
-               "when one does.",
-               "A hopper cannot fill the brewery, but a turtle can click the items into it one at a time, as it "
-               "does with the runic altar. Give it a chest of vials, wart, sugar and redstone, a chest for the full "
-               "vials, and a full mana pool behind the spreader. Every craft takes thousands of mana, so build the "
-               "flowers first."]),
     # No place beside the hull is free for a gate at its full size, so this one is drawn smaller.
     gate("metamorphic", "Metamorphic Stone", 2.5, 8.25, [item("botania:marimorphosis"), check()], size=1,
          after=["botania/elemental_runes", "botania/apothecary"],

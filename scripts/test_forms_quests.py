@@ -27,7 +27,8 @@ class FormQuestTest(unittest.TestCase):
             self.assertNotIn("To automate it", text[0], form)
 
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
-        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
+        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"],
+                   ("mv", "mv_pump"): ["plant_fibre", "botania/brewed_vial"],
                    ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt", "charged_redstone"],
                    ("electronics", "crystal_bed"): ["soil"], ("ae2", "controller"): ["smooth_sky_stone"],
                    ("ae2", "drive"): ["smooth_sky_stone"],
@@ -55,7 +56,6 @@ class FormQuestTest(unittest.TestCase):
 
     def test_every_station_gate_has_a_gear_quest_that_asks_for_the_station(self):
         for form, key, chapter, station, _ in STATION_GATES:
-            self.assertEqual(chapter, "mv", form)
             entry = self.quest_of(chapter, key)
             self.assertEqual(entry["shape"], "gear", form)
             self.assertIn(station, [task.get("item") for task in entry["tasks"]], form)
