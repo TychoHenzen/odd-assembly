@@ -30,7 +30,7 @@ hash = "4fb8d2f970bd3752c3d36d200e8a21b7f41e369c33fd52f421c027bdab84e015"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "5a7869b17911085f61a67dc214235617518b97f4a608fd2dc19f32c8e1311b90"
+hash = "c77d2c433d218dfbeea0394cb6a06b3b1698500b40285f536755c421651aa86e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
@@ -66,7 +66,7 @@ hash = "8479a3ee15d0339a4615feba5aaf3cd945ed6e82051645a623892c17ca32db22"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "96217c4a0df5dd7376b254e74361cdb093df7834f4a4d039dd11db3538479c74"
+hash = "34d3134f364ccb9a6683b901123e5d7d23fc2638dfd3c58c4318b21bb47e544c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
