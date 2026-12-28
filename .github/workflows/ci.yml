@@ -44,7 +44,7 @@ jobs:
         run: python scripts/test_checks.py
 
       - name: Check the syntax of the KubeJS scripts
-        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' | xargs -0 -n1 node --check
+        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' 'scripts/test-client/*.js' | xargs -0 -n1 node --check
 
       - name: Check the syntax of the turtle programs
         run: |

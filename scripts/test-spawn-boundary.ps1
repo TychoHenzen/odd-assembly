@@ -56,7 +56,7 @@ try {
     Assert-Result 'DEDICATED_SERVER_READY' $ready 'fresh server reached Done and remains running'
 
     & (Get-Command xvfb-run).Source -a pwsh -File (Join-Path $PSScriptRoot 'test-client.ps1') `
-        -PrismDir (Join-Path $repoRoot '.run/prism') -MultiplayerAddress '127.0.0.1:25565' -SkipLock
+        -PrismDir (Join-Path $repoRoot '.run/prism') -MultiplayerAddress '127.0.0.1:25565' -SpawnBoundary -SkipLock
     Assert-Result 'SURVIVAL_CLIENT_CONNECTED' ($LASTEXITCODE -eq 0) 'offline client connected to the dedicated server'
 
     $joined = Select-String -Path $serverLog -Pattern 'OddTester joined the game' -Quiet

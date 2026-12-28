@@ -17,6 +17,7 @@ param(
     [string]$PrismDir = (Join-Path $env:APPDATA 'PrismLauncher'),
     [string]$MultiplayerAddress = '',
     [switch]$SkipLock,
+    [switch]$SpawnBoundary,
     [string[]]$JvmArgs = @(),
     [int]$TimeoutSeconds = 420,
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
@@ -105,7 +106,16 @@ if (-not (Test-Path $options)) {
 
 $frameScripts = Join-Path $clientDir 'kubejs\client_scripts'
 $frameSources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'quest_*.js')
+$spawnBoundarySource = Join-Path $PSScriptRoot 'test-client\spawn_boundary.js'
 $frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
+if ($SpawnBoundary) {
+    New-Item -ItemType Directory -Force $frameScripts | Out-Null
+    Copy-Item $spawnBoundarySource -Destination $frameScripts
+    Remove-Item (Join-Path $clientDir 'screenshots\odd-spawn-*.png') -ErrorAction SilentlyContinue
+    if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
+    $quickPlay += ' --width 1600 --height 900'
+    $goal = 'ODD_SPAWN_BOUNDARY DONE'
+}
 if ($QuestFrames) {
     if (-not $quickPlay) { throw '-QuestFrames needs the world of a test-server.ps1 boot' }
     New-Item -ItemType Directory -Force $QuestFrames | Out-Null
@@ -148,10 +158,11 @@ try {
         Start-Sleep -Seconds 2
         if ($proc.HasExited) { $result = "FAIL: the game closed with exit code $($proc.ExitCode)"; break }
         if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { $result = 'FAIL: the game crashed'; break }
-        if ($QuestFrames -and (Test-Path $frameLog) -and (Select-String -Path $frameLog -Pattern 'ODD_QUEST_FRAMES FAILED|\[ERROR\]' -Quiet)) {
+        if (($QuestFrames -or $SpawnBoundary) -and (Test-Path $frameLog) -and
+            (Select-String -Path $frameLog -Pattern 'ODD_QUEST_FRAMES FAILED|ODD_SPAWN_BOUNDARY FAILED|\[ERROR\]' -Quiet)) {
             $result = "FAIL: the frame script failed, see $frameLog"; break
         }
-        $goalLog = if ($QuestFrames) { $frameLog } else { $logPath }
+        $goalLog = if ($QuestFrames -or $SpawnBoundary) { $frameLog } else { $logPath }
         if ((Test-Path $goalLog) -and (Select-String -Path $goalLog -SimpleMatch $goal -Quiet)) {
             Start-Sleep -Seconds 10
             $crashed = $proc.HasExited -or @(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore
@@ -163,12 +174,18 @@ try {
 finally {
     if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
     $frameSources | ForEach-Object { Remove-Item (Join-Path $frameScripts $_.Name) -Force -ErrorAction SilentlyContinue }
+    if ($SpawnBoundary) { Remove-Item (Join-Path $frameScripts 'spawn_boundary.js') -Force -ErrorAction SilentlyContinue }
 }
 if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
     $frames | Copy-Item -Destination $QuestFrames
     Write-Host "Copied $($frames.Count) frames to $QuestFrames"
     if ($frames.Count -ne 9 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 9 frames" }
+}
+if ($SpawnBoundary) {
+    $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-spawn-*.png' -ErrorAction SilentlyContinue)
+    Write-Host "Saved $($frames.Count) spawn wall frames in .run/client/screenshots"
+    if ($frames.Count -ne 4 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 4 spawn wall frames" }
 }
 Write-Host "$result (after $([int]$watch.Elapsed.TotalSeconds) s). Logs: $logPath"
 if ($result -notlike 'PASS*') { exit 1 }
