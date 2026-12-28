@@ -4,7 +4,8 @@
 #
 #   -Group basic    frames, diamonds, runes, latex, certus, and a restart of a turtle
 #   -Group fields   one site for each kind of miniaturization field
-#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils, wafers, a mechanical chisel
+#   -Group world    kilns, pools, dripstone, blasts, lightning, anvils (steel plates, ore and carbon sheets),
+#                   wafers, a mechanical chisel, a smoker, a blast furnace and a campfire
 #
 # test-turtles/sites.py builds the sites of a group over the void. After that only the
 # turtles' chunk controllers keep the chunks loaded.
@@ -57,11 +58,13 @@ $commands += $allDone
 if ($Group -eq 'basic') { $commands += 'function odd_test:anvil' }
 # Anvils need a moment to land, and items to come to rest.
 $commands += { Start-Sleep -Seconds 4; $true }
-$commands += $plan.chests | ForEach-Object { "$($_.inside)data get block $($_.at) Items" }
+$commands += $plan.chests | ForEach-Object { "$($_.inside)data get block $($_.at) $($_.path)" }
 foreach ($spot in $plan.ground) {
     $x, $y, $z = $spot.at -split ' '
+    # The drops of an anvil slide up to four blocks from the block, so their entries set a wider reach.
+    $reach = if ($spot.reach) { $spot.reach } else { 3 }
     $commands += "say ground $($spot.at)"
-    $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..3] run data get entity @s Item"
+    $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..$reach] run data get entity @s Item"
 }
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
@@ -83,6 +86,8 @@ foreach ($chest in $plan.chests) {
     foreach ($want in $chest.wants) {
         $count = 0
         [regex]::Matches("$line", "id: `"$($want.item)`", Count: (\d+)b") | ForEach-Object { $count += [int]$_.Groups[1].Value }
+        # An AE2 interface writes a stack as {"#c": "ae2:i", "#": 4L, id: "..."}.
+        [regex]::Matches("$line", "`"#`": (\d+)L, id: `"$($want.item)`"") | ForEach-Object { $count += [int]$_.Groups[1].Value }
         Write-Host "  $($want.item): $count, wanted at least $($want.count)"
         if ($count -lt $want.count) { $failures += "$($want.item) came out $count times" }
     }

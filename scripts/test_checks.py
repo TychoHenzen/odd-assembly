@@ -1,6 +1,6 @@
 """Tests for the checking tools. They need no server export.
 
-Usage: python scripts/test_checks.py
+Usage: python scripts/test_checks.py [--offline]
 """
 import collections
 import contextlib
@@ -32,7 +32,8 @@ import snbt  # noqa: E402
 from checks import costs  # noqa: E402
 from checks.adapter import Context  # noqa: E402
 from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
-from checks import insulator, lychee, needs, questbook, rechiseled, waits  # noqa: E402
+from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
+from checks import stations, waits  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -40,13 +41,29 @@ from checks.rules import Reader, Rule, Slot, UnknownIngredient, need  # noqa: E4
 from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
-from test_gate_brew import BrewReadingTest  # noqa: E402, F401  (unittest.main runs it from here)
-from test_gate_forms import GateFormsTest  # noqa: E402, F401  (unittest.main runs it from here)
-from test_gate_quests import GateQuestsTest  # noqa: E402, F401  (unittest.main runs it from here)
-from test_gate_stations import StationRecipesTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
+
+OFFLINE = "--offline" in sys.argv
+if OFFLINE:
+    sys.argv.remove("--offline")
+    FormExportTest = unittest.skip("offline run, CI checks the fresh export")(FormExportTest)
+
+
+def world_sites():
+    """Loads scripts/test-turtles/sites.py and builds the sites of the world test. Returns (module, built)."""
+    spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+    sites = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sites)
+    built = sites.Sites()
+    sites.world(built)
+    return sites, built
 
 
 def server_scripts():
@@ -124,14 +141,22 @@ class DrillingRigTest(unittest.TestCase):
 class AdapterTest(unittest.TestCase):
     """Runs the adapters of the mods with several recipe types on small recipes."""
 
-    def adapt(self, recipe):
-        exports = types.SimpleNamespace(
+    def reader(self):
+        return Reader(types.SimpleNamespace(
             items={"botania:apothecary_default", "exnihilosequentia:oak_barrel"}, fluids={"a:water"},
             block_items={"a:wire": "a:dust"}, item_tags={"a:rocks": ["a:stone", "a:slate"]}, fluid_tags={},
-            block_tags={"a:logs": ["a:oak", "a:birch"]})
-        found = list(ADAPTERS[recipe["type"]](recipe, Context(Reader(exports), {}, ADAPTERS)))
+            block_tags={"a:logs": ["a:oak", "a:birch"]}))
+
+    def adapted(self, recipe):
+        """Every recipe that the adapter of the type makes of this one, each as (slots, outputs)."""
+        return list(ADAPTERS[recipe["type"]](recipe, Context(self.reader(), {}, ADAPTERS)))
+
+    def adapt(self, recipe):
+        found = self.adapted(recipe)
         self.assertLessEqual(len(found), 1)
-        return found[0] if found else ([], [])
+        if not found:
+            return [], []
+        return found[0]
 
     def used(self, slots):
         """The amount that a recipe takes of each thing, without what it gives back."""
@@ -327,6 +352,24 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(self.used(slots), {"fluid:odd:latex": 1000, "a:sulfur": 1})
         self.assertEqual(made, [("odd:latex_block", 1)])
 
+    SPEED = {"type": "botania:brew", "brew": "botania:speed",
+             "ingredients": [{"item": "minecraft:nether_wart"}, {"item": "minecraft:sugar"}]}
+
+    def test_an_ingredient_that_asks_for_one_brew_reads_as_that_brew(self):
+        # The item ID of a vial alone cannot tell two brews apart, and an MV pump takes the brew of speed (#31).
+        wanted = {"type": "forge:partial_nbt", "item": "botania:brew_vial", "nbt": '{brewKey:"botania:speed"}'}
+        self.assertEqual(self.reader().slot(wanted).options, ("botania:brew_vial[botania:speed]",))
+        self.assertEqual(self.reader().slot({"item": "botania:brew_vial"}).options, ("botania:brew_vial",))
+
+    def test_the_brewery_fills_a_vial_or_a_flask_with_the_brew(self):
+        self.assertEqual([made for _, made in self.adapted(self.SPEED)], [
+            [("botania:brew_vial[botania:speed]", 1)], [("botania:brew_flask[botania:speed]", 1)]])
+
+    def test_the_brewery_needs_mana_and_an_empty_vial_besides_the_ingredients(self):
+        slots = self.adapted(self.SPEED)[0][0]
+        self.assertEqual(self.kept(slots), {"botania:brewery": 1, "@mana": 1})
+        self.assertEqual(self.used(slots), {"botania:vial": 1, "minecraft:nether_wart": 1, "minecraft:sugar": 1})
+
 
 class ReferenceTest(unittest.TestCase):
     def problems(self, script):
@@ -374,12 +417,13 @@ class ReferenceTest(unittest.TestCase):
 
     def test_the_assembler_presses_the_slate_into_the_bare_phenolic_board(self):
         script = server_scripts()["blood_magic.js"]
+        # The wood dust is smoked first (stations.js), so only smoked sawdust goes into the assembler.
         # Without this remove GregTech's own recipe makes bare boards from wood dust and glue, slate or no slate.
         remove = "event.remove({ output: 'gtceu:phenolic_circuit_board' })"
         self.assertEqual(script.count(remove), 1)
         self.assertLess(script.index(remove), script.index("gtceu.assembler('odd:phenolic_board')"))
         assembler = script[script.index(remove):script.index("event.remove({ output: 'gtceu:phenolic_printed")]
-        for part in ("2x #forge:dusts/wood", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
+        for part in ("2x odd:smoked_sawdust", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
                      "'2x gtceu:phenolic_circuit_board'"):
             self.assertIn(part, assembler)
         etching = script[script.index("event.remove({ output: 'gtceu:phenolic_printed"):script.index("A heart valve")]
@@ -470,13 +514,6 @@ class ReferenceTest(unittest.TestCase):
         # Keeps: no script removes the mod's own recipe that charges certus quartz in the coil.
         for name, script in server_scripts().items():
             self.assertNotIn("compat/ae2/charged_certus_quartz", script, name)
-        folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
-        if os.path.exists(os.path.join(folder, "recipes.json")):
-            # The exported recipes are the ones the last server boot ended with.
-            shipped = exports.load_exports(os.path.dirname(HERE))
-            shipped.load_recipes()
-            self.assertIn("createaddition:compat/ae2/charged_certus_quartz", {entry["id"] for entry in shipped.recipes})
-            self.assertNotIn("createaddition:compat/ae2/charged_certus_quartz", shipped.removed_recipe_ids)
         # Keeps: "A Supply of Magnets" asks for 32 magnetic steel rods and takes either route.
         from chapters import odd2
         supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
@@ -998,6 +1035,15 @@ class GateTest(unittest.TestCase):
         for text, part in parts:
             self.assertIn(part, text)
 
+    def test_the_lv_and_mv_casing_gate_quests_teach_the_create_line(self):
+        steam = {q["key"]: q for q in importlib.import_module("chapters.steam").QUESTS}
+        mv = {q["key"]: q for q in importlib.import_module("chapters.mv").QUESTS}
+        for casing_quest in (steam["lv_casing"], mv["mv_casing"]):
+            self.assertEqual(casing_quest["shape"], "gear")
+            text = " ".join(casing_quest["text"]).lower()
+            for word in ("crafter", "spout", "fan", "belt", "lava"):
+                self.assertIn(word, text)
+
     def test_the_insulator_scan_sees_every_way_to_make_it_but_the_chisel(self):
         makers = [
             "event.shaped('odd:stone_insulator', ['A'], { A: 'x' })",
@@ -1061,16 +1107,209 @@ class GateTest(unittest.TestCase):
         self.assertIn("two stone insulators", " ".join(mv["mv_hull"]["text"]))
 
     def test_the_world_test_chisels_eight_smooth_stone_into_eight_insulators(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.world(built)
+        sites, built = world_sites()
         commands = "\n".join(built.commands)
         self.assertIn('rechiseledcreate:mechanical_chisel[facing=up', commands)
         self.assertIn('{Filter:{id:"odd:stone_insulator",Count:1b}}', commands)
         self.assertIn('{Item:{id:"minecraft:smooth_stone",Count:8b}}', commands)
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
+
+    def test_every_field_site_lies_in_the_floor_that_the_fields_group_clears(self):
+        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+        sites = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sites)
+        built = sites.Sites()
+        sites.fields(built)
+        floor = next(command for command in built.commands if command.endswith("99 4015 minecraft:stone"))
+        last = int(floor.split()[4])
+        self.assertIn("field_core", sites.FIELD_NAMES)
+        self.assertIn("machine_tiny", sites.FIELD_NAMES)
+        self.assertEqual(len(built.turtles), len(sites.FIELD_NAMES))
+        for chest in built.chests:
+            x = int(chest["at"].split()[0])
+            self.assertTrue(4032 <= x - 4 and x + 4 <= last, f"the site at x {x} is off the floor, ends at {last}")
+        self.assertIn(f"4032 4000 {last} 4015", sites.GROUPS["fields"][1])
+
+    def test_the_world_test_looks_six_blocks_around_an_anvil_and_three_around_the_rest(self):
+        sites, _ = world_sites()
+        reach = {row[0]: sites.ground_entry(*row).get("reach") for row in sites.GROUND["world"]}
+        anvils = ("gtceu:steel_plate", "gtceu:crushed_\\w+_ore", "odd:carbon_sheet")
+        self.assertEqual([reach.pop(item) for item in anvils], [6, 6, 6])
+        self.assertEqual(set(reach.values()), {None})
+        # The script uses the entry's reach, and 3 when the entry has none.
+        with open(os.path.join(HERE, "test-turtles.ps1")) as file:
+            script = file.read()
+        self.assertIn("$reach = if ($spot.reach) { $spot.reach } else { 3 }", script)
+        self.assertIn("distance=..$reach]", script)
+
+    def test_the_world_test_forges_four_plungers_on_an_ae2_network(self):
+        sites, built = world_sites()
+        commands = "\n".join(built.commands)
+        for part in ("ae2:interface{config:[", "ae2:crafting_card", "ae2:pattern_provider[push_direction=east]",
+                     'out:{id:"odd:forged_plunger"}', 'recipe:"odd:smithing/forged_plunger"', "ae2:molecular_assembler",
+                     "ae2:creative_energy_cell", "ae2:1k_crafting_storage", "ae2:item_storage_cell_1k"):
+            self.assertIn(part, commands)
+        # The inputs reach the chest only after the network has formed, or the interface keeps them.
+        self.assertIn("schedule function odd_test:feed", commands)
+        self.assertEqual(len(built.later), 3)
+        wants = [chest for chest in built.chests if chest["path"] == "storage"]
+        self.assertEqual([chest["wants"] for chest in wants], [[{"item": "odd:forged_plunger", "count": 4}]])
+
+    def test_a_station_is_a_gate_when_its_recipes_hide_a_quest_item_and_the_factory_uses_it(self):
+        rules = [rule("odd:smoking/part", ["a:dust", "minecraft:smoker"], "odd:part"),
+                 rule("odd:machine", ["odd:part"], "a:machine")]
+        kinds = {"odd:smoking/part": "minecraft:smoking", "odd:machine": "minecraft:crafting_shaped"}
+        start = dict.fromkeys(("a:dust", "minecraft:smoker"), ENDLESS)
+
+        def without(drop):
+            return Solver([entry for entry in rules if entry.name not in drop], start)
+
+        gates = stations.station_gates(without, kinds, {"a:machine"})
+        found = stations.station_problems(gates, kinds, {"odd:smoking/part": 10})
+        # The three stations that this tiny pack does not use are tolls, and the smoker is a gate.
+        self.assertEqual(len(found), 6)
+        self.assertEqual([text for text in found if "smoker" in text], [])
+        # The output names the quest item that the smoker gates, and no other station.
+        self.assertEqual(stations.gate_lines(gates),
+                         ["smoker: a player loses 1 quest items without its recipes, such as a:machine"])
+
+    def test_a_station_with_a_way_around_it_or_a_few_crafts_is_a_toll(self):
+        rules = [rule("odd:smoking/part", ["a:dust"], "odd:part"), rule("odd:machine", ["odd:part"], "a:machine"),
+                 rule("bypass", ["a:dust"], "a:machine")]
+        kinds = {"odd:smoking/part": "minecraft:smoking"}
+
+        def without(drop):
+            return Solver([entry for entry in rules if entry.name not in drop], {"a:dust": ENDLESS})
+
+        gates = stations.station_gates(without, kinds, {"a:machine"})
+        found = stations.station_problems(gates, kinds, {"odd:smoking/part": 9})
+        self.assertIn("without the recipes of the smoker, a player still reaches every quest item", found)
+        self.assertIn("the MV factory takes 9 crafts of the pack's own recipes on the smoker, fewer than 10", found)
+
+    def test_each_station_makes_one_part_that_a_gtceu_recipe_takes_and_nothing_else_makes(self):
+        stations_js = server_scripts()["stations.js"]
+        for station, part in (("campfireCooking", "carbon_slug"), ("smoking", "smoked_sawdust"),
+                              ("blasting", "tempered_rod"), ("smithing", "forged_plunger")):
+            self.assertIn(f"event.{station}('odd:{part}'", stations_js)
+        for output in ("gtceu:resistor", "gtceu:mv_electric_motor", "gtceu:mv_electric_piston"):
+            self.assertIn(f"event.remove({{ output: '{output}' }})", stations_js)
+        text = " ".join(stations_js.split())
+        for part in ("odd:carbon_slug'", "odd:tempered_rod'", "odd:forged_plunger'"):
+            self.assertIn(part, text)
+        magic = " ".join(server_scripts()["blood_magic.js"].split())
+        self.assertIn("'2x odd:smoked_sawdust', 'bloodmagic:blankslate'", magic)
+        self.assertIn("event.add(clickable, 'minecraft:campfire')", stations_js)
+
+    def test_the_parts_of_the_stations_have_a_name_and_a_picture(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
+            parts = file.read()
+        for part in ("carbon_slug", "smoked_sawdust", "tempered_rod", "forged_plunger"):
+            self.assertIn(f"part('{part}'", parts)
+            pictures = os.path.join(root, "kubejs", "assets", "odd", "textures", "item")
+            self.assertTrue(os.path.isfile(os.path.join(pictures, part + ".png")))
+
+    def test_the_parts_of_blood_magic_have_a_name_and_a_picture(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "kubejs", "startup_scripts", "alchemy_parts.js"), encoding="utf-8") as file:
+            parts = file.read()
+        for part in ("oiled_bearing", "etched_rod", "cut_gasket"):
+            self.assertIn(f"part('{part}'", parts)
+            pictures = os.path.join(root, "kubejs", "assets", "odd", "textures", "item")
+            self.assertTrue(os.path.isfile(os.path.join(pictures, part + ".png")))
+
+    def assembler_inputs(self, name, recipe):
+        """The item inputs of one assembler recipe of a server script, as the script writes them."""
+        found = re.search(rf"assembler\('{recipe}'\)\s*\.itemInputs\((.*?)\)\s*\.itemOutputs",
+                          server_scripts()[name], re.S)
+        self.assertIsNotNone(found, recipe)
+        return " ".join(found.group(1).split())
+
+    def scripts_with(self, words):
+        """The names of the server scripts that hold the words."""
+        return [name for name, text in server_scripts().items() if words in text]
+
+    def test_an_mv_motor_takes_a_tempered_rod_and_an_oiled_bearing_and_only_an_assembler_makes_it(self):
+        # The blast furnace and the alchemy table each gate the motor, so one recipe has to take both parts (#31).
+        self.assertEqual(self.assembler_inputs("stations.js", "odd:mv_electric_motor"), (
+            "'2x gtceu:copper_single_cable', '#forge:rods/aluminium', 'odd:tempered_rod', "
+            "'#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing'"))
+        self.assertEqual(self.scripts_with("'odd:mv_electric_motor'"), ["stations.js"])
+        # The nine cells of the grid were all in use before the bearing, so the motor has no hand recipe.
+        self.assertEqual(self.scripts_with("event.shaped('gtceu:mv_electric_motor'"), [])
+
+    def test_an_mv_piston_takes_a_forged_plunger_and_an_etched_rod_by_hand_and_in_an_assembler(self):
+        grid = re.search(r"event\.shaped\('gtceu:mv_electric_piston', (\[[^\]]*\]), \{(.*?)\}\)",
+                         server_scripts()["stations.js"], re.S)
+        self.assertEqual(grid.group(1), "['PPP', 'CEU', 'CMG']")
+        for part in ("E: 'odd:etched_rod'", "U: 'odd:forged_plunger'"):
+            self.assertIn(part, grid.group(2))
+        inputs = self.assembler_inputs("stations.js", "odd:mv_electric_piston")
+        self.assertIn("'odd:etched_rod', 'odd:forged_plunger'", inputs)
+        # No plain rod is left in a piston, by hand or in the assembler.
+        self.assertNotIn("#forge:rods/aluminium", grid.group(2) + inputs)
+        self.assertEqual(self.scripts_with("'odd:mv_electric_piston'"), ["stations.js"])
+
+    def test_an_mv_pump_takes_fibre_a_gasket_and_the_brew_of_speed_and_only_an_assembler_makes_it(self):
+        magic = server_scripts()["blood_magic.js"]
+        self.assertIn("Item.of('botania:brew_vial', '{brewKey:\"botania:speed\"}')", magic)
+        inputs = self.assembler_inputs("blood_magic.js", "odd:mv_electric_pump")
+        for part in ("'2x odd:heart_valve'", "'2x odd:plant_fibre'", "'odd:cut_gasket'", "speed.weakNBT()"):
+            self.assertIn(part, inputs)
+        # An assembler holds nine kinds of item, and the grid has no room for the gasket and the vial.
+        self.assertLessEqual(len(inputs.split(", ")), 9)
+        self.assertNotIn("event.shaped('gtceu:mv_electric_pump'", magic)
+
+    def test_every_mv_hull_takes_one_of_the_eight_metamorphic_stones_by_hand_and_in_an_assembler(self):
+        scripts = server_scripts()
+        hull = scripts["compact_crafting.js"]
+        grid = re.search(r"event\.shaped\('gtceu:mv_machine_hull', \[([^\]]*)\], \{(.*?)\}\)", hull, re.S)
+        self.assertEqual(grid.group(1).count("M"), 1)
+        self.assertIn("M: '#odd:metamorphic_stones'", grid.group(2))
+        self.assertRegex(hull, r"assembler\(`odd:mv_machine_hull_\$\{metal\}`\)[^;]*?'#odd:metamorphic_stones'")
+        # The tag holds the kinds that a marimorphosis makes, one for each of its biomes.
+        self.assertIn("event.add('odd:metamorphic_stones'", scripts["botania.js"])
+        biomes = re.search(r"const biomes = \[([^\]]*)\]", scripts["botania.js"]).group(1)
+        self.assertEqual(len(re.findall(r"'(\w+)'", biomes)), 8)
+
+    def test_a_turtle_may_click_the_brewery_which_no_hopper_fills(self):
+        clickable = re.search(r"const clickable = .*?\n.*?\n", server_scripts()["botania.js"]).group(0)
+        self.assertIn("'botania:brewery'", clickable)
+
+    def test_the_quest_book_has_a_gate_for_each_station_that_teaches_hand_and_automation(self):
+        lv = {q["key"]: q for q in importlib.import_module("chapters.lv").QUESTS}
+        mv = {q["key"]: q for q in importlib.import_module("chapters.mv").QUESTS}
+        for quests, key, part, words in (
+                (lv, "slug", "odd:carbon_slug", ("campfire", "turtle", "bake")),
+                (mv, "smoke", "odd:smoked_sawdust", ("smoker", "hopper")),
+                (mv, "temper", "odd:tempered_rod", ("blast furnace", "hopper")),
+                (mv, "plunger", "odd:forged_plunger", ("smithing table", "molecular assembler", "pattern"))):
+            with self.subTest(key):
+                gate = quests[key]
+                self.assertEqual(gate["shape"], "gear")
+                self.assertIn(part, json.dumps(gate["tasks"]))
+                text = " ".join(gate["text"]).lower()
+                for word in words:
+                    self.assertIn(word, text)
+                self.assertIn("to automate it", text)
+        self.assertIn("slug", lv["circuit"]["after"])
+        self.assertIn("smoke", mv["good_circuit"]["after"])
+        self.assertIn("temper", mv["mv_motor"]["after"])
+        self.assertIn("plunger", mv["mv_assembler"]["after"])
+
+    def test_the_world_test_builds_a_smoker_a_blast_furnace_and_a_campfire_and_wants_their_parts(self):
+        built = world_sites()[1]
+        commands = "\n".join(built.commands)
+        for block in ("minecraft:smoker[", "minecraft:blast_furnace[", "minecraft:campfire[lit=true]"):
+            self.assertIn(block, commands)
+        wanted = {want["item"] for chest in built.chests for want in chest["wants"]}
+        self.assertLessEqual({"odd:smoked_sawdust", "odd:tempered_rod", "odd:carbon_slug"}, wanted)
+
+    def test_the_world_test_runs_a_turtle_that_bakes_slugs_with_a_program_that_exists(self):
+        built = world_sites()[1]
+        self.assertIn("bake 4", [job for turtle in built.turtles for job in turtle["jobs"]])
+        self.assertTrue(os.path.isfile(os.path.join(os.path.dirname(HERE), "kubejs", "data", "computercraft", "lua",
+                                                    "rom", "programs", "turtle", "bake.lua")))
 
     def test_essentials_equal_what_a_ban_of_each_key_takes_away(self):
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces"),
@@ -1114,15 +1353,15 @@ class GateTest(unittest.TestCase):
 
     def run_check(self, files, forms=()):
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
-        forms are the problems that checks/forms.py would report."""
+        forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
         pack = types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[])
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "form_arguments": mock.Mock(return_value=()),
-                 "Forms": mock.Mock(return_value=mock.Mock(problems=lambda: list(forms))),
+                 "field_core_problems": mock.Mock(return_value=[]),
+                 "station_findings": mock.Mock(return_value=({}, list(forms))),
                  "read_allowlist": mock.Mock(return_value={})}
         printed = io.StringIO()
         with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
@@ -1132,9 +1371,10 @@ class GateTest(unittest.TestCase):
     def test_check_pack_exits_1_when_a_form_of_crafting_stops_gating(self):
         # E1 and E2 through check_pack.check: dropping the forms check or its exit 1 fails this test.
         book = self.book(("M", "Flint Mesh", ["a:mesh"]))
-        code, text = self.run_check(book, ["the alchemy table gates nothing"])
+        problem = "the form alchemy table gates no quest item, because a player reaches them all without its recipes"
+        code, text = self.run_check(book, [problem])
         self.assertEqual(code, 1)
-        self.assertIn("the alchemy table gates nothing", text)
+        self.assertIn(problem, text)
         self.assertEqual(self.run_check(book)[0], 0)
 
     def test_check_pack_exits_1_and_names_the_quest_the_item_and_the_quest_it_lacks(self):
@@ -1221,6 +1461,29 @@ class FactoryTest(unittest.TestCase):
         items, crafts = factory.demand({"a:machine": 3}, dict.fromkeys(recipe, 1), recipe, priced)
         self.assertEqual((items["odd:part"], items["a:block"], crafts["part"]), (12, 12, 6))
 
+    def flower_reach(self, stone):
+        """A flower that turns stone into one of two kinds by chance, and a hull that takes stone in the slot."""
+        rules = [Rule("flower/forest", [need("t:flower"), Slot(("t:stone",), 1, True)], [("t:forest", 1)]),
+                 Rule("flower/plains", [need("t:flower"), Slot(("t:stone",), 1, True)], [("t:plains", 1)]),
+                 Rule("hull", [stone, Slot(("t:plate",), 4, True)], [("t:hull", 1)])]
+        kinds = {"flower/forest": "botania:marimorphosis", "flower/plains": "botania:marimorphosis",
+                 "hull": "gtceu:assembler"}
+        return types.SimpleNamespace(rules=rules, kinds=kinds)
+
+    def test_a_recipe_type_that_only_gives_chances_counts_what_the_factory_uses_up_of_it(self):
+        # The marimorphosis has no price, so demand() holds no craft of it. Each stone in a hull is one (#31).
+        flower = {"botania:marimorphosis"}
+        reach = self.flower_reach(Slot(("t:forest", "t:plains"), 1, True))
+        self.assertEqual(factory.chance_crafts(reach, flower, {"hull": 66}), 66)
+        self.assertEqual(factory.chance_crafts(reach, flower, {}), 0)
+        # A type with a price counts its own crafts, so nothing is added for it.
+        self.assertEqual(factory.chance_crafts(reach, {"gtceu:assembler"}, {"hull": 66}), 0)
+
+    def test_a_slot_that_plain_stone_also_fits_or_that_keeps_the_block_needs_no_flower(self):
+        flower = {"botania:marimorphosis"}
+        for stone in (Slot(("t:forest", "t:stone"), 1, True), Slot(("t:forest",), 1, False)):
+            self.assertEqual(factory.chance_crafts(self.flower_reach(stone), flower, {"hull": 66}), 0)
+
 
 class FieldTest(unittest.TestCase):
     def test_the_generated_files_are_up_to_date(self):
@@ -1232,6 +1495,21 @@ class FieldTest(unittest.TestCase):
         for name, field in gen_fields.FIELDS.items():
             marks = set("".join(row for layer in field["layers"] for row in layer)) - {"-"}
             self.assertEqual(marks, set(field["blocks"]), name)
+
+    def test_the_lv_and_mv_fields_make_what_they_made_before_the_field_core(self):
+        made = {name: field["output"] for name, field in gen_fields.FIELDS.items() if name != "field_core"}
+        self.assertEqual(made, {
+            "miniaturized_frame": ("odd:miniaturized_frame", 4),
+            "cupronickel_coil": ("gtceu:cupronickel_coil_block", 6),
+            "kanthal_coil": ("gtceu:kanthal_coil_block", 6), "forge_core": ("odd:forge_core", 4),
+            "thermal_core": ("odd:thermal_core", 4), "reaction_core": ("odd:reaction_core", 4),
+            "logic_core": ("odd:logic_core", 4), "machine_tiny": ("compactmachines:machine_tiny", 1),
+            "machine_small": ("compactmachines:machine_small", 1),
+            "machine_normal": ("compactmachines:machine_normal", 1),
+            "machine_large": ("compactmachines:machine_large", 1),
+            "machine_giant": ("compactmachines:machine_giant", 1),
+            "machine_maximum": ("compactmachines:machine_maximum", 1)})
+        self.assertEqual(gen_fields.FIELDS["forge_core"]["catalyst"], "gtceu:lv_electric_piston")
 
 
 # What the four shop pages sold before the pages of #21 were completed, from the shop.py of that time.

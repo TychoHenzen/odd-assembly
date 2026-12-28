@@ -21,23 +21,37 @@ PROXY = 'compactcrafting:match_proxy{{field:{{center:{{X:{x},Y:101,Z:{z}}}}}}}'
 ROOMS = "execute in compactmachines:compact_world run "
 SKIPPED_FIELDS = ("miniaturized_frame", "machine_small", "machine_normal", "machine_large", "machine_giant",
                   "machine_maximum")
+# Each field site takes 16 blocks from x 4032, so the area of the group grows with every new field.
+FIELD_NAMES = [name for name in FIELDS if name not in SKIPPED_FIELDS]
+FIELDS_LAST_X = 4032 + 16 * len(FIELD_NAMES) - 1
 
 
 class Sites:
     def __init__(self):
         self.commands, self.turtles, self.chests, self.next_id = [], [], [], 910
         self.inside = ""  # what goes before each command, to build in another dimension
+        self.later = []  # commands for the function "feed", which runs a while after the build
 
     def add(self, *lines):
         self.commands += [self.inside + line for line in lines]
 
     def chest(self, x, y, z, items):
-        self.add(f"setblock {x} {y} {z} minecraft:chest")
-        slot = 0
+        self.add(f"setblock {x} {y} {z} minecraft:chest", *self.fill((x, y, z), items))
+
+    def late_chest(self, at, items):
+        """A chest whose items arrive only when the function "feed" runs."""
+        self.add("setblock {} {} {} minecraft:chest".format(*at))
+        self.later += [self.inside + line for line in self.fill(at, items)]
+
+    @staticmethod
+    def fill(at, items):
+        lines, slot = [], 0
         for item, count in items:
             while count > 0:
-                self.add(f"item replace block {x} {y} {z} container.{slot} with {item} {min(count, 64)}")
+                lines.append("item replace block {} {} {} container.{} with {} {}".format(
+                    *at, slot, item, min(count, 64)))
                 count, slot = count - 64, slot + 1
+        return lines
 
     def turtle(self, x, y, z, jobs, advanced=False, pickaxe=False):
         kind = "advanced" if advanced else "normal"
@@ -46,8 +60,10 @@ class Sites:
         self.turtles.append({"id": self.next_id, "jobs": jobs, "done": f"end {jobs[-1]}"})
         self.next_id += 1
 
-    def expect(self, x, y, z, *wants):
-        self.chests.append({"inside": self.inside, "at": f"{x} {y} {z}", "wants": [{"item": item, "count": count} for item, count in wants]})
+    def expect(self, x, y, z, *wants, path="Items"):
+        """What the container at x y z must hold. path is the NBT list to read: Items for a chest."""
+        self.chests.append({"inside": self.inside, "at": f"{x} {y} {z}", "path": path,
+                            "wants": [{"item": item, "count": count} for item, count in wants]})
 
 
 def field_site(sites, x, z, name):
@@ -105,10 +121,63 @@ def chisel_site(sites, x, z):
 
 
 def fields(sites):
-    sites.add("fill 4032 98 4000 4143 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
-              "fill 4032 99 4000 4143 99 4015 minecraft:stone")
-    for index, name in enumerate(name for name in FIELDS if name not in SKIPPED_FIELDS):
+    sites.add(f"fill 4032 98 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
+              f"fill 4032 99 4000 {FIELDS_LAST_X} 99 4015 minecraft:stone")
+    for index, name in enumerate(FIELD_NAMES):
         field_site(sites, 4040 + 16 * index, 4008, name)
+
+
+def station_site(sites, x, z):
+    """The three stations that a player can automate on the floor. A hopper feeds a smoker and a
+    blast furnace and a hopper below takes the part out, and a turtle on a lit campfire bakes
+    charcoal dust. Each one stands on its own from x to x + 8."""
+    for at, block, item, product in ((x, "smoker", "gtceu:wood_dust", "odd:smoked_sawdust"),
+                                     (x + 4, "blast_furnace", "gtceu:aluminium_rod", "odd:tempered_rod")):
+        sites.chest(at, 103, z, [(item, 4)])
+        sites.add(f"setblock {at} 102 {z} minecraft:hopper[facing=down]",
+                  f"setblock {at} 101 {z} minecraft:{block}[facing=south]",
+                  f"item replace block {at} 101 {z} container.1 with minecraft:coal 4",
+                  f"setblock {at} 100 {z} minecraft:hopper[facing=down]")
+        sites.chest(at, 99, z, [])
+        sites.expect(at, 99, z, (product, 4))
+    # Stone on the other four sides of the fire, so that a slug cannot pop out sideways.
+    sites.add(f"fill {x + 7} 100 {z - 1} {x + 9} 100 {z + 1} minecraft:stone",
+              f"setblock {x + 8} 100 {z} minecraft:campfire[lit=true]")
+    sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])
+    sites.turtle(x + 8, 101, z, ["bake 4"])
+    sites.expect(x + 8, 102, z, ("odd:carbon_slug", 4))
+
+
+SMITHING_PATTERN = (
+    '{template:{id:"gtceu:steel_bolt"},base:{id:"gtceu:aluminium_rod"},'
+    'addition:{id:"gtceu:aluminium_plate"},out:{id:"odd:forged_plunger"},substitute:0b,'
+    'recipe:"odd:smithing/forged_plunger"}')
+# The interface keeps 4 plungers in stock, and its crafting card asks the network for them.
+SMITHING_INTERFACE = ('ae2:interface{config:[{"#c":"ae2:i",id:"odd:forged_plunger","#":4L}],'
+                      'upgrades:[{Slot:0,id:"ae2:crafting_card",Count:1b}]}')
+
+
+def smithing_site(sites, x, z):
+    """The forged plunger on a small ME network, because a smithing table has no inventory. A hopper
+    feeds a chest of bolts, rods and plates through an interface into the network. The interface asks
+    the one crafting storage for 4 plungers, the pattern provider pushes the inputs into the molecular
+    assembler, and the plungers arrive in the interface. No player is near it."""
+    # The chest is filled after the network has formed, because an interface without a network keeps
+    # what a hopper gives it.
+    sites.late_chest((x, 104, z), [("gtceu:steel_bolt", 4), ("gtceu:aluminium_rod", 4), ("gtceu:aluminium_plate", 4)])
+    sites.add("schedule function odd_test:feed 10s")
+    provider = ('{patterns:[{Slot:0,id:"ae2:smithing_table_pattern",Count:1b,tag:' + SMITHING_PATTERN + '}]}')
+    sites.add(f"setblock {x} 103 {z} minecraft:hopper[facing=down]",
+              f"setblock {x} 102 {z} {SMITHING_INTERFACE}",
+              # The provider pushes only toward the assembler, never back into the interface.
+              f"setblock {x + 1} 102 {z} ae2:pattern_provider[push_direction=east]{provider}",
+              f"setblock {x + 2} 102 {z} ae2:molecular_assembler",
+              f'setblock {x + 1} 103 {z} ae2:drive{{inv:{{item0:{{id:"ae2:item_storage_cell_1k",Count:1b}}}}}}',
+              f"setblock {x + 2} 103 {z} ae2:creative_energy_cell",
+              f"setblock {x + 1} 101 {z} ae2:1k_crafting_storage")
+    # The plungers stay in the interface, whose storage holds the stock, because a hopper below an interface
+    # takes everything that the network holds. Only the assembler can have made them.
+    sites.expect(x, 102, z, ("odd:forged_plunger", 4), path="storage")
 
 
 def world(sites):
@@ -150,6 +219,9 @@ def world(sites):
     for x, block in ((4084, "gtceu:steel_block"), (4088, "odd:compressed_crushed_diorite")):
         sites.add(f"setblock {x} 100 4003 {block}",
                   f'summon minecraft:falling_block {x}.5 104 4003.5 {{BlockState:{{Name:"minecraft:anvil"}},Time:1}}')
+    # An anvil flattens a coal block into the carbon sheets of an MV casing.
+    sites.add("setblock 4082 100 4013 minecraft:coal_block",
+              'summon minecraft:falling_block 4082.5 104 4013.5 {BlockState:{Name:"minecraft:anvil"},Time:1}')
     # Lightning magnetizes steel.
     sites.add("fill 4085 100 4009 4087 100 4010 minecraft:stone", "fill 4085 101 4007 4087 101 4010 minecraft:glass",
               "fill 4086 101 4008 4086 101 4009 minecraft:air", "setblock 4086 100 4009 minecraft:lightning_rod")
@@ -158,6 +230,8 @@ def world(sites):
     sites.expect(4086, 100, 4007, ("gtceu:magnetic_steel_rod", 16))
     sites.add("schedule function odd_test:storm 22s")
     chisel_site(sites, 4092, 4011)
+    station_site(sites, 4034, 4012)
+    smithing_site(sites, 4050, 4013)
     room(sites)
 
 
@@ -188,16 +262,21 @@ def basic(sites):
 
 # What the test must find lying on the ground: (item pattern, "x y z") and
 # optionally, as a third value, "total" for the exact count of items that the
-# pattern matches and "only" for the rule that nothing else lies within 3
-# blocks.
+# pattern matches, "only" for the rule that nothing else lies within the reach,
+# and "reach" for the radius in blocks around the point, 3 when it is left out.
+# The drops of a falling anvil slide to the north, 1.6 to 3.9 blocks from the
+# block that it crushed in 10 measured drops. A reach of 3 around the corner of
+# the block lost two of the three anvils in one world run and one in the next,
+# so the anvils take 6.
+ANVIL = {"reach": 6}
 GROUND = {
     "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
     "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4080 101 4003"],
-              ["gtceu:steel_plate", "4084 100 4003"], ["gtceu:crushed_\\w+_ore", "4088 100 4003"],
-              ["odd:resist_wafer", "4076 101 4003"],
+              ["gtceu:steel_plate", "4084 100 4003", ANVIL], ["gtceu:crushed_\\w+_ore", "4088 100 4003", ANVIL],
+              ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
-GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000 4143 4015"),
+GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),
           "world": (world, "4032 4000 4095 4015")}
 
 
@@ -218,6 +297,7 @@ def main(group, folder):
     loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
     written = {
         "build": "\n".join(sites.commands),
+        "feed": "\n".join(sites.later),
         "load": f"forceload add {area}\n{ROOMS}forceload add 0 -1024\nfunction odd_test:wait",
         # A new world has to generate the chunks first, and a block cannot be placed before that.
         "wait": "scoreboard objectives add odd_test dummy\nscoreboard players set ready odd_test 0\n"

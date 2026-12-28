@@ -5,15 +5,15 @@
     python scripts/check_pack.py --without ITEM ...  list what a player loses without these
     python scripts/check_pack.py --gates             list what uses each part of the pack, and ways around it
     python scripts/check_pack.py --factory           count the odd crafts behind an MV factory
-    python scripts/check_pack.py --forms             show what each form of crafting that gates a tier takes away
+    python scripts/check_pack.py --form FORM         list the quest items that a player loses without a form of crafting
 
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py). It
-fails when a form of crafting stops gating: the alchemy table, the alchemy array, the Alchemical
-Reaction Chamber, the Botanical Brewery and the marimorphosis must each take away a quest item
-and take at least 10 crafts of an MV factory (scripts/checks/forms.py).
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when a recipe
+for an HV or higher field generator takes no field core (scripts/checks/field_core.py), or when one of
+the forms of crafting stops gating a quest item or, for the new ones in forms.py, falls under 10 crafts in the MV
+factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
 scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
@@ -26,15 +26,19 @@ import sys
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
 import prices  # noqa: E402
 from checks import world  # noqa: E402
+from checks.casing_line import print_crafts as print_casing_line_crafts  # noqa: E402
+from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
-from checks.factory import print_factory  # noqa: E402
-from checks.forms import Forms, kinds_of  # noqa: E402
+from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
+from checks.field_core import field_core_problems  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import References, quest_problems, quest_tasks, read_quests  # noqa: E402
 from checks.solver import Solver  # noqa: E402
+from checks.stations import gate_lines, pack_without, station_gates, station_problems  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
@@ -84,6 +88,16 @@ def stale_sources(exports):
                     yield os.path.relpath(path, ROOT)
 
 
+def station_findings(exports, reach, quest_keys):
+    """Returns (gates, problems) of the four vanilla stations and the forms of crafting, from the recipes
+    that the boot exported."""
+    crafts = factory_demand(*prices.cheapest(exports, reach))[1]
+    gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
+    problems = station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
+    problems += list(casing_line_problems(reach, crafts, {*MACHINES, *REST}))
+    return gates, problems
+
+
 def check(exports, reach):
     allowed = read_allowlist()
     used = set()
@@ -95,8 +109,11 @@ def check(exports, reach):
     references.check_scripts(os.path.join(ROOT, "kubejs"))
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
-    problems += [(text, None) for text in Forms(*form_arguments(exports, reach, quests)).problems()]
+    problems += [(text, None) for text in field_core_problems(reach.rules)]
+    gates, station_trouble = station_findings(exports, reach, quest_keys)
+    problems += [(text, None) for text in station_trouble]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
                  for name in references.failed_removals()]
 
@@ -109,6 +126,9 @@ def check(exports, reach):
 
     solver = solve(reach)
     print(f"Reachable: {sum(key in solver.supply for key in exports.items)} of {len(exports.items)} items")
+    print("Stations:")
+    for line in gate_lines(gates):
+        print(f"  {line}")
     print("Quest items:")
     for chapter, title, key in quest_tasks(quests):
         if solver.reaches(key):
@@ -136,12 +156,6 @@ def check(exports, reach):
         return 1
     print(f"PASS: no problems, {len(used)} accepted exceptions")
     return 0
-
-
-def form_arguments(exports, reach, quests):
-    """What checks/forms.py takes: the rules, the type of each recipe, and the quest items with the prices."""
-    tasks = [key for _, _, key in quest_tasks(quests) if key in exports.items or key.startswith("fluid:")]
-    return reach.rules, kinds_of(exports.recipes), (tasks, prices.cheapest(exports, reach))
 
 
 def why(reach, key):
@@ -174,6 +188,17 @@ def without(exports, reach, keys):
     return 0
 
 
+def form_report(reach, form):
+    """Prints the quest items that a player cannot reach without the form. Returns 1 when there are none."""
+    quests = list(quest_tasks(read_quests(os.path.join(ROOT, "config", "ftbquests"))))
+    lost = set(lost_quest_items(reach, form, [key for _, _, key in quests]))
+    print(f"Without {form}, a player loses {len(lost)} quest items:")
+    for chapter, title, key in quests:
+        if key in lost:
+            print(f"  {chapter} / {title}: {key}")
+    return int(not lost)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group()
@@ -181,7 +206,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
-    mode.add_argument("--forms", action="store_true")
+    mode.add_argument("--form", choices=sorted({**FORMS, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()
@@ -194,11 +219,14 @@ def main():
         return without(exports, reach, [find_key(name, exports) for name in options.without])
     if options.gates:
         return 1 if print_gates(reach.rules, solve(reach), exports.items) else 0
+    if options.form:
+        return form_report(reach, options.form)
     if options.factory:
-        print_factory(*prices.cheapest(exports, reach))
-        return 0
-    if options.forms:
-        Forms(*form_arguments(exports, reach, read_quests(os.path.join(ROOT, "config", "ftbquests")))).print()
+        cheapest = prices.cheapest(exports, reach)
+        print_factory(*cheapest)
+        crafts = factory_demand(*cheapest)[1]
+        print_form_crafts(reach, crafts)
+        print_casing_line_crafts(crafts)
         return 0
     return check(exports, reach)
 
