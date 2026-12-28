@@ -354,7 +354,7 @@ Each craft is a different automation problem. `kubejs/server_scripts/lychee.js` 
 | Tier | Craft | Replaces | The problem |
 |------|-------|----------|-------------|
 | Steam | An anvil cracks compressed gravel, andesite, diorite and granite into crushed ore | - (an extra route) | Lift the anvil again |
-| Steam | An anvil flattens a metal block into 8 plates (11 metals) | - (an extra route) | The same, with spare anvils |
+| Steam | An anvil flattens a metal block into 8 plates (10 metals) | - (an extra route) | The same, with spare anvils |
 | MV | An anvil flattens a coal block into 8 carbon sheets, and every craft of MV casings takes 4 | - (new part) | The same, and the coal block comes from nine coal |
 | Steam | Smoke from campfires bakes coke oven bricks, firebricks and mud | The furnace and crafting recipes of both bricks | Blocks finish at random times |
 | Steam | A pool of latex coats wood plates and thin cables, creosote soaks planks | Every other resin circuit board recipe | The pool empties by chance |
@@ -430,7 +430,7 @@ Each Create mechanic has its own job:
   needs. Before the LV and MV crafter walls, a spout heats one steel or aluminium
   plate with 100 mB of lava and an encased fan quenches it through water.
   LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
-  MV fills a 6x6 grid and gives three casings for 24 aluminium plates, four steel rods and four carbon
+  MV fills a 6x6 grid and gives three casings for 24 aluminium plates, four LV-extruded long steel rods and four carbon
   sheets from a falling anvil. Because each craft consumes one quenched plate, removing filling or washing
   stops both casing recipes. The grid grows
   to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a

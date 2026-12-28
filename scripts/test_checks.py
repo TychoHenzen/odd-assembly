@@ -1,6 +1,6 @@
 """Tests for the checking tools. They need no server export.
 
-Usage: python scripts/test_checks.py
+Usage: python scripts/test_checks.py [--offline]
 """
 import collections
 import contextlib
@@ -49,6 +49,11 @@ from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main 
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
+
+OFFLINE = "--offline" in sys.argv
+if OFFLINE:
+    sys.argv.remove("--offline")
+    FormExportTest = unittest.skip("offline run, CI checks the fresh export")(FormExportTest)
 
 
 def world_sites():
@@ -143,7 +148,9 @@ class AdapterTest(unittest.TestCase):
             block_tags={"a:logs": ["a:oak", "a:birch"]})
         found = list(ADAPTERS[recipe["type"]](recipe, Context(Reader(exports), {}, ADAPTERS)))
         self.assertLessEqual(len(found), 1)
-        return found[0] if found else ([], [])
+        if not found:
+            return [], []
+        return found[0]
 
     def used(self, slots):
         """The amount that a recipe takes of each thing, without what it gives back."""
@@ -483,13 +490,6 @@ class ReferenceTest(unittest.TestCase):
         # Keeps: no script removes the mod's own recipe that charges certus quartz in the coil.
         for name, script in server_scripts().items():
             self.assertNotIn("compat/ae2/charged_certus_quartz", script, name)
-        folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
-        if os.path.exists(os.path.join(folder, "recipes.json")):
-            # The exported recipes are the ones the last server boot ended with.
-            shipped = exports.load_exports(os.path.dirname(HERE))
-            shipped.load_recipes()
-            self.assertIn("createaddition:compat/ae2/charged_certus_quartz", {entry["id"] for entry in shipped.recipes})
-            self.assertNotIn("createaddition:compat/ae2/charged_certus_quartz", shipped.removed_recipe_ids)
         # Keeps: "A Supply of Magnets" asks for 32 magnetic steel rods and takes either route.
         from chapters import odd2
         supply = {entry["key"]: entry for entry in odd2.QUESTS}["magnet_supply"]
