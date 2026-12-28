@@ -38,6 +38,16 @@ MACHINE_GATES = [
     ("extruder", "long steel rods", "mv_casing", "mv", "gtceu:mv_machine_casing", "gtceu:lv_extruder"),
 ]
 
+# The stations of Blood Magic and Botania that gate an MV machine part: the form, its quest, the chapter of
+# the quest, the station that the quest asks for, and the quest item that a player loses without the form.
+STATION_GATES = [
+    ("alchemy table", "bearing", "mv", "bloodmagic:alchemytable", "gtceu:mv_electric_motor"),
+    ("alchemy array", "etched_rod", "mv", "bloodmagic:arcaneashes", "gtceu:mv_assembler"),
+    ("reaction chamber", "gasket", "mv", "bloodmagic:alchemicalreactionchamber", "gtceu:mv_electric_pump"),
+    ("botania brewery", "brewed_vial", "botania", "botania:brewery", "gtceu:mv_electric_pump"),
+    ("botania marimorphosis", "metamorphic", "mv", "botania:marimorphosis", "gtceu:mv_machine_hull"),
+]
+
 
 def script(name):
     """The text of one KubeJS server script."""

@@ -60,6 +60,9 @@ RAW = {
     # gives the 8 plutonium ingots back as dust. The solver counts them as used up.
     "fluid:gtceu:radon": 0.4,
 }
+# Stone that a marimorphosis makes from plain stone for mana, and that no recipe makes.
+for biome in ("plains", "forest", "taiga", "swamp", "desert", "mesa", "mountain", "fungal"):
+    RAW[f"botania:metamorphic_{biome}_stone"] = 0.3
 for metal, value in PIECES.items():
     RAW[f"exnihilosequentia:{metal}_pieces"] = value
     RAW[RAW_ORES.get(metal, f"gtceu:raw_{metal}")] = 4 * value

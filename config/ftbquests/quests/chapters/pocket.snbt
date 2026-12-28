@@ -47,7 +47,7 @@
 			dependencies: ["4BDCB56CCC60A9E1" "73D682B3BB2FCCEE"]
 			description: ["A field of 26 walls around one block, with a pocket anchor thrown in, shrinks into a compact machine. The block in the middle decides the size of the room." "" "Put the machine down and click it with a personal shrinking device to go in. Click the device in the air to come out again." "" "Three warnings. Items that lie or break right under the ceiling can disappear, so leave the top row free. Redstone does not pass through the walls. And a room stops when nobody is inside, unless something keeps it loaded."]
 			id: "2F4A8093F20E1403"
-			rewards: [{ count: 3, id: "4E48DE2A4294C318", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "7FA05834C182CB95", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "4E48DE2A4294C318", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "7FA05834C182CB95", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "648EB6C254B00DCC", item: "compactmachines:machine_tiny", type: "item" } { id: "4097DC2C56D0EC7B", item: "compactmachines:personal_shrinking_device", type: "item" }]

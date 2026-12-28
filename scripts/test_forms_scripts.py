@@ -10,7 +10,8 @@ from form_fixtures import ROOT, script
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js"}
+        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "oiled_bearing": "alchemy.js",
+        "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js"}
 
 
 def making(part, name):
@@ -35,6 +36,13 @@ class FormScriptsTest(unittest.TestCase):
         anvil = script("lychee.js")
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
+
+    def test_each_station_of_blood_magic_makes_its_part_in_a_recipe_of_its_own_type(self):
+        for form, part in (("alchemy table", "oiled_bearing"), ("alchemy array", "etched_rod"),
+                           ("reaction chamber", "cut_gasket")):
+            (kind,) = forms.FORMS[form]
+            (maker,) = making(part, "alchemy.js")
+            self.assertIn(f"type: '{kind}'", maker, form)
 
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
@@ -68,7 +76,8 @@ class FormScriptsTest(unittest.TestCase):
                      "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1)}
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
-        self.assertIn("S: 'odd:plant_fibre'", script("blood_magic.js"))
+        # The pump has no grid recipe since it also takes a gasket and a brew, so only the assembler takes fibre.
+        self.assertNotIn("event.shaped('gtceu:mv_electric_pump'", script("blood_magic.js"))
         self.assertIn("'2x odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("F: { item: 'odd:carbon_sheet' }", script("create.js"))
         self.assertIn("'2x allthecompressed:dirt_2x'", script("lychee.js"))
