@@ -86,7 +86,14 @@ function Wait-FreeMemory([int]$NeededMB) {
     $deadline = (Get-Date).AddMinutes(15)
     $announced = $false
     while ($true) {
-        $freeMB = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024
+        if (Test-Path '/proc/meminfo') {
+            $available = Select-String -Path '/proc/meminfo' -Pattern '^MemAvailable:\s+(\d+)\s+kB$'
+            if (-not $available) { throw '/proc/meminfo has no MemAvailable value' }
+            $freeMB = [double]$available.Matches[0].Groups[1].Value / 1024
+        }
+        else {
+            $freeMB = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024
+        }
         if ($freeMB -ge $NeededMB) { return }
         if ((Get-Date) -ge $deadline) {
             throw "BUSY: only $(& $inGB $freeMB) GB of memory is free and the client needs about $(& $inGB $NeededMB) GB. Nothing was tested. Run this again."
