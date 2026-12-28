@@ -16,7 +16,11 @@
 param(
     [string]$PrismDir = (Join-Path $env:APPDATA 'PrismLauncher'),
     [string[]]$JvmArgs = @(),
-    [int]$TimeoutSeconds = 420,
+    # The run fails when the client log has not grown for this long while the game still runs. A
+    # slow load keeps writing lines, and a hung client does not.
+    [int]$StallSeconds = 300,
+    # An outer ceiling for the whole run, whatever the log does.
+    [int]$TimeoutSeconds = 1800,
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
     [int]$MaxMemoryMB = 4096,
     # A folder for the quest book frames. Without it no frame is taken.
@@ -28,6 +32,8 @@ param(
 $clientDir = Join-Path $RepoRoot '.run\client'
 New-Item -ItemType Directory -Force $clientDir | Out-Null
 Enter-GameLock
+# The game needs its heap and about 2 GB more for the JVM itself and the window.
+Wait-FreeMemory ($MaxMemoryMB + 2048)
 Copy-MainDownloads $clientDir
 Update-PackIndex
 $versions = Get-PackVersions
@@ -40,12 +46,7 @@ function Read-Meta([string]$Uid, [string]$Version) {
     Get-Content $path -Raw | ConvertFrom-Json
 }
 
-# group:name:version[:classifier] becomes group/name/version/name-version[-classifier].jar
-function Get-LibraryPath([string]$Name) {
-    $part = $Name -split ':'
-    $file = (@($part[1], $part[2]) + @($part | Select-Object -Skip 3)) -join '-'
-    Join-Path $libraries (($part[0] -replace '\.', '\') + "\$($part[1])\$($part[2])\$file.jar")
-}
+. (Join-Path $PSScriptRoot 'client-libraries.ps1')
 
 function Test-LibraryAllowed($Library) {
     $rules = if ($null -eq $Library.rules) { @() } else { @($Library.rules) }
@@ -145,7 +146,8 @@ $values = @{
 foreach ($key in $values.Keys) { $gameArgs = $gameArgs.Replace("`${$key}", $values[$key]) }
 
 $argsPath = Join-Path $clientDir 'java_args.txt'
-$lines = $JvmArgs + @("-Xms1G", "-Xmx$($MaxMemoryMB)M", '-cp', "`"$($classPath -join ';')`"", $forge.mainClass, $gameArgs, $quickPlay)
+$classpathText = $classPath -join [IO.Path]::PathSeparator
+$lines = $JvmArgs + @("-Xms1G", "-Xmx$($MaxMemoryMB)M", '-cp', "`"$classpathText`"", $forge.mainClass, $gameArgs, $quickPlay)
 Write-Utf8NoBom $argsPath (($lines -join "`n") -replace '\\', '/')
 
 $logPath = Join-Path $clientDir 'logs\latest.log'
@@ -157,6 +159,17 @@ $proc = Start-Process $java -ArgumentList '@java_args.txt' -WorkingDirectory $cl
 $null = $proc.Handle
 $watch = [System.Diagnostics.Stopwatch]::StartNew()
 $result = "FAIL: the client did not get to '$goal' in $TimeoutSeconds s"
+# The size is read through an open handle, because a file that another process writes can show an old
+# size in its directory entry.
+function Get-LogSize([string]$Path) {
+    try {
+        $stream = [System.IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite, Delete')
+        try { return $stream.Length } finally { $stream.Dispose() }
+    }
+    catch { return -1 }
+}
+$logSize = -1
+$lastGrowth = [System.Diagnostics.Stopwatch]::StartNew()
 try {
     while ($watch.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
         Start-Sleep -Seconds 2
@@ -171,6 +184,11 @@ try {
             $crashed = $proc.HasExited -or @(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore
             $result = if ($crashed) { 'FAIL: the game crashed after it loaded' } else { "PASS: the client got to '$goal'" }
             break
+        }
+        $size = Get-LogSize $logPath
+        if ($size -ne $logSize) { $logSize = $size; $lastGrowth.Restart() }
+        elseif ($lastGrowth.Elapsed.TotalSeconds -ge $StallSeconds) {
+            $result = "FAIL: the client log did not grow for $([int]$lastGrowth.Elapsed.TotalSeconds) s"; break
         }
     }
 }

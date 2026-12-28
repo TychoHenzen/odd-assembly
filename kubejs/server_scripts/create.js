@@ -217,7 +217,7 @@ ServerEvents.recipes(event => {
   ], {
     F: { item: 'odd:carbon_sheet' },
     P: { tag: 'forge:plates/aluminium' },
-    R: { tag: 'forge:rods/steel' },
+    R: { item: 'gtceu:long_steel_rod' },
     S: casingPlate('mv', 'aluminium'),
     C: { item: 'create:brass_casing' }
   })

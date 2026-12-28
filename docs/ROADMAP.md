@@ -283,6 +283,7 @@ writes the recipes and the module that the turtle program reads.
 | MV | `logic_core` | 4 MV hulls, harness, 10 redstone blocks, 8 quartz glass, 4 computers, charged certus | 4 cores | Assemblers, engravers, scanners |
 | MV | `kanthal_coil` | 12 kanthal windings, 8 aluminium frame boxes, 3 firebricks, copper ingot | 6 coils | A better blast furnace |
 | MV | `machine_tiny` to `machine_maximum` | 26 walls, a block that sets the size, pocket anchor | 1 room | Compact Machines (section 9) |
+| HV | `field_core` | 16 manasteel blocks, 6 HV hulls, 4 HV casings, harness, field catalyst | 4 cores | Every field generator from HV up |
 
 `MV_CORES` in `compact_crafting.js` says which core each MV machine takes. Hatches, buses,
 buffers, transformers and AE2's blocks keep the plain hull, because players need them by
@@ -290,7 +291,11 @@ the dozen.
 
 - **HV:** an `odd:field_core` goes into every field generator from HV up
   (`gtceu:hv_field_generator` and higher), because a field generator should
-  come from a field.
+  come from a field. `field_generators.js` adds one core to the assembler and assembly
+  line recipe of each tier, and removes the hand recipes, which have no cell left for it.
+  `scripts/checks/field_core.py` fails `check_pack.py` when a recipe of such a machine
+  takes no core. The catalyst of the field is the `odd:field_catalyst` of section 7.2. The
+  values of both fields (amounts, times) are starting values that a playtest settles.
 - **EV:** recipes grow to 5x5x5 with several layers, so the turtle program has
   to place layers in order.
 - **LuV and up:** 7x7x7 recipes make quantum parts, such as an ingredient of
@@ -320,7 +325,12 @@ recipes, which made diamonds from glass or iron and would bypass section 7.3.
   core field, and the pocket anchor of section 9. With 25 cells they do not fit a molecular
   assembler, so they need an auto table or Applied Extended Crafting's assembler.
 - **HV:** combination crafting on the pedestal altar fuses Botania and Blood
-  Magic materials into hybrid items, starting with the field core's catalyst.
+  Magic materials into hybrid items, starting with the field core's catalyst. A manasteel
+  ingot on the crafting core, and a mana pearl and a reinforced slate on its pedestals, give
+  one `odd:field_catalyst`. The core runs on 51200 Forge Energy at 512 per tick, which a
+  GregTech cable of MV gives directly (the pack keeps GregTech's native EU to FE on, and its
+  energy converters off, so the cable touches the core). Hoppers feed the core and the
+  pedestals, so the craft automates. Other combination recipes are later slices.
 - **EV:** the Elite 7x7 table makes the GregTech assembly line controller
   (`gtceu:assembly_line`) and the cleanroom (`gtceu:cleanroom`).
 - **IV:** the Ender Crafter makes timed recipes for AE2 storage components.
@@ -344,7 +354,7 @@ Each craft is a different automation problem. `kubejs/server_scripts/lychee.js` 
 | Tier | Craft | Replaces | The problem |
 |------|-------|----------|-------------|
 | Steam | An anvil cracks compressed gravel, andesite, diorite and granite into crushed ore | - (an extra route) | Lift the anvil again |
-| Steam | An anvil flattens a metal block into 8 plates (11 metals) | - (an extra route) | The same, with spare anvils |
+| Steam | An anvil flattens a metal block into 8 plates (10 metals) | - (an extra route) | The same, with spare anvils |
 | MV | An anvil flattens a coal block into 8 carbon sheets, and every craft of MV casings takes 4 | - (new part) | The same, and the coal block comes from nine coal |
 | Steam | Smoke from campfires bakes coke oven bricks, firebricks and mud | The furnace and crafting recipes of both bricks | Blocks finish at random times |
 | Steam | A pool of latex coats wood plates and thin cables, creosote soaks planks | Every other resin circuit board recipe | The pool empties by chance |
@@ -430,7 +440,7 @@ Each Create mechanic has its own job:
   needs. Before the LV and MV crafter walls, a spout heats one steel or aluminium
   plate with 100 mB of lava and an encased fan quenches it through water.
   LV takes 21 cells of a 5x5 grid and gives two casings for 16 steel plates.
-  MV fills a 6x6 grid and gives three casings for 24 aluminium plates, four steel rods and four carbon
+  MV fills a 6x6 grid and gives three casings for 24 aluminium plates, four LV-extruded long steel rods and four carbon
   sheets from a falling anvil. Because each craft consumes one quenched plate, removing filling or washing
   stops both casing recipes. The grid grows
   to 9x9 at IV and beyond, so players need wider crafter arrays fed by belts. HV fills a
@@ -534,7 +544,8 @@ their tier.
 - **MV:** the first network. The ME Controller and Drive come from the 5x5
   table, and processors are made in the GregTech forming press and assembler
   instead of the inscriber, which is removed. The silicon print goes on an
-  `odd:developed_wafer`, so each processor takes one. 1k and 4k cells are available.
+  `odd:developed_wafer`, so each processor takes one, and a piece of charged redstone from the charger
+  (section 7.12). 1k and 4k cells are available.
   Autocrafting works by putting pattern providers next to GregTech machines' ordinary
   input buses. A void world has no meteorites, so a mixer makes sky stone dust and a
   forming press makes the processor presses.
@@ -591,6 +602,9 @@ after a recipe change.
 | Smoked sawdust | 116 (two in every pair of phenolic boards) | Hoppers around a smoker |
 | Tempered rods | 186 (one in every MV motor) | Hoppers around a blast furnace |
 | Forged plungers | 50 (one in every MV piston) | A molecular assembler with a smithing pattern |
+| Charged redstone | 140 (one in every processor) | Hoppers around a charger |
+| Fluix crystals grown in water | 38 crafts of 2, with 34 more for certus quartz | `soak`, a turtle over a pit of water |
+| Smooth sky stone | 24 (12 in every controller) | `heat`, a turtle with a charged entropy manipulator |
 
 Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
 runs. Until then each LV circuit takes two, and only a deployer line makes them.
@@ -663,7 +677,7 @@ needed. Each now makes a part that a machine or a circuit takes by the dozen, an
 makes it. `check_pack.py --factory` counts the crafts of each form in the MV factory, and
 `scripts/checks/forms.py` holds the recipe types of each. The bar is 10 crafts, because
 section 7 calls a craft that a factory needs once or twice a toll. `check_pack.py` fails when one
-of the six stops losing a player a quest item or falls under the bar, and when a form that gated
+of the forms in `forms.py` (six here, three in section 7.12) stops losing a player a quest item or falls under the bar, and when a form that gated
 before (`scripts/checks/old_forms.py`) stops gating.
 
 | Tier | Form | Part | Where it goes | Hand route | Automation |
@@ -687,6 +701,43 @@ Glass Wool, Molten Resin, Carbon Sheet and Plant Fibre in 5. Medium Voltage, Sal
 Network and A Block of Soil in Crystals, Light and Chips. Each has a second paragraph that starts
 "To automate it". The automation setups are described in the quests and were not run on a test
 server, because `test-turtles.ps1` has no site for them yet.
+
+### 7.12 AE2's charger, its crafts in water and the entropy manipulator
+
+Three more forms of crafting gate the ME network at MV, with the same rule as section 7.11: each
+makes a part that the network takes by the dozen, and no other recipe makes it. They are
+`charger`, `crafts in water` and `entropy manipulator` in `scripts/checks/forms.py`, and
+`scripts/checks/ae2.py` reads the entropy manipulator's recipes, which no check read before.
+The recipes are in `kubejs/server_scripts/ae2_forms.js`.
+
+| Tier | Form | Part | Where it goes | Hand route | Automation |
+|------|------|------|---------------|------------|------------|
+| MV | Charger | `appflux:charged_redstone`, 1 from a redstone dust | 1 in every AE2 processor, so 140 | Put a dust into a charger, powered from the network or a crank | Hoppers above and below a charger on a powered network |
+| MV | Crafts in water | `ae2:fluix_crystal`, 2 from a charged certus, a redstone and a nether quartz | 4 in a drive and 4 in a controller, and fluix dust in every core of a provider or an interface | Throw the three items into water | `soak`, a turtle over a pit of water |
+| MV | Entropy manipulator | `ae2:smooth_sky_stone_block`, heated from a block of sky stone | 12 in every controller | Place a block of sky stone, right click it with a charged manipulator, mine it | `heat`, a turtle with a pickaxe and a chest of manipulator and blocks |
+
+What changed for a player:
+
+- Processors take charged redstone in place of redstone dust. Applied Flux's own charger recipe
+  from a redstone crystal stays, and the HV energy processor still takes it.
+- The charged certus of section 7.7 stays with lightning at MV and the polarizer at HV, so the
+  charger gates something else.
+- Three recipes made fluix without the water: Create's mixer and the two reaction chamber
+  recipes of Advanced AE. They are removed. The reaction chamber's recipe for charged redstone is
+  removed as well. Its charged certus recipe stays, because charged certus is not part of this
+  section.
+- A furnace no longer smooths sky stone. The entropy manipulator heats a block of sky stone into
+  smooth sky stone with a right click, which a turtle can do. A manipulator holds about 130 uses and
+  a charger fills it again. The manipulator takes a fluix crystal and an engineering processor, so
+  a player has used the water and the processors first.
+- AE2's recipe that cools a block of grass into dirt is removed, because it made dirt without a
+  compost barrel (section 7.11). The other entropy recipes stay, and `check_pack.py --factory`
+  counts them with the form, which is why cobblestone heated into stone shows up under it.
+
+The quests are gear shaped gates in 6. ME Network: Fluix Crystals, Charged Redstone and Smooth
+Sky Stone. Each has a second paragraph that starts "To automate it". The world group of
+`scripts/test-turtles.ps1` runs all three setups with no player online: a charger between two
+hoppers, `soak` and `heat`.
 
 ## 8. Ores, unification and compression
 
@@ -817,8 +868,9 @@ contains one of them, such as a circuit, can be for sale.
 Each page sells every raw material and crafting part that a quest asks for, such as sticky
 resin, MV emitters and MV sensors, unless a reason keeps it out: coins, because buying coins
 with coins makes money from nothing, hot ingots, which cool into the plain ingot that the shop
-sells, what the electronics chapter makes from wafers and junctions, and the unusual crafts
-above. GregTech machines and multiblock parts are no goods either, because each holds a hull,
+sells, what the electronics chapter makes from wafers and junctions, the unusual crafts
+above, and the field generators of HV and above, because each takes a field core, and buying one
+would skip the field. GregTech machines and multiblock parts are no goods either, because each holds a hull,
 which a factory must make by the dozen (section 3, rule 2). `scripts/quests/goods.py` says what
 counts as a raw material or a part and lists the reasons, and the generator fails for a quest
 whose good no page sells and no reason keeps out. Tools, storage and other handy blocks, such as
@@ -986,8 +1038,10 @@ chapter goes on with the 16k cell and the extended pattern provider, and the sho
 "Shop: High Voltage" sells for stainless steel coins. This is the first slice of the tier.
 Create's HV parts are in: the HV mechanism, tempered rivets and the HV casing each have a quest
 and a recipe. The ore factory is in too: it is the source of titanium, tungsten and certus quartz in bulk, and its
-quest asks for raw ilmenite and raw scheelite. The other gates (the field cores, and Botania and Blood Magic in HV
-parts) each add their own quests to the chapter.
+quest asks for raw ilmenite and raw scheelite. The field core is done as well: the field catalyst from combination
+crafting, the field `field_core` (`field field_core` on a turtle), the core in every field generator from HV up, and
+the quests for the catalyst, the core and the HV field generator. The other gate (Botania and Blood Magic in HV
+parts) adds its own quests to the chapter.
 
 Each later milestone (HV, EV, IV, LuV to ZPM, UV) follows the same pattern:
 

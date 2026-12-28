@@ -1,8 +1,9 @@
 """Tests that the quest book teaches each form of crafting and orders the quests that need its part."""
 import importlib
+import json
 import unittest
 
-from form_fixtures import GATES
+from form_fixtures import GATES, MACHINE_GATES
 
 
 class FormQuestTest(unittest.TestCase):
@@ -38,8 +39,12 @@ class FormQuestTest(unittest.TestCase):
 
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
         needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
-                   ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt"],
-                   ("electronics", "crystal_bed"): ["soil"]}
+                   ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt", "charged_redstone"],
+                   ("electronics", "crystal_bed"): ["soil"], ("ae2", "controller"): ["smooth_sky_stone"],
+                   ("ae2", "drive"): ["smooth_sky_stone"],
+                   ("ae2", "smooth_sky_stone"): ["sky_stone", "fluix", "processors"],
+                   ("miniature", "coil_field"): ["lv/wiremill"],
+                   ("mv", "aluminium"): ["lv/bender"]}
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]
             for gate in gates:
@@ -49,3 +54,12 @@ class FormQuestTest(unittest.TestCase):
         hidden = [key for key in ("good_circuit", "mv_casing", "mv_pump", "mv_sensor")
                   if self.quest_of("mv", key)["hide_lines"]]
         self.assertEqual(hidden, ["good_circuit", "mv_casing", "mv_sensor"])
+
+    def test_every_gregtech_machine_gate_names_its_output_and_how_to_automate_it(self):
+        for form, part, key, chapter, _, machine in MACHINE_GATES:
+            entry = self.quest_of(chapter, key)
+            self.assertEqual(entry["shape"], "gear", form)
+            self.assertFalse(entry["optional"], form)
+            self.assertIn(part, " ".join(entry["text"]), form)
+            self.assertIn(machine, json.dumps(entry["tasks"]), form)
+            self.assertTrue(entry["text"][1].startswith("To automate"), form)

@@ -1,4 +1,4 @@
-"""Tests of the parts of the nine forms against the recipes that the last server boot exported.
+"""Tests of the parts of the forms against the recipes that the last server boot exported.
 
 They run only when that boot left its export behind. That each form gates a quest item and that the
 factory takes 10 crafts of it, and that every older form still gates, is check_pack.py's job
@@ -12,7 +12,7 @@ from checks import casing_line, exports, factory, forms
 from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
-from form_fixtures import GATES, GATED_INSTEAD, ROOT
+from form_fixtures import GATES, GATED_INSTEAD, MACHINE_GATES, ROOT
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, exports.EXPORT_DIR, "recipes.json")),
@@ -28,6 +28,11 @@ class FormExportTest(unittest.TestCase):
 
     def lost(self, form):
         return forms.lost_quest_items(self.reach, form, self.keys)
+
+    def test_the_coil_still_charges_certus(self):
+        recipe = "createaddition:compat/ae2/charged_certus_quartz"
+        self.assertIn(recipe, {entry["id"] for entry in self.exports.recipes})
+        self.assertNotIn(recipe, self.exports.removed_recipe_ids)
 
     def test_without_each_form_a_player_cannot_reach_its_part_or_what_the_part_makes(self):
         # E1: removing every recipe of the form leaves a quest item out of reach.
@@ -60,6 +65,15 @@ class FormExportTest(unittest.TestCase):
                 self.assertTrue(self.lost(form), form)
                 self.assertTrue(any(not without.reaches(item) for item in factory_items))
                 self.assertGreater(forms.crafts_of(self.reach, form, crafts), 0)
+
+    def test_each_gregtech_machine_gates_a_quest_item_and_ten_factory_crafts(self):
+        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        for form, _, _, _, gated_item, _ in MACHINE_GATES:
+            without = self.reach.solver(forms.rules_without(self.reach, form))
+            with self.subTest(form):
+                self.assertIn(gated_item, self.lost(form))
+                self.assertFalse(without.reaches(gated_item))
+                self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS)
 
     def maker_kinds(self, casing):
         return {self.reach.kinds[rule.name] for rule in self.reach.rules if not rule.recycling

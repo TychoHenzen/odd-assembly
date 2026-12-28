@@ -1,4 +1,4 @@
-"""The forms of crafting that already gate the MV factory, from before the six of forms.py.
+"""The forms of crafting that already gate the MV factory, from before the forms of forms.py.
 
 A form is listed when taking out all its recipes leaves a player short of a quest item. Which recipe
 types do was swept on 2026-12-25, one at a time, over every type in the export of a test server boot.
@@ -39,4 +39,13 @@ GATES_TODAY = {
     "barrel mixing": {"exnihilosequentia:transition"},
     "sieve": {"exnihilosequentia:sifting"},
     "tree tap": {"treetap:tap_extract"},
+}
+
+MV_FACTORY_GATES = {
+    "barrel mixing", "barrel solidifying", "blood altar", "botania alternation", "botania apothecary",
+    "botania pure daisy", "botania runic altar", "botania twig wand", "clamp kiln", "composting",
+    "create filling", "create item application", "crook", "crucible", "dripstone", "explosions",
+    "extended crafting", "falling anvil", "fan washing", "hammer", "heat sources", "lightning",
+    "mana pool", "mechanical crafting", "miniaturization", "pools", "precipitation", "sandpaper polishing",
+    "sequenced assembly", "sieve", "tree tap",
 }
