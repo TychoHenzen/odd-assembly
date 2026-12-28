@@ -12,7 +12,7 @@ player cannot reach an item that a quest asks for, or when a quest does not come
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
 reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when a recipe
 for an HV or higher field generator takes no field core (scripts/checks/field_core.py), or when one of
-the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
+the forms of crafting stops gating a quest item or, for the new ones in forms.py, falls under 10 crafts in the MV
 factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
