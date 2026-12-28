@@ -1,4 +1,4 @@
-from quest_data import challenge, check, gate, item, quest, reward
+from quest_data import challenge, check, item, quest, reward
 
 TITLE = "Botania"
 ICON = "botania:pure_daisy"
