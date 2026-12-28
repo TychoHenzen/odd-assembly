@@ -142,7 +142,7 @@ crafting column, and section 5 explains the resource column.
 |------|-----------|---------------------|------------------------|-----------|
 | Steam (ULV) | M1 | Ex Nihilo sieving, compressed sieving from the iron mesh on, latex taps, anvil cracking | Clamp kiln for all bricks, deployer line for vacuum tubes, latex pools for circuit boards, Create precision mechanism for turtles | Drawers, Create item vaults, Tom's storage terminal |
 | LV | M1 | GregTech sifter on sieve tables | Create LV mechanism and casing, stone insulators from a chisel in every hull, carbon slugs from a campfire in every resistor, heating coils from a miniaturization field, blast diamonds, a mana junction in each first diode | Tom's crafting terminal, drawer controller |
-| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, smoked sawdust, tempered rods and forged plungers from the smoker, blast furnace and smithing table, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
+| MV | M1 | Diamond mesh, fluid drilling, Botania's orechid | Frames and stone insulators in every MV hull, smoked sawdust, tempered rods and forged plungers from the smoker, blast furnace and smithing table, one of four machine cores in every MV machine, wiring harness, clad steel, lightning magnets, crystal farm and lithography, runes, slates, heart valves, oiled bearings from the alchemy table, etched rods from an alchemy array, cut gaskets from the Alchemical Reaction Chamber, a brew of speed from the Botanical Brewery, metamorphic stone from a marimorphosis, Create MV mechanism and casing, Compact Machines as the capstone | First network, 1k and 4k cells, pattern providers on GT input buses |
 | HV | M2 | Ore factory multiblock (Star Technology style) | Field cores for field generators, combination crafting, Create HV mechanism and casing | 16k cells, ExtendedAE basics |
 | EV | M3 | Void miner tier 1 | 5x5x5 miniaturization, Terrasteel, imbued slates, Elite 7x7 table, Create EV mechanism and casing | 64k cells, GregTech ME buses and hatches |
 | IV | M4 | Void miner tier 2 | Demonic slates, Ender Crafter, Botania elven trade, Create IV mechanism and casing | 256k cells, Advanced AE |
@@ -479,6 +479,16 @@ removes the mana fluxfield, because it turns mana into Forge Energy.
   stock silicon wafer recipes (`diode_polyethylene_wafer` and `diode_polyethylene_annealed_wafer`)
   stay as GregTech ships them, need no junction and no mana, and give 2 and 4 diodes. Gallium
   arsenide goes into no assembler recipe directly.
+- **MV:** the Botanical Brewery brews a vial of speed (a nether wart, sugar and redstone dust
+  in a vial of mana glass), and every `gtceu:mv_electric_pump` takes one. Only an assembler
+  makes the pump, because its grid has no room for the vial. A hopper cannot fill the
+  brewery, but a turtle can click the items into it, and `botania:brewery` is in the tag of
+  blocks that turtles may use.
+- **MV:** a marimorphosis turns stone into one of eight kinds of metamorphic stone, by the biome
+  around it. The tag `odd:metamorphic_stones` holds all eight, and every `gtceu:mv_machine_hull`
+  takes one block of any of them. In the crafting grid the stone takes the place of one wrought
+  iron plate, because the assembler recipe asks for polyethylene and the MV chemical reactor
+  that makes it needs hulls.
 - **HV:** the seasonal runes go into HV emitters and sensors, and manasteel
   makes the field core's casing.
 - **EV:** Terrasteel from the Terrestrial Agglomeration Plate goes into EV
@@ -522,6 +532,38 @@ The Well of Suffering needs dusk runes. The mod makes the dusk tool in a tier 4
 altar, which needs bloodstone from dungeons, so the pack makes it in a tier 3
 altar like the other inscription tools. The dusk ritual diviner, which places the
 ritual's 36 stones, takes imbued slates from the same altar instead of demonic ones.
+
+Three more stations of the mod gate the MV machine parts. Each makes one part, and each has
+a gate quest in the MV chapter that says how to do it by hand and how to automate it:
+
+- **MV:** the alchemy table makes four `odd:oiled_bearing` from two steel rings and plant oil
+  for 500 life essence, with a weak blood orb in its slot. Every `gtceu:mv_electric_motor`
+  takes one, next to its tempered rod (section 7.10).
+- **MV:** an alchemy array turns an aluminium rod and a slate vial into an `odd:etched_rod`,
+  and every `gtceu:mv_electric_piston` takes one in place of an aluminium rod. The forged
+  plunger of section 7.10 takes the place of the other rod, so a piston has no plain rod left. A
+  turtle draws the array again for each craft, because an array works once.
+- **MV:** the Alchemical Reaction Chamber cuts a rubber plate into an `odd:cut_gasket` with a
+  cutting fluid, and every `gtceu:mv_electric_pump` takes one besides its two heart valves and
+  its two bundles of plant fibre (section 7.11).
+
+GregTech's own recipes for the motor and the piston are gone. Only an assembler makes the motor
+and the pump, because the crafting grid has no cell left for the new parts. The piston keeps a
+grid recipe, and it takes the etched rod and the forged plunger like the assembler recipe does.
+The recipes of the motor and the piston are in `kubejs/server_scripts/stations.js`, and the
+pump is in `blood_magic.js`.
+
+The three forms above, the brewery and the marimorphosis of section 7.5 are in the table `FORMS`
+of `scripts/checks/forms.py`, as `alchemy table`, `alchemy array`, `reaction chamber`,
+`botania brewery` and `botania marimorphosis`, so the rules of section 7.11 hold for them.
+`python scripts/check_pack.py --form NAME` takes every recipe of one form out and lists the
+quest items that a player loses. `check_pack.py` fails when one of the five stops taking away a
+quest item, or when the MV factory takes fewer than 10 crafts of it. After a boot,
+`scripts/test_forms_export.py` also names the quest item that each of the five takes away: the
+motor, the MV assembler, the pump for the chamber and for the brewery, and the hull.
+A marimorphosis only gives chances, so its recipes have no price and the factory counts no craft
+of them. Its crafts are the blocks of metamorphic stone that the hulls use up, which
+`chance_crafts` in `scripts/checks/factory.py` counts.
 
 A blank slate costs 1000 life essence, so MV circuits cost this much:
 
@@ -596,6 +638,11 @@ after a recipe change.
 | MV mechanisms | 63 | Deployer line |
 | Doped junctions | 137 (34 piles, 136000 mana) | Dropper and hopper on a mana pool |
 | Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
+| Oiled bearings | 46 crafts for 186 | Hoppers on the alchemy table |
+| Etched rods | 50 | A turtle that draws an alchemy array again for each rod |
+| Cut gaskets | 18 | Hoppers on the Alchemical Reaction Chamber |
+| Vials of the brew of speed | 18 | A turtle that clicks the ingredients into the brewery |
+| Metamorphic stone | 66 | A turtle around a marimorphosis, with a cobblestone generator |
 | Developed wafers | 161 | Create spout and a lit stream, or two pools |
 | Silicon seeds | 80 (40 grown clusters) | `tend crystals` |
 | Carbon slugs baked on a campfire | 141 (one in every four resistors) | `bake` with a turtle on a campfire |
@@ -683,7 +730,7 @@ before (`scripts/checks/old_forms.py`) stops gating.
 | Tier | Form | Part | Where it goes | Hand route | Automation |
 |------|------|------|---------------|------------|------------|
 | MV | Hammer | `odd:glass_wool`, 4 from a block of glass | 2 in every printed phenolic board | Break a block of glass with a hammer | A Create deployer that holds a hammer |
-| MV | Crook | `odd:plant_fibre`, 1 from every second jungle leaf | 1 in the hand recipe of an MV pump, 2 in the assembler recipe | Break jungle leaves with a crook | A deployer that holds a crook, and a replanting deployer |
+| MV | Crook | `odd:plant_fibre`, 1 from every second jungle leaf | 2 in every MV pump, which only an assembler makes (section 7.6) | Break jungle leaves with a crook | A deployer that holds a crook, and a replanting deployer |
 | MV | Crucible | `odd:molten_resin`, 250 mB from a sticky resin | 100 mB in every bare phenolic board | A fired crucible over a heat source | A hopper from the resin line, a pipe out |
 | ME | Barrel, fluid on fluid | `odd:salt_crust` from sea water under lava | 1 in every AE2 processor | Fill a barrel with sea water and pour lava on it | Barrels in a row, a hopper below |
 | MV | Compost barrel | 162 dirt in two `allthecompressed:dirt_2x` | 1 in every crystal bed | Compost leaves, saplings and flowers | A hopper under a sapling farm, or a turtle |
