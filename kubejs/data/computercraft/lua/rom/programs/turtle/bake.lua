@@ -24,10 +24,10 @@ while not items or done < items do
     sleep(5)
   else
     sleep(SECONDS)
-    -- The campfire drops each slug when its own thirty seconds are over.
-    local waited = 0
-    while odd.count(SLUG) < placed and waited < 30 do
-      if not turtle.suckDown() then sleep(1) waited = waited + 1 end
+    -- Keep picking up until every drop from this batch is back in the turtle.
+    while odd.count(SLUG) < placed do
+      turtle.suckDown()
+      sleep(1)
     end
     local baked = odd.count(SLUG)
     odd.put("top", SLUG)

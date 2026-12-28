@@ -61,7 +61,8 @@ class HighVoltageTest(unittest.TestCase):
         for (chapter, key), before in WANTED_DEPENDENCIES.items():
             self.assertIn(before, self.quest(chapter, key)["after"], f"{chapter}/{key}")
         known = {entry["key"] for entry in self.modules["hv"].QUESTS} | {
-            "mv/milestone", "odd2/magnet_supply", "sifting/compressed_rest", "steam/blaze_burner"}
+            "mv/milestone", "odd2/magnet_supply", "sifting/compressed_rest", "steam/blaze_burner",
+            "botania/infusion", "blood/apprentice_orb", "mv/mv_circuit_assembler", "mv/polyethylene"}
         for entry in self.modules["hv"].QUESTS:
             self.assertLessEqual(set(entry["after"]), known, entry["key"])
 

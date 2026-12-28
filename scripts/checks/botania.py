@@ -1,6 +1,7 @@
 """Adapters for Botania. A recipe that takes mana needs the fact "@mana", which means a
 flower that makes mana, a spreader and a pool."""
 from .adapter import crafting, entries, wrapped
+from .brew import brew
 from .rules import Slot, need
 
 WAND = "botania:twig_wand"
@@ -67,6 +68,7 @@ def flower(name, *needs):
 ADAPTERS = {
     "botania:petal_apothecary": petal_apothecary,
     "botania:runic_altar": runic_altar,
+    "botania:brew": brew,
     "botania:mana_infusion": mana_infusion,
     "botania:elven_trade": elven_trade,
     "botania:terra_plate": terra_plate,
@@ -86,9 +88,9 @@ ADAPTERS = {
 }
 
 # These have their logic in code and only change an item that the player already has. The
-# last three make a brew in a vial, a player's head and the elven version of the lexicon.
+# last two make a player's head and the elven version of the lexicon.
 IGNORED = {"botania:" + name for name in (
     "ancient_will_attach", "black_hole_talisman_extract", "composite_lens", "cosmetic_attach", "cosmetic_remove",
     "keep_ivy", "laputa_shard_upgrade", "lens_dye", "mana_gun_add_clip", "mana_gun_add_lens", "mana_gun_remove_lens",
     "merge_vial", "phantom_ink_apply", "spell_cloth_apply", "split_lens", "terra_pick_tipping",
-    "brew", "runic_altar_head", "elven_trade_lexicon")}
+    "runic_altar_head", "elven_trade_lexicon")}

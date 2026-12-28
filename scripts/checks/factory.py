@@ -2,6 +2,8 @@
 whether a craft is a step in a supply chain or a toll that a player pays once."""
 from collections import Counter
 
+from .costs import ONLY_CHANCES
+
 # ASSUMPTION: 60 machines, split the way a player who automates every MV line would build them,
 # with one blast furnace, a stock of circuits and a first ME network that autocrafts for them.
 MACHINES = {
@@ -63,6 +65,29 @@ def demand(basket, cost, recipe, priced):
 def factory_demand(cost, recipe, priced):
     """What the MV factory of MACHINES and REST takes, as (items, crafts) of demand()."""
     return demand({**MACHINES, **REST}, cost, recipe, priced)
+
+
+def chance_made(reach, kinds):
+    """What the recipes of the types in kinds make, as far as those types only give chances."""
+    chancy = kinds & ONLY_CHANCES
+    return {key for rule in reach.rules if reach.kinds.get(rule.name) in chancy for key, _ in rule.outputs}
+
+
+def uses_up(rule, keys):
+    """How much one craft of the rule uses up in the slots that take one of the keys and nothing else."""
+    return sum(slot.amount for slot in rule.slots if slot.consumed and slot.options and keys.issuperset(slot.options))
+
+
+def chance_crafts(reach, kinds, crafts):
+    """How many crafts of the types in kinds that only give chances the crafts of a factory need.
+
+    Such a recipe has no price (ONLY_CHANCES in costs.py), so demand() counts no craft of it. Each thing that
+    it makes and that a counted craft uses up is one craft of it: a block of metamorphic stone in an MV hull
+    is one block that a marimorphosis turned. crafts maps a recipe name to its number of crafts.
+    """
+    made = chance_made(reach, kinds)
+    used = {rule.name: uses_up(rule, made) for rule in reach.rules if rule.name in crafts}
+    return sum(crafts[name] * amount for name, amount in used.items())
 
 
 def print_factory(cost, recipe, priced):

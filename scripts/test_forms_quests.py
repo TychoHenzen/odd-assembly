@@ -1,8 +1,9 @@
 """Tests that the quest book teaches each form of crafting and orders the quests that need its part."""
 import importlib
+import json
 import unittest
 
-from form_fixtures import GATES
+from form_fixtures import GATES, MACHINE_GATES, STATION_GATES
 
 
 class FormQuestTest(unittest.TestCase):
@@ -11,12 +12,12 @@ class FormQuestTest(unittest.TestCase):
         return {entry["key"]: entry for entry in module.QUESTS}[key]
 
     def test_every_form_has_a_gear_quest_for_its_part(self):
-        # E1: the quest book has a gate quest, the gear shaped kind, for each of the six.
+        # E1: the quest book has a gate quest, the gear-shaped kind, for each form.
         for form, part, key, chapter, _, _ in GATES:
             entry = self.quest_of(chapter, key)
             self.assertEqual(entry["shape"], "gear", form)
-            asked = entry["tasks"][0]
-            self.assertEqual(asked.get("item") or "fluid:" + asked["fluid"], part, form)
+            asked = {task.get("item") or "fluid:" + task["fluid"] for task in entry["tasks"]}
+            self.assertIn(part, asked, form)
 
     def test_every_gate_quest_says_how_to_do_it_by_hand_and_how_to_automate_it(self):
         for form, _, key, chapter, _, _ in GATES:
@@ -25,10 +26,26 @@ class FormQuestTest(unittest.TestCase):
             self.assertTrue(text[1].startswith("To automate it,"), form)
             self.assertNotIn("To automate it", text[0], form)
 
+    def test_create_gate_quests_ask_for_the_machines_and_name_hand_and_automated_use(self):
+        quests = self.quest_of("steam", "create_grinding"), self.quest_of("steam", "create_press"), \
+            self.quest_of("steam", "create_mixer")
+        expected = ({"create:crushing_wheel", "create:millstone"}, {"create:mechanical_press", "create:basin"},
+                    {"create:mechanical_mixer"})
+        for entry, machines in zip(quests, expected):
+            asked = {task.get("item") for task in entry["tasks"]}
+            self.assertTrue(machines <= asked, entry["key"])
+            self.assertIn("hand", " ".join(entry["text"]).lower(), entry["key"])
+            self.assertIn("automate", entry["text"][1].lower(), entry["key"])
+
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
-        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"], ("mv", "mv_pump"): ["plant_fibre"],
-                   ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt"],
-                   ("electronics", "crystal_bed"): ["soil"]}
+        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"],
+                   ("mv", "mv_pump"): ["plant_fibre", "botania/brewed_vial"],
+                   ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt", "charged_redstone"],
+                   ("electronics", "crystal_bed"): ["soil"], ("ae2", "controller"): ["smooth_sky_stone"],
+                   ("ae2", "drive"): ["smooth_sky_stone"],
+                   ("ae2", "smooth_sky_stone"): ["sky_stone", "fluix", "processors"],
+                   ("miniature", "coil_field"): ["lv/wiremill"],
+                   ("mv", "aluminium"): ["lv/bender"]}
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]
             for gate in gates:
@@ -38,3 +55,40 @@ class FormQuestTest(unittest.TestCase):
         hidden = [key for key in ("good_circuit", "mv_casing", "mv_pump", "mv_sensor")
                   if self.quest_of("mv", key)["hide_lines"]]
         self.assertEqual(hidden, ["good_circuit", "mv_casing", "mv_sensor"])
+
+    def test_every_gregtech_machine_gate_names_its_output_and_how_to_automate_it(self):
+        for form, part, key, chapter, _, machine in MACHINE_GATES:
+            entry = self.quest_of(chapter, key)
+            self.assertEqual(entry["shape"], "gear", form)
+            self.assertFalse(entry["optional"], form)
+            self.assertIn(part, " ".join(entry["text"]), form)
+            self.assertIn(machine, json.dumps(entry["tasks"]), form)
+            self.assertTrue(entry["text"][1].startswith("To automate"), form)
+
+    def test_every_station_gate_has_a_gear_quest_that_asks_for_the_station(self):
+        for form, key, chapter, station, _ in STATION_GATES:
+            entry = self.quest_of(chapter, key)
+            self.assertEqual(entry["shape"], "gear", form)
+            self.assertIn(station, [task.get("item") for task in entry["tasks"]], form)
+
+    def test_every_station_quest_says_how_to_do_it_by_hand_and_how_to_automate_it_in_the_world(self):
+        for form, key, chapter, _, _ in STATION_GATES:
+            by_hand, automate = self.quest_of(chapter, key)["text"][:2]
+            self.assertGreater(len(by_hand), 100, form)
+            self.assertRegex(automate, r"(?i)hopper|pipe|turtle", form)
+            self.assertNotIn("pattern", automate, form)
+
+    def test_a_machine_part_waits_for_every_gate_of_its_parts_and_names_each_part(self):
+        # The motor, the pump and the piston each take a part of a vanilla station or a tool and a part of a
+        # station of Blood Magic or Botania, and the quest has to say both.
+        parts = {"mv_motor": {"temper": "tempered rod", "bearing": "oiled bearing"},
+                 "mv_pump": {"plant_fibre": "plant fibre", "gasket": "gasket"},
+                 "mv_assembler": {"plunger": "forged plunger", "etched_rod": "etched rod"},
+                 "mv_hull": {"metamorphic": "metamorphic stone"}, "gasket": {"bearing": "gasket"}}
+        for key, gates in parts.items():
+            entry = self.quest_of("mv", key)
+            for gate, word in gates.items():
+                self.assertIn(gate, entry["after"], key)
+                self.assertIn(word, " ".join(entry["text"]), key)
+        engraver = self.quest_of("electronics", "engraver")
+        self.assertLessEqual({"mv/plunger", "mv/etched_rod"}, set(engraver["after"]))
