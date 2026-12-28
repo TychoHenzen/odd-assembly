@@ -62,19 +62,19 @@ hash = "2156e328fab4af7fabea9793f6856b3c9e3bf40784b6587982c1dfe2366d2ea2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "8479a3ee15d0339a4615feba5aaf3cd945ed6e82051645a623892c17ca32db22"
+hash = "87fc35c4f43e9fff23ca298288cf4d27ad76fe4fde902f9f26cfd0f151b7ee80"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "96217c4a0df5dd7376b254e74361cdb093df7834f4a4d039dd11db3538479c74"
+hash = "babc17ba02048f9edeedc56eeae2408ad0a59d3f9ecc5399f5fac439626b6425"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "6224a3f2ea1acf78bebb67b428908333fda7859558082b69e75556563e316b74"
+hash = "779b71a7d833e329668aa008a27741f8b181dec41c61b31de3fae36c7df79d26"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "c97e31f1edbf225dfe725e74f9c46833f3f2a69bc8b8d286a3982a24038730b1"
+hash = "d3974a05a4611e5b037ed35511d0caf574593493d77adb20914fd806128049a1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
@@ -98,7 +98,7 @@ hash = "43332a61d1c6b3bf3fb6cd02b29172b30d381288fe91affae3ea682177d5a897"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "5bb04017b895405977ca4980b0b6356a655c9f800085b840d78f11636498d557"
+hash = "9daabc1efcd05bc4cccb3ca9e8f3d70e9d8bd4487662ff12a7b2220a69d5e5bb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -462,7 +462,7 @@ hash = "10a50fb5eab000a4d990f2abbef00b23d49a02d2011cb3fa8e3605441164582a"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "920e3092c22a34aac0252d5ca50e4f3cd9a75b24542199387fc741982b14c9c5"
+hash = "4bad8e324be2d49f69e85a24ceb535b4c3a250c4a821e99022bf2d4bed928962"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -529,6 +529,10 @@ file = "kubejs/startup_scripts/compressed_blocks.js"
 hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
 
 [[files]]
+file = "kubejs/startup_scripts/create_parts.js"
+hash = "efd1640728e09b5d7f92f8bcba0f444b4170e4b227eed7e9ecd6c83271df1549"
+
+[[files]]
 file = "kubejs/startup_scripts/field_parts.js"
 hash = "c2194c3a7203aa71da9b92500216ecc9111578b41167969401e738db86aa340c"
 
@@ -546,7 +550,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "05bbc6b64b2d9a30af22022d11aba27b9b4eca3702f67a69582588672024bc15"
+hash = "696d6152860dc47756d819b78f3d690f2adddcf2ed5da5043631c32f3ae8b7fa"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

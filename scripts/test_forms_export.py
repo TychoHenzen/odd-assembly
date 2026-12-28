@@ -9,6 +9,7 @@ import unittest
 
 import prices
 from checks import casing_line, exports, factory, forms
+from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
 from form_fixtures import GATES, GATED_INSTEAD, MACHINE_GATES, ROOT, STATION_GATES
@@ -39,6 +40,17 @@ class FormExportTest(unittest.TestCase):
             self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
 
+    def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
+        crafts = factory_demand(*prices.cheapest(self.exports, self.reach))[1]
+        forms_to_check = (
+            "crushing wheels and millstone",
+            "mechanical press and basin compacting",
+            "mechanical mixer",
+        )
+        for form in forms_to_check:
+            self.assertGreaterEqual(forms.crafts_of(self.reach, form, crafts), forms.MIN_CRAFTS, form)
+            without_form = self.reach.solver(forms.rules_without(self.reach, form))
+            self.assertFalse(without_form.reaches("gtceu:mv_robot_arm"), form)
     def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
         crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
         factory_items = {*factory.MACHINES, *factory.REST}

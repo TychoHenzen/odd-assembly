@@ -1,8 +1,4 @@
-"""Forms of crafting that the pack makes a player use, and what a player loses without one.
-
-A form is a station, a tool or a mechanic in the world that has recipes of its own
-(docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
-reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes."""
+"""Crafting forms and what becomes unreachable without them."""
 from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
 from checks.factory import MACHINES, REST, chance_crafts
 
@@ -22,6 +18,9 @@ FORMS = {
     "bender": {"gtceu:bender"},
     "wiremill": {"gtceu:wiremill"},
     "extruder": {"gtceu:extruder"},
+    "crushing wheels and millstone": {"create:crushing", "create:milling"},
+    "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
+    "mechanical mixer": {"create:mixing"},
     "alchemy table": {"bloodmagic:alchemytable"},
     "alchemy array": {"bloodmagic:array"},
     "reaction chamber": {"bloodmagic:arc"},

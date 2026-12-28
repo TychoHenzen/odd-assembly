@@ -10,7 +10,9 @@ from form_fixtures import ROOT, script
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "oiled_bearing": "alchemy.js",
+        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "mv_grit": "create.js",
+        "mv_compacted_core": "create.js", "mv_pressed_core": "create.js", "mv_blended_core": "create.js",
+        "oiled_bearing": "alchemy.js",
         "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js"}
 
 
@@ -20,7 +22,7 @@ def making(part, name):
 
 
 class FormScriptsTest(unittest.TestCase):
-    def test_the_six_recipes_each_make_their_part_in_their_own_form(self):
+    def test_each_of_the_ex_nihilo_recipes_makes_its_part_in_its_own_form(self):
         # E1: one recipe of each form makes the part, and the type is the form's own.
         text = script("nihilo.js")
         makers = {"hammer": ("exnihilosequentia:crushing", "odd:glass_wool"),
@@ -73,7 +75,9 @@ class FormScriptsTest(unittest.TestCase):
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
         consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
                      "odd:molten_resin": ("blood_magic.js", 1), "odd:salt_crust": ("ae2.js", 1),
-                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1)}
+                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
+                     "odd:mv_grit": ("create.js", 1), "odd:mv_compacted_core": ("create.js", 1),
+                     "odd:mv_pressed_core": ("create.js", 1), "odd:mv_blended_core": ("create.js", 1)}
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
         # The pump has no grid recipe since it also takes a gasket and a brew, so only the assembler takes fibre.

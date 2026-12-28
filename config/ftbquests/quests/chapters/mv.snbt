@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["06869B6A9C5A685E" "79B47D9E517F7BBE"]
+			dependencies: ["06869B6A9C5A685E" "79B47D9E517F7BBE" "0BC755D98AF93F2C"]
 			description: ["The electric blast furnace smelts aluminium dust into ingots. Feed those to an LV bender for plates. One MV hull takes about nine ingots, and one field of machine cores takes four hulls."]
 			id: "6D61973EBE95925A"
 			rewards: [{ id: "6BEAF1E658AD34FB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]

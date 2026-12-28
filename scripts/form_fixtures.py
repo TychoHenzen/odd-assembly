@@ -27,6 +27,10 @@ GATES = [
     ("crafts in water", "ae2:fluix_crystal", "fluix", "ae2", "ae2_forms.js", "ae2:controller"),
     ("entropy manipulator", "ae2:smooth_sky_stone_block", "smooth_sky_stone", "ae2", "ae2_forms.js",
      "ae2:controller"),
+    ("crushing wheels and millstone", "odd:mv_grit", "create_grinding", "steam", "create.js", "gtceu:mv_robot_arm"),
+    ("mechanical press and basin compacting", "odd:mv_pressed_core", "create_press", "steam", "create.js",
+     "gtceu:mv_robot_arm"),
+    ("mechanical mixer", "odd:mv_blended_core", "create_mixer", "steam", "create.js", "gtceu:mv_robot_arm"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
