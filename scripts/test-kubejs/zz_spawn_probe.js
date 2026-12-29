@@ -14,8 +14,14 @@ function probeEnabled() {
 
 global.oddSpawnProbeEnabled = probeEnabled;
 
+function playerUuid(player) {
+    // Entity#getUUID's inherited Mojang alias is absent on ServerPlayer.
+    const getter = player.getClass().getMethod('m_20148_', []);
+    return String(getter.invoke(player, []));
+}
+
 function startProbe(player) {
-    probeState.player = String(player.getUUID());
+    probeState.player = playerUuid(player);
     probeState.deadline = Date.now() + 180000;
     probeState.phase = 'inside';
     probeState.pad = global.oddSpawnProbePad.seed(player, null);
@@ -62,7 +68,7 @@ function acceptProbe(player) {
 }
 
 function isOwner(player) {
-    return !probeState.player || probeState.player === String(player.getUUID());
+    return !probeState.player || probeState.player === playerUuid(player);
 }
 
 function advanceProbe(player, stage) {
@@ -76,9 +82,10 @@ function advanceProbe(player, stage) {
 
 NetworkEvents.dataReceived(probeChannel, event => {
     const player = event.player;
-    if (!acceptProbe(player) || !isOwner(player)) return;
+    if (!acceptProbe(player)) return;
     const stage = String(event.data.getString('stage'));
     try {
+        if (!isOwner(player)) return;
         if (stage === 'survey') return global.oddSpawnProbeSurvey(player);
         if (!probeEnabled()) throw new Error('test fixture is not enabled');
         advanceProbe(player, stage);
