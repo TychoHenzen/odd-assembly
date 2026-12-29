@@ -47,9 +47,14 @@ function footprint(before, after) {
     return wallCount(index) === before && wallCount(index + 1) === after;
 }
 
+function playerUuid(player) {
+    // Same native accessor as the server probe, preserving the UUID object.
+    return player.getClass().getMethod('m_20148_', []).invoke(player, []);
+}
+
 function startClaim(player, {quest, reward, tier, data}) {
     if (!data.isCompleted(quest)) return;
-    if (data.isRewardClaimed(player.getUUID(), reward)) {
+    if (data.isRewardClaimed(playerUuid(player), reward)) {
         throw new Error(tier.chapter + ' was already claimed');
     }
     if (!footprint(4, 0)) {
@@ -61,7 +66,7 @@ function startClaim(player, {quest, reward, tier, data}) {
 }
 
 function finishClaim(player, {reward, tier, data}) {
-    if (!data.isRewardClaimed(player.getUUID(), reward)) return;
+    if (!data.isRewardClaimed(playerUuid(player), reward)) return;
     if (!footprint(0, 4)) return;
     const after = coinCounts(player, tier);
     const exact = (count, i) => count === progress.before[i] + tier.coins[i][1];
