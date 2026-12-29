@@ -102,8 +102,8 @@
 			y: 10.0d
 		}
 		{
-			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0"]
-			description: ["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. Ordinary steel rods still have their early crafting routes." "" "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. Keep it powered." "" "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, four long steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
+			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0" "5DC37CEA86CB5E40" "0E587362AC194314"]
+			description: ["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. Ordinary steel rods still have their early crafting routes." "" "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. Keep it powered." "" "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six mechanical crafters. One craft takes 23 aluminium plates, one forged steel plate, four carbon sheets, four long steel rods and four brass casings, and gives three casings." "" "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing across water. Route each quenched plate back to the crafter array's top-left recipe cell." "" "The wall needs 72 stress units for each RPM. Eleven more crafters turn your LV wall into this one, but a second wall lets you make both casings at once." "" "Feed the other cells from behind as you did with the LV wall. All 36 cells are in use, so it needs no slot covers."]
 			hide_dependency_lines: true
 			id: "4850463FB4AC2292"
 			rewards: [{ count: 2, id: "37860D3A66E62A1C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "439AB958BB12CF7D", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -118,7 +118,7 @@
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235" "2AE84A42B88363D9"]
 			description: ["Every MV hull takes an MV casing, a miniaturized frame, two stone insulators and a block of metamorphic stone. Build the turtle for the frames before you build many machines, and set a mechanical chisel to the insulator, because the hulls take dozens of them. In the crafting grid the stone takes the place of one iron plate." "" "Hatches, buses and transformers are made from this hull. The machines themselves take a core, and four hulls go into each field of cores. The chapter Miniaturization goes on from here."]
 			id: "4361E93458372BDB"
-			rewards: [{ count: 9, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 8, id: "05A8E22513EEF072", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "704410D6E7DD502D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
@@ -206,7 +206,7 @@
 			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4"]
 			description: ["Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, such as kanthal. Everything else runs faster."]
 			id: "0546D23282BC6B5C"
-			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "7FE1828F893AF395", item: "gtceu:mv_energy_input_hatch", type: "item" }]
 			title: "A Stronger Furnace"
 			x: 10.0d
@@ -283,7 +283,7 @@
 			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
-			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
 			x: 12.0d
@@ -308,6 +308,30 @@
 			title: "Platinum"
 			x: 0.0d
 			y: 13.75d
+		}
+		{
+			dependencies: ["0B2EED99251D0B43" "029E2A0CE0A24B69" "41D659A53020B9E7" "2B0B6EFF8B0B9EA1" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
+			description: ["The pyrolyse oven needs MV power, an MV pump, an MV electric piston and a thermal core."]
+			hide_dependency_lines: true
+			id: "399B07250D33EB3A"
+			rewards: [{ count: 3, id: "693BFEEE616CFD8A", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "02EB0C03306DD78E", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "73442B5BC36470E4", item: "gtceu:pyrolyse_oven", type: "item" }]
+			title: "Pyrolyse Oven"
+			x: 10.5d
+			y: 15.0d
+		}
+		{
+			dependencies: ["399B07250D33EB3A" "3F2174D42A9FDB15"]
+			description: ["Only the pyrolyse oven makes a liner. It takes charcoal dust and an iron plate, one liner per craft. The MV factory uses one in every pattern provider." "" "To automate it, feed charcoal dust and iron plates through an input bus into an MV pyrolyse oven, then take the liners from its output bus. Keep the input stocked: the oven must run for each provider."]
+			hide_dependency_lines: true
+			id: "25EFC33FF8735919"
+			rewards: [{ count: 2, id: "47AEFF9F1003CFA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "496F83BFBA78015E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "7F4C02BC4074CA98", item: "odd:pyrolyse_oven_liner", type: "item" }]
+			title: "Pyrolyse Oven Liner"
+			x: 12.5d
+			y: 15.0d
 		}
 		{
 			dependencies: ["6CED13200B9D3FDB" "6D61973EBE95925A" "629D418B0CB05AB5" "5BDDA830E972FF55"]

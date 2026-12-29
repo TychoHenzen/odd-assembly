@@ -1,32 +1,9 @@
 """Crafting forms and what becomes unreachable without them."""
+from checks.form_types import FORMS as FORMS, GREGTECH_MACHINES as GREGTECH_MACHINES
 from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
 from checks.factory import MACHINES, REST, chance_crafts
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-
-# Each form is the set of recipe types that belong to it.
-FORMS = {
-    "hammer": {"exnihilosequentia:crushing"},
-    "crook": {"exnihilosequentia:harvest"},
-    "crucible": {"exnihilosequentia:melting"},
-    "composting": {"exnihilosequentia:compost"},
-    "barrel solidifying": {"exnihilosequentia:solidifying"},
-    "falling anvil": {"lychee:block_crushing"},
-    "charger": {"ae2:charger"},
-    "crafts in water": {"ae2:transform"},
-    "entropy manipulator": {"ae2:entropy"},
-    "bender": {"gtceu:bender"},
-    "wiremill": {"gtceu:wiremill"},
-    "extruder": {"gtceu:extruder"},
-    "crushing wheels and millstone": {"create:crushing", "create:milling"},
-    "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
-    "mechanical mixer": {"create:mixing"},
-    "alchemy table": {"bloodmagic:alchemytable"},
-    "alchemy array": {"bloodmagic:array"},
-    "reaction chamber": {"bloodmagic:arc"},
-    "botania brewery": {"botania:brew"},
-    "botania marimorphosis": {"botania:marimorphosis"},
-}
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.
@@ -34,7 +11,7 @@ MIN_CRAFTS = 10
 
 def kinds_of(form):
     """The recipe types of a form, new or old."""
-    return FORMS.get(form) or GATES_TODAY[form]
+    return FORMS.get(form) or GREGTECH_MACHINES.get(form) or GATES_TODAY[form]
 
 
 def rules_without(reach, form):
@@ -91,9 +68,21 @@ def form_problems(reach, crafts, quest_keys):
         if count < MIN_CRAFTS:
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
+def machine_gate_problems(reach, crafts, quest_keys):
+    whole = reach.solver(reach.rules)
+    for form in GREGTECH_MACHINES:
+        without = reach.solver(rules_without(reach, form))
+        if not lost_between(whole, without, quest_keys):
+            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+        count = crafts_of(reach, form, crafts)
+        if count < MIN_CRAFTS:
+            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
+
 
 def print_form_crafts(reach, crafts):
     """Prints the crafts of each form of FORMS that a factory takes, from the counts per recipe name."""
     print("Crafts of each form of crafting (scripts/checks/forms.py):")
     for form in FORMS:
+        print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")
+    for form in GREGTECH_MACHINES:
         print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

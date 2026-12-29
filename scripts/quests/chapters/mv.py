@@ -70,14 +70,15 @@ QUESTS = [
                "block, so a funnel on each side collects them."]),
     gate("mv_casing", "MV Machine Casing", 2, 7,
           [item("gtceu:mv_machine_casing", 3), item("gtceu:lv_extruder")],
-          after=["aluminium", "steam/lv_casing", "carbon_sheet"], hide_lines=True,
+          after=["aluminium", "steam/lv_casing", "carbon_sheet", "steam/rock_crusher", "steam/forge_hammer"],
+          hide_lines=True,
           text=["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. "
                 "Ordinary steel rods still have their early crafting routes.",
                 "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with "
                 "a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. "
                 "Keep it powered.",
                 "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
-                "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, "
+                "mechanical crafters. One craft takes 23 aluminium plates, one forged steel plate, four carbon sheets, "
                 "four long steel rods and four brass casings, and gives three casings.",
                 "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing "
                 "across water. Route each quenched plate back to the crafter array's top-left recipe cell.",
@@ -183,6 +184,15 @@ QUESTS = [
           after=["mv_ores", "sifting/diamond_mesh", "sifting/rocks"],
           text="In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it compressed, "
                "because the pieces are rare."),
+    quest("pyrolyse_oven", "Pyrolyse Oven", 10.5, 15, item("gtceu:pyrolyse_oven"),
+          after=["mv_power", "mv_motor", "mv_pump", "miniature/thermal_core", "plunger", "etched_rod"], hide_lines=True,
+          text="The pyrolyse oven needs MV power, an MV pump, an MV electric piston and a thermal core."),
+    gate("pyrolyse_liner", "Pyrolyse Oven Liner", 12.5, 15, item("odd:pyrolyse_oven_liner", 16),
+         after=["pyrolyse_oven", "etched_rod"], hide_lines=True,
+         text=["Only the pyrolyse oven makes a liner. It takes charcoal dust and an iron plate, one liner per craft. "
+               "The MV factory uses one in every pattern provider.",
+               "To automate it, feed charcoal dust and iron plates through an input bus into an MV pyrolyse oven, then "
+               "take the liners from its output bus. Keep the input stocked: the oven must run for each provider." ]),
     quest("mv_storage", "Advanced Storage", 5.75, 1,
           [item("functionalstorage:netherite_upgrade"), item("toms_storage:ts.adv_wireless_terminal")],
           after=["good_circuit", "aluminium", "steam/steel_drawers", "sifting/terminal"], optional=True,
