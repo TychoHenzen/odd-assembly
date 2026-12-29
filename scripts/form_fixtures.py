@@ -19,7 +19,7 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 GATES = [
     ("hammer", "odd:glass_wool", "glass_wool", "mv", "blood_magic.js", "gtceu:phenolic_printed_circuit_board"),
     ("crook", "odd:plant_fibre", "plant_fibre", "mv", "blood_magic.js", "gtceu:mv_electric_pump"),
-    ("crucible", "fluid:odd:molten_resin", "resin", "mv", "blood_magic.js", "gtceu:phenolic_circuit_board"),
+    ("crucible", "fluid:odd:molten_resin", "resin", "mv", "phenolic_boards.js", "gtceu:phenolic_circuit_board"),
     ("barrel solidifying", "odd:salt_crust", "salt", "ae2", "ae2.js", "ae2:logic_processor"),
     ("composting", "allthecompressed:dirt_2x", "soil", "electronics", "lychee.js", "odd:crystal_bed"),
     ("falling anvil", "odd:carbon_sheet", "carbon_sheet", "mv", "create.js", "gtceu:mv_machine_casing"),
@@ -42,10 +42,22 @@ GATES = [
     ("packer", "odd:packed_core_lid", "packer", "machine_gates", "machine_gates.js", "odd:forge_core"),
     ("fluid heater", "fluid:odd:core_steam", "fluid_heater", "machine_gates", "machine_gates.js", "odd:thermal_core"),
     ("canner", "odd:canned_core_corner", "canner", "machine_gates", "machine_gates.js", "odd:thermal_core"),
+    ("brewery", "fluid:odd:brewery_mash", "brewery", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("fermenter", "fluid:odd:fermented_mash", "fermenter", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("gas collector", "fluid:odd:collected_air", "gas_collector", "mv", "mv_machine_gates.js",
+     "gtceu:phenolic_circuit_board"),
+    ("air scrubber", "fluid:odd:scrubbed_air", "air_scrubber", "mv", "mv_machine_gates.js",
+     "gtceu:phenolic_circuit_board"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
-GATED_INSTEAD = {"composting": "odd:crystal_bed"}
+GATED_INSTEAD = {
+    "composting": "odd:crystal_bed",
+    "brewery": "gtceu:good_electronic_circuit",
+    "fermenter": "gtceu:good_electronic_circuit",
+    "gas collector": "gtceu:good_electronic_circuit",
+    "air scrubber": "gtceu:good_electronic_circuit",
+}
 
 MACHINE_GATES = [
     ("bender", "aluminium plates", "bender", "lv", "gtceu:mv_machine_casing", "gtceu:lv_bender"),

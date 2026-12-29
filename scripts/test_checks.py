@@ -434,18 +434,65 @@ class ReferenceTest(unittest.TestCase):
                           '{ fluid: "a:no", type: "fluid" }] }] }')
         self.assertEqual(len(list(quest_problems({"q": data}, fake_exports()))), 4)
 
+    def test_the_four_gregtech_forms_make_their_gate_fluids(self):
+        text = server_scripts()["mv_machine_gates.js"]
+        expected = {
+            "brewery": "odd:brewery_mash",
+            "fermenter": "odd:fermented_mash",
+            "gas_collector": "odd:collected_air",
+            "air_scrubber": "odd:scrubbed_air",
+        }
+        for machine, output in expected.items():
+            with self.subTest(machine):
+                self.assertIn(f"event.recipes.gtceu.{machine}('odd:{output.split(':')[1]}'", text)
+                self.assertIn(f".outputFluids('{output} 100')", text)
+        self.assertIn(".itemInputs('minecraft:oak_log')", text)
+        self.assertIn(".itemInputs('gtceu:fluid_filter')", text)
+        self.assertIn(".itemInputs('gtceu:charcoal_dust')", text)
+
+    def test_phenolic_board_steps_each_take_one_fluid_at_lv(self):
+        board = server_scripts()["phenolic_boards.js"]
+        steps = [
+            ("odd:phenolic_board_fibre", "gtceu:glue", 100, "2x odd:smoked_sawdust", "2x odd:phenolic_board_fibre"),
+            ("odd:phenolic_board_bonded", "odd:molten_resin", 250, "2x odd:phenolic_board_fibre",
+             "2x odd:phenolic_board_bonded"),
+            ("odd:phenolic_board_fermented", "odd:fermented_mash", 100, "2x odd:phenolic_board_bonded",
+             "2x odd:phenolic_board_fermented"),
+            ("odd:phenolic_board", "odd:scrubbed_air", 100, "2x odd:phenolic_board_fermented",
+             "2x gtceu:phenolic_circuit_board"),
+        ]
+        for recipe, fluid_id, amount, ingredient, output in steps:
+            match = re.search(r"event\.recipes\.gtceu\.assembler\('" + re.escape(recipe) +
+                              r"'\)(.*?)(?=event\.recipes|$)", board, re.S)
+            with self.subTest(recipe=recipe):
+                self.assertIsNotNone(match, recipe)
+                statement = match.group(1)
+                self.assertIn(f".inputFluids('{fluid_id} {amount}')", statement)
+                self.assertEqual(statement.count(".inputFluids("), 1)
+                self.assertIn(ingredient, statement)
+                self.assertIn(f".itemOutputs('{output}')", statement)
+                self.assertIn(".EUt(16)", statement)
+
+    def test_the_three_intermediate_phenolic_parts_are_registered(self):
+        path = os.path.join(os.path.dirname(HERE), "kubejs", "startup_scripts", "mv_board_parts.js")
+        with open(path, encoding="utf-8") as file:
+            parts = file.read()
+        for part in ("phenolic_board_fibre", "phenolic_board_bonded", "phenolic_board_fermented"):
+            self.assertIn(f"event.create('odd:{part}')", parts)
+
     def test_the_assembler_presses_the_slate_into_the_bare_phenolic_board(self):
-        script = server_scripts()["blood_magic.js"]
+        script = server_scripts()["phenolic_boards.js"]
         # The wood dust is smoked first (stations.js), so only smoked sawdust goes into the assembler.
         # Without this remove GregTech's own recipe makes bare boards from wood dust and glue, slate or no slate.
         remove = "event.remove({ output: 'gtceu:phenolic_circuit_board' })"
         self.assertEqual(script.count(remove), 1)
         self.assertLess(script.index(remove), script.index("gtceu.assembler('odd:phenolic_board')"))
-        assembler = script[script.index(remove):script.index("event.remove({ output: 'gtceu:phenolic_printed")]
+        assembler = script[script.index(remove):]
         for part in ("2x odd:smoked_sawdust", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
                      "'2x gtceu:phenolic_circuit_board'"):
             self.assertIn(part, assembler)
-        etching = script[script.index("event.remove({ output: 'gtceu:phenolic_printed"):script.index("A heart valve")]
+        blood = server_scripts()["blood_magic.js"]
+        etching = blood[blood.index("event.remove({ output: 'gtceu:phenolic_printed"):blood.index("A heart valve")]
         self.assertNotIn("blankslate", etching)
         self.assertNotIn("event.shaped", etching)
         for part in ("iron_iii_chloride: 100", "sodium_persulfate: 200", "'4x #forge:foils/silver'",
@@ -1270,8 +1317,8 @@ class GateTest(unittest.TestCase):
         text = " ".join(stations_js.split())
         for part in ("odd:carbon_slug'", "odd:tempered_rod'", "odd:forged_plunger'"):
             self.assertIn(part, text)
-        magic = " ".join(server_scripts()["blood_magic.js"].split())
-        self.assertIn("'2x odd:smoked_sawdust', 'bloodmagic:blankslate'", magic)
+        boards = " ".join(server_scripts()["phenolic_boards.js"].split())
+        self.assertIn("'2x odd:smoked_sawdust', 'bloodmagic:blankslate'", boards)
         self.assertIn("event.add(clickable, 'minecraft:campfire')", stations_js)
 
     def test_the_parts_of_the_stations_have_a_name_and_a_picture(self):

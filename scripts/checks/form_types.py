@@ -34,5 +34,9 @@ FORMS = {
     "packer": {"gtceu:packer"},
     "canner": {"gtceu:canner"},
     "fluid heater": {"gtceu:fluid_heater"},
+    "brewery": {"gtceu:brewery"},
+    "fermenter": {"gtceu:fermenter"},
+    "gas collector": {"gtceu:gas_collector"},
+    "air scrubber": {"gtceu:air_scrubber"},
     **CREATE_FORMS,
 }

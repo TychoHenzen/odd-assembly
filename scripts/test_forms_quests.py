@@ -40,7 +40,8 @@ class FormQuestTest(unittest.TestCase):
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
         machine_gates = ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"]
         mv_cores = ("forge_core", "thermal_core", "reaction_core", "logic_core")
-        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke", "glue_bead"],
+        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke", "glue_bead",
+                                            "brewery", "fermenter", "gas_collector", "air_scrubber"],
                    ("mv", "mv_pump"): ["plant_fibre", "botania/brewed_vial"],
                    ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt", "charged_redstone"],
                    ("electronics", "crystal_bed"): ["soil"],

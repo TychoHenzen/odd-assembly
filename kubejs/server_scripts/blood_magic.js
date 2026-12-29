@@ -24,21 +24,7 @@ ServerEvents.recipes(event => {
     D: 'bloodmagic:ritualdiviner'
   }).id('bloodmagic:ritual_diviner_1')
 
-  // Every phenolic board takes blood. A blank slate costs 1000 life essence,
-  // and the assembler presses one slate into two bare boards, twice what
-  // GregTech's own recipe makes from wood pulp and glue. The sawdust has to
-  // be smoked first (stations.js). The bare board comes from no other recipe,
-  // so no hand route is left.
-  // ASSUMPTION: no circuit configuration, so the recipe needs only what the
-  // issue lists.
-  event.remove({ output: 'gtceu:phenolic_circuit_board' })
-  event.recipes.gtceu.assembler('odd:phenolic_board')
-    .itemInputs('2x odd:smoked_sawdust', 'bloodmagic:blankslate')
-    .inputFluids('gtceu:glue 100', 'odd:molten_resin 200')
-    .itemOutputs('2x gtceu:phenolic_circuit_board')
-    .duration(300)
-    .EUt(30)
-  // The printed board takes GregTech's own amounts and no slate, and two
+  // The printed board takes GregTech's own amounts and no slate, plus two
   // tufts of glass wool from a hammer (nihilo.js) for the fibre. Removing
   // every recipe for it leaves one etching recipe for each etchant and
   // reactor, so the amounts stay in one place.
@@ -71,7 +57,8 @@ ServerEvents.recipes(event => {
     event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
     event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
   })
-  // A pump seals with plant fibre, which only a crook gives (nihilo.js), and
+  // A pump seals with plant fibre, which only a crook gives
+  // (nihilo.js), and
   // with a gasket from the reaction chamber (alchemy.js). A vial of the brew
   // of speed from the brewery primes it. The grid has no room for them all,
   // so only an assembler makes a pump. Its nine slots are all in use.
@@ -88,7 +75,11 @@ ServerEvents.recipes(event => {
   // contains a motor, so taking the machine apart still never gives more than went in.
   ;['chemical_reactor', 'mixer', 'centrifuge', 'ore_washer', 'chemical_bath'].forEach(machine => {
     // check_pack: ignore
-    event.replaceInput({ id: `gtceu:shaped/mv_${machine}` }, 'gtceu:mv_electric_motor', 'gtceu:mv_electric_pump')
+    event.replaceInput(
+      { id: `gtceu:shaped/mv_${machine}` },
+      'gtceu:mv_electric_motor',
+      'gtceu:mv_electric_pump'
+    )
     // check_pack: end
   })
 })
