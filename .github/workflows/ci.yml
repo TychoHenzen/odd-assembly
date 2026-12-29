@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 'codex/53-wall-in-the-spawn-chunk-and-push-the-walls-out-with-ea']
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
         run: python scripts/test_checks.py
 
       - name: Check the syntax of the KubeJS scripts
-        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' 'scripts/test-client/*.js' | xargs -0 -n1 node --check
+        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' | xargs -0 -n1 node --check
 
       - name: Check the syntax of the turtle programs
         run: |
@@ -178,58 +178,6 @@ jobs:
             .run/client/crash-reports
             .run/client/stdout.txt
             .run/client/stderr.txt
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  spawn-boundary:
-    name: Spawn boundary on a dedicated server
-    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/53-wall-in-the-spawn-chunk-and-push-the-walls-out-with-ea'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Java
-        id: java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: 1.25.0
-          cache: false
-
-      - name: Install packwiz
-        run: |
-          go install github.com/packwiz/packwiz@170b22d78595
-          go env GOPATH | sed 's|$|/bin|' >> "$GITHUB_PATH"
-
-      - name: Verify the spawn boundary with a survival client
-        shell: pwsh
-        env:
-          JAVA17_HOME: ${{ steps.java.outputs.path }}
-          ALSOFT_DRIVERS: "null"
-          LIBGL_ALWAYS_SOFTWARE: "1"
-        run: |
-          pwsh -File scripts/install-test-client.ps1
-          pwsh -File scripts/test-spawn-boundary.ps1
-
-      - name: Upload spawn boundary evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: spawn-boundary-evidence
-          path: |
-            .run/spawn-boundary
-            .run/server/logs
-            .run/server/crash-reports
-            .run/client/logs
-            .run/client/crash-reports
-            .run/client/screenshots
           include-hidden-files: true
           if-no-files-found: ignore
 

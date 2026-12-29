@@ -34,7 +34,7 @@ param(
 
 $clientDir = Join-Path $RepoRoot '.run\client'
 New-Item -ItemType Directory -Force $clientDir | Out-Null
-Enter-GameLock -AlreadyHeld:$SkipLock
+if (-not $SkipLock) { Enter-GameLock }
 # The game needs its heap and about 2 GB more for the JVM itself and the window.
 Wait-FreeMemory ($MaxMemoryMB + 2048)
 Copy-MainDownloads $clientDir
