@@ -1,9 +1,10 @@
 """Checks for the packer, canner and fluid heater core pipeline."""
+import importlib
 import os
 import unittest
 
 import form_scripts
-from form_fixtures import ROOT, script
+from form_fixtures import CORE_GATES, ROOT, script
 
 
 def making(part, name):
@@ -12,6 +13,12 @@ def making(part, name):
 
 
 class MachineGateScriptsTest(unittest.TestCase):
+    def test_each_core_quest_waits_for_the_packer_canner_and_fluid_heater(self):
+        for (chapter, key), gates in CORE_GATES.items():
+            module = importlib.import_module(f"chapters.{chapter}")
+            quest = next(entry for entry in module.QUESTS if entry["key"] == key)
+            self.assertTrue(set(gates) <= set(quest["after"]), key)
+
     def test_the_three_gregtech_machines_make_their_core_parts(self):
         recipes = {"packer": "odd:packed_core_lid", "fluid_heater": "odd:core_steam",
                    "canner": "odd:canned_core_corner"}

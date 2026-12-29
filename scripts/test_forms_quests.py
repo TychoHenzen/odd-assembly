@@ -1,7 +1,7 @@
 import importlib
 import json
 import unittest
-from form_fixtures import GATES, MACHINE_GATES, STATION_GATES
+from form_fixtures import CORE_GATES, GATES, MACHINE_GATES, STATION_GATES
 
 
 class FormQuestTest(unittest.TestCase):
@@ -38,8 +38,6 @@ class FormQuestTest(unittest.TestCase):
             self.assertIn("automate", entry["text"][1].lower(), entry["key"])
 
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
-        machine_gates = ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"]
-        mv_cores = ("forge_core", "thermal_core", "reaction_core", "logic_core")
         needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke", "glue_bead",
                                             "brewery", "fermenter", "gas_collector", "air_scrubber"],
                    ("mv", "mv_pump"): ["plant_fibre", "botania/brewed_vial"],
@@ -51,8 +49,8 @@ class FormQuestTest(unittest.TestCase):
                    ("miniature", "coil_field"): ["lv/wiremill"],
                    ("mv", "aluminium"): ["lv/bender", "thermal_centrifuge"],
                    ("electronics", "boule"): ["mv/electrolyzer"],
-                   ("mv", "mv_motor"): ["electromagnetic_separator"],
-                   **{("miniature", core): machine_gates for core in mv_cores}}
+                   ("mv", "mv_motor"): ["electromagnetic_separator"]}
+        needing.update(CORE_GATES)
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]
             for gate in gates:
