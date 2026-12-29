@@ -9,6 +9,7 @@ import unittest
 
 import prices
 from checks import casing_line, exports, factory, forms
+from checks.create_forms import CREATE_FACTORY_GATES
 from checks.factory import factory_demand
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
@@ -35,10 +36,14 @@ class FormExportTest(unittest.TestCase):
         self.assertNotIn(recipe, self.exports.removed_recipe_ids)
 
     def test_without_each_form_a_player_cannot_reach_its_part_or_what_the_part_makes(self):
-        # E1: removing every recipe of the form leaves a quest item out of reach.
+        # E1: removing every recipe of the form leaves its part and a dependent item out of reach.
         for form, part, _, _, _, thing in GATES:
-            self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
-            self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
+            with self.subTest(form):
+                without = self.reach.solver(forms.rules_without(self.reach, form))
+                if form not in CREATE_FACTORY_GATES:
+                    self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form))
+                self.assertFalse(without.reaches(part))
+                self.assertFalse(without.reaches(thing))
 
     def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
         crafts = factory_demand(*prices.cheapest(self.exports, self.reach))[1]
