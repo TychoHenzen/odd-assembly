@@ -82,6 +82,13 @@ try {
     Assert-Result 'LV_REWARD' $(
         Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS lv claimed'
     ) 'the player claimed LV Power, received the coins, and 9 chunks became 25'
+    Assert-Result 'FORMER_WALL_SURVIVAL_ACTIONS' $(
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS former placement and mining'
+    ) 'non-operator survival actions worked on the formerly walled line'
+    Assert-Result 'SPAWN_PRESERVATION' $(
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS steam platform, boiler and void') -and
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS lv platform, boiler and void')
+    ) 'original platform sample, real boiler and sampled void kept through Steam and LV'
     Assert-Result 'GAMEPLAY_PROBE_DONE' $(
         Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY DONE'
     ) 'the client finished all gameplay checks'

@@ -25,7 +25,8 @@ NetworkEvents.dataReceived(probeChannel, event => {
     if (stage === 'origin') {
         return global.oddSpawnGeometry.useServerOrigin(event.data);
     }
-    if (stage === 'inside' || stage === 'outside') {
+    if (stage === 'world-checked') return log('DONE 1 to 9 to 25 via claims');
+    if (['inside', 'outside', 'former'].includes(stage)) {
         global.oddSpawnActions.receive(stage, event.data);
     }
 });
@@ -39,7 +40,9 @@ function advance(player) {
     const views = global.oddSpawnViews, actions = global.oddSpawnActions;
     if (!views.done()) return views.advance(player, state.ticks);
     if (!state.started) return start(player);
-    if (!actions.done()) return actions.advance(player, state.ticks);
+    if (!actions.done() || actions.pending()) {
+        return actions.advance(player, state.ticks);
+    }
     global.oddSpawnRewards.advance(player);
 }
 

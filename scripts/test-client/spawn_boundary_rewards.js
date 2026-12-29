@@ -79,7 +79,7 @@ function recordClaim(player, tier) {
     log('PASS ' + tier.chapter + ' claimed; walls moved and exact coins paid');
     progress.before = null;
     if (++progress.index === 1) send(player, 'steam-done');
-    if (progress.index === tiers.length) log('DONE 1 to 9 to 25 via claims');
+    if (progress.index === tiers.length) send(player, 'lv-done');
 }
 
 function advance(player) {
