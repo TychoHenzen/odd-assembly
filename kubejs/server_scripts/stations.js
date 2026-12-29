@@ -44,16 +44,17 @@ ServerEvents.recipes(event => {
 
   // Blast furnace: an aluminium rod tempered, for the shaft of a motor.
   // GregTech's own motor recipes are gone, in the grid and in the assembler.
-  // The motor also takes an oiled bearing from the alchemy table
-  // (alchemy.js). The grid has no room for the bearing, so only an
-  // assembler makes the motor.
+  // The motor takes an oiled bearing from the alchemy table (alchemy.js)
+  // and separated magnetite (mv_machine_inputs.js). Only an assembler
+  // makes it, so neither part can be left out by crafting it by hand.
   event.blasting('odd:tempered_rod', '#forge:rods/aluminium', 0, 100)
     .id('odd:blasting/tempered_rod')
   event.remove({ output: 'gtceu:mv_electric_motor' })
   event.recipes.gtceu.assembler('odd:mv_electric_motor')
     .itemInputs('2x gtceu:copper_single_cable', 'odd:sawn_aluminium_rod',
       'odd:tempered_rod', '#forge:rods/magnetic_steel',
-      '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing')
+      '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing',
+      'odd:separated_magnetite')
     .itemOutputs('gtceu:mv_electric_motor')
     .duration(100)
     .EUt(30)

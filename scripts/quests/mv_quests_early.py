@@ -3,9 +3,10 @@ from quest_data import fluid, gate, item, quest
 
 EARLY_QUESTS = [
     quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16),
-          after=["lv/ebf", "lv/bender", "steam/create_mixer"], shape="gear",
-          text="The electric blast furnace smelts aluminium dust into ingots. Feed those to an LV bender for plates. "
-               "One MV hull takes about nine ingots, and one field of machine cores takes four hulls."),
+          after=["lv/ebf", "lv/bender", "steam/create_mixer", "thermal_centrifuge"], shape="gear",
+          text="The thermal centrifuge supplies sodalite for aluminium. Smelt the dust in the electric blast furnace "
+               "and feed the ingots into an LV bender for plates. One MV hull takes about nine ingots, and one field "
+               "of machine cores takes four hulls."),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),
          after=["island/hammer", "steam/steel", "steam/compressor", "steam/alloy"],
          text=["Every printed phenolic board takes two tufts of glass wool for its fibre, and only a hammer "

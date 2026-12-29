@@ -1,8 +1,6 @@
-"""Tests that the quest book teaches each form of crafting and orders the quests that need its part."""
 import importlib
 import json
 import unittest
-
 from form_fixtures import GATES, MACHINE_GATES, STATION_GATES
 
 
@@ -50,7 +48,9 @@ class FormQuestTest(unittest.TestCase):
                    ("ae2", "drive"): ["smooth_sky_stone"],
                    ("ae2", "smooth_sky_stone"): ["sky_stone", "fluix", "processors"],
                    ("miniature", "coil_field"): ["lv/wiremill"],
-                   ("mv", "aluminium"): ["lv/bender"],
+                   ("mv", "aluminium"): ["lv/bender", "thermal_centrifuge"],
+                   ("electronics", "boule"): ["mv/electrolyzer"],
+                   ("mv", "mv_motor"): ["electromagnetic_separator"],
                    **{("miniature", core): machine_gates for core in mv_cores}}
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]

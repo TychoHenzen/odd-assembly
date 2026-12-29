@@ -59,7 +59,7 @@
 			dependencies: ["2F4A8093F20E1403"]
 			description: ["A tunnel in the wall of a room leads to one side of the machine outside. There are tunnels for items, for fluids and for energy, and each side of the machine can have one of each." "" "The energy tunnel carries FE. A GregTech cable outside can feed it, and Create's electric motor and the ME energy acceptor inside can use it. GregTech machines cannot. For those, send steam in through a fluid tunnel and let a turbine stand in the room."]
 			id: "2692CB3536AF1A32"
-			rewards: [{ id: "62070A55CA0A7A71", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "16868637CD34FDA8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "62070A55CA0A7A71", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "16868637CD34FDA8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "6491C99F030607FA", item: "compactmachines:tunnel", type: "item" }]
 			title: "Tunnels"
 			x: 6.0d

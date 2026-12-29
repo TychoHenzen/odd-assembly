@@ -36,6 +36,7 @@ from checks.forms import (  # noqa: E402
     FORMS,
     GATES_TODAY,
     GREGTECH_MACHINES,
+    MACHINE_FORMS,
     form_problems,
     lost_quest_items,
     machine_gate_problems,
@@ -215,7 +216,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
-    mode.add_argument("--form", choices=sorted({**FORMS, **GREGTECH_MACHINES, **GATES_TODAY}))
+    mode.add_argument("--form", choices=sorted({**FORMS, **GREGTECH_MACHINES, **MACHINE_FORMS, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()

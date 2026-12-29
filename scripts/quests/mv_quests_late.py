@@ -49,7 +49,7 @@ LATE_QUESTS = [
           after=["good_circuit", "aluminium", "steam/steel_drawers", "sifting/terminal"], optional=True,
           text="The last drawer upgrade and the long range wireless terminal need aluminium plates and MV circuits "
                "here."),
-    gate("bearing", "Oiled Bearings", 0.25, 12,
+    gate("bearing", "Oiled Bearings", 0.25, 12.25,
          [item("bloodmagic:alchemytable"), item("odd:oiled_bearing", 8)],
          after=["aluminium", "blood/slate", "blood/weak_orb"],
          text=["Every MV motor takes an oiled bearing, and the pack has no other recipe for the motor. Put two "

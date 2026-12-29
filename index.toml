@@ -30,11 +30,11 @@ hash = "228fcd1c81ea7d8c8144539131460c826fb767d5e38d3bbc5082baf8ffb68312"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "4d872ce0bb130c23ecc1db7359b69a924dd73b729c76d7ba5bd7b33259c0b05a"
+hash = "9bc764d703569c73836b97ff1be912c4d00258cc73a7cb2fe1f44381d5a0f080"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "fc0be464b343a2fece2c423003d290d713568ca4010664949eaf855800476a60"
+hash = "da7e48744dd7d767fac7ff1aff3c5743e4503a05cbe6957ca38ba0a0dd379948"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -50,7 +50,7 @@ hash = "64d042bbe409d801b762c33334219e28fafc388f997281fed88fd0ec04be6d83"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "36ce7e9fd93811309e0c6a9d5ead8f75feda83ed1ba6643b44de1abdb128ea63"
+hash = "0496cd11bc736b3baf7991b024bd38e257821509ecffa90ff46d6aac52418bc9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -58,7 +58,7 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "2156e328fab4af7fabea9793f6856b3c9e3bf40784b6587982c1dfe2366d2ea2"
+hash = "65819007992705144368a3388e13fa51b8e598198dd017278ea5ef99050ce640"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
@@ -74,11 +74,11 @@ hash = "e94536702849b06519b86916b94a428e2fe939b62b3e39a95fdfcbf4d3ead579"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "86e67e7b5c807be726caefe2cd65dd42e0688521af35d0840dd9461e51bd082d"
+hash = "745d097e04036aa3944d9732bc9f063b0e9623f2f99a0731df666f4785ae7e9a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "af5dd711b3b9ce82ad061ade58d26d9e1dbf91a9ae911d6b4ad243d9979f6a4d"
+hash = "6f594b8e2e423cff9636e8509915a6ac14f112f751ce2480dd4374da93dcd9cf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
@@ -86,7 +86,7 @@ hash = "6f04bae3a8dcd5f2361a0846ee34d26db5f4aebcf21d05e4443294ba8aaa29ea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
-hash = "797426d8246bf461eac0ea93683111e6632e0819102d4ea14c5e5b7a1ad4f4ae"
+hash = "f532f2d8b4187da9735297681b2d8fb7fc72e637cf3c7475259c98b048015ced"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
@@ -94,15 +94,15 @@ hash = "464f519e88aa4d79e9ec9f66fad75dbdb72e9ce30742183b9d7374b268a7d7d1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
-hash = "c429f1571f8673150148143c02c307921767ff8e9166bf99f3f84ca0b522c73f"
+hash = "c27e083509529a9a551a3f3c0fcc6b3202af49287ca92626fddad0ecb144b18f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
-hash = "43332a61d1c6b3bf3fb6cd02b29172b30d381288fe91affae3ea682177d5a897"
+hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "0c3cb0093164acf4684110c3ee72310933cad31065a611e52047ddc0ab77cc86"
+hash = "72359be8f22fb31a91643b27fe9edaf9e4069eafd445fcc874e7b569ba81a889"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -241,6 +241,10 @@ file = "kubejs/assets/odd/textures/item/doped_junction.png"
 hash = "c1864e444fe7369de5ea0694f4af840998ad96c640fc274a2338a9a1bf35e789"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/electrolyzed_silicon.png"
+hash = "89d6384bafecb3fa3e4475283c24fb30802470548868db4a776fa6bb4049ced3"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/etched_rod.png"
 hash = "136d2c096af614c3900964564a40a1d333ba4e25ad67368331790c619de0c419"
 
@@ -307,6 +311,10 @@ hash = "5b41d536f453ddc6ce5a4aeabd1b2093ca63bb8e573248ac5ae837615624996f"
 [[files]]
 file = "kubejs/assets/odd/textures/item/sawn_aluminium_rod.png"
 hash = "60973e9ae553f5f28942a9005f918c9e54eb0cd72347eb78a287153e7d201906"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/separated_magnetite.png"
+hash = "ad37c6cb1e5fd4b1877b7bf5e1d421b4e05cf5b7057e90c6994897e6177e988d"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/silicon_seed.png"
@@ -486,7 +494,7 @@ hash = "dc00f26ffe631c9147ff2abfa288e39607762f7dcc07353bb0669f44aadf4b57"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
-hash = "db3a904bf0261440ff49803ad582d483df40a5c8efad7d55b2284ee5995b1ba3"
+hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
@@ -517,6 +525,10 @@ file = "kubejs/server_scripts/materials.js"
 hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
+file = "kubejs/server_scripts/mv_machine_inputs.js"
+hash = "5f52f2e063491b428cf1f43f7d07ab3d3eca6e7e1f5cd0b22872f5948fa0e75c"
+
+[[files]]
 file = "kubejs/server_scripts/nihilo.js"
 hash = "18e152b55b99c0190474830ab1bb981e38617bd38d53261297a5913ac8800c00"
 
@@ -530,7 +542,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
-hash = "c3cbab5bd2f9be582c887c9acd8658def51f8abbf45e32f70c87b47c974c96ba"
+hash = "7b44f5577d9f2c27a6f10ce7035bbfc2492da03a6363abd48ea375c3ef311b72"
 
 [[files]]
 file = "kubejs/server_scripts/steam_machines.js"
@@ -578,7 +590,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "f6007ad2b7919fcc5e48f6001dcf791e458ef884dfa167c0d403eaa46652ab7e"
+hash = "be48a398d9d892dfff47ee11d880eefc776456478896417229fc1d1c370a4aef"
 
 [[files]]
 file = "kubejs/startup_scripts/steam_parts.js"

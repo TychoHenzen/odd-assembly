@@ -1306,7 +1306,8 @@ class GateTest(unittest.TestCase):
         # The blast furnace and the alchemy table each gate the motor, so one recipe has to take both parts (#31).
         self.assertEqual(self.assembler_inputs("stations.js", "odd:mv_electric_motor"), (
             "'2x gtceu:copper_single_cable', 'odd:sawn_aluminium_rod', 'odd:tempered_rod', "
-            "'#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing'"))
+            "'#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing', "
+            "'odd:separated_magnetite'"))
         self.assertEqual(self.scripts_with("'odd:mv_electric_motor'"), ["stations.js"])
         # The nine cells of the grid were all in use before the bearing, so the motor has no hand recipe.
         self.assertEqual(self.scripts_with("event.shaped('gtceu:mv_electric_motor'"), [])
