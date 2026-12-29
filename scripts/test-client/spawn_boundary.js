@@ -22,6 +22,9 @@ global.oddSpawnClient = {
 NetworkEvents.dataReceived(probeChannel, event => {
     const stage = String(event.data.getString('stage'));
     if (stage === 'failed') return fail('server refused the probe stage');
+    if (stage === 'origin') {
+        return global.oddSpawnGeometry.useServerOrigin(event.data);
+    }
     if (stage === 'inside' || stage === 'outside') {
         global.oddSpawnActions.receive(stage, event.data);
     }
@@ -44,6 +47,13 @@ function inspect(event) {
     if (state.ticks === 1) log('TRACE first in-world tick');
     if (state.ticks !== 200) return;
     global.oddSpawnGeometry.captureOrigin(event.getPlayer(), event.getLevel());
+    send(event.getPlayer(), 'survey');
+}
+
+function surveyed() {
+    if (global.oddSpawnGeometry.surveyed()) return true;
+    if (state.ticks >= 360) fail('no authoritative origin from server');
+    return false;
 }
 
 ClientEvents.tick(event => {
@@ -51,7 +61,7 @@ ClientEvents.tick(event => {
     if (++state.ticks > 14000) return fail('spawn evidence timed out');
     try {
         inspect(event);
-        if (state.ticks >= 200) advance(event.getPlayer());
+        if (state.ticks >= 200 && surveyed()) advance(event.getPlayer());
     } catch (error) {
         fail(error);
     }

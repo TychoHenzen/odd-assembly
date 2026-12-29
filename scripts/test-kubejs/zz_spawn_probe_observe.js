@@ -30,6 +30,12 @@ function trace(player) {
         points.map(pos => sample(level, pos)).join(' '));
 }
 
+global.oddSpawnProbeSurvey = player => {
+    const {x, y, z, known} = position(player, player.server.persistentData);
+    if (!known) throw new Error('server spawn boundary origin is not stored');
+    player.sendData('odd_spawn_probe', {stage: 'origin', x: x, y: y, z: z});
+};
+
 PlayerEvents.loggedIn(event => {
     const player = event.player;
     if (String(player.name.string) !== 'OddTester') return;

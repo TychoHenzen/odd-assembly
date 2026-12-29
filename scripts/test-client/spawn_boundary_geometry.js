@@ -2,7 +2,7 @@
 const BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
 const Registries = Java.loadClass(
     'net.minecraft.core.registries.BuiltInRegistries');
-let origin;
+let origin, surveyed = false, inSpawnChunk = false;
 
 function captureOrigin(player, level) {
     origin = {
@@ -13,6 +13,17 @@ function captureOrigin(player, level) {
     };
     global.oddSpawnClient.log('TRACE origin ' +
         [origin.x, origin.y, origin.z].join(' '));
+}
+
+function useServerOrigin(data) {
+    const x = data.getInt('x'), y = data.getInt('y'), z = data.getInt('z');
+    inSpawnChunk = x === origin.x && z === origin.z;
+    origin.x = x;
+    origin.y = y;
+    origin.z = z;
+    surveyed = true;
+    global.oddSpawnClient.log('TRACE authoritative origin ' +
+        [x, y, z].join(' ') + ', player in spawn chunk=' + inSpawnChunk);
 }
 
 function positions(radius) {
@@ -44,5 +55,7 @@ function trace() {
 
 global.oddSpawnGeometry = {
     captureOrigin: captureOrigin, wallCount: wallCount, trace: trace,
+    useServerOrigin: useServerOrigin, surveyed: () => surveyed,
+    inSpawnChunk: () => inSpawnChunk,
 };
 })();
