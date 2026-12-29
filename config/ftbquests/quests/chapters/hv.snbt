@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["4C4CB97483A98CC7" "76F76CA9FFCCC137" "148CF903A222AD9E" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["4C4CB97483A98CC7" "76F76CA9FFCCC137" "148CF903A222AD9E"]
 			description: ["The first release ended with a factory that makes MV machines. HV goes on from there, and every HV machine starts as a hull." "" "A hull takes an HV casing from the quest before this one, two polyethylene plates, a stainless steel plate and two gold cables. Make a few at once, because the polarizer, the forming press and the assembler below all take one."]
 			id: "170AAE7D05D29AB9"
 			rewards: [{ id: "6D9AC8C846482B2D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "0A5FDFD3764C4258", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -21,7 +21,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["148CF903A222AD9E" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["148CF903A222AD9E"]
 			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines."]
 			id: "4C4CB97483A98CC7"
 			rewards: [{ count: 2, id: "143654CE9E56465B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "5B86DA815DD3A9A5", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -31,7 +31,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["4C4CB97483A98CC7" "445AA35D082E50A5" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["4C4CB97483A98CC7" "445AA35D082E50A5"]
 			description: ["An HV motor takes a magnetic steel rod, two stainless steel rods, four double electrum wires and two double silver cables. Pistons, pumps, arms and conveyors all hide one, so make them in batches." "" "The magnetic rod still comes from your storm farm or your Tesla coil until the polarizer below can make it."]
 			id: "710B7921E3B55A6B"
 			rewards: [{ count: 7, id: "4C9A5F432A4CD215", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "252A6DC9449E6B38", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -41,7 +41,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["170AAE7D05D29AB9" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["170AAE7D05D29AB9"]
 			description: ["The polarizer magnetizes steel rods, at 480 EU per tick, in any weather and as fast as you can feed it. Steel is too hard for a smaller one, so this is the first machine that frees you from storms and coils." "" "It also charges certus quartz without a thunderstorm. Put a gem in and take a charged crystal out, which is all that the fluix and the logic cores wait for. One machine for each of the two jobs lets both run at once."]
 			id: "3F918AC981225C81"
 			rewards: [{ id: "73F42987BD26D4D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "5CA8D7CDCDCA35CE", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -51,7 +51,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
 			description: ["The forming press of this tier runs at 480 EU per tick, and it is the only one that can press the coin of HV. Its piston is the part that takes a motor." "" "Keep the coin mold in its slot. The press never uses the mold up."]
 			id: "4D8FE9AB7EA02656"
 			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -61,7 +61,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "3E5AB71FA5DB5760" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "3E5AB71FA5DB5760"]
 			description: ["It takes two conveyor modules and two robot arms, and every one of them is built around HV motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per tick, and so it cannot be an MV one." "" "Most HV parts have an assembler recipe that saves material, the same as at MV."]
 			id: "00823EB9D6991B7F"
 			rewards: [{ id: "5C8E27268173303E", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { id: "38701ABFCC1A8B9B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -71,7 +71,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
 			description: ["Every HV robot arm and every HV conveyor module takes one HV mechanism, and in the arm it takes the place of one gold cable. The assembler below needs both parts." "" "Start with a stainless steel plate. Deployers add a small stainless steel gear, a small steel spring (GregTech has no stainless one) and a gold cable, and then a press closes it. The part goes through all of this three times, one more than at MV." "" "To automate it, take the line of three deployers and a press from the MV mechanism. Put a pattern provider next to the first deployer's belt so that it hands out plates, let the belt bring the part back to the first deployer until it has been round three times, and let a funnel with a filter take the finished mechanisms off."]
 			id: "3E5AB71FA5DB5760"
 			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -83,7 +83,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["4C4CB97483A98CC7" "4C2591E6F904E16D" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["4C4CB97483A98CC7" "4C2591E6F904E16D"]
 			description: ["Put four stainless steel bolts and one blaze powder into a basin over a blaze burner that burns blaze cake, and run a mechanical mixer on it. Four tempered rivets come out. A burner that only burns plain fuel is not hot enough, and the mixer then does nothing with them." "" "This is the first part that needs a superheated basin. Feed the basin from a belt or a pattern provider, keep the burner supplied with blaze cake, and let a funnel take the rivets out. The next quest uses them."]
 			id: "1AB24F5430D0B5AB"
 			rewards: [{ count: 2, id: "42A158EA151186CB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6E3621D81ACBEAA2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -93,7 +93,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["1AB24F5430D0B5AB" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["1AB24F5430D0B5AB"]
 			description: ["GregTech no longer presses the HV casing. Lay out a 7x7 grid of mechanical crafters, fill it with 32 stainless steel plates and four tempered rivets as the recipe viewer shows, and take four casings from the crafter at the end." "" "A crafter array needs belts into its cells, so feed it from a pattern provider or a belt for the plates and another for the rivets, and let a third belt carry the casings away. A casing line thus takes a blaze burner, a mixer and a crafter array together, and the rivets must keep up with the plates."]
 			id: "76F76CA9FFCCC137"
 			rewards: [{ count: 6, id: "210FEE330606D7BC", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -105,7 +105,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "380AE4EF417A48CD" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "380AE4EF417A48CD"]
 			description: ["The ore factory is a 3 by 3 by 3 cube of clean stainless steel casing around a stainless steel gearbox, with the controller in the middle of the front. Its controller takes an HV hull, two HV motors, an HV circuit, two stainless steel plates and three stainless steel gears. Put at least 14 casings in the cube and swap the rest for an item input bus, an item output bus, a maintenance hatch and one or two HV energy hatches. An energy hatch below HV cannot start it." "" "It grinds a compressed crushed stone from the sieving line into raw ore. Compressed granite gives raw ilmenite for titanium, and compressed end stone gives raw scheelite and raw tungstate for tungsten, which nothing else in the pack gives. Compressed diorite gives raw certus quartz in bulk, which the AE2 stage of this tier needs." "" "Keep it fed with a pattern provider on the input bus, or with a conveyor from the sifting line that crushes and compresses stone, and take the ore from the output bus with a hopper or an export bus. This quest wants raw ilmenite and raw scheelite, so run granite and end stone."]
 			hide_dependency_lines: true
 			id: "156BEEF18DB127EA"
@@ -118,7 +118,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["4D8FE9AB7EA02656" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["4D8FE9AB7EA02656"]
 			description: ["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten aluminium coins are worth one of these, and an ATM changes one for the other, so a coin costs about what the aluminium behind it costs." "" "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens once you have made the item yourself."]
 			id: "735F961825C32F87"
 			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -138,7 +138,7 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["7D93912F8DDBB904" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["7D93912F8DDBB904"]
 			description: ["Manasteel blocks make the casing of a 3x3x3 field, and its middle holds six HV hulls, four HV casings and a wiring harness. Throw a field catalyst into the field. It shrinks and drops four field cores." "" "Make the catalysts without a player too: hoppers that point into the crafting core and into each of its pedestals keep them stocked, and a hopper under the core carries the catalyst away." "" "A turtle runs this field like the cores of MV. Put the blocks and the catalysts in its chest and type field field_core. Add a number, as in field field_core 5, to stop after five fields. The turtle builds the layout itself and picks up the cores, with no player online."]
 			id: "2750D57A24EE2710"
 			rewards: [{ id: "3BF8882D0D98F8CB", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 9, id: "5E3B879C7FCD3923", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -151,7 +151,7 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
+			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D"]
 			description: ["Every field generator from HV up takes one field core, and an assembler makes it. The EV generator and every one above it take a core too, so a factory needs dozens of them, and the field of the quest before this one is what to automate first." "" "No crafting grid has a cell left for the core, so the hand recipes are gone."]
 			hide_dependency_lines: true
 			id: "031786B2D085A0D3"
