@@ -61,28 +61,12 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
-
   // What a vanilla station makes (docs/ROADMAP.md, section 7.10).
   // The recipes are in server_scripts/stations.js.
   part('carbon_slug', 'Carbon Slug')
   part('smoked_sawdust', 'Smoked Sawdust')
   part('tempered_rod', 'Tempered Aluminium Rod')
   part('forged_plunger', 'Forged Plunger')
-  event.create('odd:phenolic_board_fibre')
-    .displayName('Fibre-Pressed Phenolic Blank')
-    // check_pack: ignore
-    .texture('gtceu:item/phenolic_circuit_board')
-    // check_pack: end
-  event.create('odd:phenolic_board_bonded')
-    .displayName('Resin-Bonded Phenolic Blank')
-    // check_pack: ignore
-    .texture('gtceu:item/phenolic_circuit_board')
-    // check_pack: end
-  event.create('odd:phenolic_board_fermented')
-    .displayName('Fermented Phenolic Blank')
-    // check_pack: ignore
-    .texture('gtceu:item/phenolic_circuit_board')
-    // check_pack: end
 })
 
 StartupEvents.registry('item', event => {
@@ -108,20 +92,4 @@ StartupEvents.registry('fluid', event => {
     .displayName('Molten Resin')
     .thickTexture(0xC88A2E)
     .bucketColor(0xC88A2E)
-  event.create('odd:brewery_mash')
-    .displayName('Brewery Mash')
-    .thickTexture(0x8B6B35)
-    .bucketColor(0x8B6B35)
-  event.create('odd:fermented_mash')
-    .displayName('Fermented Mash')
-    .thickTexture(0x76613A)
-    .bucketColor(0x76613A)
-  event.create('odd:collected_air')
-    .displayName('Collected Air')
-    .thinTexture(0xB9D8E8)
-    .bucketColor(0xB9D8E8)
-  event.create('odd:scrubbed_air')
-    .displayName('Scrubbed Air')
-    .thinTexture(0xD5F0F0)
-    .bucketColor(0xD5F0F0)
 })

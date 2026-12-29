@@ -10,7 +10,10 @@ from form_fixtures import ROOT, script
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
 MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js"}
+        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "mv_grit": "create.js",
+        "mv_compacted_core": "create.js", "mv_pressed_core": "create.js", "mv_blended_core": "create.js",
+        "oiled_bearing": "alchemy.js",
+        "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js"}
 
 
 def making(part, name):
@@ -19,7 +22,7 @@ def making(part, name):
 
 
 class FormScriptsTest(unittest.TestCase):
-    def test_the_six_recipes_each_make_their_part_in_their_own_form(self):
+    def test_each_of_the_ex_nihilo_recipes_makes_its_part_in_its_own_form(self):
         # E1: one recipe of each form makes the part, and the type is the form's own.
         text = script("nihilo.js")
         makers = {"hammer": ("exnihilosequentia:crushing", "odd:glass_wool"),
@@ -35,6 +38,13 @@ class FormScriptsTest(unittest.TestCase):
         anvil = script("lychee.js")
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
+
+    def test_each_station_of_blood_magic_makes_its_part_in_a_recipe_of_its_own_type(self):
+        for form, part in (("alchemy table", "oiled_bearing"), ("alchemy array", "etched_rod"),
+                           ("reaction chamber", "cut_gasket")):
+            (kind,) = forms.FORMS[form]
+            (maker,) = making(part, "alchemy.js")
+            self.assertIn(f"type: '{kind}'", maker, form)
 
     def test_no_other_script_makes_a_part_of_a_form(self):
         for part, maker in MADE.items():
@@ -64,11 +74,14 @@ class FormScriptsTest(unittest.TestCase):
 
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
         consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
-                     "odd:molten_resin": ("blood_magic.js", 1), "odd:salt_crust": ("ae2.js", 1),
-                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1)}
+                     "odd:molten_resin": ("phenolic_boards.js", 1), "odd:salt_crust": ("ae2.js", 1),
+                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
+                     "odd:mv_grit": ("create.js", 1), "odd:mv_compacted_core": ("create.js", 1),
+                     "odd:mv_pressed_core": ("create.js", 1), "odd:mv_blended_core": ("create.js", 1)}
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
-        self.assertIn("S: 'odd:plant_fibre'", script("blood_magic.js"))
+        # The pump has no grid recipe since it also takes a gasket and a brew, so only the assembler takes fibre.
+        self.assertNotIn("event.shaped('gtceu:mv_electric_pump'", script("blood_magic.js"))
         self.assertIn("'2x odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("F: { item: 'odd:carbon_sheet' }", script("create.js"))
         self.assertIn("'2x allthecompressed:dirt_2x'", script("lychee.js"))
@@ -85,45 +98,3 @@ class FormScriptsTest(unittest.TestCase):
         # Keeps: the crystal bed has no shaped recipe, so the dirt block cannot be skipped.
         self.assertNotIn("event.shaped('odd:crystal_bed'", script("lychee.js"))
         self.assertIn("event.recipes.gtceu.assembler('odd:crystal_bed')", script("lychee.js"))
-
-    def test_the_four_gregtech_forms_feed_the_phenolic_board_line(self):
-        text = script("mv_machine_gates.js")
-        expected = {
-            "brewery": "odd:brewery_mash",
-            "fermenter": "odd:fermented_mash",
-            "gas_collector": "odd:collected_air",
-            "air_scrubber": "odd:scrubbed_air",
-        }
-        for machine, output in expected.items():
-            with self.subTest(machine):
-                self.assertIn(f"event.recipes.gtceu.{machine}('odd:{output.split(':')[1]}'", text)
-                self.assertIn(f".outputFluids('{output} 100')", text)
-        self.assertIn(".itemInputs('minecraft:oak_log')", text)
-        self.assertIn(".itemInputs('gtceu:fluid_filter')", text)
-        self.assertIn(".itemInputs('gtceu:charcoal_dust')", text)
-        board = script("blood_magic.js")
-        steps = [
-            ("fibre", "gtceu:glue", 100, "2x odd:smoked_sawdust", "2x odd:phenolic_board_fibre"),
-            ("bonded", "odd:molten_resin", 250, "2x odd:phenolic_board_fibre",
-             "2x odd:phenolic_board_bonded"),
-            ("fermented", "odd:fermented_mash", 100, "2x odd:phenolic_board_bonded",
-             "2x odd:phenolic_board_fermented"),
-            ("", "odd:scrubbed_air", 100, "2x odd:phenolic_board_fermented",
-             "2x gtceu:phenolic_circuit_board"),
-        ]
-        for suffix, fluid, amount, ingredient, output in steps:
-            recipe = "odd:phenolic_board" + (f"_{suffix}" if suffix else "")
-            match = re.search(r"event\.recipes\.gtceu\.assembler\('" + re.escape(recipe) +
-                              r"'\)(.*?)(?=event\.recipes|$)", board, re.S)
-            with self.subTest(recipe=recipe):
-                self.assertIsNotNone(match, recipe)
-                statement = match.group(1)
-                self.assertIn(f".inputFluids('{fluid} {amount}')", statement)
-                self.assertEqual(statement.count(".inputFluids("), 1)
-                self.assertIn(ingredient, statement)
-                self.assertIn(f".itemOutputs('{output}')", statement)
-                self.assertIn(".EUt(16)", statement)
-        with open(os.path.join(ROOT, "kubejs", "startup_scripts", "parts.js"), encoding="utf-8") as file:
-            parts = file.read()
-        for part in ("phenolic_board_fibre", "phenolic_board_bonded", "phenolic_board_fermented"):
-            self.assertIn(f"event.create('odd:{part}')", parts)

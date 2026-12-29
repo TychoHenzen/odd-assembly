@@ -24,34 +24,6 @@ ServerEvents.recipes(event => {
     D: 'bloodmagic:ritualdiviner'
   }).id('bloodmagic:ritual_diviner_1')
 
-  // Every pair of phenolic boards takes blood. Each assembler step uses one
-  // fluid, as GregTech assemblers have one fluid input. The LV steps keep the
-  // original slate, sawdust, glue, resin and machine-made fluids in the line.
-  event.remove({ output: 'gtceu:phenolic_circuit_board' })
-  event.recipes.gtceu.assembler('odd:phenolic_board_fibre')
-    .itemInputs('2x odd:smoked_sawdust', 'bloodmagic:blankslate')
-    .inputFluids('gtceu:glue 100')
-    .itemOutputs('2x odd:phenolic_board_fibre')
-    .duration(300)
-    .EUt(16)
-  event.recipes.gtceu.assembler('odd:phenolic_board_bonded')
-    .itemInputs('2x odd:phenolic_board_fibre')
-    .inputFluids('odd:molten_resin 250')
-    .itemOutputs('2x odd:phenolic_board_bonded')
-    .duration(300)
-    .EUt(16)
-  event.recipes.gtceu.assembler('odd:phenolic_board_fermented')
-    .itemInputs('2x odd:phenolic_board_bonded')
-    .inputFluids('odd:fermented_mash 100')
-    .itemOutputs('2x odd:phenolic_board_fermented')
-    .duration(300)
-    .EUt(16)
-  event.recipes.gtceu.assembler('odd:phenolic_board')
-    .itemInputs('2x odd:phenolic_board_fermented')
-    .inputFluids('odd:scrubbed_air 100')
-    .itemOutputs('2x gtceu:phenolic_circuit_board')
-    .duration(300)
-    .EUt(16)
   // The printed board takes GregTech's own amounts and no slate, and two
   // tufts of glass wool from a hammer (nihilo.js) for the fibre. Removing
   // every recipe for it leaves one etching recipe for each etchant and
@@ -85,22 +57,16 @@ ServerEvents.recipes(event => {
     event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
     event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
   })
-  // A pump seals with plant fibre, which only a crook gives (nihilo.js). The
-  // fibre packs the gland in place of a screw.
-  event.shaped('gtceu:mv_electric_pump', ['SXV', 'dPw', 'VMC'], {
-    S: 'odd:plant_fibre',
-    X: '#forge:rotors/bronze',
-    V: 'odd:heart_valve',
-    P: 'gtceu:steel_normal_fluid_pipe',
-    M: 'gtceu:mv_electric_motor',
-    C: 'gtceu:copper_single_cable',
-    d: '#gtceu:tools/crafting_screwdrivers',
-    w: '#gtceu:tools/crafting_wrenches'
-  }).id('odd:blood_magic/mv_electric_pump')
+  // A pump seals with plant fibre, which only a crook gives (nihilo.js), and
+  // with a gasket from the reaction chamber (alchemy.js). A vial of the brew
+  // of speed from the brewery primes it. The grid has no room for them all,
+  // so only an assembler makes a pump. Its nine slots are all in use.
+  const speed = Item.of('botania:brew_vial', '{brewKey:"botania:speed"}')
   event.recipes.gtceu.assembler('odd:mv_electric_pump')
-    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe', '#forge:screws/bronze',
-      '#forge:rotors/bronze', '2x odd:heart_valve', 'gtceu:mv_electric_motor',
-      '2x odd:plant_fibre')
+    .itemInputs('gtceu:copper_single_cable', 'gtceu:steel_normal_fluid_pipe',
+      '#forge:screws/bronze', '#forge:rotors/bronze', '2x odd:heart_valve',
+      'gtceu:mv_electric_motor', '2x odd:plant_fibre', 'odd:cut_gasket',
+      speed.weakNBT())
     .itemOutputs('gtceu:mv_electric_pump')
     .duration(100)
     .EUt(30)
