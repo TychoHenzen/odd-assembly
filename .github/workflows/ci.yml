@@ -192,6 +192,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           pwsh -File scripts/install-test-client.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pwsh -File scripts/test-spawn-boundary.ps1
 
       - name: Upload dedicated spawn boundary evidence
