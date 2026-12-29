@@ -32,10 +32,29 @@ function Assert-Result([string]$Name, [bool]$Passed, [string]$Details) {
 
 }
 
+function Copy-ProbeEvidence([string]$Phase) {
+    $target = Join-Path $evidenceDir $Phase
+    New-Item -ItemType Directory -Force $target | Out-Null
+    $logs = @{
+        'server-latest.log' = $serverLog
+        'server-kubejs.log' = $probeLog
+        'client-kubejs.log' = $clientLog
+    }
+    foreach ($name in $logs.Keys) {
+        if (Test-Path -LiteralPath $logs[$name]) {
+            Copy-Item -LiteralPath $logs[$name] -Destination (Join-Path $target $name)
+        }
+    }
+    Copy-Item -LiteralPath (Join-Path $evidenceDir 'assertions.txt') -Destination $target
+}
+
 # test-server owns the game lock and invokes its command probe only after
 # the dedicated server reaches Done. Capture launch failures so the server
 # is allowed to finish its shutdown path.
-$probe = @{ ran = $false; exitCode = -1; error = '' }
+$probe = @{
+    ran = $false; exitCode = -1; error = ''
+    mode = 'odd-spawn-probe-v1'; restart = $false; clientTimeout = 500
+}
 $clientArgs = @(
     '-a', 'pwsh', '-File', (Join-Path $PSScriptRoot 'test-client.ps1')
     '-PrismDir', (Join-Path $repoRoot '.run/prism')
@@ -44,10 +63,12 @@ $clientArgs = @(
 $play = {
     $probe.ran = $true
     try {
-        $token = ConvertTo-Json -InputObject 'odd-spawn-probe-v1' -Compress
+        $token = ConvertTo-Json -InputObject $probe.mode -Compress
         Set-Content -LiteralPath $marker -Value $token -Encoding utf8NoBOM
         $xvfb = (Get-Command xvfb-run -ErrorAction Stop).Source
-        & $xvfb @clientArgs | Out-Host
+        $argsForRun = $clientArgs + @('-TimeoutSeconds', [string]$probe.clientTimeout)
+        if ($probe.restart) { $argsForRun += '-SpawnBoundaryRestart' }
+        & $xvfb @argsForRun | Out-Host
         $probe.exitCode = $LASTEXITCODE
     }
     catch {
@@ -61,7 +82,7 @@ $play = {
 }
 
 try {
-    & (Join-Path $PSScriptRoot 'test-server.ps1') -Clean -Commands @($play) -MaxMemoryMB 5120
+    & (Join-Path $PSScriptRoot 'test-server.ps1') -Clean -Commands @($play) -TimeoutSeconds 500 -MaxMemoryMB 5120
     $serverExit = $LASTEXITCODE
     Assert-Result 'DEDICATED_SERVER_READY' $probe.ran 'fresh dedicated server reached Done before starting the client'
 
@@ -105,7 +126,39 @@ try {
     )
     Assert-Result 'CLIENT_CLEAN_EXIT' ($probe.exitCode -eq 0) "client exited $($probe.exitCode) $($probe.error)"
     Assert-Result 'DEDICATED_SERVER_CLEAN_EXIT' ($serverExit -eq 0) "test-server exited with code $serverExit"
-    if ($assertions -match '^FAIL ') { throw 'Dedicated spawn verification failed; see assertions.txt' }
+    Copy-ProbeEvidence 'initial'
+    if ($assertions -match '^FAIL ') { throw 'Initial spawn checks failed; see assertions.txt' }
+
+    $balance = Select-String -LiteralPath $clientLog -Pattern 'ODD_SPAWN_BOUNDARY BALANCE (\d+) (\d+)' |
+        Select-Object -Last 1
+    $worldSave = Join-Path $serverDir 'world/level.dat'
+    if (-not $balance -or -not (Test-Path -LiteralPath $worldSave -PathType Leaf)) {
+        throw 'Missing first-run coin balance or saved world; restart was not verified'
+    }
+    $probe.mode = @(
+        'odd-spawn-probe-restart-v1',
+        [int]$balance.Matches[0].Groups[1].Value,
+        [int]$balance.Matches[0].Groups[2].Value
+    )
+    $probe.restart = $true
+    $probe.clientTimeout = 400
+    $probe.ran = $false
+    $probe.exitCode = -1
+    $probe.error = ''
+    # Deliberately omit -Clean and use the exact same server directory.
+    & (Join-Path $PSScriptRoot 'test-server.ps1') -Commands @($play) -TimeoutSeconds 360 -MaxMemoryMB 5120
+    $restartExit = $LASTEXITCODE
+    Assert-Result 'RESTART_SERVER_BOUNDARY' $(
+        $probe.ran -and (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS saved server boundary level 2')
+    ) 'the saved world still has the LV 25-chunk server footprint'
+    Assert-Result 'RESTART_NO_DUPLICATE_REWARDS' $(
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PERSISTED 25 chunks; repeat claims paid no coins'
+    ) 'the same non-operator still has the original claimed rewards and coins'
+    Assert-Result 'RESTART_CLEAN_EXITS' ($restartExit -eq 0 -and $probe.exitCode -eq 0) (
+        "restart server=$restartExit, client=$($probe.exitCode) $($probe.error)"
+    )
+    Copy-ProbeEvidence 'restart'
+    if ($assertions -match '^FAIL ') { throw 'Restart verification failed; see assertions.txt' }
 }
 catch {
     Write-Host "FAIL: $($_.Exception.Message)"

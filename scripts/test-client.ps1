@@ -18,6 +18,7 @@ param(
     [string]$MultiplayerAddress = '',
     [switch]$SkipLock,
     [switch]$SpawnBoundary,
+    [switch]$SpawnBoundaryRestart,
     [string[]]$JvmArgs = @(),
     # The run fails when the client log has not grown for this long while the game still runs. A
     # slow load keeps writing lines, and a hung client does not.
@@ -117,10 +118,12 @@ $frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
 if ($SpawnBoundary) {
     New-Item -ItemType Directory -Force $frameScripts | Out-Null
     $spawnBoundarySources | Copy-Item -Destination $frameScripts
-    Remove-Item (Join-Path $clientDir 'screenshots\odd-spawn-*.png') -ErrorAction SilentlyContinue
+    if (-not $SpawnBoundaryRestart) {
+        Remove-Item (Join-Path $clientDir 'screenshots\odd-spawn-*.png') -ErrorAction SilentlyContinue
+    }
     if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
     $quickPlay += ' --width 1600 --height 900'
-    $goal = 'ODD_SPAWN_BOUNDARY DONE'
+    $goal = if ($SpawnBoundaryRestart) { 'ODD_SPAWN_BOUNDARY PERSISTED' } else { 'ODD_SPAWN_BOUNDARY DONE' }
 }
 if ($QuestFrames) {
     if (-not $quickPlay) { throw '-QuestFrames needs the world of a test-server.ps1 boot' }
@@ -208,7 +211,7 @@ if ($QuestFrames) {
     Write-Host "Copied $($frames.Count) frames to $QuestFrames"
     if ($frames.Count -ne 9 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 9 frames" }
 }
-if ($SpawnBoundary) {
+if ($SpawnBoundary -and -not $SpawnBoundaryRestart) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-spawn-*.png' -ErrorAction SilentlyContinue)
     Write-Host "Saved $($frames.Count) spawn wall frames in .run/client/screenshots"
     if ($frames.Count -ne 4 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 4 spawn wall frames" }

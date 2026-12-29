@@ -22,6 +22,9 @@ global.oddSpawnClient = {
 NetworkEvents.dataReceived(probeChannel, event => {
     const stage = String(event.data.getString('stage'));
     if (stage === 'failed') return fail('server refused the probe stage');
+    if (stage === 'restart-origin') {
+        return global.oddSpawnRestart.receive(event.data);
+    }
     if (stage === 'origin') {
         return global.oddSpawnGeometry.useServerOrigin(event.data);
     }
@@ -37,6 +40,12 @@ function start(player) {
 }
 
 function advance(player) {
+    const restart = global.oddSpawnRestart;
+    if (restart.requested()) return restart.advance(player, state.ticks);
+    return advanceInitial(player);
+}
+
+function advanceInitial(player) {
     const views = global.oddSpawnViews, actions = global.oddSpawnActions;
     if (!views.done()) return views.advance(player, state.ticks);
     if (!state.started) return start(player);
