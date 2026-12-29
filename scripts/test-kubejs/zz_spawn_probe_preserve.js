@@ -73,6 +73,12 @@ function checkSteam(player, probeState) {
         'former');
 }
 
+function permitFormerMining(player, probeState) {
+    global.oddSpawnProbePad.verifyFormerPlacement(player, probeState.pad);
+    probeState.phase = 'former-mine';
+    player.sendData('odd_spawn_probe', {stage: 'former-mine'});
+}
+
 function stageLv(player, probeState) {
     global.oddSpawnProbePad.verify(player, probeState.pad, 'former');
     probeState.phase = 'lv';
@@ -88,5 +94,6 @@ function checkLv(player, probeState) {
 global.oddSpawnPreservation = {
     snapshot: snapshot, stageQuest: stageQuest,
     steam: checkSteam, lv: stageLv, checkLv: checkLv,
+    permit: permitFormerMining,
 };
 })();

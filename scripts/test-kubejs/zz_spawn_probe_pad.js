@@ -42,7 +42,8 @@ function prepare(player, pad, {facing, stage}) {
     set([x, y - 1, z + 1], 'minecraft:stone');
     if (stage !== 'former') set([x, y, z], 'minecraft:air');
     set([x, y, z + 1], 'minecraft:dirt');
-    run('item replace entity OddTester hotbar.0 with minecraft:dirt 2');
+    const slot = stage === 'former' ? 'weapon.mainhand' : 'hotbar.0';
+    run('item replace entity OddTester ' + slot + ' with minecraft:dirt 2');
     run('tp OddTester ' + [facing + 0.5, y, z + 0.5].join(' '));
 }
 
@@ -65,6 +66,18 @@ function seed(player, previous, stage) {
     return pad;
 }
 
+function verifyFormerPlacement(player, pad) {
+    const observed = actions(player, pad);
+    if (observed !== 'minecraft:dirt/minecraft:dirt') {
+        const pose = [player.getX(), player.getY(), player.getZ()].join(' ');
+        const hand = String(player.mainHandItem.id);
+        const debug = pose + ' hand ' + hand;
+        console.info('ODD_SPAWN_PROBE TRACE former pose ' + debug);
+        throw new Error('former placement before mining: ' + observed);
+    }
+    console.info('ODD_SPAWN_PROBE TRACE server saw former dirt before mining');
+}
+
 function verify(player, pad, stage) {
     const want = stage === 'outside'
         ? 'minecraft:air/minecraft:dirt' : 'minecraft:dirt/minecraft:air';
@@ -75,5 +88,7 @@ function verify(player, pad, stage) {
     console.info('ODD_SPAWN_PROBE PASS ' + stage + ' placement and mining');
 }
 
-global.oddSpawnProbePad = {seed: seed, verify: verify};
+global.oddSpawnProbePad = {
+    seed: seed, verify: verify, verifyFormerPlacement: verifyFormerPlacement,
+};
 })();
