@@ -6,6 +6,7 @@ import unittest
 import form_scripts
 from checks import forms
 from form_fixtures import ROOT, script
+from test_machine_gates import making
 
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
@@ -17,12 +18,9 @@ MADE = {
     "mv_grit": "create.js", "mv_compacted_core": "create.js",
     "mv_pressed_core": "create.js", "mv_blended_core": "create.js",
     "oiled_bearing": "alchemy.js", "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js",
+    "packed_core_lid": "machine_gates.js", "canned_core_corner": "machine_gates.js",
+    "core_steam": "machine_gates.js",
 }
-
-
-def making(part, name):
-    """The statements of one script that put out odd:<part>."""
-    return [statement for statement in form_scripts.statements(script(name)) if form_scripts.makes(statement, part)]
 
 
 class FormScriptsTest(unittest.TestCase):

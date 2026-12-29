@@ -49,6 +49,8 @@ from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_precision_quests import PrecisionQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_machine_gate_export import MachineGateExportTest  # noqa: E402, F401
+from test_machine_gates import MachineGateScriptsTest  # noqa: E402, F401
 from test_create_gates import CreateGateTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_parts import FormPartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -1502,7 +1504,7 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.order_problems(self.book(mesh, (*pieces, ["M"]), ingot)), [])
         self.assertEqual(len(self.order_problems(self.book(mesh, pieces, ingot))), 2)
 
-    def run_check(self, files, forms=()):
+    def run_check(self, files, forms=(), machine_gates=None):
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
         forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
@@ -1521,11 +1523,18 @@ class GateTest(unittest.TestCase):
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
                  "field_core_problems": mock.Mock(return_value=[]),
                  "station_findings": mock.Mock(return_value=({}, list(forms))),
+                 "machine_gate_items": mock.Mock(return_value=machine_gates or {}),
                  "read_allowlist": mock.Mock(return_value={})}
         printed = io.StringIO()
         with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
                 return check_pack.check(pack, reach), printed.getvalue()
+
+    def test_check_pack_reports_an_item_for_each_gregtech_machine_gate(self):
+        book = self.book(("M", "Flint Mesh", ["a:mesh"]))
+        code, text = self.run_check(book, machine_gates={"packer": "odd:forge_core"})
+        self.assertEqual(code, 0)
+        self.assertIn("GregTech machine gate evidence:\n  packer: odd:forge_core", text)
 
     def test_check_pack_exits_1_when_a_form_of_crafting_stops_gating(self):
         # E1 and E2 through check_pack.check: dropping the forms check or its exit 1 fails this test.

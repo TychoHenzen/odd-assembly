@@ -2,7 +2,8 @@ from quest_data import gate, item, check, quest
 
 LATE_QUESTS = [
     quest("mv_chem", "MV Chemical Reactor", 10, 7.75, item("gtceu:mv_chemical_reactor"),
-          after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core"], hide_lines=True,
+          after=["mv_hull", "good_circuit", "mv_pump", "miniature/reaction_core",
+                 "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"], hide_lines=True,
           text="It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene "
                "saves half of the glue in hulls and three quarters of the gallium in junction diodes."),
     quest("polyethylene", "Polyethylene", 6, 2.5, item("gtceu:polyethylene_plate", 8),
@@ -18,7 +19,8 @@ LATE_QUESTS = [
                 "storm, an altar, and a factory inside a box.",
                 "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
     quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"),
-          after=["mv_chem", "mv_assembler"],
+          after=["mv_chem", "mv_assembler",
+                 "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
                 "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. "

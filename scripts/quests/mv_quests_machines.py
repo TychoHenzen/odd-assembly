@@ -3,13 +3,14 @@ from quest_data import challenge, check, gate, item, quest, reward
 MACHINE_QUESTS = [
     gate("mv_assembler", "MV Assembler", 8, 4.75, item("gtceu:mv_assembler"), hide_lines=True,
          after=["mv_hull", "good_circuit", "mv_motor", "odd2/create", "miniature/logic_core", "plunger",
-                "etched_rod"],
+                 "etched_rod", "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
          text=["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core. The arms take "
                "pistons, and a piston takes a forged plunger and an etched rod.",
                "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer "
                "before you craft anything by hand from here on."]),
     quest("mv_power", "MV Power", 6, 8.5, item("gtceu:mv_steam_turbine"),
-          after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core"],
+          after=["mv_hull", "good_circuit", "mv_motor", "miniature/thermal_core",
+                 "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
           text=["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is "
                 "good enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A "

@@ -1,9 +1,4 @@
-"""What the tests of crafting forms share: their table, a script reader and a small reach.
-
-The tests are in test_forms_mechanism.py, test_forms_scripts.py, test_forms_ae2.py,
-test_forms_quests.py and test_forms_export.py. test_checks.py imports them, so
-`python scripts/test_checks.py` runs them too.
-"""
+"""Shared crafting-form test data, script reader and reach helper."""
 import os
 import sys
 
@@ -14,8 +9,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "quests")]
 from checks.rules import Rule, need  # noqa: E402
 from checks.solver import ENDLESS, Solver  # noqa: E402
 
-# The form, the part that only it makes, the quest key, the chapter that holds it, the script that
-# needs the part, and a thing that a player loses without it.
+# Form, unique part, quest key, chapter, script, and affected item.
 GATES = [
     ("hammer", "odd:glass_wool", "glass_wool", "mv", "blood_magic.js", "gtceu:phenolic_printed_circuit_board"),
     ("crook", "odd:plant_fibre", "plant_fibre", "mv", "blood_magic.js", "gtceu:mv_electric_pump"),
@@ -39,6 +33,9 @@ GATES = [
     ("mechanical press and basin compacting", "odd:mv_pressed_core", "create_press", "steam", "create.js",
      "gtceu:mv_robot_arm"),
     ("mechanical mixer", "odd:mv_blended_core", "create_mixer", "steam", "create.js", "gtceu:mv_robot_arm"),
+    ("packer", "odd:packed_core_lid", "packer", "machine_gates", "machine_gates.js", "odd:forge_core"),
+    ("fluid heater", "fluid:odd:core_steam", "fluid_heater", "machine_gates", "machine_gates.js", "odd:thermal_core"),
+    ("canner", "odd:canned_core_corner", "canner", "machine_gates", "machine_gates.js", "odd:thermal_core"),
     ("brewery", "fluid:odd:brewery_mash", "brewery", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
     ("fermenter", "fluid:odd:fermented_mash", "fermenter", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
     ("gas collector", "fluid:odd:collected_air", "gas_collector", "mv", "mv_machine_gates.js",
@@ -46,6 +43,11 @@ GATES = [
     ("air scrubber", "fluid:odd:scrubbed_air", "air_scrubber", "mv", "mv_machine_gates.js",
      "gtceu:phenolic_circuit_board"),
 ]
+
+CORE_GATES = {
+    ("miniature", core): ["machine_gates/packer", "machine_gates/canner", "machine_gates/fluid_heater"]
+    for core in ("forge_core", "thermal_core", "reaction_core", "logic_core")
+}
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
 GATED_INSTEAD = {
