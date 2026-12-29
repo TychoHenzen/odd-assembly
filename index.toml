@@ -30,11 +30,11 @@ hash = "4fb8d2f970bd3752c3d36d200e8a21b7f41e369c33fd52f421c027bdab84e015"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
-hash = "8fdd74a77eaeb5af94962b6038d1402bdcfb4bcc98348e6bec3eb08438095947"
+hash = "3959b811870f6adf83adef98e03ad991124b3c2d331aca2c02604e36b5f80962"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "0afa33a0e1c3c9280e1873e00a7a2cdffe81870c4639596614a30c6b98bb0881"
+hash = "58f0ed095051d5e90115c12855795ab42475a7795bd9690a2058c929de52467c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -50,7 +50,7 @@ hash = "17f38a4a0d3b9699705ba5b28f0417e05510dc4e7b82eac026a9ce3edc35a67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "0f5a00e568d3c4e1198e26ef8a2224a87f5140bbb06bba7c17ff9fc609eb4ef9"
+hash = "1ec0a07f06b10ac487cfd7836b9301767c93ca5a41006e2b2ed6f52f3e8a3133"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -58,23 +58,23 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "2156e328fab4af7fabea9793f6856b3c9e3bf40784b6587982c1dfe2366d2ea2"
+hash = "4b2bd5fafbfcd407b37cc227b359d5b62518633a958e32c877eaa6f713cac5db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "87fc35c4f43e9fff23ca298288cf4d27ad76fe4fde902f9f26cfd0f151b7ee80"
+hash = "95bb27cf5a22f3deea2e83a57f8be4f860858f697e63a48b05fff95f0b262a07"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "babc17ba02048f9edeedc56eeae2408ad0a59d3f9ecc5399f5fac439626b6425"
+hash = "9813883193d26014b6f517ed9aee887dfb9c0bf82bdb22a753c13d1b37972c13"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "779b71a7d833e329668aa008a27741f8b181dec41c61b31de3fae36c7df79d26"
+hash = "0e861ec48f54a4f2f1686eef8b9d8f17da5e34add454cadd66a2a05dd21fafc7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "d3974a05a4611e5b037ed35511d0caf574593493d77adb20914fd806128049a1"
+hash = "c879aad65ecbe85b5a641d6fc9e9c2367f8f582c85a66655a4c7addf7e9411d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
@@ -82,23 +82,23 @@ hash = "cc1cec29e5c058574df259bd88007d32b6a8a734d5b6065fea1ae8e8d4f60251"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
-hash = "2f5a9fbb95b7aeb221a603171378aec3f1f0b2d3f12ddc3b3c39f83efbf8afb6"
+hash = "4d195445921d12dc534f462fad8fed06d8dcd1d0b3786f0dc9fffe8daf71639f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "a8ddaee7c3abf7c6058abcde17e79fc3e89b3c78755ef3005e14b66d978e3476"
+hash = "055d0a959b2629c74cec29f71c1fb4dc7dcf0de7f4fda8ed690b20e7b0b0efb9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
-hash = "aeed93231d11547abe4221378c4d64b8fb00ad9233358eb13da3fd5a0eaaf6be"
+hash = "78f595e1793c814542f50170dc58f62035c00ee48fdc4e39e270cb6cac7c2cba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
-hash = "43332a61d1c6b3bf3fb6cd02b29172b30d381288fe91affae3ea682177d5a897"
+hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "9daabc1efcd05bc4cccb3ca9e8f3d70e9d8bd4487662ff12a7b2220a69d5e5bb"
+hash = "72359be8f22fb31a91643b27fe9edaf9e4069eafd445fcc874e7b569ba81a889"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -225,12 +225,20 @@ file = "kubejs/assets/odd/textures/item/cut_gasket.png"
 hash = "62bd694db39c84a6926f4afd800458f43fc28181d248cfdeb304b22333fabe9b"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/deployed_board.png"
+hash = "93d1efb2ce9fe4f0600155ea853b7db5e4b03b1320916d73059cce844f2df5f8"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/developed_wafer.png"
 hash = "47161a00fa1705726762f909be9982cec36c659d1eb52ae54e4ceb73fdf94044"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/doped_junction.png"
 hash = "c1864e444fe7369de5ea0694f4af840998ad96c640fc274a2338a9a1bf35e789"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/electrolyzed_silicon.png"
+hash = "89d6384bafecb3fa3e4475283c24fb30802470548868db4a776fa6bb4049ced3"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/etched_rod.png"
@@ -247,6 +255,14 @@ hash = "333e19915e6f92398dff22e2eb1fb7e7bbb52241472534b6f6bfab1cd2d3e736"
 [[files]]
 file = "kubejs/assets/odd/textures/item/glass_wool.png"
 hash = "e43977e8cb495b71bc3a685b35cbc8c6d5f367bed28f15e086c604714cdc9900"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/glue_bead.png"
+hash = "86281acc715b7f81bf0fb7e93f0728f7a5242ea5412f16477551a1a6854e4ef1"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/haunted_silica.png"
+hash = "912a595a8141da9f3c9d8f164483578574aab3594a49e55f8dfdabb6d6b78cd4"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/heart_valve.png"
@@ -287,6 +303,14 @@ hash = "dc87dff6d6c001b568abccc05d9a364a0df6610d52bd41849a8cb5f9fe59b432"
 [[files]]
 file = "kubejs/assets/odd/textures/item/salt_crust.png"
 hash = "5b41d536f453ddc6ce5a4aeabd1b2093ca63bb8e573248ac5ae837615624996f"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/sawn_aluminium_rod.png"
+hash = "60973e9ae553f5f28942a9005f918c9e54eb0cd72347eb78a287153e7d201906"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/separated_magnetite.png"
+hash = "ad37c6cb1e5fd4b1877b7bf5e1d421b4e05cf5b7057e90c6994897e6177e988d"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/silicon_seed.png"
@@ -426,7 +450,7 @@ hash = "7d0c1d22e751ed180ddbc0deb627b4e4d0ce1b573e958cf0a22bd5d65ce9604e"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "27d73b412294884329feae96f0bb23288caf26a791788b9ebfeb1eda900f7e8c"
+hash = "e1cd66c8dad44621b684bd99f1600e0e1a0a850956f96333e0f713e31ed4ab4a"
 
 [[files]]
 file = "kubejs/server_scripts/ae2_forms.js"
@@ -438,7 +462,7 @@ hash = "fbb2a6ce8fe0a385392beefba3fa9baeddb7b66015ece9ce21de232031d40c34"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "07b4ea6e02dcfa7ffcc24a80bcfb9009737f4823804df70e999425e96822a700"
+hash = "23e9625fbf80797a01f27213b727dbd7b3ad2c98c8bbe79a8c976d6142d6921e"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
@@ -462,11 +486,11 @@ hash = "10a50fb5eab000a4d990f2abbef00b23d49a02d2011cb3fa8e3605441164582a"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "4bad8e324be2d49f69e85a24ceb535b4c3a250c4a821e99022bf2d4bed928962"
+hash = "dc00f26ffe631c9147ff2abfa288e39607762f7dcc07353bb0669f44aadf4b57"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
-hash = "db3a904bf0261440ff49803ad582d483df40a5c8efad7d55b2284ee5995b1ba3"
+hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
@@ -493,12 +517,24 @@ file = "kubejs/server_scripts/materials.js"
 hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
+file = "kubejs/server_scripts/mv_machine_gates.js"
+hash = "44bd74d85e488e703e16e3222a93eaec9a500d02ad6eb0247e971b217f153ad9"
+
+[[files]]
+file = "kubejs/server_scripts/mv_machine_inputs.js"
+hash = "5f52f2e063491b428cf1f43f7d07ab3d3eca6e7e1f5cd0b22872f5948fa0e75c"
+
+[[files]]
 file = "kubejs/server_scripts/nihilo.js"
 hash = "18e152b55b99c0190474830ab1bb981e38617bd38d53261297a5913ac8800c00"
 
 [[files]]
 file = "kubejs/server_scripts/ore_factory.js"
 hash = "6a92a6cd021d2d4a15d2ca33c2d20b59036305c9466938cdc311d33ac85084de"
+
+[[files]]
+file = "kubejs/server_scripts/phenolic_boards.js"
+hash = "986231ee67418b61d44624fca83f0113378d24e24f0d8161209aa151a7bfe55b"
 
 [[files]]
 file = "kubejs/server_scripts/plastic_boards.js"
@@ -510,7 +546,11 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
-hash = "5830bcc8bf86292aa00c2dec42302923cb2511b59612315d4b66c4eab1f0ce55"
+hash = "7b44f5577d9f2c27a6f10ce7035bbfc2492da03a6363abd48ea375c3ef311b72"
+
+[[files]]
+file = "kubejs/server_scripts/steam_machines.js"
+hash = "86eb457075a7a7dd3d6aa678e1d414c16bf7bb315dab49237db164ee80ae9523"
 
 [[files]]
 file = "kubejs/server_scripts/storage.js"
@@ -534,7 +574,7 @@ hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
 
 [[files]]
 file = "kubejs/startup_scripts/create_parts.js"
-hash = "efd1640728e09b5d7f92f8bcba0f444b4170e4b227eed7e9ecd6c83271df1549"
+hash = "df281037dd1da4f72f698e98be915d6b67c4deb6c7ce4e46cfd9e3758fb3bdcd"
 
 [[files]]
 file = "kubejs/startup_scripts/field_parts.js"
@@ -549,12 +589,20 @@ file = "kubejs/startup_scripts/machine_slots.js"
 hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
 
 [[files]]
+file = "kubejs/startup_scripts/mv_board_parts.js"
+hash = "033978add9db2b98dec5e4fcc4d934b7bd357906e094fbbb5a5c1dd36330034d"
+
+[[files]]
 file = "kubejs/startup_scripts/ore_factory.js"
 hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "696d6152860dc47756d819b78f3d690f2adddcf2ed5da5043631c32f3ae8b7fa"
+hash = "055720c3e9e0fd86b9bc6bfafbe2b32b389164262b6f434177f5303e6bc078ba"
+
+[[files]]
+file = "kubejs/startup_scripts/steam_parts.js"
+hash = "aea8fa34e91ecd853bcdee10ef643a01cfc7033e30227de6039eeca8e0595e2c"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

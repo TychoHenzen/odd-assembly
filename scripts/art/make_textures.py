@@ -301,6 +301,43 @@ def rivets():
     return image
 
 
+def sawn_rod():
+    image, draw = canvas()
+    draw.line((2, 12, 12, 2), fill=(154, 164, 180), width=3)
+    draw.line((3, 12, 12, 3), fill=(226, 232, 242))
+    draw.polygon(((2, 11), (4, 10), (4, 13)), fill=(88, 98, 116))
+    draw.polygon(((5, 8), (7, 7), (7, 10)), fill=(88, 98, 116))
+    draw.polygon(((8, 5), (10, 4), (10, 7)), fill=(88, 98, 116))
+    return image
+
+
+def deployed_board():
+    image, draw = canvas()
+    bevel(draw, (2, 3, 13, 12), (42, 74, 82))
+    draw.rectangle((4, 5, 11, 10), outline=(222, 174, 56))
+    draw.line((5, 6, 10, 6), fill=(255, 220, 100), width=2)
+    draw.line((5, 9, 10, 9), fill=(214, 162, 46))
+    return image
+
+
+def glue_bead():
+    image, draw = canvas()
+    draw.polygon(((8, 2), (13, 8), (12, 12), (8, 14), (4, 12), (3, 8)),
+                 fill=(194, 126, 40), outline=(96, 58, 24))
+    draw.line((6, 8, 8, 5), fill=(255, 218, 112), width=2)
+    draw.point((9, 11), fill=(232, 172, 64))
+    return image
+
+
+def haunted_silica():
+    image, draw = canvas()
+    draw.polygon(((8, 1), (12, 6), (11, 13), (8, 15), (5, 12), (4, 6)),
+                 fill=(112, 93, 164), outline=(58, 46, 104))
+    draw.line((8, 2, 8, 14), fill=(210, 194, 255), width=2)
+    draw.line((5, 7, 7, 9), fill=(164, 148, 218))
+    draw.point((10, 5), fill=(236, 222, 255))
+    return image
+
 def bearing():
     """A steel ring with a ring of balls inside it, shining with plant oil."""
     image, draw = canvas()
@@ -332,6 +369,12 @@ def gasket():
     return image
 
 
+def save_images(folder, images):
+    os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+    for name, image in images.items():
+        image.save(os.path.join(OUT, folder, name + ".png"))
+
+
 def main():
     block = {
         "unfired_coke_bricks": bricks((142, 108, 84), (104, 78, 62), 11),
@@ -352,14 +395,15 @@ def main():
         "quenched_lv_casing_plate": casing_plate((154, 160, 172), True),
         "heated_mv_casing_plate": casing_plate((202, 212, 228), False),
         "quenched_mv_casing_plate": casing_plate((202, 212, 228), True),
+        "sawn_aluminium_rod": sawn_rod(), "deployed_board": deployed_board(),
+        "glue_bead": glue_bead(), "haunted_silica": haunted_silica(),
         "tempered_rivets": rivets(), "field_catalyst": catalyst(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
         "oiled_bearing": bearing(), "etched_rod": etched_rod(), "cut_gasket": gasket(),
+        "electrolyzed_silicon": seed(), "separated_magnetite": canvas((76, 80, 90), 10, 47)[0],
     }
-    for folder, images in (("block", block), ("item", item)):
-        os.makedirs(os.path.join(OUT, folder), exist_ok=True)
-        for name, image in images.items():
-            image.save(os.path.join(OUT, folder, name + ".png"))
+    save_images("block", block)
+    save_images("item", item)
 
 
 if __name__ == "__main__":

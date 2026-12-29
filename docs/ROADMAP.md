@@ -455,6 +455,13 @@ Each Create mechanic has its own job:
   makes one catalyst or alloy per tier from HV on. Each tier's catalyst is
   picked when that tier is built. HV makes tempered rivets from four stainless steel bolts
   and one blaze powder (four rivets), and a basin over a plain burner does nothing with them.
+- **Mechanical saws** cut aluminium rods into the shafts every MV motor needs.
+  The saw has a hand route on a depot and a belt-fed automation route.
+- **Deployers** place gold foil on every phenolic printed circuit board.
+  **Item drains** empty glue buckets and leave glue beads for those
+  boards. Each has a hand route and a belt-fed automation route.
+- **Fan haunting** turns certus quartz dust into the silica used by printed
+  boards, with soul fire under the fan.
 - **Contraptions** with mechanical saws and harvesters run the jungle and
   sapling farms that the latex chain and the sieves depend on.
 - **Item vaults** are the pack's large chests (section 10).
@@ -510,9 +517,13 @@ Blood Magic slates go into GregTech circuit boards, one slate grade per
 board tier, so every circuit costs blood:
 
 - **MV:** blank slates go into the bare phenolic board (`gtceu:phenolic_circuit_board`).
-  An assembler presses one slate, 2 wood pulp and 100 mB of glue into two bare boards,
-  twice GregTech's own recipe. The chemical reactor then etches a bare board into a
-  `gtceu:phenolic_printed_circuit_board` with GregTech's own amounts and no slate.
+  An LV assembler presses one slate, two smoked sawdust and 100 mB of glue into two
+  blanks. Three more LV assembler steps add 250 mB of molten resin, 100 mB of
+  fermented mash and 100 mB of scrubbed air, one fluid per step. A brewery and
+  fermenter supply the mash; a gas collector and air scrubber supply the air.
+  The chemical reactor then etches each bare board into a
+  `gtceu:phenolic_printed_circuit_board` with GregTech's own amounts, two tufts of
+  glass wool, and no slate.
   No hand recipe is left.
 - **MV:** a rubber ring in the altar becomes an `odd:heart_valve` for 500 life essence.
   Every MV pump takes two. The MV chemical reactor, mixer, centrifuge, ore washer and
@@ -731,7 +742,7 @@ before (`scripts/checks/old_forms.py`) stops gating.
 |------|------|------|---------------|------------|------------|
 | MV | Hammer | `odd:glass_wool`, 4 from a block of glass | 2 in every printed phenolic board | Break a block of glass with a hammer | A Create deployer that holds a hammer |
 | MV | Crook | `odd:plant_fibre`, 1 from every second jungle leaf | 2 in every MV pump, which only an assembler makes (section 7.6) | Break jungle leaves with a crook | A deployer that holds a crook, and a replanting deployer |
-| MV | Crucible | `odd:molten_resin`, 250 mB from a sticky resin | 100 mB in every bare phenolic board | A fired crucible over a heat source | A hopper from the resin line, a pipe out |
+| MV | Crucible | `odd:molten_resin`, 250 mB from a sticky resin | 250 mB in every pair of bare phenolic boards | A fired crucible over a heat source | A hopper from the resin line, a pipe out |
 | ME | Barrel, fluid on fluid | `odd:salt_crust` from sea water under lava | 1 in every AE2 processor | Fill a barrel with sea water and pour lava on it | Barrels in a row, a hopper below |
 | MV | Compost barrel | 162 dirt in two `allthecompressed:dirt_2x` | 1 in every crystal bed | Compost leaves, saplings and flowers | A hopper under a sapling farm, or a turtle |
 | MV | Falling anvil | `odd:carbon_sheet`, 8 from a coal block | 4 in every craft of MV casings (3 casings) | Drop an anvil on a coal block | A piston or a deployer that lifts the anvil again |
