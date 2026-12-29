@@ -6,8 +6,8 @@ from unittest import mock
 
 import check_pack
 from checks import forms
-from checks.rules import Rule, need
-from form_fixtures import GATES, MACHINE_GATES, FakeReach
+from checks.rules import Rule, Slot, need
+from form_fixtures import GATES, MACHINE_GATES, STATION_GATES, FakeReach
 
 
 class FormMechanismTest(unittest.TestCase):
@@ -20,6 +20,7 @@ class FormMechanismTest(unittest.TestCase):
     def test_a_player_without_the_form_loses_what_only_it_makes(self):
         lost = forms.lost_quest_items(FakeReach(), "hammer", ["t:wool", "t:pump", "t:window", "t:sheet"])
         self.assertEqual(lost, ["t:wool", "t:pump"])
+        self.assertEqual(forms.lost_quest_items(FakeReach(), "hammer", ["t:never_reached"]), [])
 
     def test_a_form_that_gates_nothing_loses_nothing(self):
         reach = FakeReach()
@@ -32,13 +33,19 @@ class FormMechanismTest(unittest.TestCase):
         self.assertEqual(forms.crafts_of(FakeReach(), "hammer", crafts), 12.5)
         self.assertEqual(forms.crafts_of(FakeReach(), "falling anvil", crafts), 11)
 
+    def test_a_form_that_only_gives_chances_counts_what_the_factory_uses_up_of_it(self):
+        reach = FakeReach()
+        reach.kinds["t:hammer/wool"] = "botania:marimorphosis"
+        reach.rules.append(Rule("t:hull", [Slot(("t:wool",), 1, True)], [("t:hull", 1)]))
+        self.assertEqual(forms.crafts_of(reach, "botania marimorphosis", {"t:hull": 66, "t:pump": 30}), 66)
+
     def test_every_form_has_recipe_types_and_none_repeats_another(self):
         seen = set()
         for kinds in {**forms.FORMS, **forms.GATES_TODAY}.values():
             self.assertTrue(kinds)
             self.assertFalse(seen & kinds)
             seen |= kinds
-        self.assertEqual(set(forms.FORMS), {gate[0] for gate in GATES + MACHINE_GATES})
+        self.assertEqual(set(forms.FORMS), {gate[0] for gate in GATES + MACHINE_GATES + STATION_GATES})
 
     def test_the_report_lists_every_quest_item_that_the_form_takes_with_it(self):
         # quest_tasks yields once, so a report that reads it twice lists nothing the second time.
@@ -59,6 +66,16 @@ class FormMechanismTest(unittest.TestCase):
                          ["the MV factory takes 9 crafts of the form falling anvil, and a gate needs 10"])
         self.assertEqual(self.problems_of(FakeReach(), "hammer"), [])
 
+    def test_a_machine_gate_uses_its_own_recipe_types_and_factory_count(self):
+        reach = FakeReach()
+        reach.kinds["t:hammer/wool"] = "gtceu:forge_hammer"
+        with mock.patch.dict(forms.GREGTECH_MACHINES,
+                             {"steam forge hammer": {"gtceu:forge_hammer"}}, clear=True):
+            self.assertEqual(forms.machine_gate_items(reach, ["t:wool", "t:pump"]),
+                             {"steam forge hammer": "t:wool"})
+            self.assertEqual(list(forms.machine_gate_problems(
+                reach, {"t:hammer/wool": 12}, ["t:wool", "t:pump"])), [])
+
     def test_a_form_with_a_way_around_it_is_a_problem_of_the_pack(self):
         reach = FakeReach()
         reach.rules.append(Rule("t:bypass", [need("t:glass")], [("t:wool", 1)]))
@@ -76,18 +93,3 @@ class FormMechanismTest(unittest.TestCase):
             "the form pools gates no MV factory item, because a player reaches them all without its recipes",
             problems,
         )
-
-    def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
-        gates = {"smoker": ["a:machine"]}
-        with mock.patch.object(check_pack.prices, "cheapest", return_value=()), \
-                mock.patch.object(check_pack, "factory_demand", return_value=(None, {"x": 1})), \
-                mock.patch.object(check_pack, "station_gates", return_value=gates), \
-                mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
-                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
-                mock.patch.object(check_pack, "casing_line_problems",
-                                  return_value=iter(["a casing line"])) as casings:
-            found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
-        self.assertEqual(found, (gates, ["a station", "a form", "a casing line"]))
-        self.assertEqual(stations.call_args.args[2], {"x": 1})
-        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
-        self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))

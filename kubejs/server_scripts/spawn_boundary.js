@@ -1,137 +1,102 @@
-const SPAWN_BOUNDARY_KEY = 'odd_spawn_boundary_level'
 // check_pack: ignore (dimension)
 const SPAWN_DIMENSION = 'minecraft:overworld'
 // check_pack: end
-const SPAWN_BOUNDARY_CENTER_X = 'odd_spawn_boundary_center_x'
-const SPAWN_BOUNDARY_CENTER_Z = 'odd_spawn_boundary_center_z'
+const LEVEL_KEY = 'odd_spawn_boundary_level'
+const SPAWN_CENTER_X = 'odd_spawn_boundary_center_x',
+  SPAWN_CENTER_Z = 'odd_spawn_boundary_center_z'
 const SPAWN_BOUNDARY_TIERS = {
-  steam: 1,
-  lv: 2,
-  mv: 3,
-  hv: 4
+  steam: [1, [['odd:bronze_coin', 9]]],
+  lv: [2, [['odd:steel_coin', 4], ['odd:bronze_coin', 6]]],
+  mv: [3, [['odd:aluminium_coin', 2], ['odd:steel_coin', 4]]],
+  hv: [4, [['odd:aluminium_coin', 2], ['odd:steel_coin', 9]]]
 }
-const SPAWN_BOUNDARY_CLAIM_COINS = {
-  steam: [['odd:bronze_coin', 9]],
-  lv: [['odd:steel_coin', 4], ['odd:bronze_coin', 6]],
-  mv: [['odd:aluminium_coin', 2], ['odd:steel_coin', 4]],
-  hv: [['odd:aluminium_coin', 2], ['odd:steel_coin', 9]]
-}
-
 function boundaryCenter(server) {
   const data = server.persistentData
-  if (!data.contains(SPAWN_BOUNDARY_CENTER_X)) {
+  if (!data.contains(SPAWN_CENTER_X)) {
     const spawn = server.overworld().getSharedSpawnPos()
-    data.putInt(SPAWN_BOUNDARY_CENTER_X, Math.floor(spawn.x / 16))
-    data.putInt(SPAWN_BOUNDARY_CENTER_Z, Math.floor(spawn.z / 16))
+    data.putInt(SPAWN_CENTER_X, Math.floor(spawn.x / 16))
+    data.putInt(SPAWN_CENTER_Z, Math.floor(spawn.z / 16))
   }
-  return {
-    x: data.getInt(SPAWN_BOUNDARY_CENTER_X),
-    z: data.getInt(SPAWN_BOUNDARY_CENTER_Z)
-  }
+  return { x: data.getInt(SPAWN_CENTER_X), z: data.getInt(SPAWN_CENTER_Z) };
 }
-
-function drawSpawnBoundary(server, level, block, replace) {
-  const center = boundaryCenter(server)
-  const minX = (center.x - level) * 16
-  const maxX = (center.x + level + 1) * 16 - 1
-  const minZ = (center.z - level) * 16
-  const maxZ = (center.z + level + 1) * 16 - 1
-  const bottom = server.overworld().getMinBuildHeight()
-  const top = server.overworld().getMaxBuildHeight() - 1
-  const fill = (x1, z1, x2, z2) => {
+const boundaryLevel = server => server.persistentData.getInt(LEVEL_KEY);
+const WALL = 'compactmachines:wall'
+function drawSpawnBoundary(server, level, block) {
+  const {x, z} = boundaryCenter(server)
+  const left = (x - level) * 16 - 1, right = (x + level + 1) * 16
+  const near = (z - level) * 16 - 1, far = (z + level + 1) * 16
+  const edges = [[left, near, left, far], [right, near, right, far],
+    [left + 1, near, right - 1, near], [left + 1, far, right - 1, far]]
+  const world = server.overworld()
+  const bottom = world.getMinBuildHeight(), top = world.getMaxBuildHeight() - 1
+  const replace = block === WALL ? 'air' : WALL
+  for (const [x1, z1, x2, z2] of edges) {
     for (let y = bottom; y <= top; y += 200) {
-      const endY = Math.min(y + 199, top)
-      server.runCommandSilent(
-        `execute in ${SPAWN_DIMENSION} run fill ${x1} ${y} ${z1} ${x2} ${endY} ${z2} ${block} replace ${replace}`
-      )
+      const bounds = [x1, y, z1, x2, Math.min(y + 199, top), z2].join(' ')
+      const cmd = `fill ${bounds} ${block} replace ${replace}`
+      server.runCommandSilent(`execute in ${SPAWN_DIMENSION} run ${cmd}`)
     }
   }
-  fill(minX - 1, minZ - 1, minX - 1, maxZ + 1)
-  fill(maxX + 1, minZ - 1, maxX + 1, maxZ + 1)
-  fill(minX, minZ - 1, maxX, minZ - 1)
-  fill(minX, maxZ + 1, maxX, maxZ + 1)
 }
-
 function advanceSpawnBoundary(server, tier) {
-  const target = SPAWN_BOUNDARY_TIERS[tier]
-  if (!target) return false
-  const data = server.persistentData
-  const current = data.getInt(SPAWN_BOUNDARY_KEY)
+  const target = SPAWN_BOUNDARY_TIERS[tier][0], current = boundaryLevel(server)
   if (target <= current) return false
-  drawSpawnBoundary(server, current, 'air', 'compactmachines:wall')
-  data.putInt(SPAWN_BOUNDARY_KEY, target)
-  drawSpawnBoundary(server, target, 'compactmachines:wall', 'air')
+  drawSpawnBoundary(server, current, 'air');
+  server.persistentData.putInt(LEVEL_KEY, target)
+  drawSpawnBoundary(server, target, WALL);
+  return true;
+}
+function giveTierCoins(source, tier) {
+  const player = source.entity, server = source.server
+  if (!player || !player.isPlayer()) return false
+  for (const [item, count] of SPAWN_BOUNDARY_TIERS[tier][1]) {
+    server.runCommandSilent(`give ${player.name.string} ${item} ${count}`)
+  }
   return true
 }
-
-function isInsideSpawnBoundary(server, pos) {
-  const center = boundaryCenter(server)
-  const radius = server.persistentData.getInt(SPAWN_BOUNDARY_KEY)
-  return Math.abs(Math.floor(pos.x / 16) - center.x) <= radius
-    && Math.abs(Math.floor(pos.z / 16) - center.z) <= radius
+function spawnStatus(tier, size, claim, changed) {
+  const prefix = claim ? 'Tier reward claimed. ' : ''
+  if (changed) return `${prefix}Spawn footprint expanded to ${size}`;
+  if (claim) return `${prefix}Spawn footprint remains ${size}`;
+  return `Spawn footprint already includes the ${tier} tier.`;
 }
-
-function claimSpawnBoundary(server, player, tier) {
-  const coins = SPAWN_BOUNDARY_CLAIM_COINS[tier]
-  if (!coins) return false
-  coins.forEach(([item, count]) => {
-    server.runCommandSilent(`give ${player.name.string} ${item} ${count}`)
-  })
-  return advanceSpawnBoundary(server, tier)
+function boundaryMessage(source, tier, claim) {
+  if (claim && !giveTierCoins(source, tier)) return 0
+  const changed = advanceSpawnBoundary(source.server, tier)
+  const width = 2 * boundaryLevel(source.server) + 1
+  const size = `${width} by ${width} chunks.`
+  source.sendSuccess(Text.of(spawnStatus(tier, size, claim, changed)), false)
+  return 1
 }
-
-PlayerEvents.loggedIn(event => {
-  const server = event.player.server
-  const level = server.persistentData.getInt(SPAWN_BOUNDARY_KEY)
-  drawSpawnBoundary(server, level, 'compactmachines:wall', 'air')
-})
-
+function registerBoundaryCommand(commands, name) {
+  const grantsCoins = name === 'odd_spawn_claim'
+  let line = commands.literal(name)
+  for (const tier of Object.keys(SPAWN_BOUNDARY_TIERS)) {
+    line = line.then(commands.literal(tier).executes(context =>
+      boundaryMessage(context.source, tier, grantsCoins)))
+  }
+  return line.requires(source => source.hasPermission(2))
+}
 ServerEvents.commandRegistry(event => {
-  const commands = event.commands
-  let command = commands.literal('odd_spawn_expand')
-  Object.keys(SPAWN_BOUNDARY_TIERS).forEach(tier => {
-    command = command.then(commands.literal(tier).executes(context => {
-      const changed = advanceSpawnBoundary(context.source.server, tier)
-      const width = 2 * context.source.server.persistentData.getInt(SPAWN_BOUNDARY_KEY) + 1
-      context.source.sendSuccess(
-        Text.of(changed
-          ? `Spawn footprint expanded to ${width} by ${width} chunks.`
-          : `Spawn footprint already includes the ${tier} tier.`),
-        false
-      )
-      return 1
-    }))
-  })
-  event.register(command.requires(source => source.hasPermission(2)))
-
-  let claim = commands.literal('odd_spawn_claim')
-  Object.keys(SPAWN_BOUNDARY_CLAIM_COINS).forEach(tier => {
-    claim = claim.then(commands.literal(tier).executes(context => {
-      const player = context.source.entity
-      if (!player || !player.isPlayer()) return 0
-      const changed = claimSpawnBoundary(context.source.server, player, tier)
-      const width = 2 * context.source.server.persistentData.getInt(SPAWN_BOUNDARY_KEY) + 1
-      context.source.sendSuccess(
-        Text.of(changed
-          ? `Tier reward claimed. Spawn footprint expanded to ${width} by ${width} chunks.`
-          : `Tier reward claimed. Spawn footprint remains ${width} by ${width} chunks.`),
-        false
-      )
-      return 1
-    }))
-  })
-  event.register(claim.requires(source => source.hasPermission(2)))
-})
-
+  for (const name of ['odd_spawn_expand', 'odd_spawn_claim']) {
+    event.register(registerBoundaryCommand(event.commands, name))
+  }
+});
+PlayerEvents.loggedIn(event => drawSpawnBoundary(event.player.server,
+  boundaryLevel(event.player.server), WALL));
+function outsideBoundary(event) {
+  const server = event.player.server, pos = event.block.pos
+  const {x, z} = boundaryCenter(server), radius = boundaryLevel(server)
+  return Math.abs(Math.floor(pos.x / 16) - x) > radius
+    || Math.abs(Math.floor(pos.z / 16) - z) > radius;
+}
+const isSpawnPlayer = event =>
+  String(event.level.dimension) === SPAWN_DIMENSION && event.player;
 BlockEvents.placed(event => {
-  if (String(event.level.dimension) !== SPAWN_DIMENSION) return
-  if (!event.player || event.player.isCreative()) return
-  if (!isInsideSpawnBoundary(event.player.server, event.block.pos)) event.cancel()
-})
-
+  if (isSpawnPlayer(event) && !event.player.isCreative()
+    && outsideBoundary(event)) event.cancel();
+});
 BlockEvents.broken(event => {
-  if (String(event.level.dimension) !== SPAWN_DIMENSION) return
-  if (!event.player) return
-  if (!isInsideSpawnBoundary(event.player.server, event.block.pos)
-    || event.block.id === 'compactmachines:wall') event.cancel()
-})
+  if (isSpawnPlayer(event)
+    && (outsideBoundary(event) || event.block.id === WALL)) event.cancel();
+});

@@ -96,7 +96,9 @@ ServerEvents.recipes(event => {
     const plate = `#forge:plates/${PROCESSORS[kind]}`
     press(`ae2:${kind}_processor_press`, 'mv', plate)
     print(`ae2:printed_${kind}_processor`, 'mv', `ae2:${kind}_processor_press`, plate)
-    processor(`ae2:${kind}_processor`, 'mv', `ae2:printed_${kind}_processor`, '#forge:dusts/redstone')
+    // The filling is charged redstone, which only the charger makes (ae2_forms.js).
+    processor(`ae2:${kind}_processor`, 'mv', `ae2:printed_${kind}_processor`,
+      'appflux:charged_redstone')
   })
   // The addons' processors hold their mods back until the tiers of section 7.7.
   event.remove({ id: 'appflux:charger/energy_press' })
@@ -170,12 +172,13 @@ ServerEvents.recipes(event => {
   const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'
   // check_pack: end
   event.remove({ id: providerRecipe })
-  event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'], {
+  event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aga'], {
     a: '#forge:ingots/iron',
     b: 'minecraft:crafting_table',
     c: 'ae2:annihilation_core',
     d: 'ae2:formation_core',
-    f: 'ae2:facade'
+    f: 'ae2:facade',
+    g: 'odd:pyrolyse_oven_liner'
   }).id(providerRecipe)
 
   // An addon's part takes a circuit of its tier where the mod asks for a cheap AE2 part.

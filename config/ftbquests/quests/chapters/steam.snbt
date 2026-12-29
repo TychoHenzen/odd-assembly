@@ -30,9 +30,11 @@
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "38C32FC95160558F"]
-			description: ["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its bricks bake over campfires, not in a furnace." "" "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]
+			description: ["The coke oven turns coal into coke oven coke and gives creosote as well. Its bricks bake over campfires, not in a furnace." "" "To automate it, feed coal through an input bus and collect coke from an output bus. Pump creosote from the fluid output into a tank for the liquid boiler and treated wood."]
 			id: "19B1FEC87F8466DC"
 			rewards: [{ id: "529843B80C87295F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "547D313298BE3C4D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
 			tasks: [{ id: "1EBB009B6D51D8DE", item: "gtceu:coke_oven", type: "item" }]
 			title: "Coke Oven"
 			x: 4.0d
@@ -91,14 +93,30 @@
 			y: 5.25d
 		}
 		{
-			dependencies: ["671EB110CF0DC168"]
-			description: ["It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."]
+			dependencies: ["7EBF0F45DD8AC3F1" "671EB110CF0DC168" "66A17F27DEF397F7"]
+			description: ["The steam rock crusher turns cobblestone into crushed rock. The forged steel plate recipe needs it, and nothing else makes this batch." "" "To automate it, feed cobblestone from a chest into the crusher and collect crushed rock below it with a hopper. Give the crusher steam from a boiler."]
+			hide_dependency_lines: true
+			id: "5DC37CEA86CB5E40"
+			rewards: [{ count: 2, id: "54979560834486E2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "51918B70A6A0AF71", item: "odd:crushed_rock", type: "item" }]
+			title: "Steam Rock Crusher"
+			x: 13.5d
+			y: 8.5d
+		}
+		{
+			dependencies: ["19B1FEC87F8466DC" "5DC37CEA86CB5E40" "05FCCF8A0957FDD0" "66A17F27DEF397F7"]
+			description: ["The forge hammer makes a forged steel plate from steel, coke oven coke and crushed rock. A crafting grid cannot make this plate." "" "To automate it, feed all three items from filtered chests into the steam forge hammer and collect the plates from its output. Keep the coke oven and rock crusher stocked, because every plate takes both."]
+			hide_dependency_lines: true
 			id: "0E587362AC194314"
-			rewards: [{ count: 4, id: "7AE03CC018AED37A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "42E9D8F64346AD7E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
-			tasks: [{ id: "4172CB5FB290D588", item: "gtceu:lp_steam_forge_hammer", type: "item" }]
+			rewards: [{ count: 4, id: "7AE03CC018AED37A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "42E9D8F64346AD7E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 16L, id: "4172CB5FB290D588", item: "odd:forged_steel_plate", type: "item" }]
 			title: "Steam Forge Hammer"
-			x: 10.0d
-			y: 11.25d
+			x: 24.0d
+			y: 9.0d
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1" "26CBE480BBF08692"]
@@ -191,13 +209,52 @@
 		}
 		{
 			dependencies: ["062B6EADDBCF3508" "55CCC34ED781E6A4"]
-			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."]
+			description: ["The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam. The MV mechanism quests below show what else these machines make."]
 			id: "2BD2E154F53FAA1B"
 			rewards: [{ id: "6DE0003146718931", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "66DB755489248841", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4F7D4A082DF7AEA3", item: "create:mechanical_press", type: "item" } { id: "259551DF2A8D2004", item: "create:mechanical_mixer", type: "item" } { id: "4F940E31D9B1C171", item: "create:basin", type: "item" }]
 			title: "Press and Mixer"
 			x: 14.0d
 			y: 15.75d
+		}
+		{
+			dependencies: ["21C950BFB3BE1AF5" "1D6BBF4E789C2DC9" "6EDE6E1AF8E53AD8"]
+			description: ["An iron ingot between crushing wheels, or andesite alloy in a millstone, makes the grit used in every MV mechanism. Put the item into a millstone by hand, or drop it between the wheels." "" "To automate it, feed a millstone from a chest with a funnel and carry the grit away on a belt. For crushing wheels, run a belt between the wheels and use funnels to feed and collect the grit."]
+			hide_dependency_lines: true
+			id: "5669960207733C0A"
+			rewards: [{ count: 9, id: "5F52E99D68B9E8F5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "1DEAEE3DFD1E8591", item: "create:crushing_wheel", type: "item" } { id: "372D2F2135E16139", item: "create:millstone", type: "item" } { id: "2F9A92758000C6BA", item: "odd:mv_grit", type: "item" }]
+			title: "Crushing Wheels and Millstone"
+			x: 25.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["5669960207733C0A"]
+			description: ["By hand, put two MV mechanism grits into a basin to compact them into a core. Then press the core with a mechanical press. Both steps use rotation, not steam." "" "To automate it, feed grit from a belt into the basin, then move the compacted core under a press. Use a funnel to take the pressed core off the belt."]
+			hide_dependency_lines: true
+			id: "60A0CF29808E31FC"
+			rewards: [{ id: "1AD16E1121F6F18A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "621E873993742E0A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "5580546D85D0586D", item: "create:mechanical_press", type: "item" } { id: "4C5E4C6DD12CDB26", item: "create:basin", type: "item" } { id: "5049CB1CD82A655E", item: "odd:mv_pressed_core", type: "item" }]
+			title: "Press and Basin Compaction"
+			x: 27.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["60A0CF29808E31FC"]
+			description: ["By hand, a mechanical mixer turns a pressed MV mechanism core and steel dust into the blended core that each MV mechanism takes. Put both ingredients in a basin under the mixer and give it rotation." "" "To automate it, feed the ingredients into the basin with funnels and use a funnel to return the blended cores to a belt."]
+			hide_dependency_lines: true
+			id: "0BC755D98AF93F2C"
+			rewards: [{ count: 7, id: "1912F351A9C263CA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "5149E28B06D03014", item: "create:mechanical_mixer", type: "item" } { id: "52762E31FCDC8DB4", item: "odd:mv_blended_core", type: "item" }]
+			title: "Mechanical Mixer"
+			x: 29.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["062B6EADDBCF3508"]
@@ -266,7 +323,7 @@
 			dependencies: ["01B7796DA39E541F"]
 			description: ["Turtles need precision mechanisms here, and turtles run most of the odd machines in this pack." "" "Start with a gold plate. A deployer has to put a cogwheel, a large cogwheel and an iron nugget on it, and it needs all of that five times. Now and then the part breaks and you get scrap." "" "To automate it, set three deployers above a belt, one for each item. Let the belt run in a loop, and let a funnel with a filter take the finished mechanisms off."]
 			id: "2C5D1E14708A6D76"
-			rewards: [{ count: 6, id: "1F905EE8E47BE701", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "1F905EE8E47BE701", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "015EBCFD3B93B2FD", item: "create:precision_mechanism", type: "item" }]
 			title: "Precision Mechanism"
 			x: 18.0d
@@ -307,7 +364,7 @@
 			dependencies: ["05FCCF8A0957FDD0" "7E0E624A0673A35B"]
 			description: ["The diamond upgrade is made of steel plates here, and it needs a gold upgrade."]
 			id: "629D418B0CB05AB5"
-			rewards: [{ count: 2, id: "039876FD16A13506", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "4086BE2AEF33B7CC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "039876FD16A13506", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "42734A7E5EC8BC4D", item: "functionalstorage:diamond_upgrade", type: "item" }]
 			title: "Steel Drawers"
 			x: 16.0d

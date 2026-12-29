@@ -133,7 +133,9 @@ jobs:
           xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism"
 
       - name: Check recipes and progression
-        run: python scripts/check_pack.py
+        run: |
+          python scripts/check_pack.py
+          python scripts/check_pack.py --factory
 
       - name: Run the tests that need a fresh export
         run: python scripts/test_checks.py

@@ -10,9 +10,10 @@
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when one of
-the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
-factory (scripts/checks/forms.py).
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when a recipe
+for an HV or higher field generator takes no field core (scripts/checks/field_core.py), when a form
+stops gating a quest or MV factory item, or when a GregTech machine gate falls under 10 crafts in the
+MV factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
 scripts/checks/recipes.py the adapter for each recipe type. Write a fluid as
@@ -21,6 +22,7 @@ fluid:minecraft:water. Exit code 0 means no problems.
 import argparse
 import os
 import sys
+from itertools import chain
 
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quests"))
 import prices  # noqa: E402
@@ -30,7 +32,18 @@ from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
-from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
+from checks.field_core import field_core_problems  # noqa: E402
+from checks.forms import (  # noqa: E402
+    FORMS,
+    GATES_TODAY,
+    GREGTECH_MACHINES,
+    MACHINE_FORMS,
+    form_problems,
+    lost_quest_items,
+    machine_gate_items,
+    machine_gate_problems,
+)
+from checks.forms_report import print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -66,6 +79,68 @@ def find_key(name, exports):
     sys.exit(f"FAIL: there is no item or fluid {name}")
 
 
+def plastic_etching_problems(exports):
+    """Checks the final GregTech recipes that turn plastic boards into printed boards."""
+    printed_board = "gtceu:plastic_printed_circuit_board"
+    bare_board = "gtceu:plastic_circuit_board"
+    recipes = plastic_etching_recipes(exports.recipes, printed_board)
+    if not recipes:
+        return ["no recipe etches a plastic board into a plastic printed board"]
+
+    return list(chain.from_iterable(
+        plastic_etching_recipe_problems(recipe, bare_board) for recipe in recipes
+    ))
+
+
+def plastic_etching_recipes(recipes, printed_board):
+    return [
+        recipe for recipe in recipes
+        if printed_board in recipe_item_names(recipe_data(recipe).get("outputs", {}))
+    ]
+
+
+def recipe_data(recipe):
+    return recipe.get("json", recipe)
+
+
+def plastic_etching_recipe_problems(recipe, bare_board):
+    input_names = recipe_item_names(recipe_data(recipe).get("inputs", {}))
+    problems = []
+    if bare_board not in input_names:
+        problems.append(f"the plastic printed-board recipe {recipe['id']} does not take a bare plastic board")
+    if any("slate" in name for name in input_names):
+        problems.append(f"the plastic printed-board recipe {recipe['id']} takes a slate")
+    return problems
+
+
+def recipe_item_names(value):
+    """Finds item and tag names inside GregTech's sized and wrapped recipe ingredients."""
+    names = set()
+    pending = [value]
+    while pending:
+        current = pending.pop()
+        names.update(recipe_value_names(current))
+        pending.extend(recipe_children(current))
+    return names
+
+
+def recipe_value_names(value):
+    if not isinstance(value, dict):
+        return set()
+    return {
+        value[key] for key in ("item", "tag")
+        if isinstance(value.get(key), str)
+    }
+
+
+def recipe_children(value):
+    if isinstance(value, dict):
+        return value.values()
+    if isinstance(value, list):
+        return value
+    return ()
+
+
 def print_missing(solver, key):
     nearest, roots = solver.missing_for(key)
     if nearest:
@@ -92,6 +167,7 @@ def station_findings(exports, reach, quest_keys):
     crafts = factory_demand(*prices.cheapest(exports, reach))[1]
     gates = station_gates(pack_without(reach.rules), reach.kinds, quest_keys)
     problems = station_problems(gates, reach.kinds, crafts) + list(form_problems(reach, crafts, quest_keys))
+    problems += list(machine_gate_problems(reach, crafts, quest_keys))
     problems += list(casing_line_problems(reach, crafts, {*MACHINES, *REST}))
     return gates, problems
 
@@ -107,8 +183,10 @@ def check(exports, reach):
     references.check_scripts(os.path.join(ROOT, "kubejs"))
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
+    problems.extend((text, None) for text in plastic_etching_problems(exports))
     quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
+    problems += [(text, None) for text in field_core_problems(reach.rules)]
     gates, station_trouble = station_findings(exports, reach, quest_keys)
     problems += [(text, None) for text in station_trouble]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
@@ -126,6 +204,9 @@ def check(exports, reach):
     print("Stations:")
     for line in gate_lines(gates):
         print(f"  {line}")
+    print("GregTech machine gate evidence:")
+    for form, item_key in machine_gate_items(reach, quest_keys).items():
+        print(f"  {form}: {item_key}")
     print("Quest items:")
     for chapter, title, key in quest_tasks(quests):
         if solver.reaches(key):
@@ -203,7 +284,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
-    mode.add_argument("--form", choices=sorted({**FORMS, **GATES_TODAY}))
+    mode.add_argument("--form", choices=sorted({**FORMS, **GREGTECH_MACHINES, **MACHINE_FORMS, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()

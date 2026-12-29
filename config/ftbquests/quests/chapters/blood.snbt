@@ -5,7 +5,7 @@
 	group: "31DCC8E2D9C456C5"
 	icon: "bloodmagic:altar"
 	id: "095838CBDCD86C11"
-	order_index: 11
+	order_index: 12
 	quest_links: [ ]
 	quests: [
 		{

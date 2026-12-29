@@ -1,0 +1,31 @@
+// Bare phenolic boards are made in single-fluid LV steps.
+ServerEvents.recipes(event => {
+  // Every pair of phenolic boards takes blood. Each assembler step uses one
+  // fluid, as GregTech assemblers have one fluid input. The LV steps keep the
+  // original slate, sawdust, glue, resin and machine-made fluids in the line.
+  event.remove({ output: 'gtceu:phenolic_circuit_board' })
+  event.recipes.gtceu.assembler('odd:phenolic_board_fibre')
+    .itemInputs('2x odd:smoked_sawdust', 'bloodmagic:blankslate')
+    .inputFluids('gtceu:glue 100')
+    .itemOutputs('2x odd:phenolic_board_fibre')
+    .duration(300)
+    .EUt(16)
+  event.recipes.gtceu.assembler('odd:phenolic_board_bonded')
+    .itemInputs('2x odd:phenolic_board_fibre')
+    .inputFluids('odd:molten_resin 250')
+    .itemOutputs('2x odd:phenolic_board_bonded')
+    .duration(300)
+    .EUt(16)
+  event.recipes.gtceu.assembler('odd:phenolic_board_fermented')
+    .itemInputs('2x odd:phenolic_board_bonded')
+    .inputFluids('odd:fermented_mash 100')
+    .itemOutputs('2x odd:phenolic_board_fermented')
+    .duration(300)
+    .EUt(16)
+  event.recipes.gtceu.assembler('odd:phenolic_board')
+    .itemInputs('2x odd:phenolic_board_fermented')
+    .inputFluids('odd:scrubbed_air 100')
+    .itemOutputs('2x gtceu:phenolic_circuit_board')
+    .duration(300)
+    .EUt(16)
+})

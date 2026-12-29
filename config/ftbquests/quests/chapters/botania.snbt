@@ -5,7 +5,7 @@
 	group: "31DCC8E2D9C456C5"
 	icon: "botania:pure_daisy"
 	id: "4F5660F36BEBD8DF"
-	order_index: 10
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
@@ -92,7 +92,7 @@
 			dependencies: ["37FE44D4EED11E54"]
 			description: ["Throw the ingredients on the altar and point a mana spreader at it. When the altar has enough mana, throw one livingrock on it and click it with the wand."]
 			id: "2EEDF4E48BE441BF"
-			rewards: [{ id: "5FE9F2D176850AD6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "4A7686A9F066AC6E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5FE9F2D176850AD6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "28D6D250B819769A", item: "botania:runic_altar", type: "item" }]
 			title: "Runic Altar"
 			x: 14.0d
@@ -107,6 +107,18 @@
 			title: "Elemental Runes"
 			x: 16.0d
 			y: 1.5d
+		}
+		{
+			dependencies: ["086B9B6785323501"]
+			description: ["Every MV pump takes a vial of the brew of speed, and the pack has no other recipe for it. Make vials of mana glass, point a mana spreader at the brewery, and put one vial, a nether wart, sugar and redstone dust into it. When the mana is there, the vial holds the brew. Tick this quest when one does." "" "A hopper cannot fill the brewery, but a turtle can click the items into it one at a time, as it does with the runic altar. Give it a chest of vials, wart, sugar and redstone, a chest for the full vials, and a full mana pool behind the spreader. Every craft takes thousands of mana, so build the flowers first."]
+			id: "21C8E8AE21BE9310"
+			rewards: [{ count: 5, id: "1664A7976288DF28", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "435169456ABD15F8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "3CFDA09B8B299B34", item: "botania:brewery", type: "item" } { id: "2BB91B3B320B078E", type: "checkmark" }]
+			title: "Brewed Speed"
+			x: 16.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["086B9B6785323501" "7CEE3C7926847FDA"]

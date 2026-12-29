@@ -10,10 +10,12 @@ QUESTS = [
           text="GregTech recipes need tools in the crafting grid: a hammer, a file, a wrench and a mortar."),
     quest("wrench", "Wrench", 2, 4.5, item("gtceu:bronze_wrench"), after=["odd2/plate_anvil"],
           text="Wrench machines to rotate them, set their output side or pick them up."),
-    quest("coke_oven", "Coke Oven", 4, 5.25, item("gtceu:coke_oven"), after=["tools", "odd2/coke_bricks"],
-          text=["Your first multiblock. It turns logs into charcoal and coal into coke, and gives creosote as well. Its "
-                "bricks bake over campfires, not in a furnace.",
-                "Do not throw the creosote away. It burns in a liquid boiler and it turns planks into treated wood."]),
+    gate("coke_oven", "Coke Oven", 4, 5.25, item("gtceu:coke_oven"), after=["tools", "odd2/coke_bricks"],
+         text=["The coke oven turns coal into coke oven coke and gives creosote as well. "
+               "Its bricks bake over campfires, not in a "
+               "furnace.",
+               "To automate it, feed coal through an input bus and collect coke from an output bus. Pump creosote from "
+               "the fluid output into a tank for the liquid boiler and treated wood."]),
     quest("pbf", "Primitive Blast Furnace", 8, 3, item("gtceu:primitive_blast_furnace"), after=["coke_oven", "odd2/firebricks"],
           text="Iron and coke go in, steel comes out, slowly. Build a second one next to it as soon as you can. They may "
                "share a wall, and firebricks are cheap once the kiln runs."),
@@ -29,10 +31,21 @@ QUESTS = [
     quest("macerator", "Steam Macerator", 12, 7.5, item("gtceu:lp_steam_macerator"), after=["odd2/plate_anvil"],
           text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
     quest("alloy", "Steam Alloy Smelter", 12, 5.25, item("gtceu:lp_steam_alloy_smelter"), after=["odd2/plate_anvil"],
-          text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
-    quest("forge_hammer", "Steam Forge Hammer", 10, 11.25, item("gtceu:lp_steam_forge_hammer"),
-          after=["odd2/ore_anvil"],
-          text="It crushes cobblestone into gravel, gravel into sand and sand into dust, without your arm. Three ingots become two plates. For whole blocks of metal, a falling anvil does better."),
+          text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of "
+               "copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
+    gate("rock_crusher", "Steam Rock Crusher", 13.5, 8.5, item("odd:crushed_rock", 16),
+         after=["boiler", "odd2/ore_anvil", "odd2/diamonds"], hide_lines=True,
+         text=["The steam rock crusher turns cobblestone into crushed rock. The forged steel plate recipe needs it, and "
+               "nothing else makes this batch.",
+               "To automate it, feed cobblestone from a chest into the crusher and collect crushed rock below it with "
+               "a hopper. Give the crusher steam from a boiler."]),
+    gate("forge_hammer", "Steam Forge Hammer", 24, 9, item("odd:forged_steel_plate", 16),
+         after=["coke_oven", "rock_crusher", "steel", "odd2/diamonds"], hide_lines=True,
+         text=["The forge hammer makes a forged steel plate from steel, coke oven coke and crushed rock. "
+               "A crafting grid cannot "
+               "make this plate.",
+               "To automate it, feed all three items from filtered chests into the steam forge hammer and collect the "
+               "plates from its output. Keep the coke oven and rock crusher stocked, because every plate takes both."]),
     quest("compressor", "Steam Compressor", 10, 4.5, item("gtceu:lp_steam_compressor"),
           after=["boiler", "sifting/dust"],
           text="It presses fireclay for your firebricks, and it makes blocks and plates of softer things. The kiln waits for this machine."),
@@ -76,7 +89,29 @@ QUESTS = [
     quest("mechanical_press", "Press and Mixer", 14, 15.75,
           [item("create:mechanical_press"), item("create:mechanical_mixer"), item("create:basin")],
           after=["water_wheel", "odd2/plate_anvil"],
-          text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."),
+          text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam. "
+               "The MV mechanism quests below show what else these machines make."),
+    gate("create_grinding", "Crushing Wheels and Millstone", 25, 5,
+         [item("create:crushing_wheel", 2), item("create:millstone"), item("odd:mv_grit")],
+         after=["crafters", "pbf", "odd2/firebricks"], hide_lines=True,
+         text=["An iron ingot between crushing wheels, or andesite alloy in a millstone, makes the grit used in every "
+               "MV mechanism. Put the item into a millstone by hand, or drop it between the wheels.",
+               "To automate it, feed a millstone from a chest with a funnel and carry the grit away on a belt. For "
+               "crushing wheels, run a belt between the wheels and use funnels to feed and collect the grit."]),
+    gate("create_press", "Press and Basin Compaction", 27, 5,
+         [item("create:mechanical_press"), item("create:basin"), item("odd:mv_pressed_core")],
+         after=["create_grinding"], hide_lines=True,
+         text=["By hand, put two MV mechanism grits into a basin to compact them into a core. Then press the core "
+               "with a mechanical press. Both steps use rotation, not steam.",
+               "To automate it, feed grit from a belt into the basin, then move the compacted core under a press. "
+               "Use a funnel to take the pressed core off the belt."]),
+    gate("create_mixer", "Mechanical Mixer", 29, 5,
+         [item("create:mechanical_mixer"), item("odd:mv_blended_core")],
+         after=["create_press"], hide_lines=True,
+         text=["By hand, a mechanical mixer turns a pressed MV mechanism core and steel dust into the blended core "
+               "that each MV mechanism takes. Put both ingredients in a basin under the mixer and give it rotation.",
+               "To automate it, feed the ingredients into the basin with funnels and use a funnel to return the "
+               "blended cores to a belt."]),
     quest("fan", "Encased Fan", 6, 13.5, item("create:encased_fan"), after=["water_wheel"],
           text=["Air that blows through water washes crushed ore. It gives purified ore, and every other piece gives two "
                 "nuggets as well, which an ore washer does not do.",

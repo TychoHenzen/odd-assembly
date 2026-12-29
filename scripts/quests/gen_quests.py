@@ -36,22 +36,31 @@ SPAWN_EXPANSION_QUESTS = {
 }
 
 
+def is_coin_reward(entry):
+    return entry["type"] == "item" and entry["item"].startswith("odd:") and entry["item"].endswith("_coin")
+
+
+def expansion_quest(chapter, key, quests):
+    matching = [entry for entry in quests if entry["key"] == key]
+    if len(matching) != 1:
+        raise ValueError(f"{chapter}/{key}: expected one spawn expansion quest, found {len(matching)}")
+    return matching[0]
+
+
+def with_expansion_reward(rewards, quest_name, tier):
+    others = [entry for entry in rewards if not is_coin_reward(entry)]
+    if len(others) == len(rewards):
+        raise ValueError(f"{quest_name}: expected a generated coin reward")
+    return [*others, command(f"/execute as {{p}} run odd_spawn_claim {tier}")]
+
+
 def add_spawn_expansion_rewards(modules):
     """Make each named tier reward grant its coins and expand the boundary in one claim."""
     for (chapter, key), tier in SPAWN_EXPANSION_QUESTS.items():
         if chapter not in modules:
             continue
-        matching = [entry for entry in modules[chapter].QUESTS if entry["key"] == key]
-        if len(matching) != 1:
-            raise ValueError(f"{chapter}/{key}: expected one spawn expansion quest, found {len(matching)}")
-        quest = matching[0]
-        coin_rewards = [entry for entry in quest["rewards"]
-                        if entry["type"] == "item" and entry["item"].startswith("odd:")
-                        and entry["item"].endswith("_coin")]
-        if not coin_rewards:
-            raise ValueError(f"{chapter}/{key}: expected a generated coin reward")
-        quest["rewards"] = [entry for entry in quest["rewards"] if entry not in coin_rewards]
-        quest["rewards"].append(command(f"/execute as {{p}} run odd_spawn_claim {tier}"))
+        quest = expansion_quest(chapter, key, modules[chapter].QUESTS)
+        quest["rewards"] = with_expansion_reward(quest["rewards"], f"{chapter}/{key}", tier)
 
 
 def qid(*parts):
@@ -79,7 +88,9 @@ def fields_snbt(fields):
 
 def dependency(chapter, name):
     """Turns "key" or "chapter/key" into (chapter, key)."""
-    return tuple(name.split("/", 1)) if "/" in name else (chapter, name)
+    if "/" in name:
+        return tuple(name.split("/", 1))
+    return chapter, name
 
 
 def task_snbt(chapter, quest, index):
