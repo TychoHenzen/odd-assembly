@@ -236,7 +236,7 @@
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core. The arms take pistons, and a piston takes a forged plunger and an etched rod." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			hide_dependency_lines: true
 			id: "4E04E8E9E5E420F4"
-			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "30FF225B90E5DC54", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "1C025A55173BE34B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]
@@ -268,7 +268,7 @@
 			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
-			rewards: [{ count: 4, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
