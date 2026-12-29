@@ -6,7 +6,6 @@ const Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
 const BlockHit = Java.loadClass('net.minecraft.world.phys.BlockHitResult');
 const Direction = Java.loadClass('net.minecraft.core.Direction');
 const padActions = {pad: null, since: 0, done: false};
-
 function receive(stage, data) {
     if (stage === 'former-mine') {
         if (!padActions.placed) throw new Error('no former placement sent');
@@ -15,7 +14,10 @@ function receive(stage, data) {
         return;
     }
     const x = data.getInt('x'), y = data.getInt('y'), z = data.getInt('z');
-    padActions.pad = {stage: stage, x: x, y: y, z: z};
+    padActions.pad = {
+        stage: stage, x: x, y: y, z: z,
+        standX: data.getInt('standX'), standZ: data.getInt('standZ'),
+    };
     padActions.since = global.oddSpawnClient.ticks();
     if (stage === 'former') global.oddSpawnFormer.closeBook();
 }

@@ -16,19 +16,19 @@ function blockId(level, [x, y, z]) {
     return String(Registries.BLOCK.getKey(block));
 }
 
-function measure(player, {x, y, z}) {
+function measure(player, {x, y, z, standX, standZ}) {
     const level = player.level;
     const playerAt = [player.getX(), player.getY(), player.getZ()];
     const hand = String(player.mainHandItem.id);
     const support = blockId(level, [x, y - 1, z]);
     const place = blockId(level, [x, y, z]);
     const mine = blockId(level, [x, y, z + 1]);
-    const expected = [x - 0.5, y, z + 0.5];
+    const expected = [standX + 0.5, y, standZ + 0.5];
     const close = playerAt.every((coord, i) =>
         Math.abs(coord - expected[i]) < 0.4);
     return {
         close: close, hand: hand, support: support, place: place, mine: mine,
-        playerAt: playerAt, hitAt: [x + 0.5, y, z + 0.5],
+        playerAt: playerAt, standAt: expected, hitAt: [x + 0.5, y, z + 0.5],
     };
 }
 
