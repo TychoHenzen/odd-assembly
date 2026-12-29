@@ -72,7 +72,8 @@ ServerEvents.recipes(event => {
     '#forge:small_gears/aluminium', 'gtceu:mv_electric_motor'
   ]).id('odd:smithing/mv_electric_piston')
   event.recipes.gtceu.assembler('odd:mv_electric_piston')
-    .itemInputs('odd:sawn_aluminium_rod', 'odd:etched_rod', 'odd:forged_plunger',
+    .itemInputs(
+      'odd:sawn_aluminium_rod', 'odd:etched_rod', 'odd:forged_plunger',
       '2x gtceu:copper_single_cable', '3x #forge:plates/aluminium',
       '#forge:small_gears/aluminium', 'gtceu:mv_electric_motor')
     .itemOutputs('gtceu:mv_electric_piston')

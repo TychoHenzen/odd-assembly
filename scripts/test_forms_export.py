@@ -37,10 +37,7 @@ class FormExportTest(unittest.TestCase):
     def test_without_each_form_a_player_cannot_reach_its_part_or_what_the_part_makes(self):
         # E1: removing every recipe of the form leaves a quest item out of reach.
         for form, part, _, _, _, thing in GATES:
-            if form in {"mechanical saw", "deployer", "item drain", "fan haunting"}:
-                self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(part), form)
-            else:
-                self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
+            self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form), form)
             self.assertFalse(self.reach.solver(forms.rules_without(self.reach, form)).reaches(thing), form)
 
     def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
@@ -64,16 +61,6 @@ class FormExportTest(unittest.TestCase):
                 self.assertFalse(without.reaches("gtceu:mv_machine_casing"))
                 self.assertTrue(any(not without.reaches(item) for item in factory_items))
                 self.assertGreaterEqual(casing_line.crafts_of(mechanic, crafts), forms.MIN_CRAFTS)
-
-    def test_the_existing_create_gates_still_gate_the_factory(self):
-        factory_items = {*factory.MACHINES, *factory.REST}
-        crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]
-        for form in forms.CREATE_FACTORY_GATES:
-            without = self.reach.solver(forms.rules_without(self.reach, form))
-            with self.subTest(form):
-                self.assertTrue(self.lost(form), form)
-                self.assertTrue(any(not without.reaches(item) for item in factory_items))
-                self.assertGreater(forms.crafts_of(self.reach, form, crafts), 0)
 
     def test_each_gregtech_machine_gates_a_quest_item_and_ten_factory_crafts(self):
         crafts = factory.factory_demand(*prices.cheapest(self.exports, self.reach))[1]

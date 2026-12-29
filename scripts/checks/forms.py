@@ -1,12 +1,9 @@
 """Crafting forms and what becomes unreachable without them."""
 from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
 from checks.factory import MACHINES, REST, chance_crafts
+from checks.create_forms import CREATE_FORMS
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-CREATE_FACTORY_GATES = (
-    'sequenced assembly', 'create item application', 'mechanical saw', 'deployer',
-    'item drain', 'fan haunting',
-)
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -16,10 +13,6 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
-    "mechanical saw": {"create:cutting"},
-    "deployer": {"create:deploying"},
-    "item drain": {"create:emptying"},
-    "fan haunting": {"create:haunting"},
     "charger": {"ae2:charger"},
     "crafts in water": {"ae2:transform"},
     "entropy manipulator": {"ae2:entropy"},
@@ -35,6 +28,7 @@ FORMS = {
     "botania brewery": {"botania:brew"},
     "botania marimorphosis": {"botania:marimorphosis"},
 }
+FORMS.update(CREATE_FORMS)
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.

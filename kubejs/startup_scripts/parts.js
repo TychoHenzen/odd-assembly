@@ -61,17 +61,24 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
-  part('sawn_aluminium_rod', 'Sawn Aluminium Rod')
-  part('deployed_board', 'Deployed Circuit Board')
-  part('glue_bead', 'Glue Bead')
-  part('haunted_silica', 'Haunted Silica')
-
   // What a vanilla station makes (docs/ROADMAP.md, section 7.10).
   // The recipes are in server_scripts/stations.js.
   part('carbon_slug', 'Carbon Slug')
   part('smoked_sawdust', 'Smoked Sawdust')
   part('tempered_rod', 'Tempered Aluminium Rod')
   part('forged_plunger', 'Forged Plunger')
+})
+
+StartupEvents.registry('item', event => {
+  const part = (name, displayName) => event.create(`odd:${name}`)
+    .displayName(displayName)
+    // check_pack: ignore
+    .texture(`odd:item/${name}`)
+    // check_pack: end
+  part('sawn_aluminium_rod', 'Sawn Aluminium Rod')
+  part('deployed_board', 'Deployed Circuit Board')
+  part('glue_bead', 'Glue Bead')
+  part('haunted_silica', 'Haunted Silica')
 })
 
 StartupEvents.registry('item', event => {

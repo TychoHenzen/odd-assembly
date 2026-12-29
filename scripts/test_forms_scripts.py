@@ -6,6 +6,7 @@ import unittest
 import form_scripts
 from checks import forms, world
 from form_fixtures import ROOT, script
+from test_create_gates import CreateGateTest  # noqa: F401
 
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
@@ -42,20 +43,6 @@ class FormScriptsTest(unittest.TestCase):
         anvil = script("lychee.js")
         self.assertIn("landing_block: 'minecraft:coal_block'", anvil)
         self.assertIn("lycheeDrop('odd:carbon_sheet', 8)", anvil)
-
-    def test_create_gates_make_their_parts_in_their_own_forms(self):
-        create = script("create.js")
-        gates = {
-            "mechanical saw": ("create:cutting", "odd:sawn_aluminium_rod"),
-            "deployer": ("create:deploying", "odd:deployed_board"),
-            "item drain": ("create:emptying", "odd:glue_bead"),
-            "fan haunting": ("create:haunting", "odd:haunted_silica"),
-        }
-        for form, (kind, part) in gates.items():
-            with self.subTest(form):
-                self.assertIn(kind, forms.FORMS[form])
-                self.assertIn(f"type: '{kind}'", create)
-                self.assertIn(part, create)
 
     def test_each_station_of_blood_magic_makes_its_part_in_a_recipe_of_its_own_type(self):
         for form, part in (("alchemy table", "oiled_bearing"), ("alchemy array", "etched_rod"),

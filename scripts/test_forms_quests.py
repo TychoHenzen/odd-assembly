@@ -55,19 +55,6 @@ class FormQuestTest(unittest.TestCase):
             for gate in gates:
                 self.assertIn(gate, after, f"{chapter}/{key}")
 
-    def test_create_gates_explain_hand_use_and_automation(self):
-        expected = {
-            "sawn_rod": ("mechanical saw", "aluminium rod", "funnel"),
-            "deployed_board": ("deployer", "gold foil", "funnel"),
-            "glue_bead": ("item drain", "glue", "empty buckets"),
-            "haunted_silica": ("fan", "soul fire", "funnel"),
-        }
-        for key, words in expected.items():
-            text = " ".join(self.quest_of("mv", key)["text"]).lower()
-            with self.subTest(key):
-                for word in words:
-                    self.assertIn(word, text)
-                self.assertIn("to automate it", text)
     def test_a_hidden_line_is_only_used_where_a_crossing_cannot_be_avoided(self):
         hidden = [key for key in ("good_circuit", "mv_casing", "mv_pump", "mv_sensor")
                   if self.quest_of("mv", key)["hide_lines"]]
