@@ -47,7 +47,8 @@ from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main ru
 from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
-from test_machine_gates import MachineGateExportTest, MachineGateScriptsTest  # noqa: E402, F401
+from test_machine_gate_export import MachineGateExportTest  # noqa: E402, F401
+from test_machine_gates import MachineGateScriptsTest  # noqa: E402, F401
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)

@@ -13,9 +13,12 @@ StartupEvents.registry('block', event => {
     .tagBlock(`minecraft:mineable/${tool}`)
   // check_pack: end
 
-  block('unfired_coke_bricks', 'Unfired Coke Oven Bricks', 'gravel', 'shovel', 0.8)
+  block('unfired_coke_bricks', 'Unfired Coke Oven Bricks',
+    'gravel', 'shovel', 0.8)
     .textureAll(face('unfired_coke_bricks'))
-  block('unfired_firebricks', 'Unfired Firebricks', 'gravel', 'shovel', 0.8).textureAll(face('unfired_firebricks'))
+  block('unfired_firebricks', 'Unfired Firebricks',
+    'gravel', 'shovel', 0.8)
+    .textureAll(face('unfired_firebricks'))
   block('clad_steel', 'Explosion-Clad Steel', 'metal', 'pickaxe', 4).textureAll(face('clad_steel'))
   block('wiring_harness', 'Wiring Harness', 'metal', 'pickaxe', 1.5).textureAll(face('wiring_harness'))
   block('crystal_bed', 'Crystal Bed', 'stone', 'pickaxe', 1.5).textureAll(face('crystal_bed'))
