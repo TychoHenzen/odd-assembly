@@ -1,5 +1,5 @@
 from field_quests import FIELD_QUESTS
-from quest_data import gate, item, quest
+from quest_data import gate, item, quest, route
 
 TITLE = "7. High Voltage"
 ICON = "gtceu:hv_machine_hull"
@@ -21,6 +21,22 @@ QUESTS = [
                 "coins of this tier.",
                 "Chromium comes from chromite, which only an orechid grows, so start that supply before you "
                 "build the machines."]),
+    quest("hv_emitter", "HV Emitter", 1.5, 6, item("gtceu:hv_emitter"),
+          after=["hv_hull", "botania/infusion", "blood/apprentice_orb", "odd2/runes"],
+          text=["The HV emitter takes a seasonal rune and a reinforced slate. Make the rune on the runic altar "
+                "with the turtle program runes, then feed the slate and ingredients into the blood altar with "
+                "pipes. The assembler finishes the emitter."]),
+    quest("plastic_board", "Plastic Circuit Board", 1.5, 8, item("gtceu:plastic_circuit_board"),
+          after=["hv_hull", "mv/polyethylene", "odd2/runes"],
+          text=["A chemical reactor or large chemical reactor makes two boards from polyethylene plates, copper "
+                "foils, sulfuric acid and a reinforced slate. Keep the altar supplied with pipes, and route the "
+                "boards out of the reactor into your circuit line."]),
+    route("gold_cable", "Gold Cable", 1.5, 9.75, item("gtceu:gold_single_cable"),
+          after=["mv/polyethylene", "hv_hull"],
+          text=["Drop bare gold wire into a one-block-deep pool of liquid polyethylene. Each wire soaks for two "
+                "seconds and comes out as gold cable, the cable of HV machines. A bucket treats about eight wires.",
+                "A turtle running dip gold or a Create spout can keep the pool supplied. The bucket comes from "
+                "the same polyethylene that GregTech makes for the rest of the tier."]),
     quest("hv_motor", "HV Motor", 5.5, 0, item("gtceu:hv_electric_motor", 2),
           after=["stainless", "odd2/magnet_supply"],
           text=["An HV motor takes a magnetic steel rod, two stainless steel rods, four double electrum wires "

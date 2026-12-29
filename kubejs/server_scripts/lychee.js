@@ -118,6 +118,11 @@ ServerEvents.recipes(event => {
   ;['tin', 'copper', 'red_alloy'].forEach(metal =>
     dip(`dip_${metal}_cable`, { item: `gtceu:${metal}_single_wire` }, 'odd:latex', 2,
       [lycheeDrop(`gtceu:${metal}_single_cable`), lycheeDrain(3)]))
+  event.shapeless('odd:polyethylene_bucket', ['gtceu:polyethylene_bucket'])
+    .id('odd:lychee/polyethylene_bucket')
+  event.remove({ output: 'gtceu:gold_single_cable' })
+  dip('dip_gold_cable', { item: 'gtceu:gold_single_wire' }, 'odd:polyethylene', 2,
+    [lycheeDrop('gtceu:gold_single_cable'), lycheeDrain(8)])
   dip('soak_treated_wood', { tag: 'minecraft:planks' }, 'gtceu:creosote', 3,
     [lycheeDrop('gtceu:treated_wood_planks'), lycheeDrain(8)])
   dip('quench_kanthal', { item: 'gtceu:hot_kanthal_ingot' }, 'minecraft:water', 8,

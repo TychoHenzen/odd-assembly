@@ -62,9 +62,36 @@ class HighVoltageTest(unittest.TestCase):
             self.assertIn(before, self.quest(chapter, key)["after"], f"{chapter}/{key}")
         known = {entry["key"] for entry in self.modules["hv"].QUESTS} | {
             "mv/milestone", "odd2/magnet_supply", "sifting/compressed_rest", "steam/blaze_burner",
-            "botania/infusion", "blood/apprentice_orb", "mv/mv_circuit_assembler", "mv/polyethylene"}
+            "botania/infusion", "blood/apprentice_orb", "odd2/runes", "mv/mv_circuit_assembler",
+            "mv/polyethylene"}
         for entry in self.modules["hv"].QUESTS:
             self.assertLessEqual(set(entry["after"]), known, entry["key"])
+
+    def test_hv_quests_teach_emitters_boards_and_gold_cable_automation(self):
+        emitter = self.quest("hv", "hv_emitter")
+        board = self.quest("hv", "plastic_board")
+        cable = self.quest("hv", "gold_cable")
+        self.assertEqual(self.needs("hv", "hv_emitter"), ["gtceu:hv_emitter"])
+        self.assertEqual(self.needs("hv", "plastic_board"), ["gtceu:plastic_circuit_board"])
+        self.assertEqual(self.needs("hv", "gold_cable"), ["gtceu:gold_single_cable"])
+        self.assertIn("runic altar", " ".join(emitter["text"]))
+        self.assertIn("pipes", " ".join(emitter["text"]))
+        self.assertIn("chemical reactor", " ".join(board["text"]))
+        self.assertIn("dip gold", " ".join(cable["text"]))
+        self.assertIn("spout", " ".join(cable["text"]))
+        self.assertIn("odd2/runes", emitter["after"])
+
+    def test_gold_cable_uses_only_the_polyethylene_pool(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "kubejs", "server_scripts", "lychee.js"), encoding="utf-8") as source:
+            lychee = source.read()
+        with open(os.path.join(root, "kubejs", "data", "computercraft", "lua", "rom", "programs",
+                               "turtle", "dip.lua"), encoding="utf-8") as source:
+            turtle = source.read()
+        self.assertIn("event.remove({ output: 'gtceu:gold_single_cable' })", lychee)
+        self.assertIn("dip('dip_gold_cable'", lychee)
+        self.assertIn('pool = "odd:polyethylene"', turtle)
+        self.assertIn('input = "gtceu:gold_single_wire"', turtle)
 
     def stall(self):
         """Builds the High Voltage shop with every item priced at 900, and returns it with what it sells."""
