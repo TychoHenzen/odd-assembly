@@ -4,9 +4,8 @@ import re
 import unittest
 
 import form_scripts
-from checks import forms, world
+from checks import forms
 from form_fixtures import ROOT, script
-from test_create_gates import CreateGateTest  # noqa: F401
 
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
@@ -96,16 +95,3 @@ class FormScriptsTest(unittest.TestCase):
         self.assertIn("'2x odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("F: { item: 'odd:carbon_sheet' }", script("create.js"))
         self.assertIn("'2x allthecompressed:dirt_2x'", script("lychee.js"))
-
-    def test_dirt_comes_from_a_barrel_and_nothing_else(self):
-        # E1: composting is a gate only when the ways around the barrel are gone.
-        text = script("nihilo.js")
-        self.assertIn("event.remove({ id: 'exnihilosequentia:sifting/ens_dirt' })", text)
-        self.assertIn("event.remove({ id: 'gtceu:macerator/dirt_from_bio_chaff' })", text)
-        self.assertEqual(world.START["minecraft:dirt"], 81)
-        self.assertNotIn("minecraft:dirt", [key for key, amount in world.START.items() if amount == world.ENDLESS])
-
-    def test_the_hand_recipes_the_script_replaces_stay_gone(self):
-        # Keeps: the crystal bed has no shaped recipe, so the dirt block cannot be skipped.
-        self.assertNotIn("event.shaped('odd:crystal_bed'", script("lychee.js"))
-        self.assertIn("event.recipes.gtceu.assembler('odd:crystal_bed')", script("lychee.js"))

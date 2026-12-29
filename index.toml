@@ -522,7 +522,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
-hash = "63291390a75baa0f14ef9e04825b185f31dd9a7588fcebea79f2099ab6b872bf"
+hash = "c3cbab5bd2f9be582c887c9acd8658def51f8abbf45e32f70c87b47c974c96ba"
 
 [[files]]
 file = "kubejs/server_scripts/storage.js"
@@ -546,7 +546,7 @@ hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
 
 [[files]]
 file = "kubejs/startup_scripts/create_parts.js"
-hash = "efd1640728e09b5d7f92f8bcba0f444b4170e4b227eed7e9ecd6c83271df1549"
+hash = "df281037dd1da4f72f698e98be915d6b67c4deb6c7ce4e46cfd9e3758fb3bdcd"
 
 [[files]]
 file = "kubejs/startup_scripts/field_parts.js"
@@ -566,7 +566,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "c1849afe2763b80ca1fc5a847b6c6d5913b48b19fe2c71aacf00d102d5b14296"
+hash = "696d6152860dc47756d819b78f3d690f2adddcf2ed5da5043631c32f3ae8b7fa"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

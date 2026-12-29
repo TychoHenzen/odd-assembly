@@ -70,18 +70,6 @@ StartupEvents.registry('item', event => {
 })
 
 StartupEvents.registry('item', event => {
-  const part = (name, displayName) => event.create(`odd:${name}`)
-    .displayName(displayName)
-    // check_pack: ignore
-    .texture(`odd:item/${name}`)
-    // check_pack: end
-  part('sawn_aluminium_rod', 'Sawn Aluminium Rod')
-  part('deployed_board', 'Deployed Circuit Board')
-  part('glue_bead', 'Glue Bead')
-  part('haunted_silica', 'Haunted Silica')
-})
-
-StartupEvents.registry('item', event => {
   const plate = (name, displayName) => event
     .create(`odd:${name}`)
     .displayName(displayName)

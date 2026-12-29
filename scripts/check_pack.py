@@ -32,7 +32,8 @@ from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
 from checks.field_core import field_core_problems  # noqa: E402
-from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
+from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items  # noqa: E402
+from checks.forms_report import print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
