@@ -39,6 +39,7 @@ from checks.forms import (  # noqa: E402
     MACHINE_FORMS,
     form_problems,
     lost_quest_items,
+    machine_gate_items,
     machine_gate_problems,
 )
 from checks.forms_report import print_form_crafts  # noqa: E402
@@ -139,6 +140,9 @@ def check(exports, reach):
     print("Stations:")
     for line in gate_lines(gates):
         print(f"  {line}")
+    print("GregTech machine gate evidence:")
+    for form, item_key in machine_gate_items(reach, quest_keys).items():
+        print(f"  {form}: {item_key}")
     print("Quest items:")
     for chapter, title, key in quest_tasks(quests):
         if solver.reaches(key):

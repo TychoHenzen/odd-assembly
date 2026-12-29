@@ -71,6 +71,8 @@ class FormMechanismTest(unittest.TestCase):
         reach.kinds["t:hammer/wool"] = "gtceu:forge_hammer"
         with mock.patch.dict(forms.GREGTECH_MACHINES,
                              {"steam forge hammer": {"gtceu:forge_hammer"}}, clear=True):
+            self.assertEqual(forms.machine_gate_items(reach, ["t:wool", "t:pump"]),
+                             {"steam forge hammer": "t:wool"})
             self.assertEqual(list(forms.machine_gate_problems(
                 reach, {"t:hammer/wool": 12}, ["t:wool", "t:pump"])), [])
 

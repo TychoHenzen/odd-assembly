@@ -46,6 +46,17 @@ def lost_quest_items(reach, form, quest_keys):
     return lost_between(reach.solver(reach.rules), reach.solver(rules_without(reach, form)), quest_keys)
 
 
+def machine_gate_items(reach, quest_keys):
+    """One quest item that each GregTech machine makes unreachable without its recipes."""
+    whole = reach.solver(reach.rules)
+    items = {}
+    for form in GREGTECH_MACHINES:
+        lost = lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys)
+        if lost:
+            items[form] = lost[0]
+    return items
+
+
 def factory_gate_problems(without, form):
     if all(without.reaches(item) for item in FACTORY_ITEMS):
         yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
@@ -70,10 +81,9 @@ def form_problems(reach, crafts, quest_keys):
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
 def machine_gate_problems(reach, crafts, quest_keys):
-    whole = reach.solver(reach.rules)
+    gated_items = machine_gate_items(reach, quest_keys)
     for form in GREGTECH_MACHINES:
-        without = reach.solver(rules_without(reach, form))
-        if not lost_between(whole, without, quest_keys):
+        if form not in gated_items:
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
