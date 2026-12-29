@@ -46,7 +46,7 @@
 			dependencies: ["2C5D1E14708A6D76" "1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
 			description: ["Turtles place blocks, drop items and use tools, so they can run most odd crafts of this pack. Each one takes a precision mechanism." "" "This pack adds seven programs to every turtle. The program field builds fields, tend looks after kilns and crystals, dip works a pool, blast and strike use explosions and lightning, runes fills the runic altar and latex empties the tree taps. Type the name alone and most of them tell you how to use them." "" "They are plain text files that you can read and copy. A program that does two of these jobs in turn is yours to write." "" "Turtles burn coal to move. The programs take it from the supply chest."]
 			id: "7CEE3C7926847FDA"
-			rewards: [{ id: "2AB731F1782F0C2F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "0FA4534369B651E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "2AB731F1782F0C2F", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "0FA4534369B651E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			size: 1.25d
 			tasks: [{ id: "2974001D4C49A236", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Turtle"
@@ -134,7 +134,7 @@
 			dependencies: ["0D74A2ED54DA457A" "58C98B926297F2C6"]
 			description: ["For assemblers, circuit assemblers, laser engravers, scanners and polarizers." "" "It is made of quartz glass, ten redstone blocks and four computers, and a charged certus crystal is the catalyst. The computers are the ones that you know from the turtles." "" "The next thunderstorm decides when you get your first MV assembler. Collect crystals early."]
 			id: "008042C53A23E80F"
-			rewards: [{ count: 5, id: "6FEE120B28D1B918", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "6FBD6093B0ABEDE5", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "6FEE120B28D1B918", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "6FBD6093B0ABEDE5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3A3994E87BF029BB", item: "odd:logic_core", type: "item" }]
 			title: "Logic Core"
 			x: 8.0d
@@ -167,7 +167,7 @@
 			description: ["The layout is the one of the cupronickel coil, with kanthal windings and a copper ingot as the catalyst. The blast furnace becomes hotter and wastes less energy on everything it could do before."]
 			id: "34273E600E58D09C"
 			optional: true
-			rewards: [{ count: 37, id: "4E68709E9FB82A63", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "3322D422575936EA", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 37, id: "4E68709E9FB82A63", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			size: 1.25d
 			tasks: [{ count: 12L, id: "3779024D1209B694", item: "odd:kanthal_winding", type: "item" } { count: 16L, id: "4AFBA2E5DB8DBD44", item: "gtceu:kanthal_coil_block", type: "item" }]
 			title: "Kanthal Coils"

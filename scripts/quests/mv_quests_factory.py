@@ -52,11 +52,10 @@ FACTORY_QUESTS = [
           text="The sensor takes a rune of water and a rune of earth. An assembler makes it, and so do your hands.",
           hide_lines=True),
     quest("mv_motor", "MV Motor", 4, 9.5, item("gtceu:mv_electric_motor", 2),
-          after=["odd2/magnet_supply", "temper", "bearing"],
-          text="Only an assembler makes the motor. It takes a tempered rod from a blast furnace and an oiled bearing "
-               "from the alchemy table. The steel rod inside has to be magnetic, and only lightning can do that at "
-               "this tier, from the sky or from a Tesla coil. Motors go into everything, so make them in batches of "
-               "sixteen."),
+          after=["odd2/magnet_supply", "temper", "bearing", "electromagnetic_separator"],
+          text="Only an assembler makes the motor. It takes a tempered rod, an oiled bearing from the alchemy table, "
+               "and separated magnetite. Lightning from the sky or a Tesla coil magnetizes the steel rod. "
+               "Motors go into everything, so make them in batches of sixteen."),
     gate("plant_fibre", "Plant Fibre", 4.5, 11.75, item("odd:plant_fibre", 8),
          after=["island/crook", "island/string_mesh"],
          text=["A pump seals with plant fibre, and only a crook strips it. Break a jungle leaf block with a crook: "
