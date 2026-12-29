@@ -9,7 +9,7 @@ const padActions = {pad: null, since: 0, done: false};
 
 function receive(stage, data) {
     const x = data.getInt('x'), y = data.getInt('y'), z = data.getInt('z');
-    padActions.pad = {stage, x, y, z};
+    padActions.pad = {stage: stage, x: x, y: y, z: z};
     padActions.since = global.oddSpawnClient.ticks();
 }
 
@@ -52,5 +52,7 @@ function advance(player, ticks) {
     mine(mode, pad, age);
 }
 
-global.oddSpawnActions = {receive, advance, done: () => padActions.done};
+global.oddSpawnActions = {
+    receive: receive, advance: advance, done: () => padActions.done,
+};
 })();

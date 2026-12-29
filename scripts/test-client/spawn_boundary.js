@@ -7,7 +7,7 @@ function log(message) {
 }
 
 function send(player, stage) {
-    player.sendData(probeChannel, {stage});
+    player.sendData(probeChannel, {stage: stage});
 }
 
 function fail(error) {
@@ -15,7 +15,9 @@ function fail(error) {
     log('FAILED ' + error);
 }
 
-global.oddSpawnClient = {log, send, ticks: () => state.ticks};
+global.oddSpawnClient = {
+    log: log, send: send, ticks: () => state.ticks,
+};
 
 NetworkEvents.dataReceived(probeChannel, event => {
     const stage = String(event.data.getString('stage'));

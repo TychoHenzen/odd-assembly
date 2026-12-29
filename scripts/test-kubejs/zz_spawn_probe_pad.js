@@ -50,7 +50,9 @@ function seed(player, previous) {
         actions(player, pad) !== 'minecraft:air/minecraft:dirt') {
         throw new Error('could not seed identical valid survival actions');
     }
-    player.sendData(channel, {stage: previous ? 'outside' : 'inside', ...pad});
+    const stage = previous ? 'outside' : 'inside';
+    const {x, y, z} = pad;
+    player.sendData(channel, {stage: stage, x: x, y: y, z: z});
     return pad;
 }
 
@@ -64,5 +66,5 @@ function verify(player, pad, stage) {
     console.info('ODD_SPAWN_PROBE PASS ' + stage + ' placement and mining');
 }
 
-global.oddSpawnProbePad = {seed, verify};
+global.oddSpawnProbePad = {seed: seed, verify: verify};
 })();

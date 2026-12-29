@@ -12,9 +12,10 @@ const tiers = [
 ];
 const progress = {index: 0, before: null};
 function find(list, matches) {
+    let candidate;
     for (let i = 0; i < list.size(); i++) {
-        const item = list.get(i);
-        if (matches(item)) return item;
+        candidate = list.get(i);
+        if (matches(candidate)) return candidate;
     }
     return null;
 }
@@ -33,7 +34,7 @@ function selectedReward(file, tier) {
     if (String(reward.getCodeString()) !== tier.reward) {
         throw new Error(tier.chapter + ' reward ID changed');
     }
-    return {quest, reward, tier, data: file.selfTeamData};
+    return {quest: quest, reward: reward, tier: tier, data: file.selfTeamData};
 }
 
 function coinCounts(player, tier) {
@@ -86,5 +87,5 @@ function advance(player) {
     finishClaim(player, selected);
 }
 
-global.oddSpawnRewards = {advance};
+global.oddSpawnRewards = {advance: advance};
 })();

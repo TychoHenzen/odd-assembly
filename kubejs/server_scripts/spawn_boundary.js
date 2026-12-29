@@ -69,8 +69,8 @@ function boundaryMessage(source, tier, claim) {
   return 1
 }
 ServerEvents.commandRegistry(event => {
-  const commands = event.commands
-  for (const name of ['odd_spawn_expand', 'odd_spawn_claim']) {
+  const commands = event.commands;
+  ['odd_spawn_expand', 'odd_spawn_claim'].forEach(name => {
     const claim = name === 'odd_spawn_claim'
     let line = commands.literal(name)
     for (const tier of Object.keys(SPAWN_BOUNDARY_TIERS)) {
@@ -78,7 +78,7 @@ ServerEvents.commandRegistry(event => {
         boundaryMessage(context.source, tier, claim)))
     }
     event.register(line.requires(source => source.hasPermission(2)))
-  }
+  });
 });
 PlayerEvents.loggedIn(event => drawSpawnBoundary(event.player.server,
   boundaryLevel(event.player.server), WALL));
