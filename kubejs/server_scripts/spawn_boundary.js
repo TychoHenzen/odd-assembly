@@ -24,30 +24,17 @@ function boundaryCenter(server) {
 }
 const boundaryLevel = server => server.persistentData.getInt(LEVEL_KEY);
 const WALL = 'compactmachines:wall'
-function drawSpawnBoundary(server, level, block) {
-  const {x, z} = boundaryCenter(server)
-  const left = (x - level) * 16 - 1, right = (x + level + 1) * 16
-  const near = (z - level) * 16 - 1, far = (z + level + 1) * 16
-  const edges = [[left, near, left, far], [right, near, right, far],
-    [left + 1, near, right - 1, near], [left + 1, far, right - 1, far]]
-  const world = server.overworld()
-  const bottom = world.getMinBuildHeight(), top = world.getMaxBuildHeight() - 1
-  const replace = block === WALL ? 'air' : WALL
-  function fillSlice([x1, z1, x2, z2], y) {
-    const bounds = [x1, y, z1, x2, Math.min(y + 199, top), z2].join(' ')
-    const cmd = 'fill ' + bounds + ' ' + block + ' replace ' + replace
-    server.runCommandSilent('execute in ' + SPAWN_DIMENSION + ' run ' + cmd)
-  }
-  edges.forEach(edge => {
-    for (let y = bottom; y <= top; y += 200) fillSlice(edge, y)
-  })
+function prepareSpawnBoundary(server, radius) {
+  return global.oddSpawnWalls.prepare(server, boundaryCenter(server), radius)
 }
 function advanceSpawnBoundary(server, tier) {
   const target = SPAWN_BOUNDARY_TIERS[tier][0], current = boundaryLevel(server)
   if (target <= current) return false
-  drawSpawnBoundary(server, current, 'air');
+  const previous = prepareSpawnBoundary(server, current)
+  const next = prepareSpawnBoundary(server, target)
+  next(WALL)
+  previous('air')
   server.persistentData.putInt(LEVEL_KEY, target)
-  drawSpawnBoundary(server, target, WALL);
   return true;
 }
 function giveTierCoins(source, tier) {
@@ -82,8 +69,10 @@ ServerEvents.commandRegistry(event => {
     event.register(line.requires(source => source.hasPermission(2)))
   });
 });
-PlayerEvents.loggedIn(event => drawSpawnBoundary(event.player.server,
-  boundaryLevel(event.player.server), WALL));
+PlayerEvents.loggedIn(event => {
+  const server = event.player.server
+  prepareSpawnBoundary(server, boundaryLevel(server))(WALL)
+});
 function outsideBoundary(event) {
   const server = event.player.server, pos = event.block.pos
   const {x, z} = boundaryCenter(server), radius = boundaryLevel(server)
