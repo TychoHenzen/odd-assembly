@@ -31,5 +31,9 @@ FORMS = {
     "reaction chamber": {"bloodmagic:arc"},
     "botania brewery": {"botania:brew"},
     "botania marimorphosis": {"botania:marimorphosis"},
+    "brewery": {"gtceu:brewery"},
+    "fermenter": {"gtceu:fermenter"},
+    "gas collector": {"gtceu:gas_collector"},
+    "air scrubber": {"gtceu:air_scrubber"},
     **CREATE_FORMS,
 }

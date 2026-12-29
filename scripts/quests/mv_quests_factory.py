@@ -3,11 +3,12 @@ from quest_data import gate, item, quest
 FACTORY_QUESTS = [
     quest("good_circuit", "Good Circuit", 4, 4.75, item("gtceu:good_electronic_circuit", 2),
           after=["blood/slate", "lv/assembler", "electronics/diodes", "lv/chem", "glass_wool", "resin",
-                 "smoke", "glue_bead"],
+                 "smoke", "glue_bead", "brewery", "fermenter", "gas_collector", "air_scrubber"],
           hide_lines=True,
-          text=["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, "
-                "smoked sawdust, glue and a little molten resin into two bare boards. One slate makes two boards. The "
-                "etching then takes two tufts of glass wool.",
+          text=["Its phenolic circuit board starts with an LV assembler pressing a blank slate from the blood altar "
+                "and smoked sawdust with glue. The remaining LV assembler steps bond the fibre, ferment the board "
+                "and add scrubbed air, using one fluid input per step. One slate makes two boards. "
+                "The etching then takes two tufts of glass wool.",
                 "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an "
                 "assembler for one circuit."]),
     gate("carbon_sheet", "Carbon Sheet", 1, 10, item("odd:carbon_sheet", 8), after=["odd2/ore_anvil"],

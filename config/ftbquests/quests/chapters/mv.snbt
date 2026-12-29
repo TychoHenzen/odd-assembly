@@ -131,11 +131,11 @@
 			y: 15.5d
 		}
 		{
-			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441" "510F7AF3BE23A246"]
-			description: ["Its phenolic circuit board starts in an assembler, which presses a blank slate from the blood altar, smoked sawdust, glue and a little molten resin into two bare boards. One slate makes two boards. The etching then takes two tufts of glass wool." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
+			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441" "510F7AF3BE23A246" "4AA1017DBEE1AD8A" "538CDBA22BED9903" "619AC4C655615683" "7B662775DB9F6CF4"]
+			description: ["Its phenolic circuit board starts with an LV assembler pressing a blank slate from the blood altar and smoked sawdust with glue. The remaining LV assembler steps bond the fibre, ferment the board and add scrubbed air, using one fluid input per step. One slate makes two boards. The etching then takes two tufts of glass wool." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
 			hide_dependency_lines: true
 			id: "6CED13200B9D3FDB"
-			rewards: [{ count: 6, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
 			x: 4.0d
@@ -232,6 +232,50 @@
 			y: 10.0d
 		}
 		{
+			dependencies: ["63AAA4E5929974CF" "68DB62E81BBE6685"]
+			description: ["The brewery turns oak logs and water into mash for the phenolic circuit-board line. An LV brewery runs this 16 EU/t recipe; every batch of boards needs it before the fermenter can do its part." "" "To automate it, feed oak logs from a chest and water through a fluid pipe, power the LV brewery, and pipe its mash into an LV fermenter. Keep the output in a tank so the board line never waits for it."]
+			id: "4AA1017DBEE1AD8A"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ amount: 1000L, fluid: "odd:brewery_mash", id: "44D903CAB03F0615", type: "fluid" }]
+			title: "Brewery Mash"
+			x: -4.0d
+			y: 18.5d
+		}
+		{
+			dependencies: ["4AA1017DBEE1AD8A"]
+			description: ["The fermenter turns brewery mash into the substrate used by every phenolic circuit-board batch. An LV fermenter runs this 16 EU/t recipe; a brewery cannot make this fluid on its own." "" "To automate it, pipe brewery mash into an LV fermenter and route the fermented mash to the board assembler. A tank between them buffers both machines."]
+			id: "538CDBA22BED9903"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ amount: 1000L, fluid: "odd:fermented_mash", id: "3C584B203BA22601", type: "fluid" }]
+			title: "Fermented Mash"
+			x: -2.5d
+			y: 18.5d
+		}
+		{
+			dependencies: ["63AAA4E5929974CF" "68DB62E81BBE6685" "4D5D35534587B254"]
+			description: ["The gas collector takes air from the overworld and supplies the phenolic-board line. It needs to run in the overworld; an imported tank is not a substitute for collecting it." "" "To automate it, supply a fluid filter from a chest and power an LV gas collector. Pipe its output into an LV air scrubber. Keep the collector and scrubber loaded with the board line."]
+			id: "619AC4C655615683"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ amount: 1000L, fluid: "odd:collected_air", id: "0996FAD0D6BB824E", type: "fluid" }]
+			title: "Collected Air"
+			x: -7.0d
+			y: 18.5d
+		}
+		{
+			dependencies: ["619AC4C655615683" "4D5D35534587B254"]
+			description: ["The air scrubber uses charcoal dust to clean collected air. The phenolic-board assembler needs the scrubbed output, not raw air." "" "To automate it, pipe collected air into an LV air scrubber, feed charcoal dust from a chest, and send the scrubbed air to the board assembler."]
+			id: "7B662775DB9F6CF4"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ amount: 1000L, fluid: "odd:scrubbed_air", id: "5C86D37429E1AF24", type: "fluid" }]
+			title: "Scrubbed Air"
+			x: -5.5d
+			y: 18.5d
+		}
+		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core. The arms take pistons, and a piston takes a forged plunger and an etched rod." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			hide_dependency_lines: true
@@ -292,7 +336,7 @@
 			icon: "gtceu:good_integrated_circuit"
 			id: "68B88FD6F949E5A5"
 			optional: true
-			rewards: [{ count: 2, id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
+			rewards: [{ count: 2, id: "161F888BF731384C", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1B7C32DD2FF46DDF", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "2AE491667208AD21", table_data: { loot_size: 1, rewards: [{ count: 8, item: "ae2:logic_processor", type: "item" } { count: 8, item: "odd:developed_wafer", type: "item" } { count: 16, item: "bloodmagic:blankslate", type: "item" }], title: "Pick one" }, table_id: -1L, type: "choice" }]
 			shape: "hexagon"
 			tasks: [{ id: "73303435E87451A9", type: "checkmark" } { count: 16L, id: "24D7E19D6F6AB0BF", item: "gtceu:good_integrated_circuit", type: "item" }]
 			title: "The Circuit Plant"

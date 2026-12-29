@@ -132,7 +132,7 @@
 			icon: "gtceu:good_electronic_circuit"
 			id: "42774FD358CCF603"
 			rewards: [{ count: 2, id: "0C753102772E1FF8", item: "gtceu:good_electronic_circuit", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 3L, id: "0EBA5E13EA2F68B0", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "05C0FBB1A78A76CC", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 4L, id: "0EBA5E13EA2F68B0", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "05C0FBB1A78A76CC", item: "odd:steel_coin", type: "item" }]
 			title: "2 Good Electronic Circuits"
 			x: 2.5d
 			y: 2.0d
@@ -231,7 +231,7 @@
 			icon: "gtceu:good_integrated_circuit"
 			id: "3C970653A67732AA"
 			rewards: [{ count: 2, id: "15D3C833C3507B71", item: "gtceu:good_integrated_circuit", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 2L, id: "385ACA5CA4DA4E2D", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 2L, id: "385ACA5CA4DA4E2D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 2L, id: "6511F3BF3040CB90", item: "odd:steel_coin", type: "item" }]
 			title: "2 Good Integrated Circuits"
 			x: 3.5d
 			y: 3.0d

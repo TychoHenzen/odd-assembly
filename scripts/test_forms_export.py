@@ -73,6 +73,14 @@ class FormExportTest(CreateExportChecks, unittest.TestCase):
                 self.assertFalse(without.reaches(gated_item))
                 self.assertGreaterEqual(forms.crafts_of(self.reach, form, self.crafts), forms.MIN_CRAFTS)
 
+    def test_each_phenolic_machine_gates_the_good_circuit_and_ten_factory_crafts(self):
+        for form in ("brewery", "fermenter", "gas collector", "air scrubber"):
+            without = self.reach.solver(forms.rules_without(self.reach, form))
+            with self.subTest(form):
+                self.assertIn(GATED_INSTEAD[form], self.lost(form))
+                self.assertFalse(without.reaches(GATED_INSTEAD[form]))
+                self.assertGreaterEqual(forms.crafts_of(self.reach, form, self.crafts), forms.MIN_CRAFTS)
+
     def test_each_station_gate_takes_its_machine_part_away_and_ten_factory_crafts(self):
         # The marimorphosis has no price, so its crafts are the stones that the hulls use up (factory.chance_crafts).
         for form, _, _, _, lost in STATION_GATES:

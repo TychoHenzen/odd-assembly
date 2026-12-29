@@ -66,7 +66,7 @@ hash = "95bb27cf5a22f3deea2e83a57f8be4f860858f697e63a48b05fff95f0b262a07"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "8941088625daee67ac252be3e8ebdb7f4d287ba800e2c4171540ff87a9c80213"
+hash = "9813883193d26014b6f517ed9aee887dfb9c0bf82bdb22a753c13d1b37972c13"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -86,7 +86,7 @@ hash = "4d195445921d12dc534f462fad8fed06d8dcd1d0b3786f0dc9fffe8daf71639f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "82ac6985cd2168c57c5d965be36980bc155b3501b67a4575c1c8832b1d346297"
+hash = "055d0a959b2629c74cec29f71c1fb4dc7dcf0de7f4fda8ed690b20e7b0b0efb9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -462,7 +462,7 @@ hash = "fbb2a6ce8fe0a385392beefba3fa9baeddb7b66015ece9ce21de232031d40c34"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "01b991ae9cce8fea7373925fee09ea7ab906656ca597b187ce73a128303414f9"
+hash = "23e9625fbf80797a01f27213b727dbd7b3ad2c98c8bbe79a8c976d6142d6921e"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
@@ -517,6 +517,10 @@ file = "kubejs/server_scripts/materials.js"
 hash = "10358e73ef36d30b2c9284c493d48283af61fede8d62d254339937796142db6e"
 
 [[files]]
+file = "kubejs/server_scripts/mv_machine_gates.js"
+hash = "44bd74d85e488e703e16e3222a93eaec9a500d02ad6eb0247e971b217f153ad9"
+
+[[files]]
 file = "kubejs/server_scripts/mv_machine_inputs.js"
 hash = "5f52f2e063491b428cf1f43f7d07ab3d3eca6e7e1f5cd0b22872f5948fa0e75c"
 
@@ -527,6 +531,10 @@ hash = "18e152b55b99c0190474830ab1bb981e38617bd38d53261297a5913ac8800c00"
 [[files]]
 file = "kubejs/server_scripts/ore_factory.js"
 hash = "6a92a6cd021d2d4a15d2ca33c2d20b59036305c9466938cdc311d33ac85084de"
+
+[[files]]
+file = "kubejs/server_scripts/phenolic_boards.js"
+hash = "986231ee67418b61d44624fca83f0113378d24e24f0d8161209aa151a7bfe55b"
 
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
@@ -575,6 +583,10 @@ hash = "343e62551c22d279518e920022a6f5e08f16f4005e3959cefdf1cbe42201d1bb"
 [[files]]
 file = "kubejs/startup_scripts/machine_slots.js"
 hash = "097286cb75946bd94b3506efb06fe11f32a5343ec953dac9b067c43dc947290c"
+
+[[files]]
+file = "kubejs/startup_scripts/mv_board_parts.js"
+hash = "033978add9db2b98dec5e4fcc4d934b7bd357906e094fbbb5a5c1dd36330034d"
 
 [[files]]
 file = "kubejs/startup_scripts/ore_factory.js"

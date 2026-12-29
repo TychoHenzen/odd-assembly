@@ -79,7 +79,7 @@ class FormScriptsTest(unittest.TestCase):
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
         consumers = {
             "odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
-            "odd:molten_resin": ("blood_magic.js", 1), "odd:salt_crust": ("ae2.js", 1),
+            "odd:molten_resin": ("phenolic_boards.js", 1), "odd:salt_crust": ("ae2.js", 1),
             "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
             "odd:sawn_aluminium_rod": ("stations.js", 1), "odd:deployed_board": ("blood_magic.js", 1),
             "odd:glue_bead": ("blood_magic.js", 1), "odd:haunted_silica": ("blood_magic.js", 1),
