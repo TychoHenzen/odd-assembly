@@ -50,7 +50,7 @@ hash = "64d042bbe409d801b762c33334219e28fafc388f997281fed88fd0ec04be6d83"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "d85642fedad4fe6e31efaee4442fa641e8ef1a620b0512dab11761770f5f82a9"
+hash = "bda9786db9b7356f8701f3fc2e536a9fe08f10241f1026de46009ec8e756e651"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -358,7 +358,7 @@ hash = "3ac9978b95d49ec2e0f0154a46af2c07e22cfdeea93cb8c06fd17810613881cc"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/dip.lua"
-hash = "459738ffdb43c2f23bd44385006aaaf14d165a60b9bbb642067587fa4427df72"
+hash = "c80caabd6c511da407031ca8a59d2cd5d6c0df4df845d218009f52573849e9f4"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/field.lua"
@@ -514,7 +514,7 @@ hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 
 [[files]]
 file = "kubejs/server_scripts/lychee.js"
-hash = "14a01304d24f0bbcc1ce64eeec303f6f332b5d803dea58741a9cf7ae04c5aac6"
+hash = "d1b4d61786db21aa182c14beed09bb974e646717e001ec41880f113d4c2e8daa"
 
 [[files]]
 file = "kubejs/server_scripts/machine_gates.js"
@@ -607,6 +607,10 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
 hash = "be48a398d9d892dfff47ee11d880eefc776456478896417229fc1d1c370a4aef"
+
+[[files]]
+file = "kubejs/startup_scripts/polyethylene.js"
+hash = "5b41afcb2e3e40a664ebbd55e1c7e016d01df40697059d54a0ee5552d4ecea25"
 
 [[files]]
 file = "kubejs/startup_scripts/steam_parts.js"
