@@ -33,6 +33,15 @@ LATE_QUESTS = [
           after=["mv_ores", "sifting/diamond_mesh", "sifting/rocks"],
           text="In the sieve, only a diamond mesh gives platinum pieces, and only from crushed diorite. Sift it "
                "compressed, because the pieces are rare."),
+    quest("pyrolyse_oven", "Pyrolyse Oven", 10.5, 15, item("gtceu:pyrolyse_oven"),
+          after=["mv_power", "mv_motor", "mv_pump", "miniature/thermal_core", "plunger", "etched_rod"], hide_lines=True,
+          text="The pyrolyse oven needs MV power, an MV pump, an MV electric piston and a thermal core."),
+    gate("pyrolyse_liner", "Pyrolyse Oven Liner", 12.5, 15, item("odd:pyrolyse_oven_liner", 16),
+         after=["pyrolyse_oven", "etched_rod"], hide_lines=True,
+         text=["Only the pyrolyse oven makes a liner. It takes charcoal dust and an iron plate, one liner per craft. "
+               "The MV factory uses one in every pattern provider.",
+               "To automate it, feed charcoal dust and iron plates through an input bus into an MV pyrolyse oven, then "
+               "take the liners from its output bus. Keep the input stocked: the oven must run for each provider."]),
     quest("mv_storage", "Advanced Storage", 5.75, 1,
           [item("functionalstorage:netherite_upgrade"), item("toms_storage:ts.adv_wireless_terminal")],
           after=["good_circuit", "aluminium", "steam/steel_drawers", "sifting/terminal"], optional=True,

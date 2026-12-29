@@ -19,14 +19,15 @@ FACTORY_QUESTS = [
                "block, so a funnel on each side collects them."]),
     gate("mv_casing", "MV Machine Casing", 2, 7,
          [item("gtceu:mv_machine_casing", 3), item("gtceu:lv_extruder")],
-         after=["aluminium", "steam/lv_casing", "carbon_sheet"], hide_lines=True,
+         after=["aluminium", "steam/lv_casing", "carbon_sheet", "steam/rock_crusher", "steam/forge_hammer"],
+         hide_lines=True,
          text=["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. "
                "Ordinary steel rods still have their early crafting routes.",
                "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with "
                "a hopper or conveyor, and route the rods from its output into a chest with a filtered pipe. "
                "Keep it powered.",
                "The MV casing line keeps the spout and washing fan from the LV line, then uses a wall of six by six "
-               "mechanical crafters. One craft takes 24 aluminium plates, four carbon sheets, "
+               "mechanical crafters. One craft takes 23 aluminium plates, one forged steel plate, four carbon sheets, "
                "four long steel rods and four brass casings, and gives three casings.",
                "Feed aluminium plates by belt under the spout with 100 mB of lava, then through the fan blowing "
                "across water. Route each quenched plate back to the crafter array's top-left recipe cell.",
