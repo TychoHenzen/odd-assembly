@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "21954b039f1e85b20c166a714a0393e0f37de8926e680a1d42ac72a81f92a3ca"
+hash = "639f9ddb82f147b7351d7aa4a9914050d8299d4182b7a4df7985c610a7837257"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -66,7 +66,7 @@ hash = "84e151fa8810574de19b98c3b54ea040e7ab46ed32f88fe567a39dcf4dc0e7b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "e94536702849b06519b86916b94a428e2fe939b62b3e39a95fdfcbf4d3ead579"
+hash = "9d99158c3a9a18074644fef8a0cc3cea91e33d2e578125d67690dedd63dc1446"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
