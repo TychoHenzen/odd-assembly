@@ -48,6 +48,9 @@ from test_plastic_etching import PlasticEtchingTest  # noqa: E402, F401
 from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_precision_quests import PrecisionQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_create_gates import CreateGateTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_parts import FormPartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -430,18 +433,65 @@ class ReferenceTest(unittest.TestCase):
                           '{ fluid: "a:no", type: "fluid" }] }] }')
         self.assertEqual(len(list(quest_problems({"q": data}, fake_exports()))), 4)
 
+    def test_the_four_gregtech_forms_make_their_gate_fluids(self):
+        text = server_scripts()["mv_machine_gates.js"]
+        expected = {
+            "brewery": "odd:brewery_mash",
+            "fermenter": "odd:fermented_mash",
+            "gas_collector": "odd:collected_air",
+            "air_scrubber": "odd:scrubbed_air",
+        }
+        for machine, output in expected.items():
+            with self.subTest(machine):
+                self.assertIn(f"event.recipes.gtceu.{machine}('odd:{output.split(':')[1]}'", text)
+                self.assertIn(f".outputFluids('{output} 100')", text)
+        self.assertIn(".itemInputs('minecraft:oak_log')", text)
+        self.assertIn(".itemInputs('gtceu:fluid_filter')", text)
+        self.assertIn(".itemInputs('gtceu:charcoal_dust')", text)
+
+    def test_phenolic_board_steps_each_take_one_fluid_at_lv(self):
+        board = server_scripts()["phenolic_boards.js"]
+        steps = [
+            ("odd:phenolic_board_fibre", "gtceu:glue", 100, "2x odd:smoked_sawdust", "2x odd:phenolic_board_fibre"),
+            ("odd:phenolic_board_bonded", "odd:molten_resin", 250, "2x odd:phenolic_board_fibre",
+             "2x odd:phenolic_board_bonded"),
+            ("odd:phenolic_board_fermented", "odd:fermented_mash", 100, "2x odd:phenolic_board_bonded",
+             "2x odd:phenolic_board_fermented"),
+            ("odd:phenolic_board", "odd:scrubbed_air", 100, "2x odd:phenolic_board_fermented",
+             "2x gtceu:phenolic_circuit_board"),
+        ]
+        for recipe, fluid_id, amount, ingredient, output in steps:
+            match = re.search(r"event\.recipes\.gtceu\.assembler\('" + re.escape(recipe) +
+                              r"'\)(.*?)(?=event\.recipes|$)", board, re.S)
+            with self.subTest(recipe=recipe):
+                self.assertIsNotNone(match, recipe)
+                statement = match.group(1)
+                self.assertIn(f".inputFluids('{fluid_id} {amount}')", statement)
+                self.assertEqual(statement.count(".inputFluids("), 1)
+                self.assertIn(ingredient, statement)
+                self.assertIn(f".itemOutputs('{output}')", statement)
+                self.assertIn(".EUt(16)", statement)
+
+    def test_the_three_intermediate_phenolic_parts_are_registered(self):
+        path = os.path.join(os.path.dirname(HERE), "kubejs", "startup_scripts", "mv_board_parts.js")
+        with open(path, encoding="utf-8") as file:
+            parts = file.read()
+        for part in ("phenolic_board_fibre", "phenolic_board_bonded", "phenolic_board_fermented"):
+            self.assertIn(f"event.create('odd:{part}')", parts)
+
     def test_the_assembler_presses_the_slate_into_the_bare_phenolic_board(self):
-        script = server_scripts()["blood_magic.js"]
+        script = server_scripts()["phenolic_boards.js"]
         # The wood dust is smoked first (stations.js), so only smoked sawdust goes into the assembler.
         # Without this remove GregTech's own recipe makes bare boards from wood dust and glue, slate or no slate.
         remove = "event.remove({ output: 'gtceu:phenolic_circuit_board' })"
         self.assertEqual(script.count(remove), 1)
         self.assertLess(script.index(remove), script.index("gtceu.assembler('odd:phenolic_board')"))
-        assembler = script[script.index(remove):script.index("event.remove({ output: 'gtceu:phenolic_printed")]
+        assembler = script[script.index(remove):]
         for part in ("2x odd:smoked_sawdust", "'bloodmagic:blankslate'", "'gtceu:glue 100'",
                      "'2x gtceu:phenolic_circuit_board'"):
             self.assertIn(part, assembler)
-        etching = script[script.index("event.remove({ output: 'gtceu:phenolic_printed"):script.index("A heart valve")]
+        blood = server_scripts()["blood_magic.js"]
+        etching = blood[blood.index("event.remove({ output: 'gtceu:phenolic_printed"):blood.index("A heart valve")]
         self.assertNotIn("blankslate", etching)
         self.assertNotIn("event.shaped", etching)
         for part in ("iron_iii_chloride: 100", "sodium_persulfate: 200", "'4x #forge:foils/silver'",
@@ -576,12 +626,52 @@ class ReferenceTest(unittest.TestCase):
         script = server_scripts()["ae2.js"]
         self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
         self.assertIn("event.remove({ id: providerRecipe })", script)
-        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aga'],"
         table = self.shaped_recipe(script, head, "providerRecipe")
         for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
                                 ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
-                                ("f", "ae2:facade")):
+                                ("f", "ae2:facade"), ("g", "odd:pyrolyse_oven_liner")):
             self.assertIn(f"{key}: '{ingredient}'", table)
+
+    def test_the_four_gregtech_machine_gates_count_their_recipe_types(self):
+        from checks import forms
+        expected = {
+            "steam forge hammer": "gtceu:forge_hammer",
+            "steam rock crusher": "gtceu:rock_breaker",
+            "coke oven": "gtceu:coke_oven",
+            "pyrolyse oven": "gtceu:pyrolyse_oven",
+        }
+        for form, recipe_type in expected.items():
+            self.assertEqual(forms.GREGTECH_MACHINES[form], {recipe_type})
+
+        self.assertEqual(factory.REST["ae2:pattern_provider"], 16)
+
+    def test_the_four_gregtech_machine_recipes_have_no_grid_bypass(self):
+        script = server_scripts()["steam_machines.js"]
+        for recipe in ("gtceu.rock_breaker", "gtceu.forge_hammer", "gtceu.coke_oven", "gtceu.pyrolyse_oven"):
+            self.assertIn(f"event.recipes.{recipe}", script)
+        self.assertIn("event.remove({ output: 'odd:crushed_rock' })", script)
+        self.assertIn("event.remove({ output: 'odd:coke_oven_coke' })", script)
+        self.assertIn("event.remove({ output: 'odd:forged_steel_plate' })", script)
+        create = server_scripts()["create.js"]
+        self.assertIn("'SPPPPG'", create)
+        self.assertIn("G: { item: 'odd:forged_steel_plate' }", create)
+        self.assertIn("'gtceu:charcoal_dust', 'gtceu:iron_plate'", script)
+        self.assertNotIn("itemOutputs('gtceu:charcoal_dust')", script)
+
+    def test_the_four_gregtech_machine_gates_order_the_quest_items(self):
+        from chapters import ae2, mv, steam
+        quests = {entry["key"]: entry for entry in steam.QUESTS}
+        self.assertEqual(quests["forge_hammer"]["after"], ["coke_oven", "rock_crusher", "steel", "odd2/diamonds"])
+        mv_quests = {entry["key"]: entry for entry in mv.QUESTS}
+        self.assertEqual(
+            mv_quests["pyrolyse_oven"]["after"],
+            ["mv_power", "mv_motor", "mv_pump", "miniature/thermal_core", "plunger", "etched_rod"],
+        )
+        self.assertEqual(mv_quests["pyrolyse_liner"]["after"], ["pyrolyse_oven", "etched_rod"])
+        ae2_quests = {entry["key"]: entry for entry in ae2.QUESTS}
+        for key in ("assembler", "autocraft"):
+            self.assertIn("mv/pyrolyse_liner", ae2_quests[key]["after"])
 
     def test_a_wall_takes_a_facade_cover(self):
         # E2: eight walls, a facade cover in the middle of the polished deepslate.
@@ -602,6 +692,14 @@ class ReferenceTest(unittest.TestCase):
                 self.assertNotIn(crafted, script, name)
             for facade in ("ae2:facade'", "gtceu:facade_cover'"):
                 self.assertNotRegex(script, r"remove\(\{[^}]*" + re.escape(facade), name)
+
+    def test_the_export_keeps_the_cable_form_conversion_of_the_provider(self):
+        folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
+        if os.path.exists(os.path.join(folder, "recipes.json")):
+            shipped = exports.load_exports(os.path.dirname(HERE))
+            shipped.load_recipes()
+            self.assertIn("ae2:network/blocks/pattern_providers_interface_part",
+                          {entry["id"] for entry in shipped.recipes})
 
     def test_only_the_provider_and_the_wall_take_a_facade_or_a_cover(self):
         # Keeps: every MV machine recipe stays as it is, with its core and no new cover. Each facade item may
@@ -658,7 +756,6 @@ class ReferenceTest(unittest.TestCase):
 
     def test_the_create_guide_opens_after_the_water_wheel_and_teaches_nine_parts(self):
         module, quests = self.guide("create")
-        book = importlib.import_module("chapters")
         self.assertEqual((module.TITLE, module.GROUP), ("Create", "guides"))
         self.assertEqual(book.GROUPS[book.GROUPS.index(("milestone2", "The Main Line: High Voltage")) + 1][0], "guides")
         self.assertIn("guide_create", book.CHAPTERS)
@@ -879,6 +976,15 @@ class GeneratorTest(unittest.TestCase):
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
 
+    def test_a_hidden_prerequisite_line_may_pass_under_another_quest(self):
+        self.modules["one"].QUESTS = [
+            quest("start", "Start", 0, 0, check(), text="T"),
+            quest("middle", "Middle", 2, 2, check(), text="T"),
+            quest("hidden", "Hidden", 4, 4, check(), after=["start"], text="T", hide_lines=True),
+        ]
+        modules = {"one": self.modules["one"]}
+        self.assertEqual(list(layout.layout_problems(modules)), [])
+
     def test_refuses_lines_that_cross_unless_the_book_hides_them(self):
         crossing = [quest("a", "A", 0, 4, check(), text="T"), quest("b", "B", 0, 6, check(), text="T"),
                     quest("c", "C", 4, 6, check(), after=["a"], text="T"),
@@ -900,7 +1006,6 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(self.run_generator()[0], 0)
 
     def test_the_real_chapters_keep_the_layout_rules(self):
-        book = importlib.import_module("chapters")
         modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
         self.assertEqual(list(layout.layout_problems(modules)), [])
         self.assertEqual(modules["electronics"].DIRECTION, "down")
@@ -1240,8 +1345,8 @@ class GateTest(unittest.TestCase):
         text = " ".join(stations_js.split())
         for part in ("odd:carbon_slug'", "odd:tempered_rod'", "odd:forged_plunger'"):
             self.assertIn(part, text)
-        magic = " ".join(server_scripts()["blood_magic.js"].split())
-        self.assertIn("'2x odd:smoked_sawdust', 'bloodmagic:blankslate'", magic)
+        boards = " ".join(server_scripts()["phenolic_boards.js"].split())
+        self.assertIn("'2x odd:smoked_sawdust', 'bloodmagic:blankslate'", boards)
         self.assertIn("event.add(clickable, 'minecraft:campfire')", stations_js)
 
     def test_the_parts_of_the_stations_have_a_name_and_a_picture(self):
@@ -1276,22 +1381,24 @@ class GateTest(unittest.TestCase):
     def test_an_mv_motor_takes_a_tempered_rod_and_an_oiled_bearing_and_only_an_assembler_makes_it(self):
         # The blast furnace and the alchemy table each gate the motor, so one recipe has to take both parts (#31).
         self.assertEqual(self.assembler_inputs("stations.js", "odd:mv_electric_motor"), (
-            "'2x gtceu:copper_single_cable', '#forge:rods/aluminium', 'odd:tempered_rod', "
-            "'#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing'"))
+            "'2x gtceu:copper_single_cable', 'odd:sawn_aluminium_rod', 'odd:tempered_rod', "
+            "'#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing', "
+            "'odd:separated_magnetite'"))
         self.assertEqual(self.scripts_with("'odd:mv_electric_motor'"), ["stations.js"])
         # The nine cells of the grid were all in use before the bearing, so the motor has no hand recipe.
         self.assertEqual(self.scripts_with("event.shaped('gtceu:mv_electric_motor'"), [])
 
     def test_an_mv_piston_takes_a_forged_plunger_and_an_etched_rod_by_hand_and_in_an_assembler(self):
-        grid = re.search(r"event\.shaped\('gtceu:mv_electric_piston', (\[[^\]]*\]), \{(.*?)\}\)",
-                         server_scripts()["stations.js"], re.S)
-        self.assertEqual(grid.group(1), "['PPP', 'CEU', 'CMG']")
-        for part in ("E: 'odd:etched_rod'", "U: 'odd:forged_plunger'"):
-            self.assertIn(part, grid.group(2))
+        stations = server_scripts()["stations.js"]
+        grid = re.search(r"event\.shapeless\('gtceu:mv_electric_piston', \[(.*?)\]\)", stations, re.S)
+        self.assertIsNotNone(grid)
+        for part in ("'odd:sawn_aluminium_rod'", "'odd:etched_rod'", "'odd:forged_plunger'"):
+            self.assertIn(part, grid.group(1))
         inputs = self.assembler_inputs("stations.js", "odd:mv_electric_piston")
-        self.assertIn("'odd:etched_rod', 'odd:forged_plunger'", inputs)
-        # No plain rod is left in a piston, by hand or in the assembler.
-        self.assertNotIn("#forge:rods/aluminium", grid.group(2) + inputs)
+        for part in ("'odd:sawn_aluminium_rod'", "'odd:etched_rod'", "'odd:forged_plunger'"):
+            self.assertIn(part, inputs)
+        # Both Create and Blood Magic gate parts are needed in each piston recipe.
+        self.assertNotIn("#forge:rods/aluminium", grid.group(1) + inputs)
         self.assertEqual(self.scripts_with("'odd:mv_electric_piston'"), ["stations.js"])
 
     def test_an_mv_pump_takes_fibre_a_gasket_and_the_brew_of_speed_and_only_an_assembler_makes_it(self):
@@ -1504,6 +1611,26 @@ class GateTest(unittest.TestCase):
 
 
 class FactoryTest(unittest.TestCase):
+    def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
+        from form_fixtures import FakeReach
+
+        gates = {"smoker": ["a:machine"]}
+        with mock.patch.object(check_pack.prices, "cheapest", return_value=()), \
+                mock.patch.object(check_pack, "factory_demand", return_value=(None, {"x": 1})), \
+                mock.patch.object(check_pack, "station_gates", return_value=gates), \
+                mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
+                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
+                mock.patch.object(check_pack, "machine_gate_problems",
+                                  return_value=iter(["a machine gate"])) as machine, \
+                mock.patch.object(check_pack, "casing_line_problems",
+                                  return_value=iter(["a casing line"])) as casings:
+            found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
+        self.assertEqual(found, (gates, ["a station", "a form", "a machine gate", "a casing line"]))
+        self.assertEqual(stations.call_args.args[2], {"x": 1})
+        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(machine.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))
+
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
         priced = [("machine", 0, [Slot(["odd:part"], 4, True)], "a:machine", 1),
                   ("part", 0, [Slot(["a:block"], 1, True)], "odd:part", 2),

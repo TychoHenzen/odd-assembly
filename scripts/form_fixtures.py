@@ -1,4 +1,4 @@
-"""What the tests of the forms of crafting share: their table, a script reader and a small reach.
+"""What the tests of crafting forms share: their table, a script reader and a small reach.
 
 The tests are in test_forms_mechanism.py, test_forms_scripts.py, test_forms_ae2.py,
 test_forms_quests.py and test_forms_export.py. test_checks.py imports them, so
@@ -19,10 +19,18 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 GATES = [
     ("hammer", "odd:glass_wool", "glass_wool", "mv", "blood_magic.js", "gtceu:phenolic_printed_circuit_board"),
     ("crook", "odd:plant_fibre", "plant_fibre", "mv", "blood_magic.js", "gtceu:mv_electric_pump"),
-    ("crucible", "fluid:odd:molten_resin", "resin", "mv", "blood_magic.js", "gtceu:phenolic_circuit_board"),
+    ("crucible", "fluid:odd:molten_resin", "resin", "mv", "phenolic_boards.js", "gtceu:phenolic_circuit_board"),
     ("barrel solidifying", "odd:salt_crust", "salt", "ae2", "ae2.js", "ae2:logic_processor"),
     ("composting", "allthecompressed:dirt_2x", "soil", "electronics", "lychee.js", "odd:crystal_bed"),
     ("falling anvil", "odd:carbon_sheet", "carbon_sheet", "mv", "create.js", "gtceu:mv_machine_casing"),
+    ("mechanical saw", "odd:sawn_aluminium_rod", "sawn_rod", "mv", "stations.js",
+     "gtceu:mv_electric_motor"),
+    ("deployer", "odd:deployed_board", "deployed_board", "mv", "blood_magic.js",
+     "gtceu:phenolic_printed_circuit_board"),
+    ("item drain", "odd:glue_bead", "glue_bead", "mv", "blood_magic.js",
+     "gtceu:phenolic_printed_circuit_board"),
+    ("fan haunting", "odd:haunted_silica", "haunted_silica", "mv", "blood_magic.js",
+     "gtceu:phenolic_printed_circuit_board"),
     ("charger", "appflux:charged_redstone", "charged_redstone", "ae2", "ae2_forms.js", "ae2:logic_processor"),
     ("crafts in water", "ae2:fluix_crystal", "fluix", "ae2", "ae2_forms.js", "ae2:controller"),
     ("entropy manipulator", "ae2:smooth_sky_stone_block", "smooth_sky_stone", "ae2", "ae2_forms.js",
@@ -31,10 +39,22 @@ GATES = [
     ("mechanical press and basin compacting", "odd:mv_pressed_core", "create_press", "steam", "create.js",
      "gtceu:mv_robot_arm"),
     ("mechanical mixer", "odd:mv_blended_core", "create_mixer", "steam", "create.js", "gtceu:mv_robot_arm"),
+    ("brewery", "fluid:odd:brewery_mash", "brewery", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("fermenter", "fluid:odd:fermented_mash", "fermenter", "mv", "mv_machine_gates.js", "gtceu:phenolic_circuit_board"),
+    ("gas collector", "fluid:odd:collected_air", "gas_collector", "mv", "mv_machine_gates.js",
+     "gtceu:phenolic_circuit_board"),
+    ("air scrubber", "fluid:odd:scrubbed_air", "air_scrubber", "mv", "mv_machine_gates.js",
+     "gtceu:phenolic_circuit_board"),
 ]
 
 # The island holds one block of soil and a bed takes two, so composting gates the bed and not the block.
-GATED_INSTEAD = {"composting": "odd:crystal_bed"}
+GATED_INSTEAD = {
+    "composting": "odd:crystal_bed",
+    "brewery": "gtceu:good_electronic_circuit",
+    "fermenter": "gtceu:good_electronic_circuit",
+    "gas collector": "gtceu:good_electronic_circuit",
+    "air scrubber": "gtceu:good_electronic_circuit",
+}
 
 MACHINE_GATES = [
     ("bender", "aluminium plates", "bender", "lv", "gtceu:mv_machine_casing", "gtceu:lv_bender"),

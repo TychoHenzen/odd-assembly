@@ -4,11 +4,11 @@ ServerEvents.recipes(event => {
   // The boule grows on eight seed crystals in place of gallium arsenide.
   event.remove({ id: 'gtceu:electric_blast_furnace/silicon_boule' })
   event.recipes.gtceu.electric_blast_furnace('odd:silicon_boule')
-    .itemInputs('32x #forge:dusts/silicon', '8x odd:silicon_seed')
+    .itemInputs('32x #forge:dusts/silicon', '8x odd:silicon_seed',
+      'odd:electrolyzed_silicon')
     .circuit(2)
     .itemOutputs('gtceu:silicon_boule')
-    .duration(9000)
-    .EUt(120)
+    .duration(9000).EUt(120)
     .blastFurnaceTemp(1784)
 
   // Photoresist is latex with silver salts. One bucket coats eight wafers.
@@ -20,20 +20,28 @@ ServerEvents.recipes(event => {
     .EUt(30)
   event.custom({
     type: 'create:mixing',
-    ingredients: [{ tag: 'forge:dusts/silver' }, { fluid: 'odd:latex', nbt: {}, amount: 1000 }],
+    ingredients: [
+      { tag: 'forge:dusts/silver' },
+      { fluid: 'odd:latex', nbt: {}, amount: 1000 }
+    ],
     results: [{ fluid: 'odd:photoresist', amount: 1000 }]
   }).id('odd:create/photoresist')
   event.custom({
     type: 'create:filling',
-    ingredients: [{ item: 'gtceu:silicon_wafer' }, { fluid: 'odd:photoresist', nbt: {}, amount: 125 }],
+    ingredients: [
+      { item: 'gtceu:silicon_wafer' },
+      { fluid: 'odd:photoresist', nbt: {}, amount: 125 }
+    ],
     results: [{ item: 'odd:resist_wafer' }]
   }).id('odd:create/coat_wafer')
   // Phosphorus and naquadah wafers come after MV and keep their recipes.
   const lenses = {
-    ram: 'green', ssoc: 'cyan', lpic: 'orange', cpu: 'light_blue', ulpic: 'blue', ilc: 'red'
+    ram: 'green', ssoc: 'cyan', lpic: 'orange', cpu: 'light_blue',
+    ulpic: 'blue', ilc: 'red'
   }
   const wafers = {
-    ram: 'gtceu:ram_wafer', ssoc: 'gtceu:simple_soc_wafer', lpic: 'gtceu:lpic_wafer', cpu: 'gtceu:cpu_wafer',
+    ram: 'gtceu:ram_wafer', ssoc: 'gtceu:simple_soc_wafer',
+    lpic: 'gtceu:lpic_wafer', cpu: 'gtceu:cpu_wafer',
     ulpic: 'gtceu:ulpic_wafer', ilc: 'gtceu:ilc_wafer'
   }
   Object.keys(lenses).forEach(chip => {
@@ -62,7 +70,8 @@ ServerEvents.recipes(event => {
   ;['diode_glass', 'diode_glass_annealed', 'diode_polyethylene',
     'diode_polyethylene_annealed']
     .forEach(name => event.remove({ id: `gtceu:assembler/${name}` }))
-  const diode = (name, wire, fluid, count) => event.recipes.gtceu.assembler(`odd:${name}`)
+  const diode = (name, wire, fluid, count) =>
+    event.recipes.gtceu.assembler(`odd:${name}`)
     .itemInputs(`4x #forge:fine_wires/${wire}`, 'odd:doped_junction')
     .inputFluids(`gtceu:${fluid} 144`)
     .itemOutputs(`${count}x gtceu:diode`)
