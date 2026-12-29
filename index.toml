@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "794237ed6e25b28fcc3c6eca2a22a0cdfdc357a76239525af455db177eed94c3"
+hash = "5a318eddd43844859e5703e483f2e87baba30b0427a6c180beeb700b6bfac9c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -34,7 +34,7 @@ hash = "8fdd74a77eaeb5af94962b6038d1402bdcfb4bcc98348e6bec3eb08438095947"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "0afa33a0e1c3c9280e1873e00a7a2cdffe81870c4639596614a30c6b98bb0881"
+hash = "69e5d8e0a258c9b663e1da8ff39e792b881aab04e6433e998b90fa4530c1e35e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -66,7 +66,7 @@ hash = "87fc35c4f43e9fff23ca298288cf4d27ad76fe4fde902f9f26cfd0f151b7ee80"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "7b0748d3a526fd3516873544e8280abd4472593f40c526fb9082f8de2ebe0b8c"
+hash = "ecfcead4d2c3966945b780c17f58900ea8678d6e102c8ef2724d12d5a18d73cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
