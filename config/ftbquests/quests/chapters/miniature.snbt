@@ -102,7 +102,7 @@
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "3F631616230EA548" "4F4711C46E82811F" "0358DE3394FFBA5B" "20A9E12A218A41C7"]
-			description: ["For benders, lathes, cutters, wiremills, macerators, compressors, forming presses and their like." "" "The floor and the lid are ten blocks of explosion-clad steel with steel frame boxes in the corners. Between them stand four gearboxes, the hulls and the harness. The catalyst is an LV piston." "" "The blast site sets the pace here, because each field uses up a whole blast."]
+			description: ["For benders, lathes, cutters, wiremills, macerators, compressors, forming presses and their like." "" "The floor and lid take ten packed core lids and eight canned core corners. Between them stand four gearboxes, the hulls and the harness. The catalyst is an LV piston." "" "The blast site sets the pace here, because each field uses up a whole blast."]
 			id: "62B9DBF5A7206C47"
 			rewards: [{ count: 7, id: "2DAFE7382B17EF80", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "7409966731C55AD9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6D2BF818041D417E", item: "odd:forge_core", type: "item" }]
@@ -112,7 +112,7 @@
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "3F631616230EA548" "662B0D0CEC994868" "4F4711C46E82811F" "0358DE3394FFBA5B" "20A9E12A218A41C7"]
-			description: ["For furnaces, alloy smelters, arc furnaces, extruders, turbines and the pyrolyse oven." "" "It takes ten blocks of clad steel, eight of firebricks and four canned coil corners, and blaze powder is the catalyst. A blast, a kiln and another field all work for this one, so make it the last of the four that you automate."]
+			description: ["For furnaces, alloy smelters, arc furnaces, extruders, turbines and the pyrolyse oven." "" "It takes ten packed core lids, eight canned core corners and four cupronickel coils, and blaze powder is the catalyst. A blast, a kiln and another field all work for this one, so make it the last of the four that you automate."]
 			id: "2B0B6EFF8B0B9EA1"
 			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3DDD8DDFE5361739", item: "odd:thermal_core", type: "item" }]
@@ -122,7 +122,7 @@
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "62A2532A310B1993" "29E2387F2DD13C30" "094BF50B397569E0" "221C0EA82BB617C3" "4F4711C46E82811F" "0358DE3394FFBA5B" "20A9E12A218A41C7"]
-			description: ["For chemical reactors, electrolyzers, centrifuges, mixers, autoclaves and pumps." "" "Ten fluid tanks and eight mana glass hold the liquid, solid steel casings hold the pressure, and a blank slate wakes the core up. Glass becomes mana glass in a mana pool."]
+			description: ["For chemical reactors, electrolyzers, centrifuges, mixers, autoclaves and pumps." "" "Ten packed core lids and eight canned core corners form the shell. Four solid steel casings hold the pressure, and a blank slate wakes the core up."]
 			id: "6D274176DE8899D8"
 			rewards: [{ count: 6, id: "1564131ACBAC4DEC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "1893D6325FB35013", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "1BF9DA94087BD3F6", item: "odd:reaction_core", type: "item" }]
@@ -132,7 +132,7 @@
 		}
 		{
 			dependencies: ["0D74A2ED54DA457A" "58C98B926297F2C6" "4F4711C46E82811F" "0358DE3394FFBA5B" "20A9E12A218A41C7"]
-			description: ["For assemblers, circuit assemblers, laser engravers, scanners and polarizers." "" "It is made of quartz glass, ten redstone blocks and four computers, and a charged certus crystal is the catalyst. The computers are the ones that you know from the turtles." "" "The next thunderstorm decides when you get your first MV assembler. Collect crystals early."]
+			description: ["For assemblers, circuit assemblers, laser engravers, scanners and polarizers." "" "The shell takes ten packed core lids and eight canned core corners. The middle layer needs four computers; a charged certus crystal is the catalyst. Use the same computers you use to make turtles." "" "The next thunderstorm decides when you get your first MV assembler. Collect crystals early."]
 			id: "008042C53A23E80F"
 			rewards: [{ count: 6, id: "6FEE120B28D1B918", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "6FBD6093B0ABEDE5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3A3994E87BF029BB", item: "odd:logic_core", type: "item" }]
