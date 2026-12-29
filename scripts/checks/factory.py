@@ -63,7 +63,7 @@ def demand(basket, cost, recipe, priced):
 
 
 def factory_demand(cost, recipe, priced):
-    """What the MV factory of MACHINES and REST takes, as (items, crafts) of demand()."""
+    """What the MV factory of MACHINES and REST takes as demand items and crafts."""
     return demand({**MACHINES, **REST}, cost, recipe, priced)
 
 
@@ -79,11 +79,10 @@ def uses_up(rule, keys):
 
 
 def chance_crafts(reach, kinds, crafts):
-    """How many crafts of the types in kinds that only give chances the crafts of a factory need.
+    """Counts chance-only recipes used by factory crafts.
 
-    Such a recipe has no price (ONLY_CHANCES in costs.py), so demand() counts no craft of it. Each thing that
-    it makes and that a counted craft uses up is one craft of it: a block of metamorphic stone in an MV hull
-    is one block that a marimorphosis turned. crafts maps a recipe name to its number of crafts.
+    They have no price, so demand() omits them. Each output item a counted recipe uses adds one craft; one
+    Metamorphic stone consumed by an MV hull adds one marimorphosis; crafts maps recipe names to counts.
     """
     made = chance_made(reach, kinds)
     used = {rule.name: uses_up(rule, made) for rule in reach.rules if rule.name in crafts}
@@ -92,12 +91,9 @@ def chance_crafts(reach, kinds, crafts):
 
 def print_factory(cost, recipe, priced):
     items, crafts = factory_demand(cost, recipe, priced)
-    print(f"What {sum(MACHINES.values())} MV machines, 12 MV buffers, a blast furnace, 64 MV circuits and "
-          "an ME network take along the cheapest recipes:")
-    cores_after = items["odd:logic_core"]
-    cores_before = cores_after + REST["gtceu:mv_buffer"]
-    print(f"Logic cores: {cores_before:.0f} before, {cores_after:.0f} after "
-          f"({cores_before - cores_after:.0f} fewer for {REST['gtceu:mv_buffer']} MV buffers).")
+    print(f"What {sum(MACHINES.values())} MV machines, 12 buffers, a blast furnace, 64 circuits and ME take:")
+    cores_after, buffers = items["odd:logic_core"], REST["gtceu:mv_buffer"]
+    print(f"Logic cores: {cores_after + buffers:.0f} before/{cores_after:.0f} after ({buffers} fewer).")
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]
