@@ -4,8 +4,8 @@ const probeState = {phase: 'start', player: null, deadline: 0, pad: null};
 
 function probeEnabled() {
     try {
-        return String(JsonIO.readString('odd-spawn-probe.flag')).trim() ===
-            'odd-spawn-probe-v1';
+        return String(JsonIO.readString('odd-spawn-probe.json')) ===
+            JSON.stringify('odd-spawn-probe-v1');
     } catch (error) {
         console.info('ODD_SPAWN_PROBE TRACE enable marker error ' + error);
         return false;
@@ -45,7 +45,6 @@ function stageLv(player) {
 }
 
 const probeStages = {
-    'start:survey': player => global.oddSpawnProbeSurvey(player),
     'start:start': startProbe,
     'inside:inside-done': checkInside,
     'outside:outside-done': checkOutside,
@@ -59,7 +58,7 @@ function survivalPlayer(player) {
 
 function acceptProbe(player) {
     if (!player || String(player.name.string) !== 'OddTester') return false;
-    return survivalPlayer(player) && probeEnabled();
+    return survivalPlayer(player);
 }
 
 function isOwner(player) {
@@ -78,8 +77,11 @@ function advanceProbe(player, stage) {
 NetworkEvents.dataReceived(probeChannel, event => {
     const player = event.player;
     if (!acceptProbe(player) || !isOwner(player)) return;
+    const stage = String(event.data.getString('stage'));
     try {
-        advanceProbe(player, String(event.data.getString('stage')));
+        if (stage === 'survey') return global.oddSpawnProbeSurvey(player);
+        if (!probeEnabled()) throw new Error('test fixture is not enabled');
+        advanceProbe(player, stage);
     } catch (error) {
         probeState.phase = 'failed';
         console.error('ODD_SPAWN_PROBE FAILED ' + error);
