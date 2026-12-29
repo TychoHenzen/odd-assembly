@@ -87,5 +87,5 @@ function advance(viewer, ticks) {
 }
 
 const done = () => state.index >= directions.length;
-global.oddSpawnViews = {wallCount, advance, done};
+global.oddSpawnViews = {wallCount: wallCount, advance: advance, done: done};
 })();
