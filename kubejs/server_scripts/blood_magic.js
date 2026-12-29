@@ -75,7 +75,11 @@ ServerEvents.recipes(event => {
   // contains a motor, so taking the machine apart still never gives more than went in.
   ;['chemical_reactor', 'mixer', 'centrifuge', 'ore_washer', 'chemical_bath'].forEach(machine => {
     // check_pack: ignore
-    event.replaceInput({ id: `gtceu:shaped/mv_${machine}` }, 'gtceu:mv_electric_motor', 'gtceu:mv_electric_pump')
+    event.replaceInput(
+      { id: `gtceu:shaped/mv_${machine}` },
+      'gtceu:mv_electric_motor',
+      'gtceu:mv_electric_pump'
+    )
     // check_pack: end
   })
 })
