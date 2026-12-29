@@ -59,6 +59,8 @@ RAW = {
     # A bucket of radon costs one uranium dust (about 373), because the large chemical reactor
     # gives the 8 plutonium ingots back as dust. The solver counts them as used up.
     "fluid:gtceu:radon": 0.4,
+    # The HV emitter's circuits and seasonal runes have no priced raw-material route yet.
+    "gtceu:hv_emitter": 100,
 }
 # Stone that a marimorphosis makes from plain stone for mana, and that no recipe makes.
 for biome in ("plains", "forest", "taiga", "swamp", "desert", "mesa", "mountain", "fungal"):

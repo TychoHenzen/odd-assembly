@@ -42,6 +42,7 @@ from checks.solver import ENDLESS, Solver  # noqa: E402
 from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_hv_parts import HvPartsTest  # noqa: E402, F401
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_plastic_etching import PlasticEtchingTest  # noqa: E402, F401
