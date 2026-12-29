@@ -1,5 +1,5 @@
 from quest_data import challenge, check, gate, item, quest, reward
-from chapters.miniature_late import QUESTS as LATE_QUESTS
+from miniature_late_quests import QUESTS as LATE_QUESTS
 
 TITLE = "Miniaturization"
 ICON = "compactcrafting:field_projector"

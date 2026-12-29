@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "da475ecf69938b07632c53d99e91457ede48a316971a20cf1106bdac6a3a2cbb"
+hash = "502765908c59071c5868291483f6ee8519e72c65104157f896622be66d7eec53"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -34,7 +34,7 @@ hash = "9bc764d703569c73836b97ff1be912c4d00258cc73a7cb2fe1f44381d5a0f080"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "58f0ed095051d5e90115c12855795ab42475a7795bd9690a2058c929de52467c"
+hash = "7e65e4c79d65d8d08a93f83d6ccd94a70cdc376ab5a0d991306029e1923640e7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -62,15 +62,15 @@ hash = "4b2bd5fafbfcd407b37cc227b359d5b62518633a958e32c877eaa6f713cac5db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
-hash = "4c505823b088d9e7ed98cb5af3471fc186bf412935db6569de5f0e4b63016387"
+hash = "1f6326307980f5b9951fff1c9611e423f40c142ab35481d9bdc665d94b64ed8d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "95bb27cf5a22f3deea2e83a57f8be4f860858f697e63a48b05fff95f0b262a07"
+hash = "1a4b7f8f4e78c6ed8071a83b3fa80a634d1f874e5d8a8722c62206206eef2490"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "8941088625daee67ac252be3e8ebdb7f4d287ba800e2c4171540ff87a9c80213"
+hash = "ce09e79ab1d738bbd6dbcaec4e7a2a45bc7fd1e14accf092e7a6d62b2f5293ad"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -78,7 +78,7 @@ hash = "745d097e04036aa3944d9732bc9f063b0e9623f2f99a0731df666f4785ae7e9a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "c879aad65ecbe85b5a641d6fc9e9c2367f8f582c85a66655a4c7addf7e9411d6"
+hash = "a2d5bbe83e3bd6661d7a1d9347bf16610e5e2f3b5109ec112208188943c421c8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
@@ -518,7 +518,7 @@ hash = "14a01304d24f0bbcc1ce64eeec303f6f332b5d803dea58741a9cf7ae04c5aac6"
 
 [[files]]
 file = "kubejs/server_scripts/machine_gates.js"
-hash = "23b3f7488cf6d7744060eecdb84f6a07b7ce76995e56b8f7cfc7cdefa351b213"
+hash = "36ebef70477698870c68fbbba8a502be35bb827f865fc52fa7f507fcd2379868"
 
 [[files]]
 file = "kubejs/server_scripts/materials.js"
