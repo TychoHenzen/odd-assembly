@@ -1,0 +1,3 @@
+repository: TychoHenzen/dod-guard
+ref: 12c474d176da544c90101affe1965df1ea2be865
+go install github.com/packwiz/packwiz@0123456789ab
