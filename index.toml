@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "da475ecf69938b07632c53d99e91457ede48a316971a20cf1106bdac6a3a2cbb"
+hash = "ca2266919507b1c7f3d0ac8ddf0d4a8598ba42f9bbe5a6184da6fd5b901acf6b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -34,7 +34,7 @@ hash = "9bc764d703569c73836b97ff1be912c4d00258cc73a7cb2fe1f44381d5a0f080"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "58f0ed095051d5e90115c12855795ab42475a7795bd9690a2058c929de52467c"
+hash = "5c93eb71528c16d73b680601005f742a176d4a5d34c96e872b4f48fe774a45fb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -50,7 +50,7 @@ hash = "64d042bbe409d801b762c33334219e28fafc388f997281fed88fd0ec04be6d83"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "0496cd11bc736b3baf7991b024bd38e257821509ecffa90ff46d6aac52418bc9"
+hash = "8df6d1ebd6561631518627e2977e9c332bf549cdb5a1bc8eee29fb65d329a3d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -66,11 +66,11 @@ hash = "4c505823b088d9e7ed98cb5af3471fc186bf412935db6569de5f0e4b63016387"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "95bb27cf5a22f3deea2e83a57f8be4f860858f697e63a48b05fff95f0b262a07"
+hash = "e4cfa06e9b2fea170e5ae5c3855b5f930e5ee19c363f93e1e6ab48e5c075cf5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "8941088625daee67ac252be3e8ebdb7f4d287ba800e2c4171540ff87a9c80213"
+hash = "37e8e9b829e96bf95b5cee0f40d0c98f00ee6fc164cae1b32da65897fc42e03e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -78,7 +78,7 @@ hash = "745d097e04036aa3944d9732bc9f063b0e9623f2f99a0731df666f4785ae7e9a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
-hash = "c879aad65ecbe85b5a641d6fc9e9c2367f8f582c85a66655a4c7addf7e9411d6"
+hash = "23f5ce4f2fc53a796c3bde5f3b6f2c316a741cfbd89ff0aacfd9723a5d712492"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
