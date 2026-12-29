@@ -648,6 +648,7 @@ class ReferenceTest(unittest.TestCase):
             self.assertEqual(forms.GREGTECH_MACHINES[form], {recipe_type})
 
         self.assertEqual(factory.REST["ae2:pattern_provider"], 16)
+        self.assertEqual(factory.REST["gtceu:mv_buffer"], 12)
 
     def test_the_four_gregtech_machine_recipes_have_no_grid_bypass(self):
         script = server_scripts()["steam_machines.js"]
@@ -1445,6 +1446,15 @@ class GateTest(unittest.TestCase):
         biomes = re.search(r"const biomes = \[([^\]]*)\]", scripts["botania.js"]).group(1)
         self.assertEqual(len(re.findall(r"'(\w+)'", biomes)), 8)
 
+    def test_mv_buffers_keep_a_plain_hull_while_other_logic_machines_keep_their_core(self):
+        script = server_scripts()["compact_crafting.js"]
+        logic = re.search(r"logic: \[(.*?)\]", script, re.S).group(1)
+        self.assertEqual(re.findall(r"'([^']+)'", logic), [
+            "mv_assembler", "mv_circuit_assembler", "mv_laser_engraver", "mv_scanner", "mv_polarizer",
+            "mv_electromagnetic_separator", "mv_item_collector", "mv_fisher", "mv_world_accelerator",
+            "central_monitor",
+        ])
+
     def test_a_turtle_may_click_the_brewery_which_no_hopper_fills(self):
         clickable = re.search(r"const clickable = .*?\n.*?\n", server_scripts()["botania.js"]).group(0)
         self.assertIn("'botania:brewery'", clickable)
@@ -1640,6 +1650,14 @@ class GateTest(unittest.TestCase):
 
 
 class FactoryTest(unittest.TestCase):
+    def test_factory_report_compares_logic_cores_before_and_after_buffer_recipe(self):
+        output = io.StringIO()
+        with mock.patch.object(
+                factory, "factory_demand", return_value=(collections.Counter({"odd:logic_core": 20}), {})):
+            with contextlib.redirect_stdout(output):
+                factory.print_factory(None, None, None)
+        self.assertIn("Logic cores: 32 before/20 after (12 fewer).", output.getvalue())
+
     def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
         from form_fixtures import FakeReach
 
