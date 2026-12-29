@@ -21,6 +21,38 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["6130F0CE0D0BD231" "62144FA904A77786"]
+			description: ["The HV emitter takes seasonal runes and a reinforced slate. Make the runes on the runic altar with the turtle program runes, then feed the slate and ingredients into the blood altar with pipes. The assembler finishes the emitter."]
+			id: "04BC84CB14DC9B8C"
+			rewards: [{ id: "252FC0086A9297A4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1C9202E42258D5E7", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "3416E9747AA157A2", item: "gtceu:hv_emitter", type: "item" }]
+			title: "HV Emitter"
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["53F9B1F2A490070D" "62144FA904A77786"]
+			description: ["A chemical reactor or large chemical reactor makes two boards from polyethylene plates, copper foils, sulfuric acid and a reinforced slate. Keep the altar supplied with pipes, and route the boards out of the reactor into your circuit line."]
+			id: "1C3EEF27B35FBA08"
+			rewards: [{ count: 5, id: "19D1F01ACA346B2D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "48C58FC0BC35AF65", item: "gtceu:plastic_circuit_board", type: "item" }]
+			title: "Plastic Circuit Board"
+			x: 12.5d
+			y: 8.0d
+		}
+		{
+			dependencies: ["53F9B1F2A490070D"]
+			description: ["Drop bare gold wire into a one-block-deep pool of liquid polyethylene. Each wire soaks for two seconds and comes out as gold cable, the cable of HV machines. A bucket treats about eight wires." "" "A turtle running dip gold or a Create spout can keep the pool supplied. The bucket comes from the same polyethylene that GregTech makes for the rest of the tier."]
+			id: "7C0E7B59E9389CBD"
+			optional: true
+			rewards: [{ id: "0113041AB4A0F382", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ id: "0AD7E6DDAC2CD590", item: "gtceu:gold_single_cable", type: "item" }]
+			title: "Gold Cable"
+			x: 8.0d
+			y: 9.75d
+		}
+		{
 			dependencies: ["148CF903A222AD9E"]
 			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines."]
 			id: "4C4CB97483A98CC7"

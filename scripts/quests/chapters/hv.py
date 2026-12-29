@@ -1,5 +1,5 @@
 from field_quests import FIELD_QUESTS
-from quest_data import gate, item, quest
+from quest_data import gate, item, quest, route
 
 TITLE = "7. High Voltage"
 ICON = "gtceu:hv_machine_hull"
@@ -15,6 +15,22 @@ QUESTS = [
                "A hull takes an HV casing from the quest before this one, two polyethylene plates, a stainless "
                "steel plate and two gold cables. Make a few at once, because the polarizer, the forming press and "
                "the assembler below all take one."]),
+    quest("hv_emitter", "HV Emitter", 8, 6, item("gtceu:hv_emitter"),
+          after=["botania/rune_turtle", "blood/third_tier"],
+          text=["The HV emitter takes seasonal runes and a reinforced slate. Make the runes on the runic altar "
+                "with the turtle program runes, then feed the slate and ingredients into the blood altar with "
+                "pipes. The assembler finishes the emitter."]),
+    quest("plastic_board", "Plastic Circuit Board", 12.5, 8, item("gtceu:plastic_circuit_board"),
+          after=["mv/polyethylene", "blood/third_tier"],
+          text=["A chemical reactor or large chemical reactor makes two boards from polyethylene plates, copper "
+                "foils, sulfuric acid and a reinforced slate. Keep the altar supplied with pipes, and route the "
+                "boards out of the reactor into your circuit line."]),
+    route("gold_cable", "Gold Cable", 8, 9.75, item("gtceu:gold_single_cable"),
+          after=["mv/polyethylene"],
+          text=["Drop bare gold wire into a one-block-deep pool of liquid polyethylene. Each wire soaks for two "
+                "seconds and comes out as gold cable, the cable of HV machines. A bucket treats about eight wires.",
+                "A turtle running dip gold or a Create spout can keep the pool supplied. The bucket comes from "
+                "the same polyethylene that GregTech makes for the rest of the tier."]),
     quest("stainless", "Stainless Steel", 0, 1.5, item("gtceu:stainless_steel_ingot", 16), after=["mv/milestone"],
           text=["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel "
                 "dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the "

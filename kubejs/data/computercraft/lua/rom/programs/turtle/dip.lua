@@ -1,10 +1,10 @@
--- dip <boards|tin|copper|red_alloy|wood|wafers> [items]: dips items into a pool and keeps it full.
+-- dip <boards|tin|copper|red_alloy|gold|wood|wafers> [items]: dips items into a pool and keeps it full.
 --
 -- Put the turtle in front of a hole of one block, with solid blocks on its other five sides.
 -- Put a chest with the items and with full buckets on top of the turtle, and a chest for the
 -- products and the empty buckets below it. The turtle needs no fuel.
 --
--- The pool is latex for boards and cables, creosote for wood and photoresist for wafers.
+-- The pool is latex for boards and cables, polyethylene for gold, creosote for wood and photoresist for wafers.
 local odd = require("odd")
 
 local LATEX = "odd:latex"
@@ -13,6 +13,7 @@ local POOLS = {
   tin = { input = "gtceu:tin_single_wire", pool = LATEX, product = "gtceu:tin_single_cable" },
   copper = { input = "gtceu:copper_single_wire", pool = LATEX, product = "gtceu:copper_single_cable" },
   red_alloy = { input = "gtceu:red_alloy_single_wire", pool = LATEX, product = "gtceu:red_alloy_single_cable" },
+  gold = { input = "gtceu:gold_single_wire", pool = "odd:polyethylene", product = "gtceu:gold_single_cable" },
   wood = { input = "minecraft:.*_planks", pool = "gtceu:creosote", product = "gtceu:treated_wood_planks",
     seconds = 3 },
   wafers = { input = "gtceu:silicon_wafer", pool = "odd:photoresist", product = "odd:resist_wafer", seconds = 3 },
