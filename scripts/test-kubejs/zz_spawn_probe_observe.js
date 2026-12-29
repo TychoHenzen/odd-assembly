@@ -30,9 +30,43 @@ function trace(player) {
         points.map(pos => sample(level, pos)).join(' '));
 }
 
+function restartCounts(input) {
+    if (!Array.isArray(input)) return null;
+    if (input[0] !== 'odd-spawn-probe-restart-v1') return null;
+    if (input.length !== 3 || !input.slice(1).every(Number.isInteger)) {
+        throw new Error('invalid restart marker');
+    }
+    return input;
+}
+
+function restartMarker() {
+    try {
+        const raw = JsonIO.readString('odd-spawn-probe.json');
+        return restartCounts(JSON.parse(String(raw)));
+    } catch (error) {
+        console.info('ODD_SPAWN_PROBE TRACE restart marker error ' + error);
+        return null;
+    }
+}
+
+function restartSurvey(player, origin, counts) {
+    if (player.server.persistentData.getInt('odd_spawn_boundary_level') !== 2) {
+        throw new Error('saved server boundary is not 25 chunks');
+    }
+    const {x, y, z} = origin;
+    player.sendData('odd_spawn_probe', {
+        stage: 'restart-origin', x: x, y: y, z: z,
+        steel: counts[1], bronze: counts[2],
+    });
+    console.info('ODD_SPAWN_PROBE PASS saved server boundary level 2');
+}
+
 global.oddSpawnProbeSurvey = player => {
-    const {x, y, z, known} = position(player, player.server.persistentData);
+    const origin = position(player, player.server.persistentData);
+    const {x, y, z, known} = origin;
     if (!known) throw new Error('server spawn boundary origin is not stored');
+    const counts = restartMarker();
+    if (counts) return restartSurvey(player, origin, counts);
     console.info('ODD_SPAWN_PROBE TRACE sending read-only origin survey');
     player.sendData('odd_spawn_probe', {stage: 'origin', x: x, y: y, z: z});
 };

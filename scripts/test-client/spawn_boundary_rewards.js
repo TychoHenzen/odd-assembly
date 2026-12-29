@@ -46,7 +46,6 @@ function footprint(before, after) {
     const index = progress.index;
     return wallCount(index) === before && wallCount(index + 1) === after;
 }
-
 function playerUuid(player) {
     // Same native accessor as the server probe, preserving the UUID object.
     return player.getClass().getMethod('m_20148_', []).invoke(player, []);
@@ -79,7 +78,10 @@ function recordClaim(player, tier) {
     log('PASS ' + tier.chapter + ' claimed; walls moved and exact coins paid');
     progress.before = null;
     if (++progress.index === 1) send(player, 'steam-done');
-    if (progress.index === tiers.length) send(player, 'lv-done');
+    if (progress.index === tiers.length) {
+        log('BALANCE ' + coinCounts(player, tier).join(' '));
+        send(player, 'lv-done');
+    }
 }
 
 function advance(player) {
@@ -91,5 +93,8 @@ function advance(player) {
     finishClaim(player, selected);
 }
 
-global.oddSpawnRewards = {advance: advance};
+global.oddSpawnRewards = {
+    advance: advance, coinCounts: coinCounts, playerUuid: playerUuid,
+    selections: file => tiers.map(tier => selectedReward(file, tier)),
+};
 })();
