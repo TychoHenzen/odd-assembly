@@ -13,7 +13,8 @@ MACHINES = {
     "gtceu:mv_assembler": 8, "gtceu:mv_circuit_assembler": 4, "gtceu:mv_laser_engraver": 4, "gtceu:mv_polarizer": 4,
 }
 REST = {
-    "gtceu:mv_energy_input_hatch": 2, "gtceu:electric_blast_furnace": 1, "gtceu:cupronickel_coil_block": 16,
+    "gtceu:mv_energy_input_hatch": 2, "gtceu:mv_buffer": 12, "gtceu:electric_blast_furnace": 1,
+    "gtceu:cupronickel_coil_block": 16,
     "gtceu:good_integrated_circuit": 64,
     "ae2:controller": 2, "ae2:drive": 2, "ae2:item_storage_cell_1k": 4, "ae2:item_storage_cell_4k": 4,
     "ae2:1k_crafting_storage": 4, "ae2:crafting_accelerator": 2, "ae2:pattern_provider": 16,
@@ -92,8 +93,8 @@ def chance_crafts(reach, kinds, crafts):
 
 def print_factory(cost, recipe, priced):
     items, crafts = factory_demand(cost, recipe, priced)
-    print(f"What {sum(MACHINES.values())} MV machines, a blast furnace, 64 MV circuits and an ME network take "
-          "along the cheapest recipes:")
+    print(f"What {sum(MACHINES.values())} MV machines, 12 MV buffers, a blast furnace, 64 MV circuits and an ME network "
+          "take along the cheapest recipes:")
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]

@@ -486,7 +486,7 @@ hash = "785792ff66e0f02afb26ea0740a5650d38585398219cd18995a27a24c9af244a"
 
 [[files]]
 file = "kubejs/server_scripts/compact_crafting.js"
-hash = "10a50fb5eab000a4d990f2abbef00b23d49a02d2011cb3fa8e3605441164582a"
+hash = "044877737befbe2e57724ce36e864b85648bafd84cee7988cbee3e02fcde6a0b"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
