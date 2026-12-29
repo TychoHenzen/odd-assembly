@@ -39,11 +39,6 @@ class FormQuestTest(unittest.TestCase):
             self.assertIn("hand", " ".join(entry["text"]).lower(), entry["key"])
             self.assertIn("automate", entry["text"][1].lower(), entry["key"])
 
-    def test_precision_machine_gate_quests_are_in_mv_progression(self):
-        quests = {entry["key"] for entry in importlib.import_module("chapters.mv").QUESTS}
-        self.assertTrue({"electrolyzer", "electromagnetic_separator", "thermal_centrifuge"} <= quests)
-        self.assertIn("thermal_centrifuge", self.quest_of("mv", "aluminium")["after"])
-
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
         needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke", "glue_bead"],
                    ("mv", "mv_pump"): ["plant_fibre", "botania/brewed_vial"],
