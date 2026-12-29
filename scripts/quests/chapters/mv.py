@@ -70,7 +70,8 @@ QUESTS = [
                "block, so a funnel on each side collects them."]),
     gate("mv_casing", "MV Machine Casing", 2, 7,
           [item("gtceu:mv_machine_casing", 3), item("gtceu:lv_extruder")],
-          after=["aluminium", "steam/lv_casing", "carbon_sheet", "steam/rock_crusher", "steam/forge_hammer"], hide_lines=True,
+          after=["aluminium", "steam/lv_casing", "carbon_sheet", "steam/rock_crusher", "steam/forge_hammer"],
+          hide_lines=True,
           text=["Each batch of MV casings takes four long steel rods. An LV extruder makes them from steel ingots. "
                 "Ordinary steel rods still have their early crafting routes.",
                 "To automate the rods, keep a rod extruder mold in the extruder, feed steel ingots from a chest with "

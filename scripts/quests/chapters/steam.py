@@ -30,7 +30,8 @@ QUESTS = [
     quest("macerator", "Steam Macerator", 12, 7.5, item("gtceu:lp_steam_macerator"), after=["odd2/plate_anvil"],
           text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
     quest("alloy", "Steam Alloy Smelter", 12, 5.25, item("gtceu:lp_steam_alloy_smelter"), after=["odd2/plate_anvil"],
-          text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
+          text="Two things go in and one comes out: bronze, glass, rubber and red alloy. It makes better use of "
+               "copper and tin than a crafting grid does. With a mold it also casts plates and gears."),
     gate("rock_crusher", "Steam Rock Crusher", 13.5, 8.5, item("odd:crushed_rock", 16),
          after=["boiler", "odd2/ore_anvil", "odd2/diamonds"], hide_lines=True,
          text=["The steam rock crusher turns cobblestone into crushed rock. The forged steel plate recipe needs it, and "
@@ -39,7 +40,8 @@ QUESTS = [
                "a hopper. Give the crusher steam from a boiler."]),
     gate("forge_hammer", "Steam Forge Hammer", 24, 9, item("odd:forged_steel_plate", 16),
          after=["coke_oven", "rock_crusher", "steel", "odd2/diamonds"], hide_lines=True,
-         text=["The forge hammer makes a forged steel plate from steel, coke oven coke and crushed rock. A crafting grid cannot "
+         text=["The forge hammer makes a forged steel plate from steel, coke oven coke and crushed rock. "
+               "A crafting grid cannot "
                "make this plate.",
                "To automate it, feed all three items from filtered chests into the steam forge hammer and collect the "
                "plates from its output. Keep the coke oven and rock crusher stocked, because every plate takes both."]),

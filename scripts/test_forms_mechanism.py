@@ -91,20 +91,3 @@ class FormMechanismTest(unittest.TestCase):
             "the form pools gates no MV factory item, because a player reaches them all without its recipes",
             problems,
         )
-
-    def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
-        gates = {"smoker": ["a:machine"]}
-        with mock.patch.object(check_pack.prices, "cheapest", return_value=()), \
-                mock.patch.object(check_pack, "factory_demand", return_value=(None, {"x": 1})), \
-                mock.patch.object(check_pack, "station_gates", return_value=gates), \
-                mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
-                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
-                mock.patch.object(check_pack, "machine_gate_problems", return_value=iter(["a machine gate"])) as machine, \
-                mock.patch.object(check_pack, "casing_line_problems",
-                                  return_value=iter(["a casing line"])) as casings:
-            found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
-        self.assertEqual(found, (gates, ["a station", "a form", "a machine gate", "a casing line"]))
-        self.assertEqual(stations.call_args.args[2], {"x": 1})
-        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
-        self.assertEqual(machine.call_args.args[1:], ({"x": 1}, {"k"}))
-        self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))

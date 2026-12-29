@@ -553,7 +553,7 @@ class ReferenceTest(unittest.TestCase):
                                 ("f", "ae2:facade"), ("g", "odd:pyrolyse_oven_liner")):
             self.assertIn(f"{key}: '{ingredient}'", table)
 
-    def test_the_four_gregtech_machine_recipes_gate_their_quest_items(self):
+    def test_the_four_gregtech_machine_gates_count_their_recipe_types(self):
         from checks import forms
         expected = {
             "steam forge hammer": "gtceu:forge_hammer",
@@ -565,6 +565,8 @@ class ReferenceTest(unittest.TestCase):
             self.assertEqual(forms.GREGTECH_MACHINES[form], {recipe_type})
 
         self.assertEqual(factory.REST["ae2:pattern_provider"], 16)
+
+    def test_the_four_gregtech_machine_recipes_have_no_grid_bypass(self):
         script = server_scripts()["steam_machines.js"]
         for recipe in ("gtceu.rock_breaker", "gtceu.forge_hammer", "gtceu.coke_oven", "gtceu.pyrolyse_oven"):
             self.assertIn(f"event.recipes.{recipe}", script)
@@ -577,6 +579,7 @@ class ReferenceTest(unittest.TestCase):
         self.assertIn("'gtceu:charcoal_dust', 'gtceu:iron_plate'", script)
         self.assertNotIn("itemOutputs('gtceu:charcoal_dust')", script)
 
+    def test_the_four_gregtech_machine_gates_order_the_quest_items(self):
         from chapters import ae2, mv, steam
         quests = {entry["key"]: entry for entry in steam.QUESTS}
         self.assertEqual(quests["forge_hammer"]["after"], ["coke_oven", "rock_crusher", "steel", "odd2/diamonds"])
@@ -609,6 +612,8 @@ class ReferenceTest(unittest.TestCase):
                 self.assertNotIn(crafted, script, name)
             for facade in ("ae2:facade'", "gtceu:facade_cover'"):
                 self.assertNotRegex(script, r"remove\(\{[^}]*" + re.escape(facade), name)
+
+    def test_the_export_keeps_the_cable_form_conversion_of_the_provider(self):
         folder = os.path.join(os.path.dirname(HERE), exports.EXPORT_DIR)
         if os.path.exists(os.path.join(folder, "recipes.json")):
             shipped = exports.load_exports(os.path.dirname(HERE))
@@ -1516,6 +1521,26 @@ class GateTest(unittest.TestCase):
 
 
 class FactoryTest(unittest.TestCase):
+    def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
+        from form_fixtures import FakeReach
+
+        gates = {"smoker": ["a:machine"]}
+        with mock.patch.object(check_pack.prices, "cheapest", return_value=()), \
+                mock.patch.object(check_pack, "factory_demand", return_value=(None, {"x": 1})), \
+                mock.patch.object(check_pack, "station_gates", return_value=gates), \
+                mock.patch.object(check_pack, "station_problems", return_value=["a station"]) as stations, \
+                mock.patch.object(check_pack, "form_problems", return_value=iter(["a form"])) as problems, \
+                mock.patch.object(check_pack, "machine_gate_problems",
+                                  return_value=iter(["a machine gate"])) as machine, \
+                mock.patch.object(check_pack, "casing_line_problems",
+                                  return_value=iter(["a casing line"])) as casings:
+            found = check_pack.station_findings(mock.Mock(), FakeReach(), {"k"})
+        self.assertEqual(found, (gates, ["a station", "a form", "a machine gate", "a casing line"]))
+        self.assertEqual(stations.call_args.args[2], {"x": 1})
+        self.assertEqual(problems.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(machine.call_args.args[1:], ({"x": 1}, {"k"}))
+        self.assertEqual(casings.call_args.args[1:], ({"x": 1}, {*check_pack.MACHINES, *check_pack.REST}))
+
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
         priced = [("machine", 0, [Slot(["odd:part"], 4, True)], "a:machine", 1),
                   ("part", 0, [Slot(["a:block"], 1, True)], "odd:part", 2),

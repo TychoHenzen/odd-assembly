@@ -554,7 +554,11 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "34fdebb25bc85f4598f831be0354bef8108a0b99055ca6a4b08467448d8babf7"
+hash = "696d6152860dc47756d819b78f3d690f2adddcf2ed5da5043631c32f3ae8b7fa"
+
+[[files]]
+file = "kubejs/startup_scripts/steam_parts.js"
+hash = "aea8fa34e91ecd853bcdee10ef643a01cfc7033e30227de6039eeca8e0595e2c"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
