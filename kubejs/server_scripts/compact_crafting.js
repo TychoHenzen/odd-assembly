@@ -22,8 +22,7 @@ const MV_CORES = {
     'mv_gas_collector', 'mv_air_scrubber', 'mv_pump'],
   // Things that decide, aim and measure.
   logic: ['mv_assembler', 'mv_circuit_assembler', 'mv_laser_engraver', 'mv_scanner', 'mv_polarizer',
-    'mv_electromagnetic_separator', 'mv_item_collector', 'mv_fisher', 'mv_world_accelerator', 'mv_buffer',
-    'central_monitor']
+    'mv_electromagnetic_separator', 'mv_item_collector', 'mv_fisher', 'mv_world_accelerator', 'central_monitor']
 }
 
 ServerEvents.recipes(event => {
