@@ -17,13 +17,19 @@ function Save-Results {
     [System.IO.File]::WriteAllLines($path, $assertions, [System.Text.UTF8Encoding]::new($false))
 }
 
+function Has-Marker([string]$Path, [string]$Text) {
+    return (Test-Path -LiteralPath $Path) -and (
+        Select-String -LiteralPath $Path -SimpleMatch $Text -Quiet
+    )
+}
+
 function Assert-Result([string]$Name, [bool]$Passed, [string]$Details) {
     $state = if ($Passed) { 'PASS' } else { 'FAIL' }
     $line = "$state $Name - $Details"
     $assertions.Add($line)
     Write-Host $line
     Save-Results
-    if (-not $Passed) { throw $line }
+
 }
 
 # test-server owns the game lock and invokes its command probe only after
@@ -64,19 +70,34 @@ try {
     $notOperator = -not ($operators | Where-Object { $_.name -eq 'OddTester' })
     Assert-Result 'NON_OPERATOR_JOINED' ($joined -and $notOperator) 'server confirmed the non-operator player joined'
     Assert-Result 'INSIDE_SURVIVAL_ACTIONS' $(
-        Select-String -Path $probeLog -SimpleMatch 'ODD_SPAWN_PROBE PASS inside placement and mining' -Quiet
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS inside placement and mining'
     ) 'server observed a real survival placement and break inside'
     Assert-Result 'OUTSIDE_SURVIVAL_ACTIONS_DENIED' $(
-        Select-String -Path $probeLog -SimpleMatch 'ODD_SPAWN_PROBE PASS outside placement and mining' -Quiet
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS outside placement and mining'
     ) 'server observed no placement and preserved a non-wall dirt sample outside'
     Assert-Result 'STEAM_REWARD' $(
-        Select-String -Path $clientLog -SimpleMatch 'ODD_SPAWN_BOUNDARY PASS steam claimed' -Quiet
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS steam claimed'
     ) 'the player claimed Steam Power, received the coins, and 1 chunk became 9'
     Assert-Result 'LV_REWARD' $(
-        Select-String -Path $clientLog -SimpleMatch 'ODD_SPAWN_BOUNDARY PASS lv claimed' -Quiet
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS lv claimed'
     ) 'the player claimed LV Power, received the coins, and 9 chunks became 25'
-    Assert-Result 'SPAWN_WALL_FRAMES_SAVED' ($probe.exitCode -eq 0) "four wall frames (exit $($probe.exitCode)) $($probe.error)"
+    Assert-Result 'GAMEPLAY_PROBE_DONE' $(
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY DONE'
+    ) 'the client finished all gameplay checks'
+
+    $visual = (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY READY') -and
+        -not (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY VISUAL FAIL')
+    $names = @('north', 'south', 'east', 'west')
+    $missing = @($names | Where-Object {
+        $path = Join-Path $runRoot "client/screenshots/odd-spawn-$_.png"
+        -not (Test-Path -LiteralPath $path -PathType Leaf)
+    })
+    Assert-Result 'SPAWN_WALL_FRAMES_SAVED' ($visual -and $missing.Count -eq 0) (
+        "visual marker=$visual; missing frames: $($missing -join ', ')"
+    )
+    Assert-Result 'CLIENT_CLEAN_EXIT' ($probe.exitCode -eq 0) "client exited $($probe.exitCode) $($probe.error)"
     Assert-Result 'DEDICATED_SERVER_CLEAN_EXIT' ($serverExit -eq 0) "test-server exited with code $serverExit"
+    if ($assertions -match '^FAIL ') { throw 'Dedicated spawn verification failed; see assertions.txt' }
 }
 catch {
     Write-Host "FAIL: $($_.Exception.Message)"
