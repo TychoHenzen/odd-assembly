@@ -62,7 +62,8 @@ class HighVoltageTest(unittest.TestCase):
             self.assertIn(before, self.quest(chapter, key)["after"], f"{chapter}/{key}")
         known = {entry["key"] for entry in self.modules["hv"].QUESTS} | {
             "mv/milestone", "odd2/magnet_supply", "sifting/compressed_rest", "steam/blaze_burner",
-            "botania/infusion", "blood/apprentice_orb", "mv/mv_circuit_assembler", "mv/polyethylene"}
+            "botania/infusion", "blood/apprentice_orb", "blood/third_tier",
+            "mv/mv_assembler", "mv/mv_circuit_assembler", "mv/polyethylene", "botania/rune_turtle"}
         for entry in self.modules["hv"].QUESTS:
             self.assertLessEqual(set(entry["after"]), known, entry["key"])
 
