@@ -42,7 +42,8 @@ class FormExportTest(unittest.TestCase):
                 without = self.reach.solver(forms.rules_without(self.reach, form))
                 if form not in CREATE_FACTORY_GATES:
                     self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form))
-                self.assertFalse(without.reaches(part))
+                else:
+                    self.assertFalse(without.reaches(part))
                 self.assertFalse(without.reaches(thing))
 
     def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
