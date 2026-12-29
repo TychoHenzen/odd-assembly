@@ -83,7 +83,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7" "3395914A9B6A76D6"]
+			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7" "3395914A9B6A76D6" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The electric blast furnace pulls 32 silicon dust, eight seeds and electrolyzed silicon into a boule. It takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers."]
 			id: "3E8496B43588A048"
 			rewards: [{ count: 5, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
@@ -103,7 +103,7 @@
 			y: 8.0d
 		}
 		{
-			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
+			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["A pool of photoresist coats a wafer in three seconds. The pool from your circuit boards does it with another bucket: type dip wafers. It is quick to build, and the pool still empties by chance."]
 			id: "5BCC5BAF55E8EB7D"
 			optional: true
@@ -115,7 +115,7 @@
 			y: 10.0d
 		}
 		{
-			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
+			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["A spout over a belt coats a wafer with exactly an eighth of a bucket and never wastes a drop. It needs pipes, a pump and rotation, and it fits into a line that already runs on belts."]
 			id: "5F6A5BF7E9DF8E91"
 			optional: true
@@ -127,7 +127,7 @@
 			y: 10.0d
 		}
 		{
-			dependencies: ["5BCC5BAF55E8EB7D" "5F6A5BF7E9DF8E91"]
+			dependencies: ["5BCC5BAF55E8EB7D" "5F6A5BF7E9DF8E91" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			dependency_requirement: "one_completed"
 			description: ["Throw coated wafers into clear water under strong light. Five seconds later the picture is there. The light level in the water has to be 12 or more." "" "The sun does it for free, and stops in the evening. Glowstone or lamps around the pool work at all hours. In the dark a wafer just lies there. It does not spoil, and it does not tell you what is wrong either." "" "A laser engraver takes nothing but developed wafers for its MV chips."]
 			id: "38C380486D2C79A1"
@@ -141,7 +141,7 @@
 			y: 12.0d
 		}
 		{
-			dependencies: ["38C380486D2C79A1"]
+			dependencies: ["38C380486D2C79A1" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Problem: coating and developing both happen in a pool, one wafer at a time, and wet and dry wafers look the same to a hopper." "" "Let a stream help you. Wafers that drift through lit water for five seconds arrive finished. Water flows eight blocks, so a bend or a second stream gives them the time. Only the end needs a hopper, and a filter there sends the slow ones around again." "" "Or give each step its own pool: a turtle dips, drops into the second pool, waits and collects. This is a program of a few lines, and dip.lua shows how to start." "" "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey wafers. Build a filter that can sound an alarm."]
 			icon: "minecraft:glowstone"
 			id: "7D6CC6AA4B84784F"
@@ -154,7 +154,7 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
+			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "33AB2F16A9D911C1" "3F2174D42A9FDB15" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up. It takes an electric piston, and a piston takes a forged plunger from a smithing table and an etched rod from an alchemy array." "" "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is green, sapphire from crushed diorite is blue and a diamond is light blue."]
 			id: "2B4259BC6FA98434"
 			rewards: [{ count: 3, id: "11CC48177AB2FEE7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "3CDC24681DF8C79C", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -166,7 +166,7 @@
 			y: 14.0d
 		}
 		{
-			dependencies: ["2B4259BC6FA98434"]
+			dependencies: ["2B4259BC6FA98434" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The red lens makes integrated logic circuits, and the green one makes memory. Cut the engraved wafer in a cutter for the chips." "" "Follow one of them back: silicon, a drip in a cave, a furnace, tree sap with silver, sunlight in water and a laser with two runes in it. This is the most expensive square centimetre on your island."]
 			id: "73AF8118DCB8E5A4"
 			rewards: [{ count: 2, id: "747C4812C3D15CA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "7FAA690FE964783D", item: "odd:bronze_coin", team_reward: true, type: "item" }]

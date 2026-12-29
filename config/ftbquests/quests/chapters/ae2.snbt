@@ -51,7 +51,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["6CED13200B9D3FDB" "41D659A53020B9E7" "56CAAC1CF43609E3"]
+			dependencies: ["6CED13200B9D3FDB" "41D659A53020B9E7" "56CAAC1CF43609E3" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and glowstone dust, and a compressor turns it into sky stone. A furnace no longer smooths it, but an entropy manipulator does."]
 			id: "701AB3F6E90B720E"
 			rewards: [{ count: 5, id: "7251EE26AC0A19D2", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -61,7 +61,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["701AB3F6E90B720E" "671364ED4F8BFB2B" "1E8BF1C1E27E19CA"]
+			dependencies: ["701AB3F6E90B720E" "671364ED4F8BFB2B" "1E8BF1C1E27E19CA" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Craft an entropy manipulator from a fluix crystal, an energy cell, an engineering processor, two iron ingots and a crafting table. Charge it in a charger, put a block of sky stone down and heat it with a right click. Mine the block again for smooth sky stone. A controller takes twelve of them." "" "To automate it, type heat on a turtle with a pickaxe. Put the manipulator and the sky stone into the chest on top of it. The turtle places a block, heats it, mines it and puts the smooth block back. A manipulator holds about a hundred and thirty uses, so put it into a charger when its bar runs low."]
 			id: "5D71F66A9595721A"
 			rewards: [{ count: 3, id: "4897CC2BFC139593", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "71555F0404262743", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -73,7 +73,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["77371A35CCF7E4D3"]
+			dependencies: ["77371A35CCF7E4D3" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["There is no inscriber here. An MV forming press makes four presses, and you need each of them once. A press is four steel plates and one plate of silicon, gold, diamond or certus quartz." "" "The same machine then prints with them. The press stays in its slot, so one forming press for each kind of print can run forever."]
 			id: "37D7A6C9639EC6FC"
 			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -107,7 +107,7 @@
 			y: 7.75d
 		}
 		{
-			dependencies: ["37D7A6C9639EC6FC" "200CA562ED210424" "683A6FF0DB3E2CF6"]
+			dependencies: ["37D7A6C9639EC6FC" "200CA562ED210424" "683A6FF0DB3E2CF6" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer from your lithography. An MV assembler then joins a print, a printed silicon, a piece of charged redstone and a crust of salt with some liquid soldering alloy." "" "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light pool were built for, and it shows at once whether they are large enough." "" "Every part of the network takes processors, so give them their own small line of machines."]
 			id: "1E8BF1C1E27E19CA"
 			rewards: [{ count: 3, id: "2A656A2E888E1AD7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "0667E4B3D4F3DAED", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -117,7 +117,7 @@
 			y: 6.75d
 		}
 		{
-			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
+			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth sky stone, fluix, engineering processors, MV circuits and an MV machine hull." "" "You will want more than one, because each side of a controller block carries 32 channels. Put an advanced auto table under a chest to make them."]
 			id: "66523B4931953826"
 			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -127,7 +127,7 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
+			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The drive holds ten storage cells. It is made in the advanced crafting table as well."]
 			id: "6F93BA517F8DC049"
 			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -147,7 +147,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["6F93BA517F8DC049"]
+			dependencies: ["6F93BA517F8DC049" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["An MV assembler makes the storage component. Each cell holds up to 63 kinds of items, so use cells for many different things and drawers for large amounts of one thing."]
 			id: "3439BC1DB8C2B61F"
 			rewards: [{ count: 7, id: "4C2489F60FE1E1E6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "42EB42BF44A539EC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -157,7 +157,7 @@
 			y: 9.75d
 		}
 		{
-			dependencies: ["3439BC1DB8C2B61F"]
+			dependencies: ["3439BC1DB8C2B61F" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Three 1k components make one 4k component. Larger cells come with the next tiers: 16k at HV, 64k at EV and 256k at IV."]
 			id: "6123BD32F7492BE4"
 			rewards: [{ count: 2, id: "26B99AFA9A4DF553", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "4A64632BB97E226A", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -167,7 +167,7 @@
 			y: 9.75d
 		}
 		{
-			dependencies: ["66523B4931953826" "6F93BA517F8DC049"]
+			dependencies: ["66523B4931953826" "6F93BA517F8DC049" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Put the terminal on a cable to see everything in the network. A storage bus on your drawer controller or on an item vault adds what is in there, so nothing has to move."]
 			id: "79E69FC3F80DD517"
 			rewards: [{ id: "67AA6FF012593985", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "075F990CD08824F6", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -177,7 +177,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["6123BD32F7492BE4" "00823EB9D6991B7F"]
+			dependencies: ["6123BD32F7492BE4" "00823EB9D6991B7F" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["An HV assembler makes the storage component from three 4k components, a calculation processor and an HV circuit. A 16k cell holds four times as much as a 4k one, and it is the largest cell that this tier makes."]
 			hide_dependency_lines: true
 			id: "6597345445F9FDE8"
@@ -188,7 +188,7 @@
 			y: 9.75d
 		}
 		{
-			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F"]
+			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["A crafting CPU is a solid box of crafting units with at least one crafting storage. It runs one order at a time. A co-processor lets it send out more steps at once."]
 			id: "02929D693AD66F09"
 			rewards: [{ count: 2, id: "079C73D53FED1ECB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "4FE941478CBE302D", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -198,7 +198,7 @@
 			y: 12.0d
 		}
 		{
-			dependencies: ["79E69FC3F80DD517"]
+			dependencies: ["79E69FC3F80DD517" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["A pattern tells the network how to make something. Look up a recipe and press the plus button to fill it into the pattern encoding terminal." "" "Use a crafting pattern for a crafting table and a processing pattern for a machine. Leave programmed circuits and presses out of a processing pattern, because they stay in the machine."]
 			id: "212B26EBD72DC407"
 			rewards: [{ id: "6668777C09C07B18", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "00C070911C947CEF", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -220,7 +220,7 @@
 			y: 2.25d
 		}
 		{
-			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919"]
+			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["A molecular assembler next to a pattern provider makes everything that a crafting table can make." "" "It cannot bake, dip, blast or shrink anything. For those crafts the network only sees a chest that fills up. Let an exporting bus stock their supply chests and a storage bus watch what comes out."]
 			id: "27160E01BD1F4846"
 			rewards: [{ count: 6, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -230,7 +230,7 @@
 			y: 3.75d
 		}
 		{
-			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919"]
+			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Put a pattern provider against a GregTech machine, or against the input bus of a multiblock. It pushes the ingredients of its processing patterns in." "" "The result has to come back into the network. Let the machine eject into the provider, or put an import bus or an interface on the output bus." "" "Set the programmed circuit in the machine itself and give each circuit setting its own machine. GregTech's own ME buses arrive at EV."]
 			id: "496AA7496B4B78C6"
 			rewards: [{ id: "46CD7107D5D55497", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "2AC3CFF2B0015AC8", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -240,7 +240,7 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["496AA7496B4B78C6" "03E24B4F2DB96491"]
+			dependencies: ["496AA7496B4B78C6" "03E24B4F2DB96491" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["This provider contains an advanced auto table. Give it a processing pattern for the 5x5 recipe, and the network makes controllers and drives by itself."]
 			id: "5101201543E926BD"
 			rewards: [{ count: 4, id: "2D4FB08CC93CAB31", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "5CC846C49449A1EC", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -250,7 +250,7 @@
 			y: 6.0d
 		}
 		{
-			dependencies: ["496AA7496B4B78C6" "1682F88C6E864AEF"]
+			dependencies: ["496AA7496B4B78C6" "1682F88C6E864AEF" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Problem: a field, a kiln or an altar answers no pattern. It makes things when it wants to, and an order that waits for it blocks a crafting CPU." "" "One way is a stock. A level emitter switches the turtle on when frames run low, and orders only ever take from the shelf." "" "The other way is a processing pattern that lies a little: the provider pushes the 27 blocks into the turtle's chest, and the cores come back through an interface. This works if one order never mixes with the next. Turn blocking mode on." "" "Failure: a pool that eats an unknown amount of latex fits in no pattern. Keep its fluid outside of the order."]
 			id: "5876CFA7E000232D"
 			optional: true
@@ -262,7 +262,7 @@
 			y: 11.25d
 		}
 		{
-			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9"]
+			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["ExtendedAE's provider holds more patterns than the plain one, and it has more sides to push from. It takes a pattern provider, two capacity cards and an HV circuit." "" "One of these on a machine with many recipes replaces a row of plain providers, so give it the machine that has the most circuit settings."]
 			id: "2CDA6836B7FFDFFB"
 			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -272,7 +272,7 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["496AA7496B4B78C6"]
+			dependencies: ["496AA7496B4B78C6" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The requester keeps an amount of something in stock. Tell it what you want and how many, and it orders more whenever the network runs low."]
 			id: "6F7F6B916B300FE6"
 			rewards: [{ count: 3, id: "43731C05C94B27D2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "2B5ADE5540A0BB2D", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -282,7 +282,7 @@
 			y: 10.5d
 		}
 		{
-			dependencies: ["496AA7496B4B78C6"]
+			dependencies: ["496AA7496B4B78C6" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["When an order is stuck, open the crafting status in a terminal. It shows how long each step takes and which one waits. The usual reasons are a machine without power, a full output or a wrong circuit." "" "The order preview can also show the whole craft as a tree, so you see what is missing before you start." "" "The network analyser shows the channels of a network in the world. A device without a channel does nothing."]
 			id: "1D0D172BBE673339"
 			rewards: [{ count: 3, id: "592360C97619E5BE", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6D62954C2FFD3FC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]

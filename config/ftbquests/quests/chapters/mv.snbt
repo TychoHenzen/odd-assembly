@@ -232,7 +232,7 @@
 			y: 10.0d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "33AB2F16A9D911C1" "3F2174D42A9FDB15" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Its robot arms and conveyor modules take MV mechanisms, and its core is a logic core. The arms take pistons, and a piston takes a forged plunger and an etched rod." "" "Most of this tier's parts have an assembler recipe that saves material. Check the recipe viewer before you craft anything by hand from here on."]
 			hide_dependency_lines: true
 			id: "4E04E8E9E5E420F4"
@@ -245,7 +245,7 @@
 			y: 4.75d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is good enough for the first machines." "" "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A machine that has too little power loses its progress, so watch the first long recipes."]
 			id: "0B2EED99251D0B43"
 			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -255,7 +255,7 @@
 			y: 8.5d
 		}
 		{
-			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4"]
+			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU per tick, such as kanthal. Everything else runs faster."]
 			id: "0546D23282BC6B5C"
 			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -265,7 +265,7 @@
 			y: 5.5d
 		}
 		{
-			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
+			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["It needs an MV emitter and two advanced integrated circuits, which belong to the next tier. An LV circuit assembler makes them from your first chips, so nothing forbids it." "" "It is also the machine that makes everything after it cheaper. Two good integrated circuits come from each phenolic board, and so from half a slate."]
 			id: "12CBFD035B785BA3"
 			rewards: [{ count: 5, id: "6D150CB4FEB5591E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "26761FA92612BE30", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -277,7 +277,7 @@
 			y: 3.25d
 		}
 		{
-			dependencies: ["73AF8118DCB8E5A4"]
+			dependencies: ["73AF8118DCB8E5A4" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["A chip replaces a handful of tubes, and one chip makes two basic circuits. One wafer cuts into eight chips, one boule into sixteen wafers, and eight seeds grow one boule." "" "So 256 circuits hang on four crystals that grew under a dripping stalactite."]
 			id: "491586A3CF023D93"
 			rewards: [{ id: "72F93E86AC50E1C6", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "38D185E265177548", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -287,7 +287,7 @@
 			y: 4.75d
 		}
 		{
-			dependencies: ["491586A3CF023D93" "7D6CC6AA4B84784F"]
+			dependencies: ["491586A3CF023D93" "7D6CC6AA4B84784F" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Join the lines: wafers from the light pool, slates from the altar, junctions from the mana pool, cable from the latex pool." "" "Each has its own rhythm. The altar is slow and steady, the pool is quick and runs dry, the crystals come at random. Put a buffer behind each of them that lasts as long as its worst pause." "" "Failure: a network that orders all circuits at once drains every buffer, and then the slowest line decides. Keep a stock and refill it, instead of ordering when you need them."]
 			icon: "gtceu:good_integrated_circuit"
 			id: "68B88FD6F949E5A5"
@@ -300,7 +300,7 @@
 			y: 4.75d
 		}
 		{
-			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "41D659A53020B9E7" "6D274176DE8899D8"]
+			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "41D659A53020B9E7" "6D274176DE8899D8" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["It runs the same recipes as the LV one, faster, and some that need more power. Polyethylene saves half of the glue in hulls and three quarters of the gallium in junction diodes."]
 			hide_dependency_lines: true
 			id: "734ED3DF5668075F"
@@ -311,7 +311,7 @@
 			y: 7.75d
 		}
 		{
-			dependencies: ["56CAAC1CF43609E3" "6CED13200B9D3FDB"]
+			dependencies: ["56CAAC1CF43609E3" "6CED13200B9D3FDB" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Ethylene and oxygen in a chemical reactor. Ethylene comes from ethanol, which wood tar and plants give, or from oil." "" "The fluid insulates hulls and diodes, and the sheets go into pipes and casings. This is where the pack changes from smithing to chemistry."]
 			id: "53F9B1F2A490070D"
 			rewards: [{ id: "7339410F5F564FAF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "4F8126CCDC65F90B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
@@ -332,7 +332,7 @@
 			y: 7.75d
 		}
 		{
-			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4"]
+			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["There is no ground below your island, but the fluid drilling rig still finds fluid there. Build it anywhere over the void. It needs an MV energy hatch and an output hatch." "" "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. If yours holds natural gas, build the rig 128 blocks further on." "" "A prospector shows fluid veins only from HV on, so at MV you have to try a spot."]
 			id: "2D1BEC7059C58BFD"
 			rewards: [{ count: 5, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "2E3948B1052E2E9A", item: "odd:steel_coin", team_reward: true, type: "item" }]
@@ -362,7 +362,7 @@
 			y: 13.75d
 		}
 		{
-			dependencies: ["0B2EED99251D0B43" "029E2A0CE0A24B69" "41D659A53020B9E7" "2B0B6EFF8B0B9EA1" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
+			dependencies: ["0B2EED99251D0B43" "029E2A0CE0A24B69" "41D659A53020B9E7" "2B0B6EFF8B0B9EA1" "33AB2F16A9D911C1" "3F2174D42A9FDB15" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["The pyrolyse oven needs MV power, an MV pump, an MV electric piston and a thermal core."]
 			hide_dependency_lines: true
 			id: "399B07250D33EB3A"
@@ -373,7 +373,7 @@
 			y: 15.0d
 		}
 		{
-			dependencies: ["399B07250D33EB3A" "3F2174D42A9FDB15"]
+			dependencies: ["399B07250D33EB3A" "3F2174D42A9FDB15" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
 			description: ["Only the pyrolyse oven makes a liner. It takes charcoal dust and an iron plate, one liner per craft. The MV factory uses one in every pattern provider." "" "To automate it, feed charcoal dust and iron plates through an input bus into an MV pyrolyse oven, then take the liners from its output bus. Keep the input stocked: the oven must run for each provider."]
 			hide_dependency_lines: true
 			id: "25EFC33FF8735919"
