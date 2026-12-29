@@ -130,7 +130,7 @@
 			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
 			description: ["The drive holds ten storage cells. It is made in the advanced crafting table as well."]
 			id: "6F93BA517F8DC049"
-			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "650B8BD221CEF20C", item: "ae2:drive", type: "item" }]
 			title: "ME Drive"
 			x: 10.0d
@@ -181,7 +181,7 @@
 			description: ["An HV assembler makes the storage component from three 4k components, a calculation processor and an HV circuit. A 16k cell holds four times as much as a 4k one, and it is the largest cell that this tier makes."]
 			hide_dependency_lines: true
 			id: "6597345445F9FDE8"
-			rewards: [{ count: 5, id: "380D3C128069F9D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "0B4474AD67882B14", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "380D3C128069F9D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "0B4474AD67882B14", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "10FBCD4E8AA581D5", item: "ae2:item_storage_cell_16k", type: "item" }]
 			title: "16k Storage Cell"
 			x: 17.0d
@@ -265,7 +265,7 @@
 			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9"]
 			description: ["ExtendedAE's provider holds more patterns than the plain one, and it has more sides to push from. It takes a pattern provider, two capacity cards and an HV circuit." "" "One of these on a machine with many recipes replaces a row of plain providers, so give it the machine that has the most circuit settings."]
 			id: "2CDA6836B7FFDFFB"
-			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47C79A2A8E6983BE", item: "expatternprovider:ex_pattern_provider", type: "item" }]
 			title: "Extended Pattern Provider"
 			x: 28.0d
