@@ -33,6 +33,7 @@ function trace(player) {
 global.oddSpawnProbeSurvey = player => {
     const {x, y, z, known} = position(player, player.server.persistentData);
     if (!known) throw new Error('server spawn boundary origin is not stored');
+    console.info('ODD_SPAWN_PROBE TRACE sending read-only origin survey');
     player.sendData('odd_spawn_probe', {stage: 'origin', x: x, y: y, z: z});
 };
 

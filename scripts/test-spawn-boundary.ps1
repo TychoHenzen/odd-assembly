@@ -6,7 +6,7 @@ $serverDir = Join-Path $runRoot 'server'
 $serverLog = Join-Path $serverDir 'logs/latest.log'
 $probeLog = Join-Path $serverDir 'logs/kubejs/server.log'
 $clientLog = Join-Path $runRoot 'client/logs/kubejs/client.log'
-$marker = Join-Path $serverDir 'odd-spawn-probe.flag'
+$marker = Join-Path $serverDir 'odd-spawn-probe.json'
 $assertions = [System.Collections.Generic.List[string]]::new()
 
 New-Item -ItemType Directory -Force $evidenceDir | Out-Null
@@ -44,7 +44,8 @@ $clientArgs = @(
 $play = {
     $probe.ran = $true
     try {
-        Set-Content -LiteralPath $marker -Value 'odd-spawn-probe-v1' -Encoding utf8NoBOM
+        $token = ConvertTo-Json -InputObject 'odd-spawn-probe-v1' -Compress
+        Set-Content -LiteralPath $marker -Value $token -Encoding utf8NoBOM
         $xvfb = (Get-Command xvfb-run -ErrorAction Stop).Source
         & $xvfb @clientArgs | Out-Host
         $probe.exitCode = $LASTEXITCODE
