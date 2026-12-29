@@ -25,7 +25,7 @@ function finish(mode, player, pad) {
     mode.stopDestroyBlock();
     padActions.pad = null;
     global.oddSpawnClient.send(player, pad.stage + '-done');
-    padActions.done = pad.stage === 'outside';
+    padActions.done = pad.stage !== 'inside';
 }
 
 function mine(mode, pad, age) {
@@ -54,5 +54,6 @@ function advance(player, ticks) {
 
 global.oddSpawnActions = {
     receive: receive, advance: advance, done: () => padActions.done,
+    pending: () => padActions.pad !== null,
 };
 })();

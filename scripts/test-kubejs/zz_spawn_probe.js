@@ -20,41 +20,36 @@ function playerUuid(player) {
     return String(getter.invoke(player, []));
 }
 
+const preservation = () => global.oddSpawnPreservation;
+
 function startProbe(player) {
     probeState.player = playerUuid(player);
     probeState.deadline = Date.now() + 180000;
+    probeState.preservation = preservation().snapshot(player);
     probeState.phase = 'inside';
-    probeState.pad = global.oddSpawnProbePad.seed(player, null);
+    probeState.pad = global.oddSpawnProbePad.seed(player, null, 'inside');
 }
 
 function checkInside(player) {
     global.oddSpawnProbePad.verify(player, probeState.pad, 'inside');
     probeState.phase = 'outside';
-    probeState.pad = global.oddSpawnProbePad.seed(player, probeState.pad);
-}
-
-function stageQuest(player, id) {
-    // Change completion, never grant rewards or expand the footprint.
-    const command = 'ftbquests change_progress OddTester complete ' + id;
-    player.server.runCommandSilent(command);
+    const previous = probeState.pad;
+    probeState.pad = global.oddSpawnProbePad.seed(player, previous, 'outside');
 }
 
 function checkOutside(player) {
     global.oddSpawnProbePad.verify(player, probeState.pad, 'outside');
     probeState.phase = 'steam';
-    stageQuest(player, '7EBF0F45DD8AC3F1');
-}
-
-function stageLv(player) {
-    probeState.phase = 'done';
-    stageQuest(player, '63AAA4E5929974CF');
+    preservation().stageQuest(player, '7EBF0F45DD8AC3F1');
 }
 
 const probeStages = {
     'start:start': startProbe,
     'inside:inside-done': checkInside,
     'outside:outside-done': checkOutside,
-    'steam:steam-done': stageLv,
+    'steam:steam-done': (p, state) => preservation().steam(p, state),
+    'former:former-done': (p, state) => preservation().lv(p, state),
+    'lv:lv-done': (p, state) => preservation().checkLv(p, state),
 };
 
 function survivalPlayer(player) {
@@ -77,7 +72,7 @@ function advanceProbe(player, stage) {
     }
     const advance = probeStages[probeState.phase + ':' + stage];
     if (!advance) throw new Error('unexpected probe stage: ' + stage);
-    advance(player);
+    advance(player, probeState);
 }
 
 NetworkEvents.dataReceived(probeChannel, event => {
