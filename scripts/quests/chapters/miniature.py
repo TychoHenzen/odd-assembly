@@ -16,7 +16,7 @@ QUESTS = [
                 "Heating coils, machine frames, the core of every MV machine and the rooms at the end of the tier all come "
                 "out of such a field. The layouts differ, and the field stays the same."]),
     gate("coil_field", "Shrinking a Coil", 4, 9.75, [item("odd:cupronickel_winding", 12), item("gtceu:cupronickel_coil_block", 6)],
-         after=["projectors", "lv/circuit"],
+         after=["projectors", "lv/wiremill"],
          text=["Heating coils are too tightly wound for hands or an assembler. Build them large and shrink them.",
                "A winding stands in the middle of each side in all three layers, bronze frame boxes stand in the corners "
                "of the lower and upper layer, and a column of three firebricks fills the middle. The recipe viewer shows "

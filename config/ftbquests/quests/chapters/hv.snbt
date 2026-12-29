@@ -127,6 +127,40 @@
 			x: 12.5d
 			y: 1.5d
 		}
+		{
+			dependencies: ["170AAE7D05D29AB9" "37FE44D4EED11E54" "4DF03256270DF3B1"]
+			description: ["Combination crafting is the first craft that fuses a Botania and a Blood Magic material. Build a crafting core, put pedestals around it, and lay a manasteel ingot on the core. A mana pearl and a reinforced slate go on two pedestals. The core fuses the three into one field catalyst." "" "The core uses 51200 Forge Energy, 512 per tick. An MV GregTech cable that touches it gives that, because GregTech turns its EU into FE on the cable itself. To automate it, point a hopper into the core and one into each pedestal, and put a third hopper under the core to carry the catalyst away. Each catalyst starts one field, so one set of the three items makes four cores."]
+			id: "7D93912F8DDBB904"
+			rewards: [{ count: 6, id: "249C35D43E5A8EA2", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "1C9D5FD8D295166D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 4L, id: "3EFC7EA8CC889F20", item: "odd:field_catalyst", type: "item" }]
+			title: "Field Catalyst"
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7D93912F8DDBB904"]
+			description: ["Manasteel blocks make the casing of a 3x3x3 field, and its middle holds six HV hulls, four HV casings and a wiring harness. Throw a field catalyst into the field. It shrinks and drops four field cores." "" "Make the catalysts without a player too: hoppers that point into the crafting core and into each of its pedestals keep them stocked, and a hopper under the core carries the catalyst away." "" "A turtle runs this field like the cores of MV. Put the blocks and the catalysts in its chest and type field field_core. Add a number, as in field field_core 5, to stop after five fields. The turtle builds the layout itself and picks up the cores, with no player online."]
+			id: "2750D57A24EE2710"
+			rewards: [{ id: "3BF8882D0D98F8CB", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 9, id: "5E3B879C7FCD3923", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "A field generator should come from a field"
+			tasks: [{ count: 4L, id: "2800C08F3B799BC0", item: "odd:field_core", type: "item" }]
+			title: "Field Core"
+			x: 9.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D"]
+			description: ["Every field generator from HV up takes one field core, and an assembler makes it. The EV generator and every one above it take a core too, so a factory needs dozens of them, and the field of the quest before this one is what to automate first." "" "No crafting grid has a cell left for the core, so the hand recipes are gone."]
+			hide_dependency_lines: true
+			id: "031786B2D085A0D3"
+			rewards: [{ count: 9, id: "751717C64A755C40", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "0A6D457B8DFE7246", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "0D39202DC3D925CD", item: "gtceu:hv_field_generator", type: "item" }]
+			title: "HV Field Generator"
+			x: 11.5d
+			y: 5.5d
+		}
 	]
 	title: "7. High Voltage"
 }
