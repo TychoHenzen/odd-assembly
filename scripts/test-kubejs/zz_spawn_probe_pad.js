@@ -1,0 +1,68 @@
+(() => {
+const channel = 'odd_spawn_probe';
+
+function world(player) {
+    return player.server.overworld();
+}
+
+function block(player, [x, y, z]) {
+    return String(world(player).getBlock(x, y, z).id);
+}
+
+function coordinates(player, previous) {
+    const data = player.server.persistentData;
+    if (!data.contains('odd_spawn_boundary_center_x') ||
+        data.getInt('odd_spawn_boundary_level') !== 0) {
+        throw new Error('expected the fresh one-chunk spawn boundary');
+    }
+    const edge = previous ? 17 : 15;
+    return {
+        x: data.getInt('odd_spawn_boundary_center_x') * 16 + edge,
+        y: previous ? previous.y : Math.floor(player.getY()) + 8,
+        z: data.getInt('odd_spawn_boundary_center_z') * 16 + 7,
+    };
+}
+
+function prepare(player, pad, facing) {
+    const {x, y, z} = pad;
+    const run = text => player.server.runCommandSilent(
+        'execute in minecraft:overworld run ' + text);
+    const set = (pos, id) => run('setblock ' + pos.join(' ') + ' ' + id);
+    set([facing, y - 1, z], 'minecraft:stone');
+    set([x, y - 1, z], 'minecraft:stone');
+    set([x, y - 1, z + 1], 'minecraft:stone');
+    set([x, y, z], 'minecraft:air');
+    set([x, y, z + 1], 'minecraft:dirt');
+    run('item replace entity OddTester hotbar.0 with minecraft:dirt 2');
+    run('tp OddTester ' + [facing + 0.5, y, z + 0.5].join(' '));
+}
+
+function actions(player, {x, y, z}) {
+    return [block(player, [x, y, z]), block(player, [x, y, z + 1])].join('/');
+}
+
+function seed(player, previous) {
+    const pad = coordinates(player, previous);
+    const facing = pad.x + (previous ? 1 : -1);
+    // Both pads are identical; neither uses the wall as a test target.
+    prepare(player, pad, facing);
+    if (block(player, [pad.x, pad.y - 1, pad.z]) !== 'minecraft:stone' ||
+        actions(player, pad) !== 'minecraft:air/minecraft:dirt') {
+        throw new Error('could not seed identical valid survival actions');
+    }
+    player.sendData(channel, {stage: previous ? 'outside' : 'inside', ...pad});
+    return pad;
+}
+
+function verify(player, pad, stage) {
+    const want = stage === 'outside'
+        ? 'minecraft:air/minecraft:dirt' : 'minecraft:dirt/minecraft:air';
+    const observed = actions(player, pad);
+    if (observed !== want) {
+        throw new Error('authoritative ' + stage + ' states were ' + observed);
+    }
+    console.info('ODD_SPAWN_PROBE PASS ' + stage + ' placement and mining');
+}
+
+global.oddSpawnProbePad = {seed, verify};
+})();

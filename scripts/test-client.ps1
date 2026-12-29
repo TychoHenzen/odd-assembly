@@ -112,11 +112,11 @@ if (-not (Test-Path $options)) {
 
 $frameScripts = Join-Path $clientDir 'kubejs\client_scripts'
 $frameSources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'quest_*.js')
-$spawnBoundarySource = Join-Path $PSScriptRoot 'test-client\spawn_boundary.js'
+$spawnBoundarySources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'spawn_boundary*.js')
 $frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
 if ($SpawnBoundary) {
     New-Item -ItemType Directory -Force $frameScripts | Out-Null
-    Copy-Item $spawnBoundarySource -Destination $frameScripts
+    $spawnBoundarySources | Copy-Item -Destination $frameScripts
     Remove-Item (Join-Path $clientDir 'screenshots\odd-spawn-*.png') -ErrorAction SilentlyContinue
     if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
     $quickPlay += ' --width 1600 --height 900'
@@ -196,7 +196,11 @@ try {
 finally {
     if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
     $frameSources | ForEach-Object { Remove-Item (Join-Path $frameScripts $_.Name) -Force -ErrorAction SilentlyContinue }
-    if ($SpawnBoundary) { Remove-Item (Join-Path $frameScripts 'spawn_boundary.js') -Force -ErrorAction SilentlyContinue }
+    if ($SpawnBoundary) {
+        foreach ($source in $spawnBoundarySources) {
+            Remove-Item (Join-Path $frameScripts $source.Name) -Force -ErrorAction SilentlyContinue
+        }
+    }
 }
 if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
