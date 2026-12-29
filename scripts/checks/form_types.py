@@ -1,4 +1,13 @@
-"""Recipe types keyed by crafting form."""
+"""Recipe type groups for non-grid crafting and GregTech production gates."""
+
+from checks.create_forms import CREATE_FORMS
+
+GREGTECH_MACHINES = {
+    "steam forge hammer": {"gtceu:forge_hammer"},
+    "steam rock crusher": {"gtceu:rock_breaker"},
+    "coke oven": {"gtceu:coke_oven"},
+    "pyrolyse oven": {"gtceu:pyrolyse_oven"},
+}
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -25,4 +34,5 @@ FORMS = {
     "packer": {"gtceu:packer"},
     "canner": {"gtceu:canner"},
     "fluid heater": {"gtceu:fluid_heater"},
+    **CREATE_FORMS,
 }
