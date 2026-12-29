@@ -1,35 +1,9 @@
 """Crafting forms and what becomes unreachable without them."""
+from checks.form_catalog import FORMS as FORMS
 from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
 from checks.factory import MACHINES, REST, chance_crafts
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-
-# Each form is the set of recipe types that belong to it.
-FORMS = {
-    "hammer": {"exnihilosequentia:crushing"},
-    "crook": {"exnihilosequentia:harvest"},
-    "crucible": {"exnihilosequentia:melting"},
-    "composting": {"exnihilosequentia:compost"},
-    "barrel solidifying": {"exnihilosequentia:solidifying"},
-    "falling anvil": {"lychee:block_crushing"},
-    "charger": {"ae2:charger"},
-    "crafts in water": {"ae2:transform"},
-    "entropy manipulator": {"ae2:entropy"},
-    "bender": {"gtceu:bender"},
-    "wiremill": {"gtceu:wiremill"},
-    "extruder": {"gtceu:extruder"},
-    "crushing wheels and millstone": {"create:crushing", "create:milling"},
-    "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
-    "mechanical mixer": {"create:mixing"},
-    "alchemy table": {"bloodmagic:alchemytable"},
-    "alchemy array": {"bloodmagic:array"},
-    "reaction chamber": {"bloodmagic:arc"},
-    "botania brewery": {"botania:brew"},
-    "botania marimorphosis": {"botania:marimorphosis"},
-    "packer": {"gtceu:packer"},
-    "canner": {"gtceu:canner"},
-    "fluid heater": {"gtceu:fluid_heater"},
-}
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.

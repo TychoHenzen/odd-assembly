@@ -13,7 +13,8 @@ StartupEvents.registry('block', event => {
     .tagBlock(`minecraft:mineable/${tool}`)
   // check_pack: end
 
-  block('unfired_coke_bricks', 'Unfired Coke Oven Bricks', 'gravel', 'shovel', 0.8).textureAll(face('unfired_coke_bricks'))
+  block('unfired_coke_bricks', 'Unfired Coke Oven Bricks', 'gravel', 'shovel', 0.8)
+    .textureAll(face('unfired_coke_bricks'))
   block('unfired_firebricks', 'Unfired Firebricks', 'gravel', 'shovel', 0.8).textureAll(face('unfired_firebricks'))
   block('clad_steel', 'Explosion-Clad Steel', 'metal', 'pickaxe', 4).textureAll(face('clad_steel'))
   block('wiring_harness', 'Wiring Harness', 'metal', 'pickaxe', 1.5).textureAll(face('wiring_harness'))
@@ -38,8 +39,10 @@ StartupEvents.registry('block', event => {
       .textureSide('down', face(`${name}_top`))
   })
   // check_pack: ignore
-  block('packed_core_lid', 'Packed Core Lid', 'metal', 'pickaxe', 2).textureAll('gtceu:block/casings/steam/bricked_steel/side')
-  block('canned_core_corner', 'Canned Core Corner', 'metal', 'pickaxe', 2).textureAll('gtceu:block/casings/steam/bricked_steel/side')
+  block('packed_core_lid', 'Packed Core Lid', 'metal', 'pickaxe', 2)
+    .textureAll('gtceu:block/casings/steam/bricked_steel/side')
+  block('canned_core_corner', 'Canned Core Corner', 'metal', 'pickaxe', 2)
+    .textureAll('gtceu:block/casings/steam/bricked_steel/side')
   // check_pack: end
   ;['forge', 'thermal', 'reaction', 'logic'].forEach(kind => {
     block(`${kind}_core`, `${kind.charAt(0).toUpperCase()}${kind.slice(1)} Core`, 'metal', 'pickaxe', 4)

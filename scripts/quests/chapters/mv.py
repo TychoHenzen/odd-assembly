@@ -170,7 +170,8 @@ QUESTS = [
                 "altar, and a factory inside a box.",
                 "This is the end of the first stretch. High Voltage goes on, with stainless steel and a new coin."]),
     quest("drilling_rig", "Oil from the Void", 12, 4.75, item("gtceu:mv_fluid_drilling_rig"),
-          after=["mv_chem", "mv_assembler", "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
+          after=["mv_chem", "mv_assembler",
+                 "machine_gates/packer", "machine_gates/fluid_heater", "machine_gates/canner"],
           text=["There is no ground below your island, but the fluid drilling rig still finds fluid there. "
                 "Build it anywhere over the void. It needs an MV energy hatch and an output hatch.",
                 "The vein below decides what you get. Every vein is 128 blocks wide, and most of them hold oil. "

@@ -526,7 +526,7 @@ hash = "fec520dfe151f294b77f8df6703c1cb470f53742926784d25f26846e2b0ce829"
 
 [[files]]
 file = "kubejs/startup_scripts/blocks.js"
-hash = "964aa63a8f72f086114d4e74eb100dae27ff903486b62ec6c369c82fbd0467e4"
+hash = "5d107a828cd5b4805f0f071fc0ad22654fc6e98bb26bdc892b4b353eedcf84a7"
 
 [[files]]
 file = "kubejs/startup_scripts/coins.js"
