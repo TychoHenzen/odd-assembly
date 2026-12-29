@@ -38,8 +38,7 @@ function selectedReward(file, tier) {
 }
 
 function coinCounts(player, tier) {
-    const inventory = player.getInventory();
-    return tier.coins.map(([id]) => inventory.countItem(Item.of(id).getItem()));
+    return tier.coins.map(([id]) => player.inventory.count(Ingredient.of(id)));
 }
 
 function footprint(before, after) {
