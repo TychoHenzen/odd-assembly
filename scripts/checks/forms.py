@@ -1,21 +1,8 @@
-"""Forms of crafting that the pack makes a player use, and what a player loses without one.
-
-A form is a station, a tool or a mechanic in the world that has recipes of its own
-(docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
-reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes.
-"""
-from checks.old_forms import GATES_TODAY
-from checks.factory import MACHINES, REST
+"""Crafting forms and what becomes unreachable without them."""
+from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
+from checks.factory import MACHINES, REST, chance_crafts
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-MV_FACTORY_GATES = {
-    "barrel mixing", "barrel solidifying", "blood altar", "botania alternation", "botania apothecary",
-    "botania pure daisy", "botania runic altar", "botania twig wand", "clamp kiln", "composting",
-    "create filling", "create item application", "crook", "crucible", "dripstone", "explosions",
-    "extended crafting", "falling anvil", "fan washing", "hammer", "heat sources", "lightning",
-    "mana pool", "mechanical crafting", "miniaturization", "pools", "precipitation", "sandpaper polishing",
-    "sequenced assembly", "sieve", "tree tap",
-}
 
 # Each form is the set of recipe types that belong to it.
 FORMS = {
@@ -25,9 +12,20 @@ FORMS = {
     "composting": {"exnihilosequentia:compost"},
     "barrel solidifying": {"exnihilosequentia:solidifying"},
     "falling anvil": {"lychee:block_crushing"},
+    "charger": {"ae2:charger"},
+    "crafts in water": {"ae2:transform"},
+    "entropy manipulator": {"ae2:entropy"},
     "bender": {"gtceu:bender"},
     "wiremill": {"gtceu:wiremill"},
     "extruder": {"gtceu:extruder"},
+    "crushing wheels and millstone": {"create:crushing", "create:milling"},
+    "mechanical press and basin compacting": {"create:compacting", "create:pressing"},
+    "mechanical mixer": {"create:mixing"},
+    "alchemy table": {"bloodmagic:alchemytable"},
+    "alchemy array": {"bloodmagic:array"},
+    "reaction chamber": {"bloodmagic:arc"},
+    "botania brewery": {"botania:brew"},
+    "botania marimorphosis": {"botania:marimorphosis"},
 }
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
@@ -55,8 +53,9 @@ def crafts_of(reach, form, crafts):
 
 
 def crafts_of_kinds(reach, kinds, crafts):
-    """How many crafts of the given recipe types a factory takes."""
-    return sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
+    """How many crafts of the given recipe types a factory takes. chance_crafts counts a type without a price."""
+    priced = sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
+    return priced + chance_crafts(reach, kinds, crafts)
 
 
 def lost_between(whole, cut, quest_keys):
@@ -94,7 +93,7 @@ def form_problems(reach, crafts, quest_keys):
 
 
 def print_form_crafts(reach, crafts):
-    """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
+    """Prints the crafts of each form of FORMS that a factory takes, from the counts per recipe name."""
     print("Crafts of each form of crafting (scripts/checks/forms.py):")
     for form in FORMS:
         print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

@@ -347,7 +347,7 @@
 			icon: "extendedcrafting:advanced_auto_table"
 			id: "7627A5ECC854A162"
 			optional: true
-			rewards: [{ count: 4, id: "7FB39F82752FF90B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "7FB39F82752FF90B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "14E61E7A4E43C134", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "hexagon"
 			tasks: [{ id: "0F6DD033421C1992", type: "checkmark" } { count: 8L, id: "5BE3469F9A78DFB5", item: "odd:wiring_harness", type: "item" }]
 			title: "Feed Twenty-Five Cells"
@@ -358,7 +358,7 @@
 			dependencies: ["4D5D35534587B254" "6D61973EBE95925A"]
 			description: ["Every MV robot arm, every MV conveyor module and every wiring harness takes one MV mechanism." "" "Start with an aluminium plate. Deployers add a small aluminium gear, a small aluminium spring and a copper cable, and then a press closes it. The part goes through all of this twice." "" "To automate it, use the line of three deployers and a press from the LV mechanism. Let the belt bring the part back to the first deployer, and let a funnel with a filter take the finished mechanisms off."]
 			id: "2AC4DDDCB5524931"
-			rewards: [{ count: 9, id: "18CF21D748012CB7", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "19C2F2F8280FEE09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "18CF21D748012CB7", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6193EAA368FA9C6E", item: "odd:mv_mechanism", type: "item" }]
 			title: "MV Mechanism"
 			x: 4.0d
