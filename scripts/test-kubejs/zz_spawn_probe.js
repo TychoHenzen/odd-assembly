@@ -48,7 +48,8 @@ const probeStages = {
     'inside:inside-done': checkInside,
     'outside:outside-done': checkOutside,
     'steam:steam-done': (p, state) => preservation().steam(p, state),
-    'former:former-done': (p, state) => preservation().lv(p, state),
+    'former:former-placed': (p, state) => preservation().permit(p, state),
+    'former-mine:former-done': (p, state) => preservation().lv(p, state),
     'lv:lv-done': (p, state) => preservation().checkLv(p, state),
 };
 

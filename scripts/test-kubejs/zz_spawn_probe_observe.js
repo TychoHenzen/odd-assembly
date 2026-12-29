@@ -41,8 +41,8 @@ function restartCounts(input) {
 
 function restartMarker() {
     try {
-        const raw = JsonIO.readString('odd-spawn-probe.json');
-        return restartCounts(JSON.parse(String(raw)));
+        return restartCounts(JSON.parse(String(
+            JsonIO.readString('odd-spawn-probe.json'))));
     } catch (error) {
         console.info('ODD_SPAWN_PROBE TRACE restart marker error ' + error);
         return null;

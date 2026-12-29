@@ -29,7 +29,7 @@ NetworkEvents.dataReceived(probeChannel, event => {
         return global.oddSpawnGeometry.useServerOrigin(event.data);
     }
     if (stage === 'world-checked') return log('DONE 1 to 9 to 25 via claims');
-    if (['inside', 'outside', 'former'].includes(stage)) {
+    if (['inside', 'outside', 'former', 'former-mine'].includes(stage)) {
         global.oddSpawnActions.receive(stage, event.data);
     }
 });
