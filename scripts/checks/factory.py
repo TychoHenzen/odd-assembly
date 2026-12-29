@@ -94,6 +94,10 @@ def print_factory(cost, recipe, priced):
     items, crafts = factory_demand(cost, recipe, priced)
     print(f"What {sum(MACHINES.values())} MV machines, 12 MV buffers, a blast furnace, 64 MV circuits and "
           "an ME network take along the cheapest recipes:")
+    cores_after = items["odd:logic_core"]
+    cores_before = cores_after + REST["gtceu:mv_buffer"]
+    print(f"Logic cores: {cores_before:.0f} before, {cores_after:.0f} after "
+          f"({cores_before - cores_after:.0f} fewer for {REST['gtceu:mv_buffer']} MV buffers).")
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]

@@ -1631,6 +1631,13 @@ class GateTest(unittest.TestCase):
 
 
 class FactoryTest(unittest.TestCase):
+    def test_factory_report_compares_logic_cores_before_and_after_buffer_recipe(self):
+        output = io.StringIO()
+        with mock.patch.object(factory, "factory_demand", return_value=(collections.Counter({"odd:logic_core": 20}), {})):
+            with contextlib.redirect_stdout(output):
+                factory.print_factory(None, None, None)
+        self.assertIn("Logic cores: 32 before, 20 after (12 fewer for 12 MV buffers).", output.getvalue())
+
     def test_the_check_of_the_pack_reports_the_problems_of_its_forms(self):
         from form_fixtures import FakeReach
 
