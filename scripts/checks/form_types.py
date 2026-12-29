@@ -1,5 +1,7 @@
 """Recipe type groups for non-grid crafting and GregTech production gates."""
 
+from checks.create_forms import CREATE_FORMS
+
 GREGTECH_MACHINES = {
     "steam forge hammer": {"gtceu:forge_hammer"},
     "steam rock crusher": {"gtceu:rock_breaker"},
@@ -29,4 +31,5 @@ FORMS = {
     "reaction chamber": {"bloodmagic:arc"},
     "botania brewery": {"botania:brew"},
     "botania marimorphosis": {"botania:marimorphosis"},
+    **CREATE_FORMS,
 }

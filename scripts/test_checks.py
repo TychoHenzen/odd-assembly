@@ -47,6 +47,8 @@ from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main ru
 from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_create_gates import CreateGateTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_forms_parts import FormPartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -1301,22 +1303,23 @@ class GateTest(unittest.TestCase):
     def test_an_mv_motor_takes_a_tempered_rod_and_an_oiled_bearing_and_only_an_assembler_makes_it(self):
         # The blast furnace and the alchemy table each gate the motor, so one recipe has to take both parts (#31).
         self.assertEqual(self.assembler_inputs("stations.js", "odd:mv_electric_motor"), (
-            "'2x gtceu:copper_single_cable', '#forge:rods/aluminium', 'odd:tempered_rod', "
+            "'2x gtceu:copper_single_cable', 'odd:sawn_aluminium_rod', 'odd:tempered_rod', "
             "'#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing'"))
         self.assertEqual(self.scripts_with("'odd:mv_electric_motor'"), ["stations.js"])
         # The nine cells of the grid were all in use before the bearing, so the motor has no hand recipe.
         self.assertEqual(self.scripts_with("event.shaped('gtceu:mv_electric_motor'"), [])
 
     def test_an_mv_piston_takes_a_forged_plunger_and_an_etched_rod_by_hand_and_in_an_assembler(self):
-        grid = re.search(r"event\.shaped\('gtceu:mv_electric_piston', (\[[^\]]*\]), \{(.*?)\}\)",
-                         server_scripts()["stations.js"], re.S)
-        self.assertEqual(grid.group(1), "['PPP', 'CEU', 'CMG']")
-        for part in ("E: 'odd:etched_rod'", "U: 'odd:forged_plunger'"):
-            self.assertIn(part, grid.group(2))
+        stations = server_scripts()["stations.js"]
+        grid = re.search(r"event\.shapeless\('gtceu:mv_electric_piston', \[(.*?)\]\)", stations, re.S)
+        self.assertIsNotNone(grid)
+        for part in ("'odd:sawn_aluminium_rod'", "'odd:etched_rod'", "'odd:forged_plunger'"):
+            self.assertIn(part, grid.group(1))
         inputs = self.assembler_inputs("stations.js", "odd:mv_electric_piston")
-        self.assertIn("'odd:etched_rod', 'odd:forged_plunger'", inputs)
-        # No plain rod is left in a piston, by hand or in the assembler.
-        self.assertNotIn("#forge:rods/aluminium", grid.group(2) + inputs)
+        for part in ("'odd:sawn_aluminium_rod'", "'odd:etched_rod'", "'odd:forged_plunger'"):
+            self.assertIn(part, inputs)
+        # Both Create and Blood Magic gate parts are needed in each piston recipe.
+        self.assertNotIn("#forge:rods/aluminium", grid.group(1) + inputs)
         self.assertEqual(self.scripts_with("'odd:mv_electric_piston'"), ["stations.js"])
 
     def test_an_mv_pump_takes_fibre_a_gasket_and_the_brew_of_speed_and_only_an_assembler_makes_it(self):

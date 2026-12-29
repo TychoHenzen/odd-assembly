@@ -77,12 +77,3 @@ def machine_gate_problems(reach, crafts, quest_keys):
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
-
-
-def print_form_crafts(reach, crafts):
-    """Prints the crafts of each form of FORMS that a factory takes, from the counts per recipe name."""
-    print("Crafts of each form of crafting (scripts/checks/forms.py):")
-    for form in FORMS:
-        print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")
-    for form in GREGTECH_MACHINES:
-        print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")

@@ -22,7 +22,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "1eb02b9766e7c170404f48437c3785464e885596d36459a0be860acc9db3b894"
+hash = "639f9ddb82f147b7351d7aa4a9914050d8299d4182b7a4df7985c610a7837257"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -34,7 +34,7 @@ hash = "8fdd74a77eaeb5af94962b6038d1402bdcfb4bcc98348e6bec3eb08438095947"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "0afa33a0e1c3c9280e1873e00a7a2cdffe81870c4639596614a30c6b98bb0881"
+hash = "69e5d8e0a258c9b663e1da8ff39e792b881aab04e6433e998b90fa4530c1e35e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -66,7 +66,7 @@ hash = "84e151fa8810574de19b98c3b54ea040e7ab46ed32f88fe567a39dcf4dc0e7b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "fb67f72fe309c65c1685a4b74abcae40b7d0dd395c039043c8b735fd0923e644"
+hash = "9d99158c3a9a18074644fef8a0cc3cea91e33d2e578125d67690dedd63dc1446"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -86,7 +86,7 @@ hash = "2f5a9fbb95b7aeb221a603171378aec3f1f0b2d3f12ddc3b3c39f83efbf8afb6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "a8ddaee7c3abf7c6058abcde17e79fc3e89b3c78755ef3005e14b66d978e3476"
+hash = "a175524d38451313153ed25a803e4d43440b45afba656758934ebd35b05f5194"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
@@ -225,6 +225,10 @@ file = "kubejs/assets/odd/textures/item/cut_gasket.png"
 hash = "62bd694db39c84a6926f4afd800458f43fc28181d248cfdeb304b22333fabe9b"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/deployed_board.png"
+hash = "93d1efb2ce9fe4f0600155ea853b7db5e4b03b1320916d73059cce844f2df5f8"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/developed_wafer.png"
 hash = "47161a00fa1705726762f909be9982cec36c659d1eb52ae54e4ceb73fdf94044"
 
@@ -247,6 +251,14 @@ hash = "333e19915e6f92398dff22e2eb1fb7e7bbb52241472534b6f6bfab1cd2d3e736"
 [[files]]
 file = "kubejs/assets/odd/textures/item/glass_wool.png"
 hash = "e43977e8cb495b71bc3a685b35cbc8c6d5f367bed28f15e086c604714cdc9900"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/glue_bead.png"
+hash = "86281acc715b7f81bf0fb7e93f0728f7a5242ea5412f16477551a1a6854e4ef1"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/haunted_silica.png"
+hash = "912a595a8141da9f3c9d8f164483578574aab3594a49e55f8dfdabb6d6b78cd4"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/heart_valve.png"
@@ -287,6 +299,10 @@ hash = "dc87dff6d6c001b568abccc05d9a364a0df6610d52bd41849a8cb5f9fe59b432"
 [[files]]
 file = "kubejs/assets/odd/textures/item/salt_crust.png"
 hash = "5b41d536f453ddc6ce5a4aeabd1b2093ca63bb8e573248ac5ae837615624996f"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/sawn_aluminium_rod.png"
+hash = "60973e9ae553f5f28942a9005f918c9e54eb0cd72347eb78a287153e7d201906"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/silicon_seed.png"
@@ -438,7 +454,7 @@ hash = "fbb2a6ce8fe0a385392beefba3fa9baeddb7b66015ece9ce21de232031d40c34"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "07b4ea6e02dcfa7ffcc24a80bcfb9009737f4823804df70e999425e96822a700"
+hash = "01b991ae9cce8fea7373925fee09ea7ab906656ca597b187ce73a128303414f9"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
@@ -462,7 +478,7 @@ hash = "10a50fb5eab000a4d990f2abbef00b23d49a02d2011cb3fa8e3605441164582a"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "c61f368ce6a60cf3a886f95f715237c5e9a05caf0d3fb42d16c4b6074074a560"
+hash = "dc00f26ffe631c9147ff2abfa288e39607762f7dcc07353bb0669f44aadf4b57"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -506,7 +522,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
-hash = "5830bcc8bf86292aa00c2dec42302923cb2511b59612315d4b66c4eab1f0ce55"
+hash = "c3cbab5bd2f9be582c887c9acd8658def51f8abbf45e32f70c87b47c974c96ba"
 
 [[files]]
 file = "kubejs/server_scripts/steam_machines.js"
@@ -534,7 +550,7 @@ hash = "828076e918cb5d20bd82e23e8bf2264e3869d5288849888fc78c14939062f151"
 
 [[files]]
 file = "kubejs/startup_scripts/create_parts.js"
-hash = "efd1640728e09b5d7f92f8bcba0f444b4170e4b227eed7e9ecd6c83271df1549"
+hash = "df281037dd1da4f72f698e98be915d6b67c4deb6c7ce4e46cfd9e3758fb3bdcd"
 
 [[files]]
 file = "kubejs/startup_scripts/field_parts.js"

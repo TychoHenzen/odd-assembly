@@ -39,8 +39,8 @@ from checks.forms import (  # noqa: E402
     form_problems,
     lost_quest_items,
     machine_gate_problems,
-    print_form_crafts,
 )
+from checks.forms_report import print_form_crafts  # noqa: E402
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402

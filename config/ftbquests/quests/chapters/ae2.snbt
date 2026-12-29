@@ -120,7 +120,7 @@
 			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
 			description: ["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth sky stone, fluix, engineering processors, MV circuits and an MV machine hull." "" "You will want more than one, because each side of a controller block carries 32 channels. Put an advanced auto table under a chest to make them."]
 			id: "66523B4931953826"
-			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7DF6D1226E74028E", item: "ae2:controller", type: "item" }]
 			title: "ME Controller"
 			x: 10.0d

@@ -12,12 +12,14 @@ class FormQuestTest(unittest.TestCase):
         return {entry["key"]: entry for entry in module.QUESTS}[key]
 
     def test_every_form_has_a_gear_quest_for_its_part(self):
-        # E1: the quest book has a gate quest, the gear-shaped kind, for each form.
+        # E1: the quest book has a gear-shaped gate quest for each form.
+        machines = {"sawn_rod": "create:mechanical_saw", "deployed_board": "create:deployer",
+                    "glue_bead": "create:item_drain", "haunted_silica": "create:encased_fan"}
         for form, part, key, chapter, _, _ in GATES:
             entry = self.quest_of(chapter, key)
             self.assertEqual(entry["shape"], "gear", form)
             asked = {task.get("item") or "fluid:" + task["fluid"] for task in entry["tasks"]}
-            self.assertIn(part, asked, form)
+            self.assertIn(machines.get(key, part), asked, form)
 
     def test_every_gate_quest_says_how_to_do_it_by_hand_and_how_to_automate_it(self):
         for form, _, key, chapter, _, _ in GATES:
@@ -38,14 +40,16 @@ class FormQuestTest(unittest.TestCase):
             self.assertIn("automate", entry["text"][1].lower(), entry["key"])
 
     def test_the_quest_that_needs_a_part_comes_after_the_gate_quest(self):
-        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke"],
+        needing = {("mv", "good_circuit"): ["glass_wool", "resin", "smoke", "glue_bead"],
                    ("mv", "mv_pump"): ["plant_fibre", "botania/brewed_vial"],
                    ("mv", "mv_casing"): ["carbon_sheet"], ("ae2", "processors"): ["salt", "charged_redstone"],
-                   ("electronics", "crystal_bed"): ["soil"], ("ae2", "controller"): ["smooth_sky_stone"],
+                   ("electronics", "crystal_bed"): ["soil"],
+                   ("ae2", "controller"): ["smooth_sky_stone"],
                    ("ae2", "drive"): ["smooth_sky_stone"],
                    ("ae2", "smooth_sky_stone"): ["sky_stone", "fluix", "processors"],
                    ("miniature", "coil_field"): ["lv/wiremill"],
-                   ("mv", "aluminium"): ["lv/bender"]}
+                   ("mv", "aluminium"): ["lv/bender"],
+                  }
         for (chapter, key), gates in needing.items():
             after = self.quest_of(chapter, key)["after"]
             for gate in gates:
