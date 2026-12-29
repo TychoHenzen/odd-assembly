@@ -9,14 +9,14 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["72ADA77FDE9B23A8" "6EE834116B2BD019" "19372318AE35A161" "411D97FC69A9C887" "01B7796DA39E541F" "4D5D35534587B254" "6C9466962BD37912" "105C91D7A815046F" "68DB62E81BBE6685" "63AAA4E5929974CF" "6F0DFA5E2D54B552"]
-			description: ["Every MV core needs six packed core lids. Only the LV packer turns clad steel, a fluid tank or a redstone block into one." "" "To automate it, feed core material from a chest or belt into the packer's input bus and route its output bus to a drawer. Keep enough material moving for each field."]
+			dependencies: ["72ADA77FDE9B23A8" "6EE834116B2BD019" "19372318AE35A161" "411D97FC69A9C887" "01B7796DA39E541F" "4D5D35534587B254" "6C9466962BD37912" "105C91D7A815046F" "68DB62E81BBE6685" "63AAA4E5929974CF" "6F0DFA5E2D54B552" "3F631616230EA548"]
+			description: ["Every MV core needs ten packed core lids. Only the LV packer turns explosion-clad steel into a lid." "" "To automate it, feed clad steel from a chest or belt into the packer's input bus and route its output bus to a drawer. Keep enough material moving for each field."]
 			hide_dependency_lines: true
 			id: "4F4711C46E82811F"
-			rewards: [{ id: "66589008BFB1329A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6E97906F0E8B65DC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "66589008BFB1329A", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "6E97906F0E8B65DC", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
-			tasks: [{ count: 6L, id: "46BBBB6DE112A66A", item: "odd:packed_core_lid", type: "item" }]
+			tasks: [{ count: 10L, id: "46BBBB6DE112A66A", item: "odd:packed_core_lid", type: "item" }]
 			title: "Packed Core Lid"
 			x: 0.0d
 			y: 0.0d
@@ -35,13 +35,13 @@
 		}
 		{
 			dependencies: ["72ADA77FDE9B23A8" "6EE834116B2BD019" "19372318AE35A161" "411D97FC69A9C887" "01B7796DA39E541F" "4D5D35534587B254" "6C9466962BD37912" "105C91D7A815046F" "68DB62E81BBE6685" "63AAA4E5929974CF" "6F0DFA5E2D54B552" "662B0D0CEC994868" "20A9E12A218A41C7"]
-			description: ["Every MV core needs four canned core corners. Only the LV canner seals a steel frame, firebricks, a cupronickel coil block, mana glass or quartz glass with core steam." "" "To automate it, feed core material from a chest or belt, pipe in core steam from the fluid heater, and send the output bus to a drawer. The machine needs four corners for each field."]
+			description: ["Every MV core needs eight canned core corners. Only the LV canner seals a steel frame, firebricks, a cupronickel coil block, mana glass or quartz glass with core steam." "" "To automate it, feed core material from a chest or belt, pipe in core steam from the fluid heater, and send the output bus to a drawer. The machine needs eight corners for each field."]
 			hide_dependency_lines: true
 			id: "0358DE3394FFBA5B"
-			rewards: [{ id: "3F0650E31F5C57BF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "3F0650E31F5C57BF", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
-			tasks: [{ count: 4L, id: "5BC04E29CD0356FC", item: "odd:canned_core_corner", type: "item" }]
+			tasks: [{ count: 8L, id: "5BC04E29CD0356FC", item: "odd:canned_core_corner", type: "item" }]
 			title: "Canned Core Corner"
 			x: 3.0d
 			y: 3.0d
