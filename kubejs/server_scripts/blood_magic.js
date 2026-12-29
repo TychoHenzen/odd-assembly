@@ -24,7 +24,7 @@ ServerEvents.recipes(event => {
     D: 'bloodmagic:ritualdiviner'
   }).id('bloodmagic:ritual_diviner_1')
 
-  // The printed board takes GregTech's own amounts and no slate, and two
+  // The printed board takes GregTech's own amounts and no slate, plus two
   // tufts of glass wool from a hammer (nihilo.js) for the fibre. Removing
   // every recipe for it leaves one etching recipe for each etchant and
   // reactor, so the amounts stay in one place.
