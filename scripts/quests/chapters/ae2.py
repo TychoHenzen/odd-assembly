@@ -1,12 +1,9 @@
-from quest_data import check, gate, item, quest  # noqa: F401
+from ae2_quests_early import QUESTS as EARLY_QUESTS
+from ae2_quests_network import QUESTS as NETWORK_QUESTS
+from ae2_quests_automation import QUESTS as AUTOMATION_QUESTS
 
 TITLE = "6. ME Network"
 ICON = "ae2:controller"
 GROUP = "milestone1"
 
-from . import ae2_part1, ae2_part2  # noqa: F401
-
-QUESTS = [
-    *ae2_part1.QUESTS,
-    *ae2_part2.QUESTS,
-]
+QUESTS = EARLY_QUESTS + NETWORK_QUESTS + AUTOMATION_QUESTS

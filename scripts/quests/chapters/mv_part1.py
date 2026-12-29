@@ -1,8 +1,8 @@
-from quest_data import challenge, check, fluid, gate, item, quest, reward  # noqa: F401
+from quest_data import fluid, gate, item, quest
 
 QUESTS = [
     quest("aluminium", "Aluminium", -2, 5.5, item("gtceu:aluminium_ingot", 16),
-          after=["lv/ebf", "lv/bender"], shape="gear",
+          after=["lv/ebf", "lv/bender", "steam/create_mixer"], shape="gear",
           text="The electric blast furnace smelts aluminium dust into ingots. Feed those to an LV bender for plates. "
                "One MV hull takes about nine ingots, and one field of machine cores takes four hulls."),
     gate("glass_wool", "Glass Wool", 1.25, 2.25, item("odd:glass_wool", 16),

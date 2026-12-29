@@ -1,6 +1,7 @@
-from quest_data import challenge, check, gate, item, quest, reward, route  # noqa: F401
+from quest_data import challenge, check, gate, item, quest, reward, route
 
 QUESTS = [
+    # Vacuum tubes
     gate("tubes", "Vacuum Tubes", 4.5, 14, item("gtceu:vacuum_tube", 8),
          after=["steam/saw_deployer", "steam/steel", "steam/alloy"],
          subtitle="The first line you cannot skip",
@@ -74,16 +75,4 @@ QUESTS = [
                "The sun does it for free, and stops in the evening. Glowstone or lamps around the pool work at all hours. "
                "In the dark a wafer just lies there. It does not spoil, and it does not tell you what is wrong either.",
                "A laser engraver takes nothing but developed wafers for its MV chips."]),
-    challenge("litho_line", "Lithography", 0, 14, [check(), item("odd:developed_wafer", 32)], after=["develop"],
-              icon="minecraft:glowstone",
-              text=["Problem: coating and developing both happen in a pool, one wafer at a time, and wet and dry wafers look "
-                    "the same to a hopper.",
-                    "Let a stream help you. Wafers that drift through lit water for five seconds arrive finished. Water "
-                    "flows eight blocks, so a bend or a second stream gives them the time. Only the end needs a hopper, "
-                    "and a filter there sends the slow ones around again.",
-                    "Or give each step its own pool: a turtle dips, drops into the second pool, waits and collects. This is "
-                    "a program of a few lines, and dip.lua shows how to start.",
-                    "Failure: one torch that burns down or one lamp without power, and the whole line fills with grey "
-                    "wafers. Build a filter that can sound an alarm."],
-              choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
 ]

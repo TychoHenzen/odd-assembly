@@ -44,6 +44,16 @@ from test_checks_shoptest_1 import ShopTestPart1
 from test_checks_shoptest_2 import ShopTestPart2
 from test_checks_shoptest_3 import ShopTestPart3
 from test_checks_solvertest_1 import SolverTestPart1
+from test_checks_merge_adaptertest_1 import AdapterTestMainTests1
+from test_checks_merge_adaptertest_2 import AdapterTestMainTests2
+from test_checks_merge_factorytest_1 import FactoryTestMainTests1
+from test_checks_merge_fieldtest_1 import FieldTestMainTests1
+from test_checks_merge_gatetest_1 import GateTestMainTests1
+from test_checks_merge_gatetest_2 import GateTestMainTests2
+from test_checks_merge_gatetest_3 import GateTestMainTests3
+from test_forms_ae2 import Ae2FormsTest
+from test_field_core import FieldCoreTest
+from test_create_form_scripts import CreateFormScriptsTest
 from test_hv import HighVoltageTest
 from test_forms_export import FormExportTest
 from test_forms_mechanism import FormMechanismTest

@@ -1,4 +1,4 @@
-from quest_data import check, gate, item, quest, reward  # noqa: F401
+from quest_data import check, gate, item, quest, reward
 
 QUESTS = [
     quest("tools", "GregTech Tools", 0, 7.5, item("gtceu:iron_hammer"),
@@ -72,10 +72,13 @@ QUESTS = [
     quest("mechanical_press", "Press and Mixer", 14, 15.75,
           [item("create:mechanical_press"), item("create:mechanical_mixer"), item("create:basin")],
           after=["water_wheel", "odd2/plate_anvil"],
-          text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam."),
-    quest("fan", "Encased Fan", 6, 13.5, item("create:encased_fan"), after=["water_wheel"],
-          text=["Air that blows through water washes crushed ore. It gives purified ore, and every other piece gives two "
-                "nuggets as well, which an ore washer does not do.",
-                "Air that blows through soul fire turns sand into soul sand. To automate either one, run a belt past "
-                "the front of the fan and let a funnel put the results into a chest."]),
+          text="The press makes plates, and the mixer makes alloys such as brass in a basin. Both work without steam. "
+               "The MV mechanism quests below show what else these machines make."),
+    gate("create_grinding", "Crushing Wheels and Millstone", 25, 5,
+         [item("create:crushing_wheel", 2), item("create:millstone"), item("odd:mv_grit")],
+         after=["crafters", "pbf", "odd2/firebricks"], hide_lines=True,
+         text=["An iron ingot between crushing wheels, or andesite alloy in a millstone, makes the grit used in every "
+               "MV mechanism. Put the item into a millstone by hand, or drop it between the wheels.",
+               "To automate it, feed a millstone from a chest with a funnel and carry the grit away on a belt. For "
+               "crushing wheels, run a belt between the wheels and use funnels to feed and collect the grit."]),
 ]

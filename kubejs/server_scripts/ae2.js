@@ -96,7 +96,9 @@ ServerEvents.recipes(event => {
     const plate = `#forge:plates/${PROCESSORS[kind]}`
     press(`ae2:${kind}_processor_press`, 'mv', plate)
     print(`ae2:printed_${kind}_processor`, 'mv', `ae2:${kind}_processor_press`, plate)
-    processor(`ae2:${kind}_processor`, 'mv', `ae2:printed_${kind}_processor`, '#forge:dusts/redstone')
+    // The filling is charged redstone, which only the charger makes (ae2_forms.js).
+    processor(`ae2:${kind}_processor`, 'mv', `ae2:printed_${kind}_processor`,
+      'appflux:charged_redstone')
   })
   // The addons' processors hold their mods back until the tiers of section 7.7.
   event.remove({ id: 'appflux:charger/energy_press' })

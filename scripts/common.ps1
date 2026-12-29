@@ -76,6 +76,34 @@ function Enter-GameLock {
     }
 }
 
+function Wait-FreeMemory([int]$NeededMB) {
+    # A game that starts with too little free memory pages to disk and loads many times slower,
+    # which looks like a hang. This waits for the other programs to give memory back, and says
+    # BUSY when they do not.
+    $inGB = { param($mb) ($mb / 1024).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture) }
+    $deadline = (Get-Date).AddMinutes(15)
+    $announced = $false
+    while ($true) {
+        if (Test-Path '/proc/meminfo') {
+            $available = Select-String -Path '/proc/meminfo' -Pattern '^MemAvailable:\s+(\d+)\s+kB$'
+            if (-not $available) { throw '/proc/meminfo has no MemAvailable value' }
+            $freeMB = [double]$available.Matches[0].Groups[1].Value / 1024
+        }
+        else {
+            $freeMB = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024
+        }
+        if ($freeMB -ge $NeededMB) { return }
+        if ((Get-Date) -ge $deadline) {
+            throw "BUSY: only $(& $inGB $freeMB) GB of memory is free and the client needs about $(& $inGB $NeededMB) GB. Nothing was tested. Run this again."
+        }
+        if (-not $announced) {
+            Write-Host "Only $(& $inGB $freeMB) GB of memory is free and the client needs about $(& $inGB $NeededMB) GB. Waiting for it, for at most 15 minutes."
+            $announced = $true
+        }
+        Start-Sleep -Seconds 10
+    }
+}
+
 function Copy-MainDownloads([string]$GameDir) {
     # Saves a new worktree from fetching Forge and all mods again. packwiz.json lists what
     # the installer put there, so it can remove mods that this branch does not have.

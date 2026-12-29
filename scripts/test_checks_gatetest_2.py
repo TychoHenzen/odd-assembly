@@ -11,19 +11,16 @@ class GateTestPart2(GateTestFixture, unittest.TestCase):
         self.assertIn("event.remove({ id: 'gtceu:assembler/hull_lv' })", lv)
         self.assertIn("['PLP', 'CHC', 'I I']", lv)
         # The assembler's inputs may wrap over lines, so compare them on one line.
-        self.assertIn(
-            "'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'", " ".join(lv.split())
-        )
+        self.assertIn("'gtceu:lv_machine_casing', '2x gtceu:tin_single_cable', '2x odd:stone_insulator'",
+                      " ".join(lv.split()))
         self.assertIn("event.remove({ output: 'gtceu:mv_machine_hull', mod: 'gtceu' })", mv)
-        self.assertIn("['PLP', 'CHC', 'IFI']", mv)
+        # The metamorphic stone of a marimorphosis takes the place of one iron plate (#31).
+        self.assertIn("['PLM', 'CHC', 'IFI']", mv)
         self.assertIn("'2x odd:stone_insulator'", mv)
         # The casing and the frame stay in every hull.
-        parts = (
-            (lv, "H: 'gtceu:lv_machine_casing'"),
-            (mv, "H: 'gtceu:mv_machine_casing'"),
-            (mv, "F: 'odd:miniaturized_frame'"),
-            (mv, "`2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame'"),
-        )
+        parts = ((lv, "H: 'gtceu:lv_machine_casing'"), (mv, "H: 'gtceu:mv_machine_casing'"),
+                 (mv, "F: 'odd:miniaturized_frame'"),
+                 (mv, "`2x gtceu:${metal}_single_cable`, 'odd:miniaturized_frame'"))
         for text, part in parts:
             self.assertIn(part, text)
 

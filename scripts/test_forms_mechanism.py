@@ -6,8 +6,8 @@ from unittest import mock
 
 import check_pack
 from checks import forms
-from checks.rules import Rule, need
-from form_fixtures import GATES, MACHINE_GATES, FakeReach
+from checks.rules import Rule, Slot, need
+from form_fixtures import GATES, MACHINE_GATES, STATION_GATES, FakeReach
 
 
 class FormMechanismTest(unittest.TestCase):
@@ -20,6 +20,7 @@ class FormMechanismTest(unittest.TestCase):
     def test_a_player_without_the_form_loses_what_only_it_makes(self):
         lost = forms.lost_quest_items(FakeReach(), "hammer", ["t:wool", "t:pump", "t:window", "t:sheet"])
         self.assertEqual(lost, ["t:wool", "t:pump"])
+        self.assertEqual(forms.lost_quest_items(FakeReach(), "hammer", ["t:never_reached"]), [])
 
     def test_a_form_that_gates_nothing_loses_nothing(self):
         reach = FakeReach()
@@ -32,13 +33,19 @@ class FormMechanismTest(unittest.TestCase):
         self.assertEqual(forms.crafts_of(FakeReach(), "hammer", crafts), 12.5)
         self.assertEqual(forms.crafts_of(FakeReach(), "falling anvil", crafts), 11)
 
+    def test_a_form_that_only_gives_chances_counts_what_the_factory_uses_up_of_it(self):
+        reach = FakeReach()
+        reach.kinds["t:hammer/wool"] = "botania:marimorphosis"
+        reach.rules.append(Rule("t:hull", [Slot(("t:wool",), 1, True)], [("t:hull", 1)]))
+        self.assertEqual(forms.crafts_of(reach, "botania marimorphosis", {"t:hull": 66, "t:pump": 30}), 66)
+
     def test_every_form_has_recipe_types_and_none_repeats_another(self):
         seen = set()
         for kinds in {**forms.FORMS, **forms.GATES_TODAY}.values():
             self.assertTrue(kinds)
             self.assertFalse(seen & kinds)
             seen |= kinds
-        self.assertEqual(set(forms.FORMS), {gate[0] for gate in GATES + MACHINE_GATES})
+        self.assertEqual(set(forms.FORMS), {gate[0] for gate in GATES + MACHINE_GATES + STATION_GATES})
 
     def test_the_report_lists_every_quest_item_that_the_form_takes_with_it(self):
         # quest_tasks yields once, so a report that reads it twice lists nothing the second time.

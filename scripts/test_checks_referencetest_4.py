@@ -27,7 +27,8 @@ class ReferenceTestPart4(ReferenceTestFixture, unittest.TestCase):
             self.assertIn(f"{key}: {{ {ingredient} }}", text)
         self.assertNotIn("andesite_alloy", text)
         self.assertIn("result: { item: 'createaddition:tesla_coil' }", text)
-        # E3: the coil quest waits for the storm quest, and says why.
+
+    def test_the_coil_quest_explains_the_storm_and_both_supply_routes_work(self):
         from chapters import odd2
 
         quests = {entry["key"]: entry for entry in odd2.QUESTS}
@@ -38,7 +39,9 @@ class ReferenceTestPart4(ReferenceTestFixture, unittest.TestCase):
         # Keeps: the supply quest still takes either route, and the coil still magnetizes for 8000 FE.
         self.assertEqual(set(quests["magnet_supply"]["after"]), {"storm_steel", "tesla_steel"})
         self.assertTrue(quests["magnet_supply"]["any_of"])
-        lychee_script = scripts["lychee.js"]
+
+    def test_the_coil_still_magnetizes_steel_with_8000_fe_and_storm_supply_is_batched(self):
+        lychee_script = server_scripts()["lychee.js"]
         self.assertRegex(
             lychee_script,
             r"input: \{ item: 'gtceu:steel_rod', count: 1 \},\s*"

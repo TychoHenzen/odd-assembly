@@ -15,16 +15,11 @@ class AdapterTestFixture:
         ],
     }
 
+    SPEED = {"type": "botania:brew", "brew": "botania:speed",
+             "ingredients": [{"item": "minecraft:nether_wart"}, {"item": "minecraft:sugar"}]}
+
     def adapt(self, recipe):
-        exports = types.SimpleNamespace(
-            items={"botania:apothecary_default", "exnihilosequentia:oak_barrel"},
-            fluids={"a:water"},
-            block_items={"a:wire": "a:dust"},
-            item_tags={"a:rocks": ["a:stone", "a:slate"]},
-            fluid_tags={},
-            block_tags={"a:logs": ["a:oak", "a:birch"]},
-        )
-        found = list(ADAPTERS[recipe["type"]](recipe, Context(Reader(exports), {}, ADAPTERS)))
+        found = self.adapted(recipe)
         self.assertLessEqual(len(found), 1)
         if not found:
             return [], []
@@ -36,3 +31,13 @@ class AdapterTestFixture:
 
     def kept(self, slots):
         return {slot.options[0]: slot.amount for slot in slots if not slot.consumed}
+
+    def reader(self):
+        return Reader(types.SimpleNamespace(
+            items={"botania:apothecary_default", "exnihilosequentia:oak_barrel"}, fluids={"a:water"},
+            block_items={"a:wire": "a:dust"}, item_tags={"a:rocks": ["a:stone", "a:slate"]}, fluid_tags={},
+            block_tags={"a:logs": ["a:oak", "a:birch"]}))
+
+    def adapted(self, recipe):
+        """Every recipe that the adapter of the type makes of this one, each as (slots, outputs)."""
+        return list(ADAPTERS[recipe["type"]](recipe, Context(self.reader(), {}, ADAPTERS)))

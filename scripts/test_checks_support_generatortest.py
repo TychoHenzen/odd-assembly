@@ -1,6 +1,7 @@
 # ruff: noqa: F401,F811
 from test_checks_shared import HERE, Prices, check, command, contextlib, fake_exports, fluid, gen_quests, io, item
 from test_checks_shared import os, quest, reward, shop, shutil, snbt, tempfile, types
+from test_checks_generator_chapters import first_chapter, second_chapter
 
 
 class GeneratorTestFixture:
@@ -10,59 +11,7 @@ class GeneratorTestFixture:
         self.saved = gen_quests.book, gen_quests.load_exports, gen_quests.importlib, gen_quests.prices, shop.SHOP
         self.coin, self.icons = shop.MV_COIN, shop.HEADING_ICONS
         shop.HEADING_ICONS = {"Raw Materials": "a:hammer"}
-        self.modules = {
-            "one": types.SimpleNamespace(
-                TITLE="One",
-                ICON="a:dirt",
-                GROUP="first",
-                QUESTS=[
-                    quest(
-                        "start",
-                        "Start",
-                        0,
-                        0,
-                        [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
-                        rewards=[reward("a:stone", 2), command("/say hi {p}")],
-                        repeat=True,
-                        cooldown=60,
-                        choice=[reward("a:stone", 3), reward("a:dirt")],
-                    ),
-                    quest("other", "Other", 2, 0, check(), text="T"),
-                ],
-            ),
-            "two": types.SimpleNamespace(
-                TITLE="Two",
-                ICON="a:dirt",
-                GROUP="second",
-                QUESTS=[
-                    quest(
-                        "next",
-                        'The "next" one',
-                        1,
-                        0.5,
-                        check(),
-                        after=["one/start"],
-                        icon="a:hammer",
-                        hidden=True,
-                        text="T",
-                    ),
-                    quest(
-                        "either",
-                        "Either",
-                        3,
-                        0,
-                        check(),
-                        text="T",
-                        after=["one/start", "one/other"],
-                        any_of=True,
-                        subtitle="Sub",
-                        shape="gear",
-                        size=2,
-                        optional=True,
-                    ),
-                ],
-            ),
-        }
+        self.modules = {"one": first_chapter(), "two": second_chapter()}
         gen_quests.book = types.SimpleNamespace(
             GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")],
             CHAPTERS=["one", "two"],

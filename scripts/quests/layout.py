@@ -8,12 +8,13 @@
 4. A chapter reads in one direction, the DIRECTION of its module: "right" (the default)
    or "down". A quest stands after every quest it needs from the same chapter, which means
    to the right of it, or below it.
-
 A line joins the centres of two quests, and only quests of the same chapter get one.
 geometry.py holds the shapes.
 """
 
 from itertools import combinations
+
+from hidden_lines import uncovered_quests
 
 from geometry import EPSILON, covers, cross, passes_under
 
@@ -69,17 +70,6 @@ def crossing_problems(key, lines):
                    f"{second[0]['key']} to {second[1]['key']}")
 
 
-def unnecessary_hidden_lines(key, lines):
-    shown = [(needed, quest) for needed, quest, visible in lines if visible]
-    hidden = {}
-    for needed, quest, visible in lines:
-        if not visible:
-            hidden.setdefault(quest["key"], []).append((needed, quest))
-    for quest, hidden_lines in hidden.items():
-        if not any(cross(line, shown_line) for line in hidden_lines for shown_line in shown):
-            yield f"{key}/{quest}: hides prerequisite lines that cross nothing"
-
-
 def order_problems(key, lines, direction):
     axis, word = READING[direction]
     for needed, quest, _ in lines:
@@ -96,7 +86,8 @@ def chapter_problems(key, module):
     yield from overlap_problems(key, module.QUESTS)
     yield from under_problems(key, module.QUESTS, lines)
     yield from crossing_problems(key, lines)
-    yield from unnecessary_hidden_lines(key, lines)
+    for quest in sorted(uncovered_quests(lines, cross)):
+        yield f"{key}/{quest}: hides prerequisite lines that cross nothing"
     yield from order_problems(key, lines, direction)
 
 

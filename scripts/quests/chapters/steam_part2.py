@@ -1,6 +1,25 @@
-from quest_data import check, gate, item, quest, reward  # noqa: F401
+from quest_data import gate, item, quest
 
 QUESTS = [
+    gate("create_press", "Press and Basin Compaction", 27, 5,
+         [item("create:mechanical_press"), item("create:basin"), item("odd:mv_pressed_core")],
+         after=["create_grinding"],
+         text=["By hand, put two MV mechanism grits into a basin to compact them into a core. Then press the core "
+               "with a mechanical press. Both steps use rotation, not steam.",
+               "To automate it, feed grit from a belt into the basin, then move the compacted core under a press. "
+               "Use a funnel to take the pressed core off the belt."]),
+    gate("create_mixer", "Mechanical Mixer", 29, 5,
+         [item("create:mechanical_mixer"), item("odd:mv_blended_core")],
+         after=["create_press"],
+         text=["By hand, a mechanical mixer turns a pressed MV mechanism core and steel dust into the blended core "
+               "that each MV mechanism takes. Put both ingredients in a basin under the mixer and give it rotation.",
+               "To automate it, feed the ingredients into the basin with funnels and use a funnel to return the "
+               "blended cores to a belt."]),
+    quest("fan", "Encased Fan", 6, 13.5, item("create:encased_fan"), after=["water_wheel"],
+          text=["Air that blows through water washes crushed ore. It gives purified ore, and every other piece gives two "
+                "nuggets as well, which an ore washer does not do.",
+                "Air that blows through soul fire turns sand into soul sand. To automate either one, run a belt past "
+                "the front of the fan and let a funnel put the results into a chest."]),
     quest("vault", "Item Vault", 4, 12, item("create:item_vault", 4), after=["andesite_alloy", "odd2/plate_anvil"],
           text=["Vaults are the pack's big chests, and they are made of bronze plates here. Place them next to each "
                 "other and they join into one inventory, up to three blocks wide, three blocks high and nine blocks "

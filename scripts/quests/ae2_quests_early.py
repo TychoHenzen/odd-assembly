@@ -1,4 +1,4 @@
-from quest_data import check, gate, item, quest  # noqa: F401
+from quest_data import gate, item, quest
 
 QUESTS = [
     quest("certus", "Certus Quartz", 0, 4.5, item("gtceu:certus_quartz_gem", 32),
@@ -24,16 +24,29 @@ QUESTS = [
                 "Put certus quartz gems and some coal into the chest, open the turtle and type strike certus. It lays out 16 gems, picks them "
                 "up again after 20 seconds, and puts the charged ones into the same chest. It works through every storm "
                 "as long as its chunk is loaded, so give it a chunk controller."]),
-    quest("fluix", "Fluix Crystals", 6, 3.75, item("ae2:fluix_crystal", 16),
-          after=["charged"],
-          text=["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into "
-                "two fluix crystals.",
-                "A dropper over one block of water automates this. Put the three items into it in equal numbers, and let "
-                "a hopper below the water collect the crystals through a filter."]),
+    gate("fluix", "Fluix Crystals", 6, 3.75, item("ae2:fluix_crystal", 16),
+         after=["charged"],
+         text=["Throw a charged certus crystal, a piece of redstone dust and a nether quartz into water. They turn into "
+               "two fluix crystals. Nothing else makes fluix, because Create's mixer and the reaction chamber of "
+               "Advanced AE no longer do.",
+               "To automate it, put a turtle over one block of water in a pit of stone, and a chest with the three "
+               "items in equal numbers on top of the turtle. Type soak, and it drops them in together, picks the "
+               "crystals up and puts them into the chest. A controller, a drive and every core of a provider or an "
+               "interface take fluix, so the network asks for dozens."]),
     quest("sky_stone", "Sky Stone", 6, 0, [item("ae2:sky_dust", 8), item("ae2:sky_stone_block", 8)],
           after=["mv/good_circuit", "mv/mv_pump", "miniature/core_stock"],
           text="No meteorites fall into the void. An MV mixer makes sky stone dust from stone dust, ender pearl dust and "
-               "glowstone dust, and a compressor turns it into sky stone. Smelt that for smooth sky stone."),
+               "glowstone dust, and a compressor turns it into sky stone. A furnace no longer smooths it, but an "
+               "entropy manipulator does."),
+    gate("smooth_sky_stone", "Smooth Sky Stone", 8, 3.75, item("ae2:smooth_sky_stone_block", 12),
+         after=["sky_stone", "fluix", "processors"],
+         text=["Craft an entropy manipulator from a fluix crystal, an energy cell, an engineering processor, two iron "
+               "ingots and a crafting table. Charge it in a charger, put a block of sky stone down and heat it with a "
+               "right click. Mine the block again for smooth sky stone. A controller takes twelve of them.",
+               "To automate it, type heat on a turtle with a pickaxe. Put the manipulator and the sky stone into the "
+               "chest on top of it. The turtle places a block, heats it, mines it and puts the smooth block back. "
+               "A manipulator holds about a hundred and thirty uses, so put it into a charger when its bar runs "
+               "low."]),
     quest("presses", "Processor Presses", 4, 6,
           [item("gtceu:mv_forming_press"), item("ae2:silicon_press"), item("ae2:logic_processor_press"),
            item("ae2:engineering_processor_press"), item("ae2:calculation_processor_press")],
@@ -49,34 +62,12 @@ QUESTS = [
                "To automate it, run a pipe of water through a second barrel with sand to get the sea water, and pour "
                "it into a barrel from above, then pour in lava from a crucible line. A hopper below takes the crust "
                "out. A processor line uses a crust for each processor."]),
-    quest("processors", "Processors", 6, 6.75,
-          [item("ae2:logic_processor", 4), item("ae2:engineering_processor", 4), item("ae2:calculation_processor", 4)],
-          after=["presses", "salt"],
-          text=["Print gold, diamond and certus quartz plates in the forming press. The silicon print goes on a developed wafer "
-                "from your lithography. An MV assembler then joins a print, a printed silicon, redstone dust and a crust of "
-                "salt with some liquid soldering alloy.",
-                "Your first network takes well over a hundred of them. This is the order that your crystal farm and your light "
-                "pool were built for, and it shows at once whether they are large enough.",
-                "Every part of the network takes processors, so give them their own small line of machines."]),
-    quest("controller", "ME Controller", 8, 2.25, item("ae2:controller"),
-          after=["processors", "fluix", "sky_stone", "odd2/advanced_table"],
-          text=["The controller is the heart of the network. It is made in the advanced crafting table and takes smooth "
-                "sky stone, fluix, engineering processors, MV circuits and an MV machine hull.",
-                "You will want more than one, because each side of a controller block carries 32 channels. Put an "
-                "advanced auto table under a chest to make them."]),
-    quest("drive", "ME Drive", 8, 6, item("ae2:drive"),
-          after=["processors", "fluix", "odd2/advanced_table"], hide_lines=True,
-          text="The drive holds ten storage cells. It is made in the advanced crafting table as well."),
-    quest("power", "Power the Network", 10, 1.5, item("ae2:energy_acceptor"),
-          after=["controller"],
-          text="Put the energy acceptor next to the controller and connect a GregTech cable to it. The network makes no "
-               "power of its own here, and an acceptor on the network does not take power back out."),
-    quest("cell_1k", "1k Storage Cell", 10, 9.75, item("ae2:item_storage_cell_1k"),
-          after=["drive"],
-          text="An MV assembler makes the storage component. Each cell holds up to 63 kinds of items, so use cells for "
-               "many different things and drawers for large amounts of one thing."),
-    quest("cell_4k", "4k Storage Cell", 12, 9.75, item("ae2:item_storage_cell_4k"),
-          after=["cell_1k"],
-          text="Three 1k components make one 4k component. Larger cells come with the next tiers: 16k at HV, 64k at EV "
-               "and 256k at IV."),
+    gate("charged_redstone", "Charged Redstone", 4, 7.75, item("appflux:charged_redstone", 16),
+         after=["mv/mv_hull"],
+         text=["Every processor takes a piece of charged redstone as its filling. Put a redstone dust into a charger, "
+               "which takes power from the network or from a crank that you turn by hand, and take the charged one out "
+               "again. Nothing else charges redstone, because the reaction chamber that did is gone.",
+               "To automate it, put a hopper above the charger with redstone dust in a chest on top of it, and "
+               "a hopper below the charger over a second chest. Put an energy acceptor against the charger and a "
+               "GregTech cable on the acceptor. A processor line takes one piece for each processor."]),
 ]
