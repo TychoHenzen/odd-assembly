@@ -12,12 +12,13 @@ from checks import casing_line, exports, factory, forms
 from checks.create_forms import CREATE_FACTORY_GATES
 from checks.reach import Reach
 from checks.references import quest_tasks, read_quests
+from create_export_checks import CreateExportChecks
 from form_fixtures import GATES, GATED_INSTEAD, MACHINE_GATES, ROOT, STATION_GATES
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, exports.EXPORT_DIR, "recipes.json")),
                      "needs the export of a test server boot")
-class FormExportTest(unittest.TestCase):
+class FormExportTest(CreateExportChecks, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.exports = exports.load_exports(ROOT)
@@ -50,16 +51,6 @@ class FormExportTest(unittest.TestCase):
             with self.subTest(form):
                 self.assertIn(GATED_INSTEAD.get(form, part), self.lost(form))
 
-    def test_the_mv_factory_needs_ten_crafts_of_each_create_form(self):
-        forms_to_check = (
-            "crushing wheels and millstone",
-            "mechanical press and basin compacting",
-            "mechanical mixer",
-        )
-        for form in forms_to_check:
-            self.assertGreaterEqual(forms.crafts_of(self.reach, form, self.crafts), forms.MIN_CRAFTS, form)
-            without_form = self.reach.solver(forms.rules_without(self.reach, form))
-            self.assertFalse(without_form.reaches("gtceu:mv_robot_arm"), form)
     def test_without_each_casing_line_mechanic_a_player_loses_both_casings_and_the_mv_factory(self):
         factory_items = {*factory.MACHINES, *factory.REST}
         for mechanic, kinds in casing_line.MECHANICS.items():
@@ -69,15 +60,6 @@ class FormExportTest(unittest.TestCase):
                 self.assertFalse(without.reaches("gtceu:mv_machine_casing"))
                 self.assertTrue(any(not without.reaches(item) for item in factory_items))
                 self.assertGreaterEqual(casing_line.crafts_of(mechanic, self.crafts), forms.MIN_CRAFTS)
-
-    def test_the_existing_create_gates_still_gate_the_factory(self):
-        factory_items = {*factory.MACHINES, *factory.REST}
-        for form in ("sequenced assembly", "create item application"):
-            without = self.reach.solver(forms.rules_without(self.reach, form))
-            with self.subTest(form):
-                self.assertTrue(self.lost(form), form)
-                self.assertTrue(any(not without.reaches(item) for item in factory_items))
-                self.assertGreater(forms.crafts_of(self.reach, form, self.crafts), 0)
 
     def test_each_gregtech_machine_gates_a_quest_item_and_ten_factory_crafts(self):
         gates = [(form, item) for form, _, _, _, item, _ in MACHINE_GATES]

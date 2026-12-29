@@ -369,6 +369,12 @@ def gasket():
     return image
 
 
+def save_images(folder, images):
+    os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+    for name, image in images.items():
+        image.save(os.path.join(OUT, folder, name + ".png"))
+
+
 def main():
     block = {
         "unfired_coke_bricks": bricks((142, 108, 84), (104, 78, 62), 11),
@@ -396,10 +402,8 @@ def main():
         "oiled_bearing": bearing(), "etched_rod": etched_rod(), "cut_gasket": gasket(),
         "electrolyzed_silicon": seed(), "separated_magnetite": canvas((76, 80, 90), 10, 47)[0],
     }
-    for folder, images in (("block", block), ("item", item)):
-        os.makedirs(os.path.join(OUT, folder), exist_ok=True)
-        for name, image in images.items():
-            image.save(os.path.join(OUT, folder, name + ".png"))
+    save_images("block", block)
+    save_images("item", item)
 
 
 if __name__ == "__main__":
