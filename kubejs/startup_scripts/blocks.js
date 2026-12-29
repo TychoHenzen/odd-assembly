@@ -4,14 +4,16 @@ StartupEvents.registry('block', event => {
   // check_pack: ignore
   const face = name => `odd:block/${name}`
   // check_pack: end
-  const block = (name, displayName, sound, tool, hardness) => event.create(`odd:${name}`)
-    .displayName(displayName)
-    .soundType(sound)
-    .hardness(hardness)
-    .resistance(hardness)
-    // check_pack: tags
-    .tagBlock(`minecraft:mineable/${tool}`)
-  // check_pack: end
+  function block(name, displayName, sound, tool, hardness) {
+    return event.create(`odd:${name}`)
+      .displayName(displayName)
+      .soundType(sound)
+      .hardness(hardness)
+      .resistance(hardness)
+      // check_pack: tags
+      .tagBlock(`minecraft:mineable/${tool}`)
+    // check_pack: end
+  }
 
   block('unfired_coke_bricks', 'Unfired Coke Oven Bricks',
     'gravel', 'shovel', 0.8)
