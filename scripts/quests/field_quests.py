@@ -28,7 +28,7 @@ FIELD_QUESTS = [
                "type field field_core. Add a number, as in field field_core 5, to stop after five fields. The "
                "turtle builds the layout itself and picks up the cores, with no player online."]),
     quest("hv_field_generator", "HV Field Generator", 11.5, 5.5, item("gtceu:hv_field_generator"),
-          after=["field_core", "hv_assembler", "mv/mv_circuit_assembler", "mv/polyethylene"],
+          after=["field_core", "hv_assembler", "mv/mv_circuit_assembler", "mv/polyethylene", "plastic_board"],
           hide_lines=True,
           text=["Every field generator from HV up takes one field core, and an assembler makes it. The EV "
                 "generator and every one above it take a core too, so a factory needs dozens of them, and the "

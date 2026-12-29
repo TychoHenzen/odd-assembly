@@ -21,14 +21,14 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["6130F0CE0D0BD231" "62144FA904A77786"]
-			description: ["The HV emitter takes seasonal runes and a reinforced slate. Make the runes on the runic altar with the turtle program runes, then feed the slate and ingredients into the blood altar with pipes. The assembler finishes the emitter."]
+			dependencies: ["6130F0CE0D0BD231" "62144FA904A77786" "1C3EEF27B35FBA08" "4E04E8E9E5E420F4" "12CBFD035B785BA3"]
+			description: ["The HV emitter takes seasonal runes, gold cables and HV circuits. Make the runes on the runic altar with the turtle program runes. HV circuits start with a plastic board; feed the ingredients into the blood altar with pipes to make reinforced slates for those boards. The assembler finishes the emitter."]
 			id: "04BC84CB14DC9B8C"
 			rewards: [{ id: "252FC0086A9297A4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1C9202E42258D5E7", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3416E9747AA157A2", item: "gtceu:hv_emitter", type: "item" }]
 			title: "HV Emitter"
-			x: 8.0d
-			y: 6.0d
+			x: 11.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["53F9B1F2A490070D" "62144FA904A77786"]
@@ -37,15 +37,15 @@
 			rewards: [{ count: 5, id: "19D1F01ACA346B2D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "48C58FC0BC35AF65", item: "gtceu:plastic_circuit_board", type: "item" }]
 			title: "Plastic Circuit Board"
-			x: 12.5d
-			y: 8.0d
+			x: 10.5d
+			y: 9.25d
 		}
 		{
 			dependencies: ["53F9B1F2A490070D"]
 			description: ["Drop bare gold wire into a one-block-deep pool of liquid polyethylene. Each wire soaks for two seconds and comes out as gold cable, the cable of HV machines. A bucket treats about eight wires." "" "A turtle running dip gold or a Create spout can keep the pool supplied. The bucket comes from the same polyethylene that GregTech makes for the rest of the tier."]
 			id: "7C0E7B59E9389CBD"
 			optional: true
-			rewards: [{ id: "0113041AB4A0F382", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 2, id: "0113041AB4A0F382", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "diamond"
 			tasks: [{ id: "0AD7E6DDAC2CD590", item: "gtceu:gold_single_cable", type: "item" }]
 			title: "Gold Cable"
@@ -86,7 +86,7 @@
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
 			description: ["The forming press of this tier runs at 480 EU per tick, and it is the only one that can press the coin of HV. Its piston is the part that takes a motor." "" "Keep the coin mold in its slot. The press never uses the mold up."]
 			id: "4D8FE9AB7EA02656"
-			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "74827B5732EC00DD", item: "gtceu:hv_forming_press", type: "item" }]
 			title: "HV Forming Press"
 			x: 10.5d
@@ -96,7 +96,7 @@
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "3E5AB71FA5DB5760"]
 			description: ["It takes two conveyor modules and two robot arms, and every one of them is built around HV motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per tick, and so it cannot be an MV one." "" "Most HV parts have an assembler recipe that saves material, the same as at MV."]
 			id: "00823EB9D6991B7F"
-			rewards: [{ id: "5C8E27268173303E", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { id: "38701ABFCC1A8B9B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5C8E27268173303E", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 2, id: "38701ABFCC1A8B9B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "528F94F3A5A711C9", item: "gtceu:hv_assembler", type: "item" }]
 			title: "HV Assembler"
 			x: 7.5d
@@ -106,7 +106,7 @@
 			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
 			description: ["Every HV robot arm and every HV conveyor module takes one HV mechanism, and in the arm it takes the place of one gold cable. The assembler below needs both parts." "" "Start with a stainless steel plate. Deployers add a small stainless steel gear, a small steel spring (GregTech has no stainless one) and a gold cable, and then a press closes it. The part goes through all of this three times, one more than at MV." "" "To automate it, take the line of three deployers and a press from the MV mechanism. Put a pattern provider next to the first deployer's belt so that it hands out plates, let the belt bring the part back to the first deployer until it has been round three times, and let a funnel with a filter take the finished mechanisms off."]
 			id: "3E5AB71FA5DB5760"
-			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "46BFE4215D5047F4", item: "odd:hv_mechanism", type: "item" }]
@@ -183,11 +183,11 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D"]
+			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D" "1C3EEF27B35FBA08"]
 			description: ["Every field generator from HV up takes one field core, and an assembler makes it. The EV generator and every one above it take a core too, so a factory needs dozens of them, and the field of the quest before this one is what to automate first." "" "No crafting grid has a cell left for the core, so the hand recipes are gone."]
 			hide_dependency_lines: true
 			id: "031786B2D085A0D3"
-			rewards: [{ count: 9, id: "751717C64A755C40", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "0A6D457B8DFE7246", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 9, id: "751717C64A755C40", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "0A6D457B8DFE7246", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0D39202DC3D925CD", item: "gtceu:hv_field_generator", type: "item" }]
 			title: "HV Field Generator"
 			x: 11.5d

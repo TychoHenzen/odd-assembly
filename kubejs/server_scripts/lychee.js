@@ -1,7 +1,4 @@
-// Lychee's crafting in the world (docs/ROADMAP.md, sections 7.3 and 7.8). Each kind of craft is
-// its own automation problem: anvils that fall, bricks that bake over smoke, pools that run
-// dry, blasts, lightning and water that drips from a stalactite.
-//
+// Lychee handles the in-world crafting gates (roadmap sections 7.3 and 7.8).
 // Write a block as { blocks: ['id'] }. LycheeJS turns a plain string into an empty predicate
 // for "block_in", "source_block" and "target_block", which then matches every block or none.
 // Recipes that tick at random also need the mod Kiwi.
@@ -121,7 +118,8 @@ ServerEvents.recipes(event => {
   event.shapeless('odd:polyethylene_bucket', ['gtceu:polyethylene_bucket'])
     .id('odd:lychee/polyethylene_bucket')
   event.remove({ output: 'gtceu:gold_single_cable' })
-  dip('dip_gold_cable', { item: 'gtceu:gold_single_wire' }, 'odd:polyethylene', 2,
+  dip('dip_gold_cable', { item: 'gtceu:gold_single_wire' },
+    'odd:polyethylene', 2,
     [lycheeDrop('gtceu:gold_single_cable'), lycheeDrain(8)])
   dip('soak_treated_wood', { tag: 'minecraft:planks' }, 'gtceu:creosote', 3,
     [lycheeDrop('gtceu:treated_wood_planks'), lycheeDrain(8)])
