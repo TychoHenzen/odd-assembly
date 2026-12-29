@@ -26,27 +26,17 @@ ServerEvents.recipes(event => {
   // The HV machines keep using Botania's runes after MV.
   event.remove({ output: 'gtceu:hv_emitter' })
   event.recipes.gtceu.assembler('odd:hv_emitter')
-    .itemInputs(
-      '4x #forge:rods/chromium',
-      '2x gtceu:gold_single_cable',
-      '2x #gtceu:circuits/hv',
-      '#forge:gems/ender_eye',
-      'botania:rune_spring',
-      'botania:rune_summer'
-    )
+    .itemInputs('4x #forge:rods/chromium', '2x gtceu:gold_single_cable',
+      '2x #gtceu:circuits/hv', '#forge:gems/ender_eye',
+      'botania:rune_spring', 'botania:rune_summer')
     .itemOutputs('gtceu:hv_emitter')
     .duration(100)
     .EUt(30)
   event.remove({ output: 'gtceu:hv_sensor' })
   event.recipes.gtceu.assembler('odd:hv_sensor')
-    .itemInputs(
-      '#forge:rods/chromium',
-      '4x #forge:plates/stainless_steel',
-      '#gtceu:circuits/hv',
-      '#forge:gems/ender_eye',
-      'botania:rune_autumn',
-      'botania:rune_winter'
-    )
+    .itemInputs('#forge:rods/chromium', '4x #forge:plates/stainless_steel',
+      '#gtceu:circuits/hv', '#forge:gems/ender_eye',
+      'botania:rune_autumn', 'botania:rune_winter')
     .itemOutputs('gtceu:hv_sensor')
     .duration(100)
     .EUt(30)
@@ -64,8 +54,9 @@ ServerEvents.recipes(event => {
   // The mod asks for pixie dust, which only the elves of a later tier sell.
   event.remove({ type: 'botania:orechid', id: /botania:orechid\/(?!deepslate_).*/ })
   const ORECHID = {
-    bauxite: 20, galena: 12, sphalerite: 12, garnierite: 12, stibnite: 10, vanadium_magnetite: 10,
-    certus_quartz: 10, chromite: 8, cobaltite: 8, molybdenite: 6, cinnabar: 5, uraninite: 4, cooperite: 3
+    bauxite: 20, galena: 12, sphalerite: 12, garnierite: 12,
+    stibnite: 10, vanadium_magnetite: 10, certus_quartz: 10, chromite: 8,
+    cobaltite: 8, molybdenite: 6, cinnabar: 5, uraninite: 4, cooperite: 3
   }
   Object.keys(ORECHID).forEach(ore => event.custom({
     type: 'botania:orechid',

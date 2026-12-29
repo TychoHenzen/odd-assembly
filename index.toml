@@ -442,7 +442,7 @@ hash = "07b4ea6e02dcfa7ffcc24a80bcfb9009737f4823804df70e999425e96822a700"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
-hash = "a1e6337475feaecadeff022650297baa14f3f943bdfa81a9e34f89c71a17aac8"
+hash = "fbb21da2a3114bcc0e9050b0188962c9ab1aeea97608b4f3863ec279ec1eb2e6"
 
 [[files]]
 file = "kubejs/server_scripts/chisel.js"
