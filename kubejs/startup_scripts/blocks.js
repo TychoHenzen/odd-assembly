@@ -21,10 +21,18 @@ StartupEvents.registry('block', event => {
   block('unfired_firebricks', 'Unfired Firebricks',
     'gravel', 'shovel', 0.8)
     .textureAll(face('unfired_firebricks'))
-  block('clad_steel', 'Explosion-Clad Steel', 'metal', 'pickaxe', 4).textureAll(face('clad_steel'))
-  block('wiring_harness', 'Wiring Harness', 'metal', 'pickaxe', 1.5).textureAll(face('wiring_harness'))
-  block('crystal_bed', 'Crystal Bed', 'stone', 'pickaxe', 1.5).textureAll(face('crystal_bed'))
-  block('crystal_cluster', 'Grown Crystal Bed', 'glass', 'pickaxe', 1.5).textureAll(face('crystal_cluster'))
+  block('clad_steel', 'Explosion-Clad Steel',
+    'metal', 'pickaxe', 4)
+    .textureAll(face('clad_steel'))
+  block('wiring_harness', 'Wiring Harness',
+    'metal', 'pickaxe', 1.5)
+    .textureAll(face('wiring_harness'))
+  block('crystal_bed', 'Crystal Bed',
+    'stone', 'pickaxe', 1.5)
+    .textureAll(face('crystal_bed'))
+  block('crystal_cluster', 'Grown Crystal Bed',
+    'glass', 'pickaxe', 1.5)
+    .textureAll(face('crystal_cluster'))
   // The only part that a chisel makes (docs/ROADMAP.md, section 7.9). The
   // model is a stack of ribbed discs on a pin, like the insulator that holds
   // a wire on a power pole. A chisel only takes blocks, so the part is a
