@@ -12,6 +12,7 @@ const state = {
 };
 
 function startCaptures(viewer) {
+    if (state.started) return;
     state.started = true;
     state.originalYaw = viewer.getYRot();
     state.originalPitch = viewer.getXRot();
@@ -77,10 +78,13 @@ function takeNext(viewer, ticks) {
 
 function advance(viewer, ticks) {
     state.ticks = ticks;
+    if (!global.oddSpawnGeometry.inSpawnChunk()) {
+        return visualFailure(viewer, 'player outside the actual spawn chunk');
+    }
     if (!state.started && global.oddSpawnGeometry.wallCount(0) !== 4) {
         return waitForWalls(viewer, ticks);
     }
-    if (!state.started) startCaptures(viewer);
+    startCaptures(viewer);
     try {
         takeNext(viewer, ticks);
     } catch (error) {

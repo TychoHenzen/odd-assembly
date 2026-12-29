@@ -4,8 +4,8 @@ const probeState = {phase: 'start', player: null, deadline: 0, pad: null};
 
 function probeEnabled() {
     try {
-        const marker = JsonIO.read('odd-spawn-probe.json');
-        return marker && String(marker.get('enabled')) === 'true';
+        return String(JsonIO.readString('odd-spawn-probe.flag')).trim() ===
+            'odd-spawn-probe-v1';
     } catch (error) {
         console.info('ODD_SPAWN_PROBE TRACE enable marker error ' + error);
         return false;
@@ -45,6 +45,7 @@ function stageLv(player) {
 }
 
 const probeStages = {
+    'start:survey': player => global.oddSpawnProbeSurvey(player),
     'start:start': startProbe,
     'inside:inside-done': checkInside,
     'outside:outside-done': checkOutside,
