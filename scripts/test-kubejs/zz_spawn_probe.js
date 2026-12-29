@@ -7,9 +7,12 @@ function probeEnabled() {
         const marker = JsonIO.read('odd-spawn-probe.json');
         return marker && String(marker.get('enabled')) === 'true';
     } catch (error) {
+        console.info('ODD_SPAWN_PROBE TRACE enable marker error ' + error);
         return false;
     }
 }
+
+global.oddSpawnProbeEnabled = probeEnabled;
 
 function startProbe(player) {
     probeState.player = String(player.getUUID());

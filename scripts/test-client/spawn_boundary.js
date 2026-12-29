@@ -40,16 +40,18 @@ function advance(player) {
     global.oddSpawnRewards.advance(player);
 }
 
-function ready() {
-    if (state.failed || !Client.player || !Client.level) return false;
-    return ++state.ticks >= 200;
+function inspect(event) {
+    if (state.ticks === 1) log('TRACE first in-world tick');
+    if (state.ticks !== 200) return;
+    global.oddSpawnGeometry.captureOrigin(event.getPlayer(), event.getLevel());
 }
 
-ClientEvents.tick(() => {
-    if (!ready()) return;
-    if (state.ticks > 14000) return fail('spawn evidence timed out');
+ClientEvents.tick(event => {
+    if (state.failed) return;
+    if (++state.ticks > 14000) return fail('spawn evidence timed out');
     try {
-        advance(Client.player);
+        inspect(event);
+        if (state.ticks >= 200) advance(event.getPlayer());
     } catch (error) {
         fail(error);
     }

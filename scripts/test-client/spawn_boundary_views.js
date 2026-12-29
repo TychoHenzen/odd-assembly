@@ -1,9 +1,6 @@
 (() => {
 const Minecraft = Java.loadClass('net.minecraft.client.Minecraft');
-const BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
 const Screenshot = Java.loadClass('net.minecraft.client.Screenshot');
-const Registries = Java.loadClass(
-    'net.minecraft.core.registries.BuiltInRegistries');
 const directions = [
     {name: 'south', yaw: 0},
     {name: 'west', yaw: 90},
@@ -14,26 +11,6 @@ const state = {
     ticks: 0, index: 0, started: false, capturing: false, failed: false,
 };
 
-function samplePositions(radius) {
-    const {x, y, z} = state.spawn;
-    const low = -radius * 16 - 1;
-    const high = (radius + 1) * 16;
-    return [
-        new BlockPos(x + 8, y, z + high),
-        new BlockPos(x + low, y, z + 8),
-        new BlockPos(x + 8, y, z + low),
-        new BlockPos(x + high, y, z + 8),
-    ];
-}
-
-function wallCount(radius) {
-    return samplePositions(radius).filter(pos => {
-        const block = Client.level.getBlockState(pos).getBlock();
-        const id = String(Registries.BLOCK.getKey(block));
-        return id === 'compactmachines:wall';
-    }).length;
-}
-
 function startCaptures(viewer) {
     state.started = true;
     state.originalYaw = viewer.getYRot();
@@ -42,50 +19,75 @@ function startCaptures(viewer) {
     global.oddSpawnClient.log('PASS Compact Machines walls at all four edges');
 }
 
-function finishFrame(viewer) {
+function restore(viewer) {
+    viewer.setYRot(state.originalYaw);
+    viewer.setXRot(state.originalPitch);
+}
+
+function finishFrame(viewer, index, reply) {
+    if (state.failed || state.index !== index) return;
+    global.oddSpawnClient.log('TRACE screenshot callback ' + String(reply));
     state.index++;
     state.capturing = false;
     if (state.index < directions.length) {
         state.nextCapture = state.ticks + 40;
         return;
     }
-    viewer.setYRot(state.originalYaw);
-    viewer.setXRot(state.originalPitch);
+    restore(viewer);
     global.oddSpawnClient.log('READY one chunk, four player-view frames saved');
 }
 
 function captureFrame(viewer) {
-    const direction = directions[state.index];
+    const index = state.index;
+    const direction = directions[index];
     state.capturing = true;
+    state.frameDeadline = state.ticks + 120;
     viewer.setYRot(direction.yaw);
     viewer.setXRot(0);
     const minecraft = Minecraft.getInstance();
     const filename = `odd-spawn-${direction.name}.png`;
+    global.oddSpawnClient.log('TRACE screenshot requested ' + filename);
     Screenshot.grab(minecraft.gameDirectory, filename,
-        minecraft.getMainRenderTarget(), () => finishFrame(viewer));
+        minecraft.getMainRenderTarget(),
+        reply => finishFrame(viewer, index, reply));
 }
 
-function spawnOf(viewer) {
-    return {
-        x: Math.floor(viewer.getX() / 16) * 16,
-        y: Math.floor(viewer.getY()),
-        z: Math.floor(viewer.getZ() / 16) * 16,
-    };
+function visualFailure(viewer, reason) {
+    state.failed = true;
+    if (state.started) restore(viewer);
+    global.oddSpawnClient.log('VISUAL FAIL ' + reason);
 }
 
-function observe(viewer, ticks) {
-    state.ticks = ticks;
-    state.spawn = state.spawn || spawnOf(viewer);
+function waitForWalls(viewer, ticks) {
+    const geometry = global.oddSpawnGeometry;
+    if (ticks % 80 === 0 || !state.watched) geometry.trace();
+    state.watched = true;
+    if (ticks >= 440) visualFailure(viewer, 'initial walls not seen by client');
+}
+
+function takeNext(viewer, ticks) {
+    if (!state.capturing) {
+        if (ticks >= state.nextCapture) captureFrame(viewer);
+        return;
+    }
+    if (ticks >= state.frameDeadline) {
+        visualFailure(viewer, 'screenshot callback timed out');
+    }
 }
 
 function advance(viewer, ticks) {
-    observe(viewer, ticks);
-    if (wallCount(0) !== 4) return;
+    state.ticks = ticks;
+    if (!state.started && global.oddSpawnGeometry.wallCount(0) !== 4) {
+        return waitForWalls(viewer, ticks);
+    }
     if (!state.started) startCaptures(viewer);
-    if (state.capturing || ticks < state.nextCapture) return;
-    captureFrame(viewer);
+    try {
+        takeNext(viewer, ticks);
+    } catch (error) {
+        visualFailure(viewer, String(error));
+    }
 }
 
-const done = () => state.index >= directions.length;
-global.oddSpawnViews = {wallCount: wallCount, advance: advance, done: done};
+const done = () => state.failed || state.index >= directions.length;
+global.oddSpawnViews = {advance: advance, done: done};
 })();

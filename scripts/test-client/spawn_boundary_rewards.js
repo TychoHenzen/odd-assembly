@@ -43,7 +43,7 @@ function coinCounts(player, tier) {
 }
 
 function footprint(before, after) {
-    const {wallCount} = global.oddSpawnViews;
+    const {wallCount} = global.oddSpawnGeometry;
     const index = progress.index;
     return wallCount(index) === before && wallCount(index + 1) === after;
 }
