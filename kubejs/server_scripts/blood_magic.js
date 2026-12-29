@@ -57,7 +57,8 @@ ServerEvents.recipes(event => {
     event.remove({ id: `gtceu:shaped/electric_pump_mv_${rubber}` })
     event.remove({ id: `gtceu:assembler/electric_pump_mv_${rubber}` })
   })
-  // A pump seals with plant fibre, which only a crook gives (nihilo.js), and
+  // A pump seals with plant fibre, which only a crook gives
+  // (nihilo.js), and
   // with a gasket from the reaction chamber (alchemy.js). A vial of the brew
   // of speed from the brewery primes it. The grid has no room for them all,
   // so only an assembler makes a pump. Its nine slots are all in use.

@@ -462,7 +462,7 @@ hash = "fbb2a6ce8fe0a385392beefba3fa9baeddb7b66015ece9ce21de232031d40c34"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic.js"
-hash = "ea900d53230a841133a0e5f2716d7b52fcc359f39dff6a8b1e716c37f10b4ea3"
+hash = "4b4af728a9e49ba350fff2a19443c7651e4f9e068329ef60de52cf9c8a209876"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
