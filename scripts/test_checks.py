@@ -44,6 +44,7 @@ from quest_data import check, command, fluid, gate, item, quest, reward  # noqa:
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_plastic_etching import PlasticEtchingTest  # noqa: E402, F401
 from test_forms_export import FormExportTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_mechanism import FormMechanismTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_forms_quests import FormQuestTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -498,6 +499,35 @@ class ReferenceTest(unittest.TestCase):
         for part in ("iron_iii_chloride: 100", "sodium_persulfate: 200", "'4x #forge:foils/silver'",
                      "'gtceu:phenolic_printed_circuit_board'"):
             self.assertIn(part, etching)
+
+    def test_hv_emitters_and_sensors_take_the_seasonal_runes(self):
+        script = server_scripts()["botania.js"]
+        for part_name, runes in (
+                ("emitter", ("botania:rune_spring", "botania:rune_summer")),
+                ("sensor", ("botania:rune_autumn", "botania:rune_winter"))):
+            remove = f"event.remove({{ output: 'gtceu:hv_{part_name}' }})"
+            recipe = f"gtceu.assembler('odd:hv_{part_name}')"
+            self.assertEqual(script.count(remove), 1)
+            self.assertLess(script.index(remove), script.index(recipe))
+            section = script[script.index(remove):script.index(recipe) + 500]
+            for rune in runes:
+                self.assertIn(rune, section)
+        self.assertIn("'botania:rune_fire', 'botania:rune_air'", script)
+        self.assertIn("'botania:rune_water', 'botania:rune_earth'", script)
+
+    def test_every_plastic_board_recipe_takes_a_reinforced_slate(self):
+        script = server_scripts()["plastic_boards.js"]
+        remove = "event.remove({ output: 'gtceu:plastic_circuit_board' })"
+        self.assertEqual(script.count(remove), 1)
+        self.assertIn("'bloodmagic:reinforcedslate'", script)
+        self.assertIn("'8x #forge:foils/copper'", script)
+        self.assertIn("'#forge:sulfuric_acid 500'", script)
+        self.assertIn("'2x gtceu:plastic_circuit_board'", script)
+        self.assertIn("['chemical_reactor', 'large_chemical_reactor']", script)
+        for material in ("polyethylene", "polyvinyl_chloride", "polybenzimidazole",
+                         "polytetrafluoroethylene"):
+            self.assertIn(material, script)
+            self.assertIn("`2x #forge:plates/${plastic}`", script)
 
     def test_the_quests_put_the_slate_in_the_bare_board(self):
         wanted = {("mv", "good_circuit"): ("assembler", "two"), ("blood", "slate_line"): ("assembler", "two"),
@@ -1478,7 +1508,15 @@ class GateTest(unittest.TestCase):
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
         forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
-        pack = types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[])
+        pack = types.SimpleNamespace(
+            items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
+            recipes=[{
+                "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
+                "json": {
+                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_circuit_board"}}}]},
+                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
+                }
+            }])
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),

@@ -54,7 +54,7 @@
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
 			description: ["The forming press of this tier runs at 480 EU per tick, and it is the only one that can press the coin of HV. Its piston is the part that takes a motor." "" "Keep the coin mold in its slot. The press never uses the mold up."]
 			id: "4D8FE9AB7EA02656"
-			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "74827B5732EC00DD", item: "gtceu:hv_forming_press", type: "item" }]
 			title: "HV Forming Press"
 			x: 10.5d
