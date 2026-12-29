@@ -1,6 +1,7 @@
 """Crafting forms and what becomes unreachable without them."""
-from checks.form_types import FORMS as FORMS
+from checks.form_types import FORMS as FORMS, GREGTECH_MACHINES as GREGTECH_MACHINES
 from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
+from checks.precision_machine_forms import MACHINE_FORMS as MACHINE_FORMS
 from checks.factory import MACHINES, REST, chance_crafts
 
 FACTORY_ITEMS = {*MACHINES, *REST}
@@ -11,7 +12,7 @@ MIN_CRAFTS = 10
 
 def kinds_of(form):
     """The recipe types of a form, new or old."""
-    return FORMS.get(form) or GATES_TODAY[form]
+    return FORMS.get(form) or GREGTECH_MACHINES.get(form) or MACHINE_FORMS.get(form) or GATES_TODAY[form]
 
 
 def rules_without(reach, form):
@@ -52,7 +53,7 @@ def factory_gate_problems(without, form):
 
 def lost_gate_problems(reach, quest_keys):
     whole = reach.solver(reach.rules)
-    for form in {**FORMS, **GATES_TODAY}:
+    for form in {**FORMS, **MACHINE_FORMS, **GATES_TODAY}:
         without = reach.solver(rules_without(reach, form))
         if not lost_between(whole, without, quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
@@ -63,14 +64,17 @@ def lost_gate_problems(reach, quest_keys):
 def form_problems(reach, crafts, quest_keys):
     """Report forms that gate no quest item or factory item, and new forms below MIN_CRAFTS."""
     yield from lost_gate_problems(reach, quest_keys)
-    for form in FORMS:
+    for form in {**FORMS, **MACHINE_FORMS}:
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
-
-def print_form_crafts(reach, crafts):
-    """Prints the crafts of each form of FORMS that a factory takes, from the counts per recipe name."""
-    print("Crafts of each form of crafting (scripts/checks/forms.py):")
-    for form in FORMS:
-        print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")
+def machine_gate_problems(reach, crafts, quest_keys):
+    whole = reach.solver(reach.rules)
+    for form in GREGTECH_MACHINES:
+        without = reach.solver(rules_without(reach, form))
+        if not lost_between(whole, without, quest_keys):
+            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+        count = crafts_of(reach, form, crafts)
+        if count < MIN_CRAFTS:
+            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"

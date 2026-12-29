@@ -214,13 +214,13 @@ ServerEvents.recipes(event => {
     S: casingPlate('lv', 'steel'),
     C: { item: 'create:andesite_casing' }
   })
-  // Four steel rods of an MV craft give way to a carbon sheet, which only a
-  // falling anvil makes (lychee.js). The 24 plates stay, so three casings
-  // recycle into the aluminium that went in.
+  // Four steel rods give way to a carbon sheet, and one aluminium plate to a
+  // forged steel plate. Three casings recycle into the aluminium that went in.
   casing('mv')(3, [
-    'SPPPPP', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
+    'SPPPPG', 'PPRRPP', 'PFCCFP', 'PFCCFP', 'PPRRPP', 'PPPPPP'
   ], {
     F: { item: 'odd:carbon_sheet' },
+    G: { item: 'odd:forged_steel_plate' },
     P: { tag: 'forge:plates/aluminium' },
     R: { item: 'gtceu:long_steel_rod' },
     S: casingPlate('mv', 'aluminium'),
@@ -271,6 +271,36 @@ ServerEvents.recipes(event => {
   ;['tin', 'lead', 'nickel', 'silver'].forEach(
     metal => washing(metal, `gtceu:${metal}_nugget`)
   )
+  event.custom({
+    type: 'create:cutting',
+    ingredients: [{ tag: 'forge:rods/aluminium' }],
+    results: [{ item: 'odd:sawn_aluminium_rod' }]
+  }).id('odd:create/sawn_aluminium_rod')
+
+  event.custom({
+    type: 'create:deploying',
+    ingredients: [
+      { item: 'gtceu:phenolic_circuit_board' },
+      { tag: 'forge:foils/gold' }
+    ],
+    results: [{ item: 'odd:deployed_board' }]
+  }).id('odd:create/deployed_board')
+
+  event.custom({
+    type: 'create:emptying',
+    ingredients: [{ item: 'gtceu:glue_bucket' }],
+    results: [
+      { item: 'minecraft:bucket' },
+      { item: 'odd:glue_bead' },
+      { fluid: 'gtceu:glue', amount: 1000 }
+    ]
+  }).id('odd:create/glue_bead')
+
+  event.custom({
+    type: 'create:haunting',
+    ingredients: [{ item: 'gtceu:certus_quartz_dust' }],
+    results: [{ item: 'odd:haunted_silica' }]
+  }).id('odd:create/haunted_silica')
 })
 
 // JEI and EMI both leave out what this tag holds.

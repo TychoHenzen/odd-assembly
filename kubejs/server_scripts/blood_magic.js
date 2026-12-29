@@ -33,8 +33,8 @@ ServerEvents.recipes(event => {
   Object.keys(etchants).forEach(fluid => {
     ;['chemical_reactor', 'large_chemical_reactor'].forEach(machine => {
       event.recipes.gtceu[machine](`odd:phenolic_printed_circuit_board_${fluid}`)
-        .itemInputs('gtceu:phenolic_circuit_board', '4x #forge:foils/silver',
-          '2x odd:glass_wool')
+        .itemInputs('odd:deployed_board', 'odd:glue_bead', 'odd:haunted_silica',
+          '4x #forge:foils/silver', '2x odd:glass_wool')
         .inputFluids(`gtceu:${fluid} ${etchants[fluid]}`)
         .itemOutputs('gtceu:phenolic_printed_circuit_board')
         .duration(300)

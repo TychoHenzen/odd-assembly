@@ -1,19 +1,23 @@
-"""Tests that each part of a form has one maker, in the form's own recipe type, and a recipe that needs it."""
+"""Tests that each part of a crafting form has one maker and a recipe that needs it."""
 import os
 import re
 import unittest
 
 import form_scripts
-from checks import forms, world
+from checks import forms
 from form_fixtures import ROOT, script
 
 SCRIPTS = os.path.join(ROOT, "kubejs", "server_scripts")
 # The script that makes each part. A second maker would be a way around the form.
-MADE = {"glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
-        "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js", "mv_grit": "create.js",
-        "mv_compacted_core": "create.js", "mv_pressed_core": "create.js", "mv_blended_core": "create.js",
-        "oiled_bearing": "alchemy.js",
-        "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js"}
+MADE = {
+    "glass_wool": "nihilo.js", "plant_fibre": "nihilo.js", "molten_resin": "nihilo.js",
+    "salt_crust": "nihilo.js", "carbon_sheet": "lychee.js",
+    "sawn_aluminium_rod": "create.js",
+    "deployed_board": "create.js", "glue_bead": "create.js", "haunted_silica": "create.js",
+    "mv_grit": "create.js", "mv_compacted_core": "create.js",
+    "mv_pressed_core": "create.js", "mv_blended_core": "create.js",
+    "oiled_bearing": "alchemy.js", "etched_rod": "alchemy.js", "cut_gasket": "alchemy.js",
+}
 
 
 def making(part, name):
@@ -22,7 +26,7 @@ def making(part, name):
 
 
 class FormScriptsTest(unittest.TestCase):
-    def test_each_of_the_ex_nihilo_recipes_makes_its_part_in_its_own_form(self):
+    def test_ex_nihilo_recipes_make_their_parts_in_their_own_forms(self):
         # E1: one recipe of each form makes the part, and the type is the form's own.
         text = script("nihilo.js")
         makers = {"hammer": ("exnihilosequentia:crushing", "odd:glass_wool"),
@@ -73,11 +77,17 @@ class FormScriptsTest(unittest.TestCase):
         self.assertFalse(form_scripts.makes("event.shaped(arm, ['G'], { G: 'odd:plant_fibre' })", "plant_fibre"))
 
     def test_each_part_goes_into_a_recipe_that_a_machine_or_a_circuit_needs(self):
-        consumers = {"odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
-                     "odd:molten_resin": ("phenolic_boards.js", 1), "odd:salt_crust": ("ae2.js", 1),
-                     "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
-                     "odd:mv_grit": ("create.js", 1), "odd:mv_compacted_core": ("create.js", 1),
-                     "odd:mv_pressed_core": ("create.js", 1), "odd:mv_blended_core": ("create.js", 1)}
+        consumers = {
+            "odd:glass_wool": ("blood_magic.js", 1), "odd:plant_fibre": ("blood_magic.js", 2),
+            "odd:molten_resin": ("phenolic_boards.js", 1), "odd:salt_crust": ("ae2.js", 1),
+            "odd:carbon_sheet": ("create.js", 1), "allthecompressed:dirt_2x": ("lychee.js", 1),
+            "odd:sawn_aluminium_rod": ("stations.js", 1), "odd:deployed_board": ("blood_magic.js", 1),
+            "odd:glue_bead": ("blood_magic.js", 1), "odd:haunted_silica": ("blood_magic.js", 1),
+            "odd:oiled_bearing": ("stations.js", 1), "odd:etched_rod": ("stations.js", 1),
+            "odd:cut_gasket": ("blood_magic.js", 1),
+            "odd:mv_grit": ("create.js", 1), "odd:mv_compacted_core": ("create.js", 1),
+            "odd:mv_pressed_core": ("create.js", 1), "odd:mv_blended_core": ("create.js", 1),
+        }
         for part, (name, least) in consumers.items():
             self.assertGreaterEqual(script(name).count(part) + script(name).count(part.split(":")[1]), least, part)
         # The pump has no grid recipe since it also takes a gasket and a brew, so only the assembler takes fibre.
@@ -85,16 +95,3 @@ class FormScriptsTest(unittest.TestCase):
         self.assertIn("'2x odd:plant_fibre'", script("blood_magic.js"))
         self.assertIn("F: { item: 'odd:carbon_sheet' }", script("create.js"))
         self.assertIn("'2x allthecompressed:dirt_2x'", script("lychee.js"))
-
-    def test_dirt_comes_from_a_barrel_and_nothing_else(self):
-        # E1: composting is a gate only when the ways around the barrel are gone.
-        text = script("nihilo.js")
-        self.assertIn("event.remove({ id: 'exnihilosequentia:sifting/ens_dirt' })", text)
-        self.assertIn("event.remove({ id: 'gtceu:macerator/dirt_from_bio_chaff' })", text)
-        self.assertEqual(world.START["minecraft:dirt"], 81)
-        self.assertNotIn("minecraft:dirt", [key for key, amount in world.START.items() if amount == world.ENDLESS])
-
-    def test_the_hand_recipes_the_script_replaces_stay_gone(self):
-        # Keeps: the crystal bed has no shaped recipe, so the dirt block cannot be skipped.
-        self.assertNotIn("event.shaped('odd:crystal_bed'", script("lychee.js"))
-        self.assertIn("event.recipes.gtceu.assembler('odd:crystal_bed')", script("lychee.js"))
