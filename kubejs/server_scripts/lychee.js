@@ -20,8 +20,7 @@ const ANVIL_PLATES = {
   'minecraft:gold_block': 'gtceu:gold_plate', 'gtceu:tin_block': 'gtceu:tin_plate',
   'gtceu:bronze_block': 'gtceu:bronze_plate', 'gtceu:wrought_iron_block': 'gtceu:wrought_iron_plate',
   'gtceu:steel_block': 'gtceu:steel_plate', 'gtceu:lead_block': 'gtceu:lead_plate',
-  'gtceu:silver_block': 'gtceu:silver_plate', 'gtceu:invar_block': 'gtceu:invar_plate',
-  'gtceu:aluminium_block': 'gtceu:aluminium_plate'
+  'gtceu:silver_block': 'gtceu:silver_plate', 'gtceu:invar_block': 'gtceu:invar_plate'
 }
 
 ServerEvents.recipes(event => {

@@ -118,6 +118,9 @@ SYMBOLS = {
     "thermal": ((236, 78, 44), ("...x....", "..xx..x.", ".xxx.xx.", ".xoxxxx.", "xxooxoxx", "xooooox.", ".xoooxx.", "..xxxx..")),
     "reaction": ((74, 206, 150), ("..xxxx..", "...--...", "...--...", "..x..x..", ".xooo.x.", ".xoooox.", "xoooooox", ".xxxxxx.")),
     "logic": ((90, 160, 250), ("x.x..x.x", ".xxxxxx.", "xx-oo-xx", ".xoxxox.", ".xoxxox.", "xx-oo-xx", ".xxxxxx.", "x.x..x.x")),
+    # The field core of HV: a manasteel blue ring around a lit middle.
+    "field": ((86, 170, 255), (
+        "..xxxx..", ".x....x.", "x..oo..x", "x.oxxo.x", "x.oxxo.x", "x..oo..x", ".x....x.", "..xxxx..")),
 }
 
 
@@ -171,6 +174,17 @@ def valve():
     for line in ((8, 8, 8, 3), (8, 8, 4, 11), (8, 8, 12, 11)):
         draw.line(line, fill=(212, 84, 84))
     draw.arc((3, 3, 12, 12), 190, 260, fill=(232, 120, 118))
+    return image
+
+
+def catalyst():
+    """The field catalyst: a lit blue diamond inside a dark one, with a violet point at each tip."""
+    image, draw = canvas()
+    draw.polygon(((8, 1), (14, 8), (8, 14), (2, 8)), fill=(36, 44, 76), outline=(88, 160, 230))
+    draw.polygon(((8, 4), (11, 8), (8, 11), (5, 8)), fill=(96, 190, 255), outline=(190, 235, 255))
+    draw.point((8, 8), fill=(255, 255, 255))
+    for x, y in ((8, 0), (15, 8), (8, 15), (0, 8)):
+        draw.point((x, y), fill=(150, 90, 200))
     return image
 
 
@@ -287,6 +301,37 @@ def rivets():
     return image
 
 
+def bearing():
+    """A steel ring with a ring of balls inside it, shining with plant oil."""
+    image, draw = canvas()
+    draw.ellipse((2, 2, 13, 13), fill=(150, 156, 168), outline=(70, 76, 90))
+    draw.ellipse((5, 5, 10, 10), fill=(34, 36, 44), outline=(96, 100, 112))
+    for x, y in ((8, 3), (12, 8), (8, 12), (3, 8)):
+        draw.rectangle((x - 1, y - 1, x, y), fill=(206, 210, 220))
+    draw.arc((3, 3, 12, 12), 200, 260, fill=(232, 214, 120))
+    return image
+
+
+def etched_rod():
+    """An aluminium rod with a red rune scratched along it."""
+    image, draw = canvas()
+    draw.line((2, 13, 13, 2), fill=(176, 184, 196), width=3)
+    draw.line((2, 12, 12, 2), fill=(222, 228, 238))
+    for x, y in ((5, 9), (7, 7), (9, 5)):
+        draw.line((x, y, x + 1, y + 1), fill=(176, 30, 40))
+    draw.point((6, 6), fill=(176, 30, 40))
+    return image
+
+
+def gasket():
+    """A flat black rubber ring with the burr of a cutting fluid at its edge."""
+    image, draw = canvas()
+    draw.ellipse((1, 1, 14, 14), fill=(36, 36, 40), outline=(18, 18, 22))
+    draw.ellipse((5, 5, 10, 10), fill=(0, 0, 0, 0), outline=(18, 18, 22))
+    draw.arc((2, 2, 13, 13), 200, 250, fill=(96, 96, 108))
+    return image
+
+
 def main():
     block = {
         "unfired_coke_bricks": bricks((142, 108, 84), (104, 78, 62), 11),
@@ -307,8 +352,9 @@ def main():
         "quenched_lv_casing_plate": casing_plate((154, 160, 172), True),
         "heated_mv_casing_plate": casing_plate((202, 212, 228), False),
         "quenched_mv_casing_plate": casing_plate((202, 212, 228), True),
-        "tempered_rivets": rivets(),
+        "tempered_rivets": rivets(), "field_catalyst": catalyst(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
+        "oiled_bearing": bearing(), "etched_rod": etched_rod(), "cut_gasket": gasket(),
         "electrolyzed_silicon": seed(), "separated_magnetite": canvas((76, 80, 90), 10, 47)[0],
     }
     for folder, images in (("block", block), ("item", item)):

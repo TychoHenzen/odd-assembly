@@ -10,8 +10,9 @@
 The check fails when a script or quest names an ID that does not exist, or when a
 player cannot reach an item that a quest asks for, or when a quest does not come after the quests whose
 items it cannot be done without (scripts/checks/needs.py). It also fails when a player can
-reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when one of
-the forms of crafting stops gating a quest item or, for the six new ones, falls under 10 crafts in the MV
+reach the first Tesla coil without lightning or an HV polarizer (scripts/checks/coil.py), when a recipe
+for an HV or higher field generator takes no field core (scripts/checks/field_core.py), or when one of
+the forms of crafting stops gating a quest item or, for the new ones in forms.py, falls under 10 crafts in the MV
 factory (scripts/checks/forms.py).
 scripts/checks/allowlist.txt
 holds the accepted exceptions, scripts/checks/world.py the starting resources, and
@@ -30,7 +31,10 @@ from checks.casing_line import problems as casing_line_problems  # noqa: E402
 from checks.coil import coil_problems  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from checks.factory import MACHINES, REST, factory_demand, print_factory  # noqa: E402
-from checks.forms import FORMS, GATES_TODAY, form_problems, lost_quest_items, print_form_crafts  # noqa: E402
+from checks.field_core import field_core_problems  # noqa: E402
+from checks.forms import (  # noqa: E402
+    FORMS, GATES_TODAY, MACHINE_FORMS, form_problems, lost_quest_items, print_form_crafts,
+)
 from checks.gates import print_gates  # noqa: E402
 from checks.needs import order_problems  # noqa: E402
 from checks.reach import Reach, describe, print_chain  # noqa: E402
@@ -109,6 +113,7 @@ def check(exports, reach):
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
     quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
+    problems += [(text, None) for text in field_core_problems(reach.rules)]
     gates, station_trouble = station_findings(exports, reach, quest_keys)
     problems += [(text, None) for text in station_trouble]
     problems += [(f"a script removed the recipe {name}, but GregTech put it back", name)
@@ -203,7 +208,7 @@ def main():
     mode.add_argument("--without", metavar="ITEM", nargs="+")
     mode.add_argument("--gates", action="store_true")
     mode.add_argument("--factory", action="store_true")
-    mode.add_argument("--form", choices=sorted({**FORMS, **GATES_TODAY}))
+    mode.add_argument("--form", choices=sorted({**FORMS, **MACHINE_FORMS, **GATES_TODAY}))
     options = parser.parse_args()
     exports = load_exports(ROOT)
     exports.load_recipes()

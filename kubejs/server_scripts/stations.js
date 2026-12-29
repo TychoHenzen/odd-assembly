@@ -44,42 +44,39 @@ ServerEvents.recipes(event => {
 
   // Blast furnace: an aluminium rod tempered, for the shaft of a motor.
   // GregTech's own motor recipes are gone, in the grid and in the assembler.
+  // The motor takes an oiled bearing from the alchemy table (alchemy.js)
+  // and separated magnetite (mv_machine_inputs.js). Only an assembler
+  // makes it, so neither part can be left out by crafting it by hand.
   event.blasting('odd:tempered_rod', '#forge:rods/aluminium', 0, 100)
     .id('odd:blasting/tempered_rod')
   event.remove({ output: 'gtceu:mv_electric_motor' })
-  event.shaped('gtceu:mv_electric_motor', ['CWR', 'WPM', 'TWC'], {
-    C: 'gtceu:copper_single_cable',
-    W: 'gtceu:cupronickel_double_wire',
-    R: '#forge:rods/aluminium',
-    T: 'odd:tempered_rod',
-    P: 'odd:separated_magnetite',
-    M: '#forge:rods/magnetic_steel'
-  }).id('odd:blasting/mv_electric_motor')
   event.recipes.gtceu.assembler('odd:mv_electric_motor')
     .itemInputs('2x gtceu:copper_single_cable', '#forge:rods/aluminium',
-      'odd:separated_magnetite', 'odd:tempered_rod',
-      '#forge:rods/magnetic_steel', '4x gtceu:cupronickel_double_wire')
+      'odd:tempered_rod', '#forge:rods/magnetic_steel',
+      '4x gtceu:cupronickel_double_wire', 'odd:oiled_bearing',
+      'odd:separated_magnetite')
     .itemOutputs('gtceu:mv_electric_motor')
     .duration(100)
     .EUt(30)
 
   // Smithing table: a rod, a plate and a bolt forged into the plunger of a
   // piston. The bolt takes the place of a smithing template, which no void
-  // world contains.
+  // world contains. The piston's other rod is etched in an alchemy array
+  // (alchemy.js), so a piston has no plain rod left.
   event.smithing('odd:forged_plunger', '#forge:bolts/steel',
     '#forge:rods/aluminium', '#forge:plates/aluminium')
     .id('odd:smithing/forged_plunger')
   event.remove({ output: 'gtceu:mv_electric_piston' })
-  event.shaped('gtceu:mv_electric_piston', ['PPP', 'CRU', 'CMG'], {
+  event.shaped('gtceu:mv_electric_piston', ['PPP', 'CEU', 'CMG'], {
     P: '#forge:plates/aluminium',
     C: 'gtceu:copper_single_cable',
-    R: '#forge:rods/aluminium',
+    E: 'odd:etched_rod',
     U: 'odd:forged_plunger',
     G: '#forge:small_gears/aluminium',
     M: 'gtceu:mv_electric_motor'
   }).id('odd:smithing/mv_electric_piston')
   event.recipes.gtceu.assembler('odd:mv_electric_piston')
-    .itemInputs('#forge:rods/aluminium', 'odd:forged_plunger',
+    .itemInputs('odd:etched_rod', 'odd:forged_plunger',
       '2x gtceu:copper_single_cable', '3x #forge:plates/aluminium',
       '#forge:small_gears/aluminium', 'gtceu:mv_electric_motor')
     .itemOutputs('gtceu:mv_electric_piston')
