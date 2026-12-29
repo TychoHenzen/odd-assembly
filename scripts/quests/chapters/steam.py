@@ -11,7 +11,8 @@ QUESTS = [
     quest("wrench", "Wrench", 2, 4.5, item("gtceu:bronze_wrench"), after=["odd2/plate_anvil"],
           text="Wrench machines to rotate them, set their output side or pick them up."),
     gate("coke_oven", "Coke Oven", 4, 5.25, item("gtceu:coke_oven"), after=["tools", "odd2/coke_bricks"],
-         text=["The coke oven turns coal into coke oven coke and gives creosote as well. Its bricks bake over campfires, not in a "
+         text=["The coke oven turns coal into coke oven coke and gives creosote as well. "
+               "Its bricks bake over campfires, not in a "
                "furnace.",
                "To automate it, feed coal through an input bus and collect coke from an output bus. Pump creosote from "
                "the fluid output into a tank for the liquid boiler and treated wood."]),
