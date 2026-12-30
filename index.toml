@@ -38,7 +38,7 @@ hash = "d1be8e5ccb6b51b9f77e7507e0f47aa012a90d4bc8c3b0697d4a3a8ff888079e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
-hash = "70013fd9bc49fea54843c018b919c97e4a570ea90aaf1c143ebb5b9b04d55b6d"
+hash = "83b7f7e9ea450e2ab6c1d7a7520eb4d474a851f8cea9144a5f8bffc5957a72e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -498,7 +498,7 @@ hash = "044877737befbe2e57724ce36e864b85648bafd84cee7988cbee3e02fcde6a0b"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "dc00f26ffe631c9147ff2abfa288e39607762f7dcc07353bb0669f44aadf4b57"
+hash = "6b1a69da7edf543c9e486cebf02cdaacc172bf355e8d5288a570ae205fbef368"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
