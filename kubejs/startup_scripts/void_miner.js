@@ -22,11 +22,14 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
       .aisle('CCCCC', 'CCCCC', 'CCCCC', 'CCCCC', 'CCCCC')
       .aisle('CCCCC', 'CCCCC', 'CCSCC', 'CCGCC', 'CCCCC')
       .where('S', Predicates.controller(Predicates.blocks(definition.get())))
-      .where('G', Predicates.blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
+      .where('G',
+        Predicates.blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
       .where('C', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
         .setMinGlobalLimited(100)
-        .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setMaxGlobalLimited(2))
-        .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
+        .or(Predicates.abilities(PartAbility.EXPORT_ITEMS)
+          .setMinGlobalLimited(1).setMaxGlobalLimited(2))
+        .or(Predicates.abilities(PartAbility.INPUT_ENERGY)
+          .setMinGlobalLimited(1).setMaxGlobalLimited(2))
         .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
       .build())
     // check_pack: ignore

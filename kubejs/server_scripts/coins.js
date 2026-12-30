@@ -1,4 +1,4 @@
-// The coins of the shop (docs/ROADMAP.md, section 11). startup_scripts/coins.js makes the
+// Shop coins (docs/ROADMAP.md, section 11). startup_scripts/coins.js makes the
 // items, and config/lightmanscurrency/MasterCoinList.json sets that ten coins of one tier are
 // worth one coin of the next.
 //

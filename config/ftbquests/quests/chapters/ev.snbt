@@ -27,8 +27,8 @@
 			rewards: [{ count: 3, id: "360DCD21FE404874", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "343CAE373D0644F5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2E9E5AD2F60B8BD9", item: "gtceu:ev_electric_motor", type: "item" }]
 			title: "EV Electric Motor"
-			x: 2.0d
-			y: 3.0d
+			x: 1.5d
+			y: 2.75d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "729075698835D43F"]
@@ -39,7 +39,7 @@
 			size: 1.5d
 			tasks: [{ id: "16688D614966CA10", item: "gtceu:raw_tungstate", type: "item" } { id: "50E70581683DF1D4", item: "gtceu:platinum_group_sludge_dust", type: "item" }]
 			title: "Tier-One Void Miner"
-			x: 4.0d
+			x: 3.0d
 			y: 1.5d
 		}
 		{
@@ -49,7 +49,7 @@
 			rewards: [{ id: "14DFFE98B316F728", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "0E2D13C74BBDE10B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "006DD9C0BEEB9F73", item: "gtceu:raw_platinum", type: "item" } { count: 2L, id: "1F1CBE1A757887E9", item: "gtceu:iridium_dust", type: "item" } { count: 2L, id: "7948938EB8C41427", item: "gtceu:osmium_dust", type: "item" }]
 			title: "Platinum-Group Sludge"
-			x: 6.0d
+			x: 4.75d
 			y: 1.5d
 		}
 	]

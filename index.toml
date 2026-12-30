@@ -38,7 +38,7 @@ hash = "d1be8e5ccb6b51b9f77e7507e0f47aa012a90d4bc8c3b0697d4a3a8ff888079e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
-hash = "ba66326f9779f9193e2aa0d9ca312ce7d967e0bbf76dbeaecfc748dee8f67815"
+hash = "70013fd9bc49fea54843c018b919c97e4a570ea90aaf1c143ebb5b9b04d55b6d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -486,7 +486,7 @@ hash = "db82cd5574be367b46bb050cd2fc6cd6347e3e5ddd88e043ed4a66578e01e2ac"
 
 [[files]]
 file = "kubejs/server_scripts/coins.js"
-hash = "7d98aecfd4e8d60da7fb277bca40d6df207b19a846b90c652161a3ee0d27e8f4"
+hash = "d34b76dcd67ab1ebac44fc408c71f8f698b804b6622918874e7869160a7de15a"
 
 [[files]]
 file = "kubejs/server_scripts/combination_crafting.js"
@@ -574,7 +574,7 @@ hash = "154f7a63799df59fe8b39961432e5ea893310db8ba215619352504039a649dd8"
 
 [[files]]
 file = "kubejs/server_scripts/void_miner.js"
-hash = "76ec9df58538c489ff7e2c22147f6abbb9aea344c743184774bbce60665a997c"
+hash = "db5ac573f0712547b6ef2f71a914751c938845887e9b6d99cbe611226e5fb72d"
 
 [[files]]
 file = "kubejs/startup_scripts/alchemy_parts.js"
@@ -630,7 +630,7 @@ hash = "aea8fa34e91ecd853bcdee10ef643a01cfc7033e30227de6039eeca8e0595e2c"
 
 [[files]]
 file = "kubejs/startup_scripts/void_miner.js"
-hash = "cb2aca0eae7242198157b9cb2d3c77ce09f37e953827742c75bca762aa07bb0b"
+hash = "7065c617af638b08a8500713725045a1179ae3dbd61d9d17fd79fde4415f00ea"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

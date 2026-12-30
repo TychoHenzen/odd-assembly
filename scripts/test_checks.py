@@ -1085,9 +1085,8 @@ class PriceTest(unittest.TestCase):
             found = prices.item_costs(exports)
 
         self.assertEqual(found, {"ev_only": 30, "hv_only": 20, "mv_only": 10, "shared": 10})
-        self.assertEqual([call.args[2] if len(call.args) > 2 else prices.TOO_LATE
-                          for call in cheapest.call_args_list],
-                         [prices.TOO_LATE_EV, prices.TOO_LATE_HV, prices.TOO_LATE])
+        self.assertEqual([call.args[2:] for call in cheapest.call_args_list],
+                         [(prices.TOO_LATE_EV,), (prices.TOO_LATE_HV,), ()])
 
     def test_ev_prices_stop_at_the_titanium_coin(self):
         root = os.path.dirname(HERE)
@@ -1890,7 +1889,12 @@ class ShopTest(unittest.TestCase):
 
     def test_ev_chapter_layout_has_no_overlapping_icons_or_crossing_lines(self):
         modules, _, _ = self.real_shop()
-        self.assertEqual(list(layout.layout_problems({"ev": modules["ev"]})), [])
+        chapter = modules["ev"]
+        self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
+        self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
+                         [True, True, True, True])
+        self.assertFalse(any(entry["hide_lines"] for entry in chapter.QUESTS))
+        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 4.75)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):
         modules, _, _ = self.real_shop()

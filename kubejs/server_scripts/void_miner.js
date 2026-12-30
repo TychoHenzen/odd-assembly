@@ -14,7 +14,8 @@ ServerEvents.recipes(event => {
   event.recipes.gtceu.chemical_reactor('odd:recover_platinum')
     .itemInputs('4x gtceu:platinum_group_sludge_dust')
     .inputFluids('#forge:sulfuric_acid 1000')
-    .itemOutputs('4x gtceu:raw_platinum', '2x gtceu:iridium_dust', '2x gtceu:osmium_dust')
+    .itemOutputs('4x gtceu:raw_platinum', '2x gtceu:iridium_dust',
+      '2x gtceu:osmium_dust')
     .duration(400)
     .EUt(480)
 
