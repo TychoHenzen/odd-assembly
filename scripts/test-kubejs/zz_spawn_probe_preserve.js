@@ -87,12 +87,12 @@ function stageLv(player, probeState) {
 
 function checkLv(player, probeState) {
     verify(player, probeState.preservation, 'lv');
-    probeState.phase = 'done';
-    player.sendData(probeChannel, {stage: 'world-checked'});
+    probeState.phase = 'mv';
+    stageQuest(player, '0B2EED99251D0B43');
 }
 
 global.oddSpawnPreservation = {
-    snapshot: snapshot, stageQuest: stageQuest,
+    snapshot: snapshot, stageQuest: stageQuest, verify: verify,
     steam: checkSteam, lv: stageLv, checkLv: checkLv,
     permit: permitFormerMining,
 };

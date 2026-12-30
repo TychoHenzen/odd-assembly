@@ -110,6 +110,21 @@ try {
         (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS steam platform, boiler and void') -and
         (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS lv platform, boiler and void')
     ) 'original platform sample, real boiler and sampled void kept through Steam and LV'
+    foreach ($tier in @('mv', 'hv', 'ev')) {
+        Assert-Result "LATE_$($tier.ToUpper())_REWARD" $(
+            Has-Marker $clientLog "ODD_SPAWN_BOUNDARY PASS $tier claimed"
+        ) 'native FTB team item reward, exact coins and expanded boundary'
+        Assert-Result "LATE_$($tier.ToUpper())_PERIMETER" $(
+            Has-Marker $probeLog "ODD_SPAWN_PROBE PASS $tier perimeter"
+        ) 'authoritative current walls, former wall gone and original fixtures preserved'
+    }
+    Assert-Result 'EV_FIRST_CLAIM_ORDER' $(
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS ev first steel verified radius 4') -and
+        (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS ev first steel exact payout and server radius')
+    ) 'steel paid first without expanding 81 chunks; aluminium then opened 121 chunks'
+    Assert-Result 'EV_FORMER_WALL_SURVIVAL_ACTIONS' $(
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS ev former placement and mining'
+    ) 'non-op placement and actual break on former HV wall after EV'
     Assert-Result 'GAMEPLAY_PROBE_DONE' $(
         Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY DONE'
     ) 'the client finished all gameplay checks'
@@ -142,7 +157,7 @@ try {
     Copy-ProbeEvidence 'initial'
     if ($assertions -match '^FAIL ') { throw 'Initial spawn checks failed; see assertions.txt' }
 
-    $balance = Select-String -LiteralPath $clientLog -Pattern 'ODD_SPAWN_BOUNDARY BALANCE (\d+) (\d+)' |
+    $balance = Select-String -LiteralPath $clientLog -Pattern 'ODD_SPAWN_BOUNDARY BALANCE (\d+) (\d+) (\d+)' |
         Select-Object -Last 1
     $worldSave = Join-Path $serverDir 'world/level.dat'
     if (-not $balance -or -not (Test-Path -LiteralPath $worldSave -PathType Leaf)) {
@@ -151,7 +166,8 @@ try {
     $probe.mode = @(
         'odd-spawn-probe-restart-v1',
         [int]$balance.Matches[0].Groups[1].Value,
-        [int]$balance.Matches[0].Groups[2].Value
+        [int]$balance.Matches[0].Groups[2].Value,
+        [int]$balance.Matches[0].Groups[3].Value
     )
     $probe.restart = $true
     $probe.clientTimeout = 400
@@ -162,10 +178,10 @@ try {
     & (Join-Path $PSScriptRoot 'test-server.ps1') -Commands @($play) -TimeoutSeconds 360 -MaxMemoryMB 5120
     $restartExit = $LASTEXITCODE
     Assert-Result 'RESTART_SERVER_BOUNDARY' $(
-        $probe.ran -and (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS saved server boundary level 2')
-    ) 'the saved world still has the LV 25-chunk server footprint'
+        $probe.ran -and (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS saved server boundary level 5')
+    ) 'the saved world still has the EV 121-chunk server footprint'
     Assert-Result 'RESTART_NO_DUPLICATE_REWARDS' $(
-        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PERSISTED 25 chunks; repeat claims paid no coins'
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PERSISTED 121 chunks; repeat claims paid no coins'
     ) 'the same non-operator still has the original claimed rewards and coins'
     Assert-Result 'RESTART_CLEAN_EXITS' ($restartExit -eq 0 -and $probe.exitCode -eq 0) (
         "restart server=$restartExit, client=$($probe.exitCode) $($probe.error)"

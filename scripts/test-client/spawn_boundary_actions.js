@@ -19,7 +19,12 @@ function receive(stage, data) {
         standX: data.getInt('standX'), standZ: data.getInt('standZ'),
     };
     padActions.since = global.oddSpawnClient.ticks();
-    if (stage === 'former') global.oddSpawnFormer.closeBook();
+    if (stage === 'former') {
+        padActions.placed = 0;
+        padActions.reported = false;
+        padActions.mining = false;
+        global.oddSpawnFormer.closeBook();
+    }
 }
 
 function place(mode, player, pad) {

@@ -22,13 +22,14 @@ global.oddSpawnClient = {
 NetworkEvents.dataReceived(probeChannel, event => {
     const stage = String(event.data.getString('stage'));
     if (stage === 'failed') return fail('server refused the probe stage');
+    if (stage === 'ev-first-verified') return global.oddSpawnRewards.firstVerified(event.data);
     if (stage === 'restart-origin') {
         return global.oddSpawnRestart.receive(event.data);
     }
     if (stage === 'origin') {
         return global.oddSpawnGeometry.useServerOrigin(event.data);
     }
-    if (stage === 'world-checked') return log('DONE 1 to 9 to 25 via claims');
+    if (stage === 'world-checked') return log('DONE 1 to 9 to 25 to 49 to 81 to 121 via claims');
     if (['inside', 'outside', 'former', 'former-mine'].includes(stage)) {
         global.oddSpawnActions.receive(stage, event.data);
     }

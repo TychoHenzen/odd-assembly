@@ -33,7 +33,7 @@ function trace(player) {
 function restartCounts(input) {
     if (!Array.isArray(input)) return null;
     if (input[0] !== 'odd-spawn-probe-restart-v1') return null;
-    if (input.length !== 3 || !input.slice(1).every(Number.isInteger)) {
+    if (input.length !== 4 || !input.slice(1).every(Number.isInteger)) {
         throw new Error('invalid restart marker');
     }
     return input;
@@ -50,15 +50,16 @@ function restartMarker() {
 }
 
 function restartSurvey(player, origin, counts) {
-    if (player.server.persistentData.getInt('odd_spawn_boundary_level') !== 2) {
-        throw new Error('saved server boundary is not 25 chunks');
+    if (player.server.persistentData.getInt('odd_spawn_boundary_level') !== 5) {
+        throw new Error('saved server boundary is not 121 chunks');
     }
+    global.oddSpawnLate.perimeter(player, 5);
     const {x, y, z} = origin;
     player.sendData('odd_spawn_probe', {
         stage: 'restart-origin', x: x, y: y, z: z,
-        steel: counts[1], bronze: counts[2],
+        steel: counts[1], bronze: counts[2], aluminium: counts[3],
     });
-    console.info('ODD_SPAWN_PROBE PASS saved server boundary level 2');
+    console.info('ODD_SPAWN_PROBE PASS saved server boundary level 5');
 }
 
 global.oddSpawnProbeSurvey = player => {

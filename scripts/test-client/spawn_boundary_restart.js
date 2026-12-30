@@ -5,12 +5,12 @@ const RewardButton = Java.loadClass(
 const state = {};
 
 function receive(data) {
-    state.expected = [data.getInt('steel'), data.getInt('bronze')];
+    state.expected = [data.getInt('steel'), data.getInt('bronze'), data.getInt('aluminium')];
     global.oddSpawnGeometry.useServerOrigin(data);
 }
 
-function coinsMatch(player, rewards) {
-    const actual = global.oddSpawnRewards.coinCounts(player, rewards[1].tier);
+function coinsMatch(player) {
+    const actual = global.oddSpawnRewards.balance(player);
     return actual.every((count, i) => count === state.expected[i]);
 }
 
@@ -32,22 +32,22 @@ function replayReward({quest, rewards}) {
 
 function radiusIsReady() {
     const {wallCount} = global.oddSpawnGeometry;
-    return wallCount(2) === 4 && wallCount(1) === 0;
+    return wallCount(5) === 4 && wallCount(4) === 0;
 }
 
 function checkSaved(player, rewards) {
-    if (!savedClaims(player, rewards) || !coinsMatch(player, rewards)) {
+    if (!savedClaims(player, rewards) || !coinsMatch(player)) {
         throw new Error('restart lost a claim or changed saved coins');
     }
 }
 
 function finish(ticks) {
     if (ticks - state.replayed < 100) return;
-    const outer = global.oddSpawnGeometry.wallCount(3);
+    const outer = global.oddSpawnGeometry.wallCount(6);
     if (outer < 0) return;
     if (outer !== 0) throw new Error('outer ring changed on restart');
     state.done = true;
-    const proof = 'PERSISTED 25 chunks; repeat claims paid no coins';
+    const proof = 'PERSISTED 121 chunks; repeat claims paid no coins';
     global.oddSpawnClient.log(proof);
 }
 
