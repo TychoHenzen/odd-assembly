@@ -131,7 +131,19 @@ jobs:
           # Avoid concurrent initial load and file-watcher reload in ExtendedAE.
           mkdir -p .run/client/config
           cp .run/server/config/expatternprovider-common.toml .run/client/config/
-          xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism"
+          xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism" -QuestFrames .run/item-browser
+          python scripts/check_item_browser.py
+
+      - name: Upload hosted item browser proof
+        if: always() && inputs.client
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: item-browser-proof
+          path: |
+            .run/item-browser
+            .run/client/logs/latest.log
+            .run/client/logs/kubejs/client.log
+          include-hidden-files: true
 
       - name: Check recipes and progression
         run: |
