@@ -50,7 +50,7 @@ hash = "64d042bbe409d801b762c33334219e28fafc388f997281fed88fd0ec04be6d83"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "6430bf1dee026b4b9a8df04a075d9941681ac08c2b2d15fac1ba151d0e92cf80"
+hash = "330e3ee473e91a6e78c84f51d966e7013ba3c650da55d94e558af1a55c0d8cdb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -58,7 +58,7 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "9f2982ebee610bb829b2f4633cf7f593f7c077012f9ed5ccffb5657c4eb4e117"
+hash = "7f86de523be9ac8b61cd67945520af49197955191a2100868a448ff777bc55d2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
@@ -70,7 +70,7 @@ hash = "f4b5a5193943d848618278938e7a8d6593d64951de3a91203eec70d9bca2c755"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "7c29fea10e007e395cb5cc8297c5b7554ca3e8e3edaa840a6b6393a57c9eb4b5"
+hash = "239279df6382d5db80dca2e6c86f67b70cd6cf466d0c63a60c394ad6084a396d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -102,7 +102,7 @@ hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "82869c4881f29af89b77303bbd3256b7765adf76971885cc4eaaa5afbb05d285"
+hash = "cef4ec9051050d142ab5268cbb5ba8a428d9a69bf787b51d2c68a41aff0953db"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -554,7 +554,7 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary.js"
-hash = "e01205adda6823b13e0cd32275605c8d7ea48743ff6b43acb2988743b3495456"
+hash = "e76bda483637616c0643751f161103ab53b94e77ba5f212e84047ad70f48ee6a"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_walls.js"

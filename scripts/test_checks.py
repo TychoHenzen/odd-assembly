@@ -58,6 +58,7 @@ from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.ma
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_spawn_rewards import SpawnRewardParity  # noqa: E402, F401
 
 OFFLINE = "--offline" in sys.argv
 if OFFLINE:
@@ -936,6 +937,7 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(claim["id"], gen_quests.part_id(chapter, entry, "reward", 0))
             self.assertEqual(claim["command"], f"/execute as {{p}} run odd_spawn_claim {tier}")
             self.assertTrue(claim["elevate_perms"])
+            self.assertTrue(claim["team_reward"])
 
     def test_writes_nothing_for_a_part_that_no_shop_sells(self):
         self.modules["one"].QUESTS.append(quest("emitter", "MV Emitter", 4, 0, item("gtceu:mv_emitter"), text="T"))

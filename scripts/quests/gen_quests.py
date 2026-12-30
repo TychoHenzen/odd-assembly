@@ -49,9 +49,11 @@ def expansion_quest(chapter, key, quests):
 
 def with_expansion_reward(rewards, quest_name, tier):
     others = [entry for entry in rewards if not is_coin_reward(entry)]
-    if len(others) == len(rewards):
-        raise ValueError(f"{quest_name}: expected a generated coin reward")
-    return [*others, command(f"/execute as {{p}} run odd_spawn_claim {tier}")]
+    coins = [entry for entry in rewards if is_coin_reward(entry)]
+    if not coins or not all(entry["team"] for entry in coins):
+        raise ValueError(f"{quest_name}: expected generated team coin rewards")
+    claim = command(f"/execute as {{p}} run odd_spawn_claim {tier}")
+    return [*others, {**claim, "team": True}]
 
 
 def add_spawn_expansion_rewards(modules):
@@ -114,11 +116,11 @@ def reward_snbt(chapter, quest, index):
         fields["item"] = text_snbt(given["item"])
         if given["count"] > 1:
             fields["count"] = str(given["count"])
-        if given["team"]:
-            fields["team_reward"] = "true"
     else:
         # Without elevate_perms the command fails for players who are not operators.
         fields.update(command=text_snbt(given["command"]), elevate_perms="true")
+    if given.get("team"):
+        fields["team_reward"] = "true"
     return fields_snbt(fields)
 
 

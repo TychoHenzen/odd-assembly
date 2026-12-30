@@ -6,8 +6,8 @@ const SPAWN_CENTER_X = 'odd_spawn_boundary_center_x',
   SPAWN_CENTER_Z = 'odd_spawn_boundary_center_z'
 const SPAWN_BOUNDARY_TIERS = {
   steam: [1, [['odd:bronze_coin', 9]]],
-  lv: [2, [['odd:steel_coin', 4], ['odd:bronze_coin', 6]]],
-  mv: [3, [['odd:aluminium_coin', 2], ['odd:steel_coin', 4]]],
+  lv: [2, [['odd:steel_coin', 4], ['odd:bronze_coin', 7]]],
+  mv: [3, [['odd:aluminium_coin', 2], ['odd:steel_coin', 5]]],
   hv: [4, [['odd:aluminium_coin', 2], ['odd:steel_coin', 9]]]
 }
 const SkyblockData = Java.loadClass(

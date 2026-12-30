@@ -56,7 +56,7 @@
 			dependencies: ["148CF903A222AD9E"]
 			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines."]
 			id: "4C4CB97483A98CC7"
-			rewards: [{ command: "/execute as {p} run odd_spawn_claim hv", elevate_perms: true, id: "143654CE9E56465B", type: "command" }]
+			rewards: [{ command: "/execute as {p} run odd_spawn_claim hv", elevate_perms: true, id: "143654CE9E56465B", team_reward: true, type: "command" }]
 			tasks: [{ count: 16L, id: "0F34C36F534951B8", item: "gtceu:stainless_steel_ingot", type: "item" }]
 			title: "Stainless Steel"
 			x: 0.0d
