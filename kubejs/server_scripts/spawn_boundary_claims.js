@@ -9,7 +9,6 @@ const TIERS = [
   ['lv', '63AAA4E5929974CF', ['5FDB99BF4AC46050', '4B5BF7EF56706E00']],
   ['mv', '0B2EED99251D0B43', ['5B7947C7E2C15AF2', '1E4FA6C0EE6B14AB']],
   ['hv', '4C4CB97483A98CC7', ['143654CE9E56465B', '5B86DA815DD3A9A5']],
-  // The EV hull also pays steel; only the designated aluminium reward opens EV.
   ['ev', '516C151CB81E4F57', ['457E605B6105C211']],
 ]
 let ticks = 0

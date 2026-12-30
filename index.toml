@@ -566,7 +566,7 @@ hash = "f6302f27f9bed3191aee0edf4c3acb3cdf558ca3a3aa86caefb91e420f64019d"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_claims.js"
-hash = "5a74c43cea08fbdcead73005aa73b97e60a48dca1bfb06a3d3ec69d963730009"
+hash = "47f1d56f51c47bbd898422791d1f7fa3842a3d4853f51c2352fd32220627386b"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_walls.js"
