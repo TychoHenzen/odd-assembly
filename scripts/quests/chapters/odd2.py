@@ -1,17 +1,9 @@
-from quest_data import challenge, check, gate, item, quest, reward, route  # noqa: F401
+from odd2_quests_anvils_kiln import QUESTS as ANVILS_KILN_QUESTS
+from odd2_quests_pools_blasting import QUESTS as POOLS_BLASTING_QUESTS
+from odd2_quests_lightning_crafting import QUESTS as LIGHTNING_CRAFTING_QUESTS
 
 TITLE = "Crafting in the World"
 ICON = "minecraft:campfire"
 GROUP = "odd"
 
-from . import odd2_part1, odd2_part2, odd2_part3, odd2_part4, odd2_part5, odd2_part6, odd2_part7  # noqa: F401
-
-QUESTS = [
-    *odd2_part1.QUESTS,
-    *odd2_part2.QUESTS,
-    *odd2_part3.QUESTS,
-    *odd2_part4.QUESTS,
-    *odd2_part5.QUESTS,
-    *odd2_part6.QUESTS,
-    *odd2_part7.QUESTS,
-]
+QUESTS = ANVILS_KILN_QUESTS + POOLS_BLASTING_QUESTS + LIGHTNING_CRAFTING_QUESTS

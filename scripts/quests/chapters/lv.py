@@ -1,12 +1,8 @@
-from quest_data import challenge, check, gate, item, quest, reward  # noqa: F401
+from lv_quests_early import QUESTS as EARLY_QUESTS
+from lv_quests_advanced import QUESTS as ADVANCED_QUESTS
 
 TITLE = "4. Low Voltage"
 ICON = "gtceu:lv_machine_hull"
 GROUP = "milestone1"
 
-from . import lv_part1, lv_part2  # noqa: F401
-
-QUESTS = [
-    *lv_part1.QUESTS,
-    *lv_part2.QUESTS,
-]
+QUESTS = EARLY_QUESTS + ADVANCED_QUESTS

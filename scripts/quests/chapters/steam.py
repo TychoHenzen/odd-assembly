@@ -1,12 +1,8 @@
-from quest_data import check, gate, item, quest, reward  # noqa: F401
+from steam_quests_basics import QUESTS as BASICS_QUESTS
+from steam_quests_create import QUESTS as CREATE_QUESTS
 
 TITLE = "3. Steam Age"
 ICON = "gtceu:lp_steam_solid_boiler"
 GROUP = "milestone1"
 
-from . import steam_part1, steam_part2  # noqa: F401
-
-QUESTS = [
-    *steam_part1.QUESTS,
-    *steam_part2.QUESTS,
-]
+QUESTS = BASICS_QUESTS + CREATE_QUESTS

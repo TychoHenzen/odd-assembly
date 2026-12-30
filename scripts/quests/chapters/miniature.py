@@ -1,12 +1,11 @@
-from quest_data import challenge, check, gate, item, quest, reward  # noqa: F401
+from miniature_quests_fields import QUESTS as FIELDS_QUESTS
+from miniature_quests_cores import QUESTS as CORES_QUESTS
+from miniature_late_quests import QUESTS as LATE_QUESTS
 
 TITLE = "Miniaturization"
 ICON = "compactcrafting:field_projector"
 GROUP = "odd"
 
-from . import miniature_part1, miniature_part2  # noqa: F401
+QUESTS = FIELDS_QUESTS + CORES_QUESTS
 
-QUESTS = [
-    *miniature_part1.QUESTS,
-    *miniature_part2.QUESTS,
-]
+QUESTS.extend(LATE_QUESTS)

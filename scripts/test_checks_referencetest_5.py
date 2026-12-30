@@ -1,5 +1,6 @@
 # ruff: noqa: F401,F811
-from test_checks_shared import item, server_scripts, unittest
+from test_checks_shared import item, server_scripts
+from test_checks_shared import unittest
 from test_checks_support_referencetest import ReferenceTestFixture
 
 
@@ -19,15 +20,11 @@ class ReferenceTestPart5(ReferenceTestFixture, unittest.TestCase):
         script = server_scripts()["ae2.js"]
         self.assertIn("const providerRecipe = 'ae2:network/blocks/pattern_providers_interface'", script)
         self.assertIn("event.remove({ id: providerRecipe })", script)
-        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aba'],"
+        head = "event.shaped('ae2:pattern_provider', ['aba', 'cfd', 'aga'],"
         table = self.shaped_recipe(script, head, "providerRecipe")
-        for key, ingredient in (
-            ("a", "#forge:ingots/iron"),
-            ("b", "minecraft:crafting_table"),
-            ("c", "ae2:annihilation_core"),
-            ("d", "ae2:formation_core"),
-            ("f", "ae2:facade"),
-        ):
+        for key, ingredient in (("a", "#forge:ingots/iron"), ("b", "minecraft:crafting_table"),
+                                ("c", "ae2:annihilation_core"), ("d", "ae2:formation_core"),
+                                ("f", "ae2:facade"), ("g", "odd:pyrolyse_oven_liner")):
             self.assertIn(f"{key}: '{ingredient}'", table)
 
     def test_a_wall_takes_a_facade_cover(self):

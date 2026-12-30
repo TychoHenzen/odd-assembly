@@ -1,8 +1,10 @@
 # ruff: noqa: F401,F811
-from test_checks_shared import Slot, contextlib, factory, io, mock, unittest
+from test_checks_shared import Slot, contextlib, factory, io, mock
+from test_checks_shared import unittest
+from test_checks_support_factorytest import FactoryTestFixture
 
 
-class FactoryTestPart1(unittest.TestCase):
+class FactoryTestPart1(FactoryTestFixture, unittest.TestCase):
     def test_counts_through_a_chain_and_stops_at_a_loop(self):
         priced = [
             ("machine", 0, [Slot(["odd:part"], 4, True)], "a:machine", 1),
@@ -18,7 +20,7 @@ class FactoryTestPart1(unittest.TestCase):
         priced = [("odd:botania/doped_junction", 0, [Slot(["a:dust"], 1, True)], "odd:doped_junction", 4)]
         with (
             mock.patch.object(factory, "MACHINES", {}),
-            mock.patch.object(factory, "REST", {"odd:doped_junction": 137}),
+            mock.patch.object(factory, "REST", {"odd:doped_junction": 137, "gtceu:mv_buffer": 0}),
         ):
             output = io.StringIO()
             with contextlib.redirect_stdout(output):

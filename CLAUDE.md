@@ -53,8 +53,9 @@ changes the design, update the roadmap in the same commit.
   - `scripts/quests/layout.py` holds the layout rules, which the generator enforces: no icons that cover
     each other at drawn size, no line under a quest, no two shown lines that cross, and every quest after
     the quests it needs (to the right, or below it when the chapter sets `DIRECTION = "down"`). A quest
-    with `hide_lines=True` hides its lines until the player points at it, so use that only where a crossing
-    cannot be avoided.
+    with `hide_lines=True` hides its prerequisite lines until pointed at. Only hide when the actual
+    graph proves no crossing-free, forward-only drawing exists; keep the fewest hide groups and
+    visible connectivity. Record an independently verifiable obstruction for each exception.
   - `scripts/quests/shop.py` lists what the shop sells, and `scripts/quests/values.py`
     holds the value of each raw material.
   - Prices and coin rewards also come from the exported recipes and
@@ -68,6 +69,12 @@ changes the design, update the roadmap in the same commit.
 - `scripts\test-client.ps1` boots a real client in `.run/client` and joins a copy of the
   test world. Run it after every change to `mods/` and before every export, because a
   server boot does not show client crashes. It opens a game window for a few minutes.
+  - It first waits at most 15 minutes for `-MaxMemoryMB` + 2 GB of free memory (6 GB by default). If
+    that memory never frees, it prints `BUSY: only <n> GB of memory is free ...` and tested nothing,
+    so run it again. A client that loads on a full machine takes up to 14 minutes, so it has a stall
+    limit and no fixed one: `-StallSeconds` (default 300) fails the run with `FAIL: the client log did
+    not grow for <n> s` when `.run/client/logs/latest.log` stops growing while the game lives.
+    `-TimeoutSeconds` (default 1800) is only the outer ceiling.
   - `-QuestFrames <folder>` also saves nine screenshots of the FTB Quests book (Steam, MV and AE2,
     MV with the cursor over MV Assembler, which shows its hidden lines, the HV chapter and the Shop pages of
     HV, Steam, LV and MV) and copies them to the
@@ -111,8 +118,8 @@ server job to verify the following before merge:
    the client to reach `Reloaded EMI in`. A skipped game step proves nothing.
 
 - The CI job `quality-guard` also wants each pull request to remove one old finding from the files it
-  touches, and it reports every new `TestCase` class as dead code. Add tests to a class in
-  `test_checks.py` that exists.
+  touches. Add focused tests to the matching `test_checks_*.py` module, splitting before it
+  reaches 100 lines; import runnable cases from the test_checks.py entry point.
 - A worktree works without setup. The scripts copy Forge and the mods from the main checkout.
 - Keep local test games sequential. Leave other packs running. On `BUSY` or a paging
   failure (errno 1455), use the hosted checks above. Never ask the owner to close Minecraft.

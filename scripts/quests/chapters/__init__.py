@@ -20,6 +20,7 @@ CHAPTERS = [
     "steam",
     "lv",
     "mv",
+    "machine_gates",
     "ae2",
     "odd2",
     "miniature",

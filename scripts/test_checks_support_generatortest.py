@@ -11,70 +11,24 @@ class GeneratorTestFixture:
         self.coin, self.icons = shop.MV_COIN, shop.HEADING_ICONS
         shop.HEADING_ICONS = {"Raw Materials": "a:hammer"}
         self.modules = {
-            "one": types.SimpleNamespace(
-                TITLE="One",
-                ICON="a:dirt",
-                GROUP="first",
-                QUESTS=[
-                    quest(
-                        "start",
-                        "Start",
-                        0,
-                        0,
-                        [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
-                        rewards=[reward("a:stone", 2), command("/say hi {p}")],
-                        repeat=True,
-                        cooldown=60,
-                        choice=[reward("a:stone", 3), reward("a:dirt")],
-                    ),
-                    quest("other", "Other", 2, 0, check(), text="T"),
-                ],
-            ),
-            "two": types.SimpleNamespace(
-                TITLE="Two",
-                ICON="a:dirt",
-                GROUP="second",
-                QUESTS=[
-                    quest(
-                        "next",
-                        'The "next" one',
-                        1,
-                        0.5,
-                        check(),
-                        after=["one/start"],
-                        icon="a:hammer",
-                        hidden=True,
-                        text="T",
-                    ),
-                    quest(
-                        "either",
-                        "Either",
-                        3,
-                        0,
-                        check(),
-                        text="T",
-                        after=["one/start", "one/other"],
-                        any_of=True,
-                        subtitle="Sub",
-                        shape="gear",
-                        size=2,
-                        optional=True,
-                    ),
-                ],
-            ),
+            "one": types.SimpleNamespace(TITLE="One", ICON="a:dirt", GROUP="first", QUESTS=[
+                quest("start", "Start", 0, 0, [item("a:dirt", 8, consume=True), fluid("a:water", 500), check()],
+                      rewards=[reward("a:stone", 2), command("/say hi {p}")], repeat=True, cooldown=60,
+                      choice=[reward("a:stone", 3), reward("a:dirt")]),
+                quest("other", "Other", 2, 0, check(), text="T")]),
+            "two": types.SimpleNamespace(TITLE="Two", ICON="a:dirt", GROUP="second", QUESTS=[
+                quest("next", 'The "next" one', 1, 0.5, check(), after=["one/start"], icon="a:hammer", hidden=True,
+                      text="T"),
+                quest("either", "Either", 3, 0, check(), text="T", after=["one/start", "one/other"], any_of=True,
+                      subtitle="Sub", shape="gear", size=2, optional=True)]),
         }
         gen_quests.book = types.SimpleNamespace(
-            GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")],
-            CHAPTERS=["one", "two"],
-            BOOK_ICON="a:dirt",
-            BOOK="{ }\n",
-        )
+            GROUPS=[("first", "First"), ("second", "Second"), ("shop", "Shop")], CHAPTERS=["one", "two"],
+            BOOK_ICON="a:dirt", BOOK="{ }\n")
         gen_quests.load_exports = lambda root: fake_exports()
         gen_quests.prices = types.SimpleNamespace(
-            Prices=Prices,
-            item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2},
-            coin_chain=lambda root: [("a:stone", 1)],
-        )
+            Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2},
+            coin_chain=lambda root: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
         shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])

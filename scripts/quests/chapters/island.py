@@ -1,4 +1,4 @@
-from quest_data import check, item, quest  # noqa: F401
+from quest_data import check, item, quest
 
 TITLE = "1. The Island"
 ICON = "exnihilosequentia:oak_sieve"

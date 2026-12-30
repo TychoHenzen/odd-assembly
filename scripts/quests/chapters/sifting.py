@@ -1,4 +1,4 @@
-from quest_data import item, quest  # noqa: F401
+from quest_data import item, quest
 
 TITLE = "2. Sifting for Metal"
 ICON = "exnihilosequentia:iron_pieces"

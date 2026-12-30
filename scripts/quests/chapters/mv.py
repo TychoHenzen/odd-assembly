@@ -1,13 +1,12 @@
-from quest_data import challenge, check, fluid, gate, item, quest, reward  # noqa: F401
+from mv_quests_early import EARLY_QUESTS
+from mv_quests_factory import FACTORY_QUESTS
+from mv_quests_late import LATE_QUESTS
+from mv_quests_machines import MACHINE_QUESTS
+from mv_quests_phenolic import PHENOLIC_QUESTS
+from mv_quests_precision import PRECISION_QUESTS
 
 TITLE = "5. Medium Voltage"
 ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
 
-from . import mv_part1, mv_part2, mv_part3  # noqa: F401
-
-QUESTS = [
-    *mv_part1.QUESTS,
-    *mv_part2.QUESTS,
-    *mv_part3.QUESTS,
-]
+QUESTS = EARLY_QUESTS + FACTORY_QUESTS + PHENOLIC_QUESTS + MACHINE_QUESTS + LATE_QUESTS + PRECISION_QUESTS

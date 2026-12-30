@@ -211,8 +211,7 @@ def find_problems(modules, exports):
     problems = []
     groups = {key for key, _ in book.GROUPS}
     quests = {(key, quest["key"]): quest for key, module in modules.items() for quest in module.QUESTS}
-    files = {name[:-3] for name in os.listdir(os.path.join(HERE, "chapters"))
-             if name.endswith(".py") and not name[:-3].rsplit("_part", 1)[-1].isdigit()} - {"__init__"}
+    files = {name[:-3] for name in os.listdir(os.path.join(HERE, "chapters")) if name.endswith(".py")} - {"__init__"}
     problems += [f"{name}.py is not listed in chapters/__init__.py" for name in sorted(files - set(book.CHAPTERS))]
     if len(set(book.CHAPTERS)) != len(book.CHAPTERS):
         problems.append("chapters/__init__.py lists a chapter twice")

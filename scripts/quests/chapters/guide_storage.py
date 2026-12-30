@@ -1,4 +1,4 @@
-from quest_data import check, item, quest  # noqa: F401
+from quest_data import check, item, quest
 
 TITLE = "Storage and Tables"
 ICON = "functionalstorage:compacting_drawer"

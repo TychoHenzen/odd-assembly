@@ -32,7 +32,7 @@ class GeneratorTestPart3(GeneratorTestFixture, unittest.TestCase):
                 self.assertIn(text, output)
                 self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
 
-    def test_refuses_lines_that_cross_unless_the_book_hides_them(self):
+    def test_refuses_crossing_until_planar_layout_is_redrawn(self):
         crossing = [
             quest("a", "A", 0, 4, check(), text="T"),
             quest("b", "B", 0, 6, check(), text="T"),
@@ -45,10 +45,14 @@ class GeneratorTestPart3(GeneratorTestFixture, unittest.TestCase):
         self.assertIn("one/", output)
         self.assertIn("the line from a crosses the line from b to d", output)
         self.assertFalse(os.path.exists(os.path.join(self.root, "config")))
-        # The lines into a quest that hides them do not count, but the quest keeps its prerequisite.
         crossing[3]["hide_lines"] = True
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn("hidden lines require a nonplanarity proof", output)
+        crossing[3]["hide_lines"] = False
+        crossing[2]["y"], crossing[3]["y"] = 4, 6
         self.assertEqual(self.run_generator()[0], 0)
-        self.assertEqual(self.read("chapters/one.snbt")["quests"][-1]["hide_dependency_lines"], True)
+        self.assertFalse(any(q["hide_lines"] for q in crossing))
 
     def test_refuses_hidden_lines_that_would_not_cross(self):
         self.modules["one"].QUESTS.append(
@@ -56,4 +60,4 @@ class GeneratorTestPart3(GeneratorTestFixture, unittest.TestCase):
         )
         code, output = self.run_generator()
         self.assertEqual(code, 1)
-        self.assertIn("one/hidden: hides prerequisite lines that cross nothing", output)
+        self.assertIn("one/hidden: hidden lines require a nonplanarity proof", output)

@@ -10,13 +10,18 @@ from test_checks_adaptertest_3 import AdapterTestPart3
 from test_checks_adaptertest_4 import AdapterTestPart4
 from test_checks_adaptertest_5 import AdapterTestPart5
 from test_checks_adaptertest_6 import AdapterTestPart6
+from test_checks_adaptertest_7 import AdapterTestPart7
 from test_checks_costtest_1 import CostTestPart1
 from test_checks_drillingrigtest_1 import DrillingRigTestPart1
 from test_checks_factorytest_1 import FactoryTestPart1
+from test_checks_factorytest_2 import FactoryTestPart2
 from test_checks_fieldtest_1 import FieldTestPart1
+from test_checks_fieldtest_2 import FieldTestPart2
 from test_checks_gatetest_1 import GateTestPart1
 from test_checks_gatetest_10 import GateTestPart10
 from test_checks_gatetest_11 import GateTestPart11
+from test_checks_gatetest_12 import GateTestPart12
+from test_checks_gatetest_13 import GateTestPart13
 from test_checks_gatetest_2 import GateTestPart2
 from test_checks_gatetest_3 import GateTestPart3
 from test_checks_gatetest_4 import GateTestPart4
@@ -29,9 +34,12 @@ from test_checks_generatortest_1 import GeneratorTestPart1
 from test_checks_generatortest_2 import GeneratorTestPart2
 from test_checks_generatortest_3 import GeneratorTestPart3
 from test_checks_generatortest_4 import GeneratorTestPart4
+from test_checks_generatortest_5 import GeneratorTestPart5
 from test_checks_pricetest_1 import PriceTestPart1
 from test_checks_referencetest_1 import ReferenceTestPart1
 from test_checks_referencetest_10 import ReferenceTestPart10
+from test_checks_referencetest_11 import ReferenceTestPart11
+from test_checks_referencetest_12 import ReferenceTestPart12
 from test_checks_referencetest_2 import ReferenceTestPart2
 from test_checks_referencetest_3 import ReferenceTestPart3
 from test_checks_referencetest_4 import ReferenceTestPart4
@@ -45,12 +53,24 @@ from test_checks_shoptest_2 import ShopTestPart2
 from test_checks_shoptest_3 import ShopTestPart3
 from test_checks_solvertest_1 import SolverTestPart1
 from test_hv import HighVoltageTest
+from test_hv_parts import HvPartsTest
+from test_forms_ae2 import Ae2FormsTest
+from test_field_core import FieldCoreTest
+from test_plastic_etching import PlasticEtchingTest
 from test_forms_export import FormExportTest
 from test_forms_mechanism import FormMechanismTest
 from test_forms_quests import FormQuestTest
+from test_forms_precision_quests import PrecisionQuestTest
+from test_machine_gate_export import MachineGateExportTest
+from test_machine_gates import MachineGateScriptsTest
+from test_create_gates import CreateGateTest
+from test_forms_parts import FormPartsTest
 from test_forms_scripts import FormScriptsTest
+from test_create_form_scripts import CreateFormScriptsTest
 from test_hv_create import HvCreatePartsTest
 from test_ore_factory import OreFactoryTest
+from test_quest_visibility import QuestVisibilityTest
+from test_relax_layout import RelaxLayoutTests
 
 if "--offline" in sys.argv:
     sys.argv.remove("--offline")

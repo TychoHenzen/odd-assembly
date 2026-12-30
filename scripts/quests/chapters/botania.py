@@ -1,4 +1,4 @@
-from quest_data import challenge, check, item, quest, reward  # noqa: F401
+from quest_data import challenge, check, gate, item, quest, reward
 
 TITLE = "Botania"
 ICON = "botania:pure_daisy"
@@ -42,6 +42,16 @@ QUESTS = [
           text=["The runes of water, fire, earth and air are the first ones, and the later runes are made of them.",
                 "Every MV emitter takes a rune of fire and a rune of air, because it sends. Every MV sensor takes a "
                 "rune of water and a rune of earth, because it receives. One craft on the altar gives two runes."]),
+    gate("brewed_vial", "Brewed Speed", 16.5, 3, [item("botania:brewery"), check()],
+         after=["elemental_runes"],
+         text=["Every MV pump takes a vial of the brew of speed, and the pack has no other recipe for it. "
+               "Make vials of mana glass, point a mana spreader at the brewery, and put one vial, a nether wart, "
+               "sugar and redstone dust into it. When the mana is there, the vial holds the brew. Tick this quest "
+               "when one does.",
+               "A hopper cannot fill the brewery, but a turtle can click the items into it one at a time, as it "
+               "does with the runic altar. Give it a chest of vials, wart, sugar and redstone, a chest for the full "
+               "vials, and a full mana pool behind the spreader. Every craft takes thousands of mana, so build the "
+               "flowers first."]),
     quest("rune_turtle", "Automate the Runes", 18, 2.25, check(), after=["elemental_runes", "miniature/turtle"],
           text=["Hoppers and pipes cannot fill the runic altar, but a turtle can.",
                 "Put the turtle next to the altar, facing it. Put a chest with supplies on top of the turtle and a "

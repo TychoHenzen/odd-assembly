@@ -37,13 +37,7 @@ class GateTestPart8(GateTestFixture, unittest.TestCase):
     def test_the_world_test_runs_a_turtle_that_bakes_slugs_with_a_program_that_exists(self):
         built = world_sites()[1]
         self.assertIn("bake 4", [job for turtle in built.turtles for job in turtle["jobs"]])
-        slug_count = sum(
-            want["count"]
-            for chest in built.chests
-            for want in chest["wants"]
-            if want["item"] == "odd:carbon_slug"
-        )
-        self.assertEqual(slug_count, 4)
+        self.assertEqual(self.slug_count(built), 4)
         self.assertTrue(
             os.path.isfile(
                 os.path.join(
@@ -59,6 +53,10 @@ class GateTestPart8(GateTestFixture, unittest.TestCase):
                 )
             )
         )
+
+    def slug_count(self, built):
+        expected = [want for chest in built.chests for want in chest["wants"]]
+        return sum(want["count"] for want in expected if want["item"] == "odd:carbon_slug")
 
     def test_the_magnetic_rod_world_test_supplies_and_expects_sixteen_rods(self):
         built = world_sites()[1]
