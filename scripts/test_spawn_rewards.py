@@ -29,11 +29,15 @@ class SpawnRewardParity(unittest.TestCase):
                 self.check_rewards(tier, quest_id, expected)
 
     def check_rewards(self, tier, quest_id, expected):
-        chapter = ROOT / "config/ftbquests/quests/chapters" / (tier + ".snbt")
-        quests = snbt.parse(chapter.read_text(encoding="utf-8"))["quests"]
-        rewards = next(q["rewards"] for q in quests if q["id"] == quest_id)
+        rewards = read_rewards(tier, quest_id)
         self.assertEqual([(r["id"], r["item"], r.get("count", 1)) for r in rewards], expected)
         self.assertTrue(all(r["type"] == "item" and r["team_reward"] for r in rewards))
+
+
+def read_rewards(tier, quest_id):
+    chapter = ROOT / "config/ftbquests/quests/chapters" / (tier + ".snbt")
+    quests = snbt.parse(chapter.read_text(encoding="utf-8"))["quests"]
+    return next(q["rewards"] for q in quests if q["id"] == quest_id)
 
 
 if __name__ == "__main__":
