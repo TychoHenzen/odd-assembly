@@ -9,6 +9,11 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
 // check_pack: end
 
 // check_pack: ignore
+function voidMinerLimitedAbility(ability) {
+  return Predicates.abilities(ability)
+    .setMinGlobalLimited(1).setMaxGlobalLimited(2)
+}
+
 GTCEuStartupEvents.registry('gtceu:machine', event => {
   event.create('void_miner', 'multiblock')
     .langValue('Tier-One Void Miner')
@@ -26,10 +31,8 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
         Predicates.blocks(GTBlocks.CASING_STAINLESS_STEEL_GEARBOX.get()))
       .where('C', Predicates.blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
         .setMinGlobalLimited(100)
-        .or(Predicates.abilities(PartAbility.EXPORT_ITEMS)
-          .setMinGlobalLimited(1).setMaxGlobalLimited(2))
-        .or(Predicates.abilities(PartAbility.INPUT_ENERGY)
-          .setMinGlobalLimited(1).setMaxGlobalLimited(2))
+        .or(voidMinerLimitedAbility(PartAbility.EXPORT_ITEMS))
+        .or(voidMinerLimitedAbility(PartAbility.INPUT_ENERGY))
         .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
       .build())
     // check_pack: ignore

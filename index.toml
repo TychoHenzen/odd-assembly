@@ -630,7 +630,7 @@ hash = "aea8fa34e91ecd853bcdee10ef643a01cfc7033e30227de6039eeca8e0595e2c"
 
 [[files]]
 file = "kubejs/startup_scripts/void_miner.js"
-hash = "7065c617af638b08a8500713725045a1179ae3dbd61d9d17fd79fde4415f00ea"
+hash = "396be3cbd97193c7ae9d714923696c62ece73a1e8b5afbb009f573a7d85a9c38"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"
