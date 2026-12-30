@@ -71,6 +71,7 @@ from test_hv_create import HvCreatePartsTest
 from test_ore_factory import OreFactoryTest
 from test_quest_visibility import QuestVisibilityTest
 from test_relax_layout import RelaxLayoutTests
+from test_storm_fixture import StormFixtureTest
 
 if "--offline" in sys.argv:
     sys.argv.remove("--offline")
