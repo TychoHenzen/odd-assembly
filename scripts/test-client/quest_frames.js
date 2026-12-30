@@ -4,6 +4,7 @@
     const Inventory = Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen');
     const Emi = Java.loadClass('dev.emi.emi.api.EmiApi');
     const Search = Java.loadClass('dev.emi.emi.search.EmiSearch');
+    const Reload = Java.loadClass('dev.emi.emi.runtime.EmiReloadManager');
     const entries = [
         ['coke_oven_coke', 'Coke Oven Coke'],
         ['crushed_rock', 'Crushed Rock'],
@@ -34,7 +35,7 @@
         if (now - begun > 240000) return done('FAILED: timed out in ' + stage + ' at ' + i);
         const mc = Minecraft.getInstance();
         if (stage === 'join') {
-            if (Emi.getIndexStacks().size() === 0 || now - begun < 25000) return;
+            if (!Reload.isLoaded() || Emi.getIndexStacks().size() === 0) return;
             mc.setScreen(new Inventory(mc.player));
             stage = 'search';
         } else if (stage === 'search') {
@@ -43,7 +44,7 @@
             since = now;
             stage = 'settle';
         } else if (stage === 'settle') {
-            if (now - since < 1500 || !hasId(entries[i][0])) return;
+            if (!Reload.isLoaded() || now - since < 2000 || !hasId(entries[i][0])) return;
             var name = 'odd-frame-' + entries[i][0] + '.png';
             saved = false;
             stage = 'save';
