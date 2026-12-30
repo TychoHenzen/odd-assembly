@@ -49,7 +49,8 @@ QUESTS = [
           text=["A steam turbine turns steam from your boilers into LV electricity. It is the first machine to build, "
                 "because the others do nothing without it.",
                 "One amp of LV is 32 EU per tick. Small machines use a few of them, and the blast furnace at the "
-                "end of this tier wants four times that. Plan a place where more turbines fit."]),
+                "end of this tier wants four times that. Plan a place where more turbines fit.",
+                "Claim either coin reward to open a 5-by-5 chunk building area."]),
     quest("lv_macerator", "LV Macerator", 8, 0, item("gtceu:lv_macerator"), after=["power"],
           text="It works faster than steam and also takes machines apart: a machine that you no longer need becomes "
                "dust of all its metals. Nothing you build by mistake is lost."),

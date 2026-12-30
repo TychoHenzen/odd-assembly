@@ -20,7 +20,7 @@ QUESTS = [
                 "dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the "
                 "coins of this tier.",
                 "Chromium comes from chromite, which only an orechid grows, so start that supply before you "
-                "build the machines."]),
+                "build the machines. Claim either coin reward to open a 9-by-9 chunk building area."]),
     quest("hv_motor", "HV Motor", 5.5, 0, item("gtceu:hv_electric_motor", 2),
           after=["stainless", "odd2/magnet_supply"],
           text=["An HV motor takes a magnetic steel rod, two stainless steel rods, four double electrum wires "

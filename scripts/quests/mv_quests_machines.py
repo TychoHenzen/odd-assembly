@@ -14,7 +14,8 @@ MACHINE_QUESTS = [
           text=["MV is 128 EU per tick for each amp. A transformer turns four amps of LV into one of MV, and that is "
                 "good enough for the first machines.",
                 "Then pick a fuel. Steam is what you know. Natural gas from the void burns in a gas turbine. A "
-                "machine that has too little power loses its progress, so watch the first long recipes."]),
+                "machine that has too little power loses its progress, so watch the first long recipes.",
+                "Claim either coin reward to open a 7-by-7 chunk building area."]),
     quest("ebf_mv", "A Stronger Furnace", 10, 5.5, item("gtceu:mv_energy_input_hatch", 2),
           after=["mv_power", "electronics/engraver", "mv_assembler"],
           text="Two MV energy hatches in place of the LV ones let the blast furnace smelt recipes of up to 480 EU "
