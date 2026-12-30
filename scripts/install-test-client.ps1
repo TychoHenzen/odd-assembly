@@ -14,7 +14,11 @@ function Get-Component([string]$Uid, [string]$Version) {
 function Save-Download($Artifact, [string]$Path) {
     if (-not $Artifact.sha1 -or $Artifact.url -notlike 'https://*') { throw "Missing download data for $Path" }
     New-Item -ItemType Directory -Force (Split-Path $Path) | Out-Null
-    Invoke-WebRequest $Artifact.url -OutFile $Path
+    $url = $Artifact.url
+    if ($url -eq 'https://maven.minecraftforge.net/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar') {
+        $url = 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar'
+    }
+    Invoke-WebRequest $url -OutFile $Path
     if ((Get-FileHash $Path -Algorithm SHA1).Hash -ne $Artifact.sha1) { throw "Checksum mismatch for $Path" }
 }
 
