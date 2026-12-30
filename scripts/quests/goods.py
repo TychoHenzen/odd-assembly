@@ -43,6 +43,10 @@ KEPT_OUT = [(re.compile(pattern), reason) for pattern, reason in (
      "an unusual craft makes it, from wafers, junctions or latex, so buying it would skip that craft"),
     (r"gtceu:(?:hv|ev|iv|luv|zpm|uv)_field_generator",
      "it takes a field core, so buying one would skip the field that makes the cores"),
+    (r"gtceu:hv_emitter",
+     "it takes seasonal runes and a reinforced slate, so buying one would skip those crafts"),
+    (r"gtceu:gold_single_cable",
+     "it comes from the polyethylene pool, so buying it would skip that in-world craft"),
 )]
 
 
