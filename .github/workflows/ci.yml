@@ -15,6 +15,10 @@ on:
         description: Join the test world with the offline client
         type: boolean
         default: false
+      legacy_only:
+        description: Isolated canary - run legacy claim tests without repeating the already-proven dedicated fresh test
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -182,32 +186,10 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
 
-      - name: Verify the spawn boundary on a dedicated server
-        timeout-minutes: 45
+      - name: Install verified offline client dependencies
         if: hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
         shell: pwsh
-        env:
-          JAVA17_HOME: ${{ steps.java.outputs.path }}
-          ALSOFT_DRIVERS: "null"
-          LIBGL_ALWAYS_SOFTWARE: "1"
-        run: |
-          pwsh -File scripts/install-test-client.ps1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          pwsh -File scripts/test-spawn-boundary.ps1
-
-      - name: Upload dedicated spawn boundary evidence
-        if: always() && hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: spawn-boundary-evidence-${{ github.sha }}
-          path: |
-            .run/spawn-boundary
-            .run/server/logs
-            .run/server/crash-reports
-            .run/client/logs
-            .run/client/crash-reports
-            .run/client/screenshots
-          include-hidden-files: true
+        run: pwsh -File scripts/install-test-client.ps1
 
       - name: Share verified client dependencies with legacy checks
         if: github.event_name == 'workflow_dispatch' && hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
@@ -221,6 +203,31 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
+
+      - name: Verify the spawn boundary on a dedicated server
+        timeout-minutes: 45
+        if: hashFiles('kubejs/server_scripts/spawn_boundary.js') != '' && !inputs.legacy_only
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+          ALSOFT_DRIVERS: "null"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          pwsh -File scripts/test-spawn-boundary.ps1
+
+      - name: Upload dedicated spawn boundary evidence
+        if: always() && hashFiles('kubejs/server_scripts/spawn_boundary.js') != '' && !inputs.legacy_only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spawn-boundary-evidence-${{ github.sha }}
+          path: |
+            .run/spawn-boundary
+            .run/server/logs
+            .run/server/crash-reports
+            .run/client/logs
+            .run/client/crash-reports
+            .run/client/screenshots
+          include-hidden-files: true
 
   legacy-spawn-canary:
     name: Legacy spawn claim (${{ matrix.case }})
@@ -261,7 +268,7 @@ jobs:
             .run/server/mods
           key: server-${{ hashFiles('pack.toml', 'mods/*.toml') }}
           restore-keys: server-
-      - name: Reuse the fresh runner's verified client dependencies
+      - name: Reuse the server job's verified client dependencies
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: verified-prism-${{ github.sha }}
