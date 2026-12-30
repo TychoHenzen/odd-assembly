@@ -48,10 +48,7 @@ const STAGES = {
         const shown = book().selected(state.book);
         if (shown !== shot.chapter) return finish('FAILED shows ' + shown);
         global.oddMouse.park();
-        const zoom = Number(state.book.getZoom());
-        const steps = shot.normal ? (16 - zoom) / 4 : book().zoomSteps(state.book);
-        if (steps) state.book.addZoom(steps);
-        state.book.questPanel.resetScroll();
+        global.oddQuestViewport.frame(state.book, shot.normal);
         goTo('zoomed');
     },
     zoomed: (shot) => {

@@ -8,20 +8,12 @@ function depsOf(quest) {
     return ids.sort();
 }
 
-function inPanel(button, panel) {
-    const x = Number(button.getX()) - Number(panel.getScrollX());
-    const y = Number(button.getY()) - Number(panel.getScrollY());
-    return x >= 0 && y >= 0 &&
-        x + Number(button.getWidth()) <= Number(panel.width) &&
-        y + Number(button.getHeight()) <= Number(panel.height);
-}
-
-function inspect(button, panel, expected) {
+function inspect(button, screen, expected) {
     const quest = global.oddBook.quest(button);
     const id = String(quest.getCodeString());
     const want = expected[id];
     if (!want) throw new Error('unexpected quest ' + id);
-    if (String(button.shouldDraw()) !== 'true' || !inPanel(button, panel)) {
+    if (String(button.shouldDraw()) !== 'true' || !global.oddQuestViewport.visible(button, screen)) {
         throw new Error('quest not fully visible ' + id);
     }
     const hide = String(quest.shouldHideDependencyLines()) === 'true';
@@ -48,7 +40,7 @@ function verify(screen, file, shot) {
     }
     const expected = global.oddExpected[shot.chapter];
     const records = global.oddBook.buttons(screen)
-        .map(button => inspect(button, screen.questPanel, expected));
+        .map(button => inspect(button, screen, expected));
     const seen = records.map(record => record.id);
     if (seen.length !== Object.keys(expected).length || new Set(seen).size !== seen.length) {
         throw new Error('quest identities not complete for ' + shot.chapter);
@@ -56,6 +48,7 @@ function verify(screen, file, shot) {
     const total = records.reduce((sum, record) => sum + record.links.length, 0);
     const hidden = records.filter(record => record.hide);
     const hiddenCount = hidden.reduce((sum, record) => sum + record.links.length, 0);
+    console.info('ODD_QUEST_FRAMES VIEWPORT ' + JSON.stringify(global.oddQuestViewport.area(screen)));
     console.info('ODD_QUEST_FRAMES ' + shot.chapter + ' ' +
         (shot.normal ? 'NORMAL' : 'FIT') + ' zoom=' + zoom +
         ' quests=' + seen.length + ' local-links=' + total +
