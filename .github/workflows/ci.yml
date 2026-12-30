@@ -209,8 +209,22 @@ jobs:
             .run/client/screenshots
           include-hidden-files: true
 
+      - name: Share verified client dependencies with legacy checks
+        if: github.event_name == 'workflow_dispatch' && hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-prism-${{ github.sha }}
+          path: |
+            .run/prism/meta
+            .run/prism/libraries
+            .run/prism/assets/indexes
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
   legacy-spawn-canary:
     name: Legacy spawn claim (${{ matrix.case }})
+    needs: server-boot
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -247,6 +261,11 @@ jobs:
             .run/server/mods
           key: server-${{ hashFiles('pack.toml', 'mods/*.toml') }}
           restore-keys: server-
+      - name: Reuse the fresh runner's verified client dependencies
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: verified-prism-${{ github.sha }}
+          path: .run/prism
       - name: Verify native old-world claims and upgrade
         shell: pwsh
         env:
@@ -255,7 +274,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           LEGACY_CASE: ${{ matrix.case }}
         run: |
-          pwsh -File scripts/install-test-client.ps1
+          pwsh -File scripts/install-test-client.ps1 -VerifyOnly
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pwsh -File scripts/test-spawn-legacy.ps1 -PrismDir "$PWD/.run/prism" -Case $env:LEGACY_CASE
       - name: Upload legacy verification evidence

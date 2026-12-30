@@ -1,4 +1,5 @@
-# Populate just the offline client's libraries on a fresh Linux runner.
+# Populate or verify the offline client's libraries on a hosted runner.
+param([switch]$VerifyOnly)
 . (Join-Path $PSScriptRoot 'common.ps1')
 . (Join-Path $PSScriptRoot 'client-libraries.ps1')
 $prism = Join-Path $RepoRoot '.run/prism'
@@ -6,16 +7,51 @@ $libraries = Join-Path $prism 'libraries'
 
 function Get-Component([string]$Uid, [string]$Version) {
     $path = Join-Path $prism "meta/$Uid/$Version.json"
-    New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
-    Invoke-WebRequest "https://meta.prismlauncher.org/v1/$Uid/$Version.json" -OutFile $path
+    if ($VerifyOnly) {
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw "Missing imported component metadata: $path"
+        }
+    }
+    else {
+        New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+        Invoke-WebRequest "https://meta.prismlauncher.org/v1/$Uid/$Version.json" -OutFile $path
+    }
     Get-Content $path -Raw | ConvertFrom-Json
 }
 
+function Has-ExpectedHash([string]$Path, [string]$Expected) {
+    return (Test-Path -LiteralPath $Path -PathType Leaf) -and (
+        (Get-FileHash -LiteralPath $Path -Algorithm SHA1).Hash -eq $Expected
+    )
+}
+
 function Save-Download($Artifact, [string]$Path) {
-    if (-not $Artifact.sha1 -or $Artifact.url -notlike 'https://*') { throw "Missing download data for $Path" }
+    if ($Artifact.sha1 -notmatch '^[0-9a-f]{40}$' -or $Artifact.url -notlike 'https://*') {
+        throw "Missing download data for $Path"
+    }
+    if (Has-ExpectedHash $Path $Artifact.sha1) { return }
+    if ($VerifyOnly) { throw "Imported file missing or checksum mismatch: $Path (expected $($Artifact.sha1))" }
     New-Item -ItemType Directory -Force (Split-Path $Path) | Out-Null
-    Invoke-WebRequest $Artifact.url -OutFile $Path
-    if ((Get-FileHash $Path -Algorithm SHA1).Hash -ne $Artifact.sha1) { throw "Checksum mismatch for $Path" }
+    $part = "$Path.part"
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            Write-Host "Download $attempt/3: $($Artifact.url) SHA1=$($Artifact.sha1)"
+            Invoke-WebRequest $Artifact.url -OutFile $part -TimeoutSec 120
+            if (-not (Has-ExpectedHash $part $Artifact.sha1)) {
+                throw "Checksum mismatch (expected $($Artifact.sha1))"
+            }
+            Move-Item -LiteralPath $part -Destination $Path -Force
+            return
+        }
+        catch {
+            Write-Warning "Download failed: $($Artifact.url) SHA1=$($Artifact.sha1): $_"
+            if ($attempt -eq 3) { throw }
+            Start-Sleep -Seconds (2 * $attempt)
+        }
+        finally {
+            Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+        }
+    }
 }
 
 $versions = Get-PackVersions
