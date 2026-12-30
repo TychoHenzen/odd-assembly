@@ -16,7 +16,8 @@ function coinsMatch(player, rewards) {
 
 function savedClaims(player, rewards) {
     const uuid = global.oddSpawnRewards.playerUuid(player);
-    const claimed = entry => entry.rewards.every(r => entry.data.isRewardClaimed(uuid, r));
+    const claimed = entry => entry.rewards.every(r =>
+        entry.data.isRewardClaimed(uuid, r));
     return rewards.every(claimed);
 }
 

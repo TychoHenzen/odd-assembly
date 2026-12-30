@@ -39,7 +39,8 @@ function clickReward(quest, reward) {
 }
 
 function finishClaim(player, {quest, rewards, tier, data}) {
-    if (!data.isRewardClaimed(playerUuid(player), rewards[progress.claimIndex])) return;
+    const reward = rewards[progress.claimIndex];
+    if (!data.isRewardClaimed(playerUuid(player), reward)) return;
     if (!footprint(0, 4)) return;
     if (progress.claimIndex + 1 < rewards.length) {
         return clickReward(quest, rewards[++progress.claimIndex]);
@@ -72,6 +73,7 @@ function advance(player) {
 
 global.oddSpawnRewards = {
     advance: advance, coinCounts: coinCounts, playerUuid: playerUuid,
-    selections: file => tiers().map(tier => global.oddSpawnSelection.selectedReward(file, tier)),
+    selections: file => tiers().map(tier =>
+        global.oddSpawnSelection.selectedReward(file, tier)),
 };
 })();

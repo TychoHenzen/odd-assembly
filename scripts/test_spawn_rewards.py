@@ -24,14 +24,16 @@ class SpawnRewardParity(unittest.TestCase):
         subprocess.run(['node', str(ROOT / 'scripts/test-spawn-claims.cjs')], check=True)
 
     def test_native_rewards_preserve_ids_counts_and_team_flags(self):
-        chapters = ROOT / "config/ftbquests/quests/chapters"
         for tier, (quest_id, expected) in EXPECTED.items():
             with self.subTest(tier=tier):
-                quests = snbt.parse((chapters / (tier + ".snbt")).read_text(encoding="utf-8"))["quests"]
-                quest = next(q for q in quests if q["id"] == quest_id)
-                rewards = quest["rewards"]
-                self.assertEqual([(r["id"], r["item"], r.get("count", 1)) for r in rewards], expected)
-                self.assertTrue(all(r["type"] == "item" and r["team_reward"] for r in rewards))
+                self.check_rewards(tier, quest_id, expected)
+
+    def check_rewards(self, tier, quest_id, expected):
+        chapter = ROOT / "config/ftbquests/quests/chapters" / (tier + ".snbt")
+        quests = snbt.parse(chapter.read_text(encoding="utf-8"))["quests"]
+        rewards = next(q["rewards"] for q in quests if q["id"] == quest_id)
+        self.assertEqual([(r["id"], r["item"], r.get("count", 1)) for r in rewards], expected)
+        self.assertTrue(all(r["type"] == "item" and r["team_reward"] for r in rewards))
 
 
 if __name__ == "__main__":

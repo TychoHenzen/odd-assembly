@@ -48,16 +48,20 @@ function earnedBy(player, file, current) {
   return current
 }
 
+function highestClaim(players, file, current) {
+  let earned = current
+  for (let i = 0; i < players.size(); ++i) {
+    earned = earnedBy(players.get(i), file, earned)
+  }
+  return earned
+}
+
 function checkClaims(server) {
   const file = Quests.INSTANCE, boundary = global.oddSpawnBoundary
   if (!file || !boundary) return
   const current = boundary.level(server)
   if (current >= TIERS.length) return
-  const players = server.players
-  let earned = current
-  for (let i = 0; i < players.size(); ++i) {
-    earned = earnedBy(players.get(i), file, earned)
-  }
+  const earned = highestClaim(server.players, file, current)
   if (earned > current) boundary.advance(server, earned)
 }
 

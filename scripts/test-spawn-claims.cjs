@@ -11,14 +11,18 @@ const fixture = [
     ['hv', '4C4CB97483A98CC7', ['143654CE9E56465B', '5B86DA815DD3A9A5']],
 ]
 const collection = entries => ({
-    iterator() {
+    iterator: () => {
         let i = 0
         return {hasNext: () => i < entries.length, next: () => entries[i++]}
     },
 })
 function chapter([name, questId, ids]) {
-    const rewards = ids.map(id => ({getCodeString: () => id, isTeamReward: () => true}))
-    const quest = {getCodeString: () => questId, getRewards: () => collection(rewards)}
+    const rewards = ids.map(id => ({
+        getCodeString: () => id, isTeamReward: () => true,
+    }))
+    const quest = {
+        getCodeString: () => questId, getRewards: () => collection(rewards),
+    }
     return {getFilename: () => name, getQuests: () => collection([quest])}
 }
 function player(team, id) {
@@ -26,6 +30,11 @@ function player(team, id) {
         data: {isRewardClaimed: (_, r) => team.has(r.getCodeString())},
         getClass: () => ({getMethod: () => ({invoke: () => id})}),
     }
+}
+function runtimeClass(name) {
+    if (name.endsWith('TeamData')) return {get: p => p.data}
+    const file = {getAllChapters: () => collection(fixture.map(chapter))}
+    return {INSTANCE: file}
 }
 function create(players, initial = 0) {
     let level = initial, tick
@@ -35,13 +44,13 @@ function create(players, initial = 0) {
         level = target
     }}
     vm.runInNewContext(source, {
-        Java: {loadClass: name => name.endsWith('TeamData')
-            ? {get: p => p.data}
-            : {INSTANCE: {getAllChapters: () => collection(fixture.map(chapter))}}},
+        Java: {loadClass: runtimeClass},
         ServerEvents: {tick: fn => {tick = fn}},
         global: {oddSpawnBoundary: boundary},
     })
-    const server = {players: {size: () => players.length, get: i => players[i]}}
+    const server = {players: {
+        size: () => players.length, get: i => players[i],
+    }}
     return {
         poll() { for (let i = 0; i < 20; ++i) tick({server}) },
         expansions,
@@ -72,4 +81,4 @@ assert.deepEqual(upgraded.expansions, [2, 3, 4])
 const reopened = create([a, b], 4)
 reopened.poll()
 assert.deepEqual(reopened.expansions, [])
-console.log('PASS native claim observer: partial legacy claim, teammate, restart and four tiers')
+console.log('PASS native claim observer: legacy, teammate, restart, four tiers')
