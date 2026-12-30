@@ -88,23 +88,23 @@ ServerEvents.recipes(event => {
   // at its end. A later tier sends the part around the line more often.
   // GregTech has no stainless steel small spring, so HV takes the steel one.
   const mechanism = (tier, metal, spring, cable, loops) => {
-    const incomplete = {
-      item: `odd:incomplete_${tier}_mechanism`
-    }
-    const step = (type, held) => ({ type: type, ingredients: [incomplete].concat(held), results: [incomplete] })
+    const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
+    const step = (type, held) => ({
+      type,
+      ingredients: [incomplete, ...held],
+      results: [incomplete]
+    })
     // check_pack: types
-    const deploying = 'create:deploying'
-    const pressing = 'create:pressing'
+    const [deploying, pressing] = ['create:deploying', 'create:pressing']
     // check_pack: end
-    const sequence = [
-      step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
+    const sequence = [step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
       step(deploying, [{ tag: `forge:small_springs/${spring}` }]),
-      step(deploying, [{ item: `gtceu:${cable}_single_cable` }])
+      step(deploying, [{ item: `gtceu:${cable}_single_cable` }]),
+      step(pressing, [])
     ]
     if (tier === 'mv') {
       sequence.push(step(deploying, [{ item: 'odd:mv_blended_core' }]))
     }
-    sequence.push(step(pressing, []))
     event.custom({
       type: 'create:sequenced_assembly',
       ingredient: { tag: `forge:plates/${metal}` },
