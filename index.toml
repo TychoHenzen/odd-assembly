@@ -574,11 +574,11 @@ hash = "f6302f27f9bed3191aee0edf4c3acb3cdf558ca3a3aa86caefb91e420f64019d"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_claims.js"
-hash = "5c163d31793ce493d5f0a620061274b7aa430c72bf47c26536b2b3a60ea4f57e"
+hash = "47f1d56f51c47bbd898422791d1f7fa3842a3d4853f51c2352fd32220627386b"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_walls.js"
-hash = "6253c557ca1c6d70d6ae6bf4565f897855cabd2dc4507fc7500fc18a10b369ea"
+hash = "122e6fa1730de4bfbf2c31128e7bbcb4e1c031e84ccfe9cfe1651ad9becc0961"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"
