@@ -565,6 +565,10 @@ file = "kubejs/server_scripts/storage.js"
 hash = "154f7a63799df59fe8b39961432e5ea893310db8ba215619352504039a649dd8"
 
 [[files]]
+file = "kubejs/server_scripts/void_miner.js"
+hash = "0800b173bc93f1539b44dd863e59c2cd83aba44abd946a76a7465e1fd8ab2ad5"
+
+[[files]]
 file = "kubejs/startup_scripts/alchemy_parts.js"
 hash = "fec520dfe151f294b77f8df6703c1cb470f53742926784d25f26846e2b0ce829"
 
@@ -615,6 +619,14 @@ hash = "5b41afcb2e3e40a664ebbd55e1c7e016d01df40697059d54a0ee5552d4ecea25"
 [[files]]
 file = "kubejs/startup_scripts/steam_parts.js"
 hash = "aea8fa34e91ecd853bcdee10ef643a01cfc7033e30227de6039eeca8e0595e2c"
+
+[[files]]
+file = "kubejs/startup_scripts/void_miner.js"
+hash = "d4119cc2ed898c65ba81e7f2c7564f8a1aa8d44116ce560dc60be239e94b2632"
+
+[[files]]
+file = "kubejs/startup_scripts/void_miner_parts.js"
+hash = "995cad27e975b81b8351fa4c4e3ca23c7c832187552d34a0f5ac9d9843d674a0"
 
 [[files]]
 file = "mods/advanced-peripherals.pw.toml"

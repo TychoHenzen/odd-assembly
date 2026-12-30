@@ -47,6 +47,8 @@ KEPT_OUT = [(re.compile(pattern), reason) for pattern, reason in (
      "it takes seasonal runes and a reinforced slate, so buying one would skip those crafts"),
     (r"gtceu:gold_single_cable",
      "it comes from the polyethylene pool, so buying it would skip that in-world craft"),
+    (r"gtceu:ev_electric_motor",
+     "it is a bulk gate part for the EV void miner, so the shop must not replace its production"),
 )]
 
 

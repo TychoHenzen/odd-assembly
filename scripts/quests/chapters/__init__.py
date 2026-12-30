@@ -29,6 +29,7 @@ CHAPTERS = [
     "botania",
     "blood",
     "hv",
+    "ev",
     "guide_create",
     "guide_turtles",
     "guide_storage",
