@@ -11,6 +11,7 @@ from chapters import ev  # noqa: E402
 
 CREATE_JS = os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts", "create.js")
 PARTS_JS = os.path.join(os.path.dirname(HERE), "kubejs", "startup_scripts", "parts.js")
+EV_CREATE_JS = os.path.join(os.path.dirname(HERE), "kubejs", "startup_scripts", "ev_create.js")
 
 
 class EvCreateTest(unittest.TestCase):
@@ -22,6 +23,11 @@ class EvCreateTest(unittest.TestCase):
     @property
     def parts(self):
         with open(PARTS_JS, encoding="utf-8") as handle:
+            return handle.read()
+
+    @property
+    def ev_parts(self):
+        with open(EV_CREATE_JS, encoding="utf-8") as handle:
             return handle.read()
 
     @staticmethod
@@ -50,14 +56,14 @@ class EvCreateTest(unittest.TestCase):
         self.assertIsNotNone(mixing, "create.js has no superheated EV casing core")
         self.assertIn("heatRequirement: 'superheated'", mixing.group(0))
         self.assertIn("forge:bolts/titanium", mixing.group(0))
-        self.assertIn("part('tempered_ev_casing_core'", self.parts)
+        self.assertIn("odd:tempered_ev_casing_core", self.ev_parts)
         filling = re.search(
             r"event\.custom\(\{(?:(?!event\.custom).)*?\}\)\.id\('odd:create/fill_ev_casing_core'\)",
             self.script, re.DOTALL)
         self.assertIsNotNone(filling, "create.js has no spout filling step for the EV casing core")
         self.assertIn("type: 'create:filling'", filling.group(0))
         self.assertIn("amount: 250", filling.group(0))
-        self.assertIn("part('filled_ev_casing_core'", self.parts)
+        self.assertIn("odd:filled_ev_casing_core", self.ev_parts)
 
     def test_ev_quests_explain_both_repeatable_create_lines_after_prerequisites(self):
         quests = {entry["key"]: entry for entry in ev.QUESTS}

@@ -609,6 +609,10 @@ file = "kubejs/startup_scripts/create_parts.js"
 hash = "df281037dd1da4f72f698e98be915d6b67c4deb6c7ce4e46cfd9e3758fb3bdcd"
 
 [[files]]
+file = "kubejs/startup_scripts/ev_create.js"
+hash = "5558b78242eeb9d96772d23c6d808e56c76b1243485ec139d98210f7e93cd7a2"
+
+[[files]]
 file = "kubejs/startup_scripts/field_parts.js"
 hash = "c2194c3a7203aa71da9b92500216ecc9111578b41167969401e738db86aa340c"
 
@@ -630,7 +634,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "531630d256b33122ae9829c132226114e45bdb0bd522278bd1740216411fcba9"
+hash = "4d0b99c764ef2bb538918a5dca781f1162947a92aefa4ed271afa2956caabc1a"
 
 [[files]]
 file = "kubejs/startup_scripts/polyethylene.js"
