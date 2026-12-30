@@ -24,7 +24,7 @@ const preservation = () => global.oddSpawnPreservation;
 
 function startProbe(player) {
     probeState.player = playerUuid(player);
-    probeState.deadline = Date.now() + 180000;
+    probeState.deadline = Date.now() + 300000;
     probeState.preservation = preservation().snapshot(player);
     probeState.phase = 'inside';
     probeState.pad = global.oddSpawnProbePad.seed(player, null, 'inside');
@@ -51,6 +51,11 @@ const probeStages = {
     'former:former-placed': (p, state) => preservation().permit(p, state),
     'former-mine:former-done': (p, state) => preservation().lv(p, state),
     'lv:lv-done': (p, state) => preservation().checkLv(p, state),
+    'mv:mv-done': (p, state) => global.oddSpawnLate.mv(p, state),
+    'hv:hv-done': (p, state) => global.oddSpawnLate.hv(p, state),
+    'ev:ev-done': (p, state) => global.oddSpawnLate.ev(p, state),
+    'ev-former:former-placed': (p, state) => global.oddSpawnLate.permit(p, state),
+    'ev-former-mine:former-done': (p, state) => global.oddSpawnLate.finish(p, state),
 };
 
 function survivalPlayer(player) {

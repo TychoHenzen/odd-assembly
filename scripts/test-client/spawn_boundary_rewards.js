@@ -10,6 +10,10 @@ function coinCounts(player, tier) {
     return tier.coins.map(([id]) => player.inventory.count(Ingredient.of(id)));
 }
 
+const balanceTier = {coins: [['odd:steel_coin'], ['odd:bronze_coin'],
+    ['odd:aluminium_coin']]};
+const balance = player => coinCounts(player, balanceTier);
+
 function footprint(before, after) {
     const {wallCount} = global.oddSpawnGeometry;
     const index = progress.index;
@@ -25,6 +29,8 @@ function startClaim(player, {quest, rewards, tier, data}) {
     if (rewards.some(r => data.isRewardClaimed(playerUuid(player), r))) {
         throw new Error(tier.chapter + ' was already claimed');
     }
+    const {wallCount} = global.oddSpawnGeometry;
+    if (wallCount(progress.index) < 0 || wallCount(progress.index + 1) < 0) return;
     if (!footprint(4, 0)) {
         throw new Error(tier.chapter + ' moved the boundary before claiming');
     }
@@ -55,11 +61,12 @@ function recordClaim(player, tier) {
     const {log, send} = global.oddSpawnClient;
     log('PASS ' + tier.chapter + ' claimed; walls moved and exact coins paid');
     progress.before = null;
-    if (++progress.index === 1) send(player, 'steam-done');
-    if (progress.index === tiers().length) {
-        log('BALANCE ' + coinCounts(player, tier).join(' '));
-        send(player, 'lv-done');
+    if (++progress.index === tiers().length) {
+        const counts = balance(player);
+        if (counts.join(' ') !== '18 16 9') throw new Error('late total balance ' + counts);
+        log('BALANCE ' + counts.join(' '));
     }
+    send(player, tier.chapter + '-done');
 }
 
 function advance(player) {
@@ -72,7 +79,7 @@ function advance(player) {
 }
 
 global.oddSpawnRewards = {
-    advance: advance, coinCounts: coinCounts, playerUuid: playerUuid,
+    advance: advance, coinCounts: coinCounts, balance: balance, playerUuid: playerUuid,
     selections: file => tiers().map(tier =>
         global.oddSpawnSelection.selectedReward(file, tier)),
 };

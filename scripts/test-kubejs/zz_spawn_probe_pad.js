@@ -6,15 +6,16 @@ function block(player, [x, y, z]) {
     return String(level.getBlock(x, y, z).id);
 }
 const offsets = {inside: 15, outside: 17, former: 16};
-function coordinates(player, previous, stage) {
+function coordinates(player, previous, stage, radius) {
     const data = player.server.persistentData;
-    const level = stage === 'former' ? 1 : 0;
+    const level = stage === 'former' ? radius : 0;
     if (!data.contains('odd_spawn_boundary_center_x') ||
         data.getInt('odd_spawn_boundary_level') !== level) {
         throw new Error('unexpected spawn boundary level for ' + stage);
     }
     return {
-        x: data.getInt('odd_spawn_boundary_center_x') * 16 + offsets[stage],
+        x: data.getInt('odd_spawn_boundary_center_x') * 16 +
+            (stage === 'former' ? radius * 16 : offsets[stage]),
         y: previous ? previous.y : Math.floor(player.getY()) + 8,
         z: data.getInt('odd_spawn_boundary_center_z') * 16 + 7,
     };
@@ -54,8 +55,8 @@ function prepare(player, pad, stage) {
 function actions(player, {x, y, z}) {
     return [block(player, [x, y, z]), block(player, [x, y, z + 1])].join('/');
 }
-function seed(player, previous, stage) {
-    const pad = coordinates(player, previous, stage);
+function seed(player, previous, stage, radius) {
+    const pad = coordinates(player, previous, stage, radius || 1);
     const [standX, standZ] = standFor(pad, stage);
     pad.standX = standX;
     pad.standZ = standZ;
