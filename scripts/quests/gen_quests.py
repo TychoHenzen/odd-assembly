@@ -240,7 +240,7 @@ def find_problems(modules, exports):
 def main(root):
     exports = load_exports(root)
     modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
-    money = prices.Prices(prices.item_costs(exports), prices.coin_chain(root))
+    money = prices.Prices(prices.item_costs(exports), prices.coin_chain(root, "odd:titanium_coin"))
     stalls, problems = shop.build(modules, money)
     problems += shop.unsold_problems(modules)
     problems += [*money.problems(), *shop.add_rewards(modules, money)]
