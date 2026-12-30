@@ -630,7 +630,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "bc52544e1c24fade6d4d2d7b8053ccd71720c7fbabc3402238020daca6d755c8"
+hash = "4d0b99c764ef2bb538918a5dca781f1162947a92aefa4ed271afa2956caabc1a"
 
 [[files]]
 file = "kubejs/startup_scripts/polyethylene.js"
