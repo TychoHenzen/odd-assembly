@@ -261,6 +261,10 @@ file = "kubejs/assets/odd/textures/item/field_catalyst.png"
 hash = "063873e62a9753b9e0c25467f870060ca52fd18e329c74b3f5dc3083ba34f484"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/filled_ev_casing_core.png"
+hash = "1aaa6dd7f492457308389021ae3776e2cedd70df3dea556b63f2ce9c9ece8ddc"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/forged_plunger.png"
 hash = "333e19915e6f92398dff22e2eb1fb7e7bbb52241472534b6f6bfab1cd2d3e736"
 
@@ -331,6 +335,10 @@ hash = "89d6384bafecb3fa3e4475283c24fb30802470548868db4a776fa6bb4049ced3"
 [[files]]
 file = "kubejs/assets/odd/textures/item/smoked_sawdust.png"
 hash = "39fca650a8dacfb1683352c7455aedce1282db5946b78cabbea372f581e8dded"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/tempered_ev_casing_core.png"
+hash = "69a2c5a1495ef4e16dac305485a91863919be666d070755b36902c9ad6d4e2af"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/tempered_rivets.png"
