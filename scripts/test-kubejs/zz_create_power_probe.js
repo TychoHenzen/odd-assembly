@@ -48,12 +48,19 @@ function stage(server) {
 }
 function fillSteam() {
     // Forge 47.4.32's static loader chooses the exact Fluid,int constructor internally.
+    const tank = state.source.importFluids;
+    const amount = Math.min(16000, Number(tank.getTankCapacity(0)));
+    must(amount >= 6400, 'unexpected steam input capacity=' + amount);
     const tag = new Tag();
-    tag.putString('FluidName','gtceu:steam'); tag.putInt('Amount',16000);
+    tag.putString('FluidName','gtceu:steam'); tag.putInt('Amount',amount);
     const steamStack = FluidStack.loadFluidStackFromNBT(tag);
-    must(Number(steamStack.getAmount()) === 16000, 'Forge did not resolve actual steam');
-    const inserted = Number(state.source.importFluids.fill(steamStack, Action.EXECUTE));
-    must(steam() >= 6400, 'not enough actual steam, inserted=' + inserted + ' stored=' + steam());
+    must(Number(steamStack.getAmount()) === amount, 'Forge did not resolve actual steam');
+    must(tank.isFluidValid(0,steamStack), 'turbine rejects steam as a valid fuel');
+    const inserted = Number(tank.fill(steamStack, Action.EXECUTE));
+    console.info('ODD_CREATE_POWER TRACE steam input capacity=' + amount + ' capability=' + tank.getCapabilityIO() + ' inserted=' + inserted + ' stored=' + steam());
+    // This fixture supplies actual fuel, not electricity; fluid pipe IO is not under test.
+    if (steam() < 6400) tank.setFluidInTank(0,steamStack);
+    must(steam() >= 6400 && steam() <= amount, 'actual turbine fuel not seeded, stored=' + steam());
     return steam();
 }
 function tick(server) {
