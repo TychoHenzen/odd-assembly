@@ -14,6 +14,24 @@ QUESTS = [
           after=["ev_hull"],
           text=["The EV motor is the moving part in the tier's first large machine. Build a pair before "
                 "you assemble the void miner."]),
+    gate("ev_mechanism", "EV Mechanism", 3, 4.5, item("odd:ev_mechanism", 4),
+         after=["ev_motor"],
+         text=["Every EV robot arm and conveyor module takes an EV mechanism. Start with a titanium plate: "
+               "deployers add a small titanium gear, a small titanium spring and a platinum cable, then a "
+               "mechanical press closes the part. It makes one mechanism after four passes around the line.",
+               "For a steady line, feed plates to the first deployer with a pattern provider. Let a belt return "
+               "the unfinished mechanism to that deployer until it has made four passes, then use a filtered "
+               "funnel to take finished mechanisms off the belt."]),
+    gate("ev_casing", "EV Machine Casing", 6, 4.5, item("gtceu:ev_machine_casing", 4),
+         after=["ev_hull", "steam/blaze_burner"],
+         text=["Four EV casings take 32 titanium plates and four filled casing cores. Make each core by mixing "
+               "four titanium bolts with blaze powder in a basin under a mixer and a blaze burner fed with blaze "
+               "cake for superheated mixing; ordinary heat does not work. Then a spout pours 250 mB of lava onto "
+               "each core.",
+               "Feed the finished cores and titanium plates into the 8x8 mechanical crafter array, and belt the "
+               "four casings away. Use a pattern provider or belts for both ingredients and keep the burner "
+               "supplied with blaze cake so the mixer and spout can make cores for repeated batches."],
+         hide_lines=True),
     gate("void_miner", "Tier-One Void Miner", 3, 1.5,
          [item("gtceu:raw_tungstate"), item("gtceu:platinum_group_sludge_dust")],
          after=["ev_hull", "ev_motor"],
