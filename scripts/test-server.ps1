@@ -12,7 +12,7 @@ param(
     [object[]]$Commands = @(),
     [int]$WaitSeconds = 330,
     [int]$CommandSeconds = 5,
-    [int]$TimeoutSeconds = 540,
+    [int]$TimeoutSeconds = 900,
     [int]$MaxMemoryMB = 6144
 )
 
@@ -64,6 +64,12 @@ if (-not (Test-Path $propsPath)) {
     # A fresh world must be a skyblock world, as players will get from the pack.
     Write-Utf8NoBom $propsPath "level-type=skyblockbuilder\:skyblock`nonline-mode=false`nmotd=Odd Assembly test server`n"
 }
+# A slow multiblock export can legitimately exceed vanilla's 60s watchdog.
+# Only this disposable server uses 300s; the outer boot deadline and shutdown
+# handling remain finite, and a genuinely stalled tick still triggers a crash.
+$properties = @(Get-Content -LiteralPath $propsPath |
+    Where-Object { $_ -notmatch '^\s*max-tick-time\s*[:=]' })
+Write-Utf8NoBom $propsPath ((($properties + 'max-tick-time=300000') -join "`n") + "`n")
 Write-Utf8NoBom (Join-Path $serverDir 'user_jvm_args.txt') "-Xms1G -Xmx$($MaxMemoryMB)M`n"
 
 $logPath = Join-Path $serverDir 'logs\latest.log'

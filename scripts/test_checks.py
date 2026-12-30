@@ -58,6 +58,7 @@ from test_forms_parts import FormPartsTest  # noqa: E402, F401  (unittest.main r
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_ev_create import EvCreateTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_spawn_rewards import SpawnRewardParity  # noqa: E402, F401
 
@@ -1855,7 +1856,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(modules["ev"].COIN, "odd:titanium_coin")
         self.assertEqual(ev["ev_hull"]["after"], [
-            "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin"])
+            "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"])
         self.assertEqual(ev["ev_motor"]["after"], ["ev_hull"])
         self.assertEqual(ev["void_miner"]["after"], ["ev_hull", "ev_motor"])
         self.assertEqual(ev["platinum_group_sludge"]["after"], ["void_miner"])
@@ -1897,9 +1898,9 @@ class ShopTest(unittest.TestCase):
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
         self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
-                         [True, True, True, True])
-        self.assertFalse(any(entry["hide_lines"] for entry in chapter.QUESTS))
-        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 4.75)
+                         [True, True, True, True, True, True])
+        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], [])
+        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):
         modules, _, _ = self.real_shop()
