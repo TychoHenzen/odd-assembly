@@ -57,20 +57,21 @@ function hv(player, state) {
     state.phase = 'ev';
     preservation().stageQuest(player, '516C151CB81E4F57');
 }
-function find(list, predicate) {
+function find(list, predicate, label) {
     const values = list.iterator();
+    let value;
     while (values.hasNext()) {
-        const value = values.next();
+        value = values.next();
         if (predicate(value)) return value;
     }
-    throw new Error('native EV reward object missing');
+    throw new Error('native EV reward object missing: ' + label);
 }
 function evClaims(player) {
-    const chapter = find(Quests.INSTANCE.getAllChapters(), c => String(c.getFilename()) === 'ev');
-    const quest = find(chapter.getQuests(), q => String(q.getCodeString()) === '516C151CB81E4F57');
+    const chapter = find(Quests.INSTANCE.getAllChapters(), c => String(c.getFilename()) === 'ev', 'chapter ev');
+    const quest = find(chapter.getQuests(), q => String(q.getCodeString()) === '516C151CB81E4F57', 'quest 516C151CB81E4F57');
     const data = TeamData.get(player), uuid = player.getClass().getMethod('m_20148_', []).invoke(player, []);
     const claimed = id => {
-        const reward = find(quest.getRewards(), r => String(r.getCodeString()) === id);
+        const reward = find(quest.getRewards(), r => String(r.getCodeString()) === id, 'reward ' + id);
         return String(reward.isTeamReward()) === 'true' &&
             String(data.isRewardClaimed(uuid, reward)) === 'true';
     };
