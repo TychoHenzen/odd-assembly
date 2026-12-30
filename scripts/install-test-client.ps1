@@ -33,10 +33,16 @@ function Save-Download($Artifact, [string]$Path) {
     if ($VerifyOnly) { throw "Imported file missing or checksum mismatch: $Path (expected $($Artifact.sha1))" }
     New-Item -ItemType Directory -Force (Split-Path $Path) | Out-Null
     $part = "$Path.part"
+    # The observed Forge Maven mirror has no ASM 9.9.1 artifact; Maven Central
+    # serves the exact SHA1 in the pinned Prism metadata. No other URL is changed.
+    $url = $Artifact.url
+    if ($url -eq 'https://maven.minecraftforge.net/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar') {
+        $url = 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar'
+    }
     for ($attempt = 1; $attempt -le 3; $attempt++) {
         try {
-            Write-Host "Download $attempt/3: $($Artifact.url) SHA1=$($Artifact.sha1)"
-            Invoke-WebRequest $Artifact.url -OutFile $part -TimeoutSec 120
+            Write-Host "Download $attempt/3: $url SHA1=$($Artifact.sha1)"
+            Invoke-WebRequest $url -OutFile $part -TimeoutSec 120
             if (-not (Has-ExpectedHash $part $Artifact.sha1)) {
                 throw "Checksum mismatch (expected $($Artifact.sha1))"
             }
@@ -44,7 +50,7 @@ function Save-Download($Artifact, [string]$Path) {
             return
         }
         catch {
-            Write-Warning "Download failed: $($Artifact.url) SHA1=$($Artifact.sha1): $_"
+            Write-Warning "Download failed: $url SHA1=$($Artifact.sha1): $_"
             if ($attempt -eq 3) { throw }
             Start-Sleep -Seconds (2 * $attempt)
         }

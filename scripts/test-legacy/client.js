@@ -28,13 +28,17 @@ function click(entry, index, replay) {
 function playerUuid(player) {
     return player.getClass().getMethod('m_20148_', []).invoke(player, []);
 }
-function perform(entry, player) {
-    if (state.stage === 'old-partial') {
-        const uuid = playerUuid(player);
-        if (!entry.rewards.every(r =>
-            String(entry.data.isRewardClaimed(uuid, r)) === 'false')) {
+function requireUnclaimed(entry, player) {
+    const uuid = playerUuid(player);
+    for (let i = 0; i < entry.rewards.length; i++) {
+        if (String(entry.data.isRewardClaimed(uuid, entry.rewards[i])) !== 'false') {
             throw new Error('old reward was auto-claimed');
         }
+    }
+}
+function perform(entry, player) {
+    if (state.stage === 'old-partial') {
+        requireUnclaimed(entry, player);
         click(entry, 1, false);
     }
     if (state.stage === 'new-partial') {
