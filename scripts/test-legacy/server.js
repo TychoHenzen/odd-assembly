@@ -29,7 +29,9 @@ function inspect(player) {
     const data = TeamData.get(player);
     const uuid = player.getClass().getMethod('m_20148_', []).invoke(player, []);
     const selected = rewards();
-    if (!selected.every(r => r.isTeamReward())) throw new Error("not team rewards");
+    if (!selected.every(r => String(r.isTeamReward()) === "true")) {
+        throw new Error("not team rewards");
+    }
     const claimed = selected.map(r => data.isRewardClaimed(uuid, r));
     const coins = ['odd:steel_coin', 'odd:bronze_coin'].map(id =>
         player.inventory.count(Ingredient.of(id)));
@@ -44,7 +46,8 @@ const modes = {
 };
 function requireState(player, expected) {
     const actual = inspect(player);
-    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    // Native Rhino Java wrappers can stringify as objects in JSON.
+    if (!actual.every((value, i) => String(value) === String(expected[i]))) {
         throw new Error('claim/balance ' + actual + ' expected ' + expected);
     }
 }

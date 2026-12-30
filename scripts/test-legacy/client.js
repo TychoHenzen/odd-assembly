@@ -31,7 +31,8 @@ function playerUuid(player) {
 function perform(entry, player) {
     if (state.stage === 'old-partial') {
         const uuid = playerUuid(player);
-        if (entry.rewards.some(r => entry.data.isRewardClaimed(uuid, r))) {
+        if (!entry.rewards.every(r =>
+            String(entry.data.isRewardClaimed(uuid, r)) === 'false')) {
             throw new Error('old reward was auto-claimed');
         }
         click(entry, 1, false);
@@ -55,7 +56,7 @@ function advance(player) {
     if (!state.stage || state.sent) return;
     if (['passed', 'failed'].includes(state.stage)) return;
     const entry = selected();
-    if (!entry || !entry.data.isCompleted(entry.quest)) return;
+    if (!entry || String(entry.data.isCompleted(entry.quest)) !== 'true') return;
     if (!state.acted) {
         perform(entry, player);
         state.acted = state.ticks;
