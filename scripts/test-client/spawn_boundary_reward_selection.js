@@ -12,8 +12,8 @@ const tiers = [
         rewards: ['143654CE9E56465B', '5B86DA815DD3A9A5'],
         coins: [['odd:aluminium_coin', 2], ['odd:steel_coin', 9]]},
     {chapter: 'ev', quest: '516C151CB81E4F57',
-        rewards: ['55A609D45B50B100', '457E605B6105C211'],
-        coins: [['odd:steel_coin', 3], ['odd:aluminium_coin', 5]]},
+        rewards: ['457E605B6105C211', '55A609D45B50B100'],
+        coins: [['odd:aluminium_coin', 5], ['odd:steel_coin', 3]]},
 ];
 function find(list, matches) {
     let candidate;

@@ -119,9 +119,9 @@ try {
         ) 'authoritative current walls, former wall gone and original fixtures preserved'
     }
     Assert-Result 'EV_FIRST_CLAIM_ORDER' $(
-        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS ev first steel verified radius 4') -and
-        (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS ev first steel exact payout and server radius')
-    ) 'steel paid first without expanding 81 chunks; aluminium then opened 121 chunks'
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS ev first aluminium verified radius 5') -and
+        (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS ev first aluminium exact payout and server radius')
+    ) 'aluminium paid first and opened 121 chunks; steel then paid without further expansion'
     Assert-Result 'EV_FORMER_WALL_SURVIVAL_ACTIONS' $(
         Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS ev former placement and mining'
     ) 'non-op placement and actual break on former HV wall after EV'
