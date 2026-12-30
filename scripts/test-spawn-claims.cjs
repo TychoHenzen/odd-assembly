@@ -9,6 +9,7 @@ const fixture = [
     ['lv', '63AAA4E5929974CF', ['5FDB99BF4AC46050', '4B5BF7EF56706E00']],
     ['mv', '0B2EED99251D0B43', ['5B7947C7E2C15AF2', '1E4FA6C0EE6B14AB']],
     ['hv', '4C4CB97483A98CC7', ['143654CE9E56465B', '5B86DA815DD3A9A5']],
+  ['ev', '516C151CB81E4F57', ['457E605B6105C211']],
 ]
 const collection = entries => ({
     iterator: () => {
@@ -84,5 +85,16 @@ upgraded.poll()
 assert.deepEqual(upgraded.expansions, [3, 4])
 const reopened = create([a, b], 4)
 reopened.poll()
+team.add('382DE875C7DD0200') // Miner reward does not open the EV tier.
+reopened.poll()
 assert.deepEqual(reopened.expansions, [])
-console.log('PASS native claim observer: legacy, teammate, restart, four tiers')
+team.add('457E605B6105C211')
+for (let i = 0; i < 2; i++) reopened.poll()
+assert.deepEqual(reopened.expansions, [5])
+const persisted = create([b], 5)
+persisted.poll()
+assert.deepEqual(persisted.expansions, [])
+const evLegacy = create([b])
+evLegacy.poll()
+assert.deepEqual(evLegacy.initializations, [5])
+assert.deepEqual(evLegacy.expansions, [])

@@ -34,18 +34,27 @@ function loadEdges(world, lines) {
     lines.forEach(edgeChunks);
 }
 
+// Vanilla fill allows at most 32768 blocks; wider late-tier walls need
+// shorter vertical slices. Earlier radii retain their existing 200 blocks.
+function sliceHeight([x1, z1, x2, z2]) {
+    const length = (x2 - x1 + 1) * (z2 - z1 + 1);
+    return Math.min(200, Math.floor(32768 / length));
+}
+
 function draw(server, plan, block) {
     const {lines, bottom, top} = plan;
     const replace = block === 'air' ? wall : 'air';
-    function fillSlice([x1, z1, x2, z2], y) {
-        const bounds = [x1, y, z1, x2, Math.min(top, y + 199), z2].join(' ');
+    function fillSlice([x1, z1, x2, z2], y, height) {
+        const end = Math.min(top, y + height - 1);
+        const bounds = [x1, y, z1, x2, end, z2].join(' ');
         const cmd = 'fill ' + bounds + ' ' + block + ' replace ' + replace;
         // check_pack: ignore (dimension)
         server.runCommandSilent('execute in minecraft:overworld run ' + cmd);
         // check_pack: end
     }
     lines.forEach(edge => {
-        for (let y = bottom; y <= top; y += 200) fillSlice(edge, y);
+        const height = sliceHeight(edge);
+        for (let y = bottom; y <= top; y += height) fillSlice(edge, y, height);
     });
 }
 
