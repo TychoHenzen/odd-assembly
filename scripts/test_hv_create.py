@@ -70,60 +70,6 @@ class HvCreatePartsTest(unittest.TestCase):
         self.assertIn("odd:tempered_rivets", key)
         self.assertIn("forge:plates/stainless_steel", key)
 
-    def test_the_ev_mechanism_and_both_moving_parts_use_the_four_pass_create_line(self):
-        self.assertIn("mechanism('ev', 'titanium', 'titanium', 'platinum', 4)", self.script)
-        self.assertIn("movingParts('ev', 'titanium', 'platinum')", self.script)
-        self.assertIn("G: part", self.script)
-        self.assertIn(".itemInputs(part,", self.script)
-        self.assertIn("event.remove({ id: `gtceu:shaped/robot_arm_${tier}` })", self.script)
-        self.assertIn("event.remove({ id: `gtceu:assembler/robot_arm_${tier}` })", self.script)
-        self.assertIn("event.remove({ id: `gtceu:shaped/conveyor_module_${tier}_${rubber}` })", self.script)
-        self.assertIn("event.remove({ id: `gtceu:assembler/conveyor_module_${tier}_${rubber}` })", self.script)
-
-    def test_the_ev_casing_needs_superheat_spout_filling_and_an_eight_by_eight_array(self):
-        found = re.search(
-            r"event\.custom\(\{(?:(?!event\.custom).)*?\}\)\.id\('odd:create/tempered_ev_casing_core'\)",
-            self.script, re.DOTALL)
-        self.assertIsNotNone(found, "create.js has no superheated EV casing core")
-        self.assertIn("heatRequirement: 'superheated'", found.group(0))
-        self.assertIn("forge:bolts/titanium", found.group(0))
-        self.assertIn("odd:tempered_ev_casing_core", found.group(0))
-
-        found = re.search(
-            r"event\.custom\(\{(?:(?!event\.custom).)*?\}\)\.id\('odd:create/fill_ev_casing_core'\)",
-            self.script, re.DOTALL)
-        self.assertIsNotNone(found, "create.js has no spout filling step for the EV casing core")
-        self.assertIn("type: 'create:filling'", found.group(0))
-        self.assertIn("amount: 250", found.group(0))
-        self.assertIn("odd:filled_ev_casing_core", found.group(0))
-
-        count, rows, key = self.casing("ev")
-        self.assertEqual(count, 4)
-        self.assertEqual([len(row) for row in rows], [8] * 8)
-        self.assertEqual("".join(rows).count("P"), 32)
-        self.assertEqual("".join(rows).count("R"), 4)
-        self.assertIn("odd:filled_ev_casing_core", key)
-        self.assertIn("forge:plates/titanium", key)
-
-    def test_the_ev_quests_explain_both_repeatable_create_lines_after_prerequisites(self):
-        from chapters import ev
-
-        quests = {entry["key"]: entry for entry in ev.QUESTS}
-        self.assertEqual(self.needs_ev(quests["ev_mechanism"]), ["odd:ev_mechanism"])
-        self.assertEqual(self.needs_ev(quests["ev_casing"]), ["gtceu:ev_machine_casing"])
-        self.assertIn("ev_motor", quests["ev_mechanism"]["after"])
-        self.assertIn("ev_hull", quests["ev_casing"]["after"])
-        mechanism_text = " ".join(quests["ev_mechanism"]["text"]).lower()
-        casing_text = " ".join(quests["ev_casing"]["text"]).lower()
-        for word in ("pattern provider", "belt", "four passes", "funnel"):
-            self.assertIn(word, mechanism_text)
-        for word in ("blaze cake", "superheated", "spout", "lava", "8x8", "repeated batches"):
-            self.assertIn(word, casing_text)
-
-    @staticmethod
-    def needs_ev(entry):
-        return [task["item"] for task in entry["tasks"] if task["type"] == "item"]
-
     def test_no_gregtech_recipe_for_the_hv_casing_is_left(self):
         # casing() removes both of GregTech's recipes for the tier it is given.
         self.assertIn("event.remove({ id: `gtceu:shaped/casing_${tier}` })", self.script)

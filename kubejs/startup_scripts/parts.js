@@ -30,6 +30,7 @@ StartupEvents.registry('item', event => {
   mechanism('lv', 0xA0A0A8)
   mechanism('mv', 0x8CC8FF)
   mechanism('hv', 0xE8D49A)
+  mechanism('ev', 0xD6B2E8)
   // check_pack: ignore
   event.create('odd:incomplete_vacuum_tube', 'create:sequenced_assembly')
     .displayName('Incomplete Vacuum Tube')
