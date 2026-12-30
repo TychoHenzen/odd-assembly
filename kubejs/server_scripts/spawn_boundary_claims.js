@@ -12,24 +12,44 @@ const TIERS = [
 ]
 let ticks = 0
 
-function find(collection, matches) {
-  const values = collection.iterator()
+function chapterNamed(file, name) {
+  const values = file.getAllChapters().iterator()
+  let value
   while (values.hasNext()) {
-    const value = values.next()
-    if (matches(value)) return value
+    value = values.next()
+    if (String(value.getFilename()) === name) return value
   }
   return null
 }
 
-function tierRewards(file, [chapterName, questId, ids]) {
-  const chapter = find(file.getAllChapters(),
-    ch => String(ch.getFilename()) === chapterName)
-  const quest = chapter && find(chapter.getQuests(),
-    q => String(q.getCodeString()) === questId)
-  if (!quest) return []
-  const rewards = quest.getRewards()
-  return ids.map(id => find(rewards, r =>
-    String(r.getCodeString()) === id && r.isTeamReward())).filter(r => r)
+function objectByCode(collection, id) {
+  const values = collection.iterator()
+  let value
+  while (values.hasNext()) {
+    value = values.next()
+    if (String(value.getCodeString()) === id) return value
+  }
+  return null
+}
+
+function claimedReward(quest, rewardId, data, playerId) {
+  const reward = objectByCode(quest.getRewards(), rewardId)
+  return reward && reward.isTeamReward() &&
+    data.isRewardClaimed(playerId, reward)
+}
+
+function hasClaim(quest, ids, data, playerId) {
+  for (let i = 0; i < ids.length; ++i) {
+    if (claimedReward(quest, ids[i], data, playerId)) return true
+  }
+  return false
+}
+
+function tierClaimed(file, tier, data, playerId) {
+  const chapter = chapterNamed(file, tier[0])
+  if (!chapter) return false
+  const quest = objectByCode(chapter.getQuests(), tier[1])
+  return quest && hasClaim(quest, tier[2], data, playerId)
 }
 
 function uuid(player) {
@@ -41,7 +61,7 @@ function earnedBy(player, file, current) {
   if (!data) return current
   const id = uuid(player)
   for (let i = TIERS.length - 1; i >= current; --i) {
-    if (tierRewards(file, TIERS[i]).some(r => data.isRewardClaimed(id, r))) {
+    if (tierClaimed(file, TIERS[i], data, id)) {
       return i + 1
     }
   }
