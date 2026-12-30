@@ -165,7 +165,56 @@ jobs:
         shell: pwsh
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
-        run: scripts/test-turtles.ps1 -Group world
+        run: |
+          $path = (Resolve-Path scripts/test-turtles.ps1).Path
+          $original = [IO.File]::ReadAllBytes($path)
+          $script = [Text.Encoding]::UTF8.GetString($original)
+          $point = '$commands += $allDone'
+          if ([regex]::Matches($script, [regex]::Escape($point)).Count -ne 1) { throw 'Diagnostic insertion point changed' }
+          $snapshot = @'
+          $commands += $allDone
+          $commands += @('say ODD_CAMPFIRE_DIAGNOSTIC BEGIN',
+              'data get block 4042 100 4012',
+              'data get block 4042 101 4012',
+              'data get block 4042 102 4012',
+              'execute as @e[type=minecraft:item,x=4042,y=100,z=4012,distance=..8] run data get entity @s',
+              'say ODD_CAMPFIRE_DIAGNOSTIC END')
+          '@
+          $scenePath = (Resolve-Path scripts/test-turtles/sites.py).Path
+          $sceneOriginal = [IO.File]::ReadAllBytes($scenePath)
+          $scene = [Text.Encoding]::UTF8.GetString($sceneOriginal)
+          $feed = 'sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])'
+          $bake = 'sites.turtle(x + 8, 101, z, ["bake 4"])'
+          $expected = 'sites.expect(x + 8, 102, z, ("odd:carbon_slug", 4))'
+          foreach ($pointInScene in @($feed, $bake, $expected)) {
+            if ([regex]::Matches($scene, [regex]::Escape($pointInScene)).Count -ne 1) { throw "Unexpected original fixture: $pointInScene" }
+          }
+          $negative = $scene.Replace($feed, $feed.Replace(', 4)', ', 3)')).Replace($bake, $bake.Replace('bake 4', 'bake 3'))
+          try {
+            [IO.File]::WriteAllBytes($scenePath, [Text.Encoding]::UTF8.GetBytes($negative))
+            [IO.File]::WriteAllBytes($path, [Text.Encoding]::UTF8.GetBytes($script.Replace($point, $snapshot)))
+            $lines = @(& pwsh -NoProfile -File scripts/test-turtles.ps1 -Group world 2>&1)
+            $code = $LASTEXITCODE
+          } finally {
+            [IO.File]::WriteAllBytes($path, $original)
+            [IO.File]::WriteAllBytes($scenePath, $sceneOriginal)
+          }
+          $lines | ForEach-Object { Write-Host $_ }
+          $log = Get-Content .run/server/logs/latest.log -Raw
+          $diagnostic = [regex]::Match($log, '(?s)ODD_CAMPFIRE_DIAGNOSTIC BEGIN.*?ODD_CAMPFIRE_DIAGNOSTIC END')
+          if (!$diagnostic.Success) { throw 'Missing actual hosted campfire diagnostics' }
+          Write-Host $diagnostic.Value
+          git diff --exit-code -- scripts/test-turtles.ps1 scripts/test-turtles/sites.py
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture not restored byte-for-byte' }
+          $text = ($lines | ForEach-Object { [string]$_ }) -join "`n"
+          if ($code -ne 1) { throw "Expected native world assertion exit 1; received $code" }
+          if ($text -notmatch '(?m)^\s*odd:carbon_slug: 3, wanted at least 4\s*$') { throw 'Missing actual three-slug inventory output' }
+          if ($text -notmatch '(?m)^\s*odd:smoked_sawdust: 4, wanted at least 4\s*$' -or $text -notmatch '(?m)^\s*odd:tempered_rod: 4, wanted at least 4\s*$') { throw 'Other station outputs changed' }
+          $fail = [regex]::Matches($text, '(?m)^FAIL:.*$')
+          if ($fail.Count -ne 1 -or $fail[0].Value.Trim() -ne 'FAIL: odd:carbon_slug came out 3 times') { throw 'Expected only the named carbon slug failure' }
+          if ($text -match '(?m)^PASS: everything in the group world made its items') { throw 'World assertion falsely passed' }
+          Write-Host 'PASS: negative world control observed exactly 3/4 carbon slugs, intact other outputs, named FAIL, native exit 1'
+          exit 0
 
       - name: Upload the game logs
         if: failure()
