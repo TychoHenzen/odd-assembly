@@ -97,12 +97,12 @@ ServerEvents.recipes(event => {
     // check_pack: end
     const sequence = [step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
       step(deploying, [{ tag: `forge:small_springs/${spring}` }]),
-      step(deploying, [{ item: `gtceu:${cable}_single_cable` }]),
-      step(pressing, [])
+      step(deploying, [{ item: `gtceu:${cable}_single_cable` }])
     ]
     if (tier === 'mv') {
       sequence.push(step(deploying, [{ item: 'odd:mv_blended_core' }]))
     }
+    sequence.push(step(pressing, []))
     event.custom({
       type: 'create:sequenced_assembly',
       ingredient: { tag: `forge:plates/${metal}` },
