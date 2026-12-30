@@ -209,6 +209,64 @@ jobs:
             .run/client/screenshots
           include-hidden-files: true
 
+  legacy-spawn-canary:
+    name: Legacy spawn claim (${{ matrix.case }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [partial, control]
+    steps:
+      - name: Check out verification candidate and protected ancestry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Java
+        id: java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.25.0
+          cache: false
+      - name: Install packwiz
+        run: |
+          go install github.com/packwiz/packwiz@170b22d78595
+          go env GOPATH | sed 's|$|/bin|' >> "$GITHUB_PATH"
+      - name: Restore the server's downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .tools
+            .run/server/libraries
+            .run/server/mods
+          key: server-${{ hashFiles('pack.toml', 'mods/*.toml') }}
+          restore-keys: server-
+      - name: Verify native old-world claims and upgrade
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+          ALSOFT_DRIVERS: "null"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          LEGACY_CASE: ${{ matrix.case }}
+        run: |
+          pwsh -File scripts/install-test-client.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -File scripts/test-spawn-legacy.ps1 -PrismDir "$PWD/.run/prism" -Case $env:LEGACY_CASE
+      - name: Upload legacy verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legacy-${{ matrix.case }}-${{ github.sha }}
+          path: .run/spawn-boundary/legacy-${{ matrix.case }}
+          include-hidden-files: true
+          if-no-files-found: warn
+
   actionlint:
     name: GitHub Actions lint
     runs-on: ubuntu-latest

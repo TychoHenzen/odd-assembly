@@ -75,17 +75,30 @@ function Run-Phase([string]$Dir,[string]$Mode,[object[]]$Sample,[bool]$Clean) {
         $clientExit.code = $LASTEXITCODE
         return $true
     }.GetNewClosure()
-    # Existing protected test-server calls the real client then shuts down.
-    & (Join-Path $Dir 'scripts/test-server.ps1') @parameters -Commands @($play)
-    if ($LASTEXITCODE -ne 0 -or $clientExit.code -ne 0) { throw "Boot/client failed: $Mode" }
-    if (-not (Select-String -LiteralPath $log -SimpleMatch "ODD_LEGACY PASS $Mode" -Quiet)) {
-        throw "Missing authoritative proof: $Mode"
-    }
     $phase = Join-Path $evidence $Mode
     New-Item -ItemType Directory -Force $phase | Out-Null
-    Copy-Item $log (Join-Path $phase 'server.log')
-    Copy-Item (Join-Path $server 'logs/latest.log') (Join-Path $phase 'latest.log')
-    Copy-Item (Join-Path $Dir '.run/client/logs/kubejs/client.log') (Join-Path $phase 'client.log')
+    try {
+        # Existing protected test-server calls the real client then shuts down.
+        & (Join-Path $Dir 'scripts/test-server.ps1') @parameters -Commands @($play)
+        if ($LASTEXITCODE -ne 0 -or $clientExit.code -ne 0) { throw "Boot/client failed: $Mode" }
+        if (-not (Select-String -LiteralPath $log -SimpleMatch "ODD_LEGACY PASS $Mode" -Quiet)) {
+            throw "Missing authoritative proof: $Mode"
+        }
+    } finally {
+        # Save evidence on failure as well, even if a game never started.
+        $logs = @{
+            'server.log' = $log
+            'latest.log' = Join-Path $server 'logs/latest.log'
+            'client.log' = Join-Path $Dir '.run/client/logs/kubejs/client.log'
+            'client-stdout.txt' = Join-Path $Dir '.run/client/stdout.txt'
+            'client-stderr.txt' = Join-Path $Dir '.run/client/stderr.txt'
+        }
+        foreach ($name in $logs.Keys) {
+            if (Test-Path -LiteralPath $logs[$name] -PathType Leaf) {
+                Copy-Item -LiteralPath $logs[$name] -Destination (Join-Path $phase $name)
+            }
+        }
+    }
 }
 $old = Prepare-Checkout 'old' $protected
 $new = Prepare-Checkout 'new' $feature
