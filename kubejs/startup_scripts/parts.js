@@ -1,7 +1,6 @@
 // The parts that the pack's own gates make (docs/ROADMAP.md, section 7).
-// The recipes are in server_scripts/compact_crafting.js,
-// server_scripts/create.js and server_scripts/stations.js. The blocks
-// among them are in blocks.js.
+// Recipes: compact_crafting.js, create.js and stations.js.
+// Block models: blocks.js.
 StartupEvents.registry('item', event => {
   event.create('odd:miniaturized_frame')
     .displayName('Miniaturized Frame')
@@ -30,6 +29,7 @@ StartupEvents.registry('item', event => {
   mechanism('lv', 0xA0A0A8)
   mechanism('mv', 0x8CC8FF)
   mechanism('hv', 0xE8D49A)
+  mechanism('ev', 0xD6B2E8)
   // check_pack: ignore
   event.create('odd:incomplete_vacuum_tube', 'create:sequenced_assembly')
     .displayName('Incomplete Vacuum Tube')

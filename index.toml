@@ -38,7 +38,7 @@ hash = "d1be8e5ccb6b51b9f77e7507e0f47aa012a90d4bc8c3b0697d4a3a8ff888079e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
-hash = "70013fd9bc49fea54843c018b919c97e4a570ea90aaf1c143ebb5b9b04d55b6d"
+hash = "1745164dcd8df4fc2ea0e0c4d74dd04dc164f47435eb0f1cac197fb06320ef21"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -498,7 +498,7 @@ hash = "044877737befbe2e57724ce36e864b85648bafd84cee7988cbee3e02fcde6a0b"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "dc00f26ffe631c9147ff2abfa288e39607762f7dcc07353bb0669f44aadf4b57"
+hash = "bbaa42e3961069280aba5b2d896525b40ef0531513651aa29228c9f018159089"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
@@ -609,6 +609,10 @@ file = "kubejs/startup_scripts/create_parts.js"
 hash = "df281037dd1da4f72f698e98be915d6b67c4deb6c7ce4e46cfd9e3758fb3bdcd"
 
 [[files]]
+file = "kubejs/startup_scripts/ev_create.js"
+hash = "fd15256d72b63f387f5a6a102129e5652819e45945760b669532e69f19dacdb0"
+
+[[files]]
 file = "kubejs/startup_scripts/field_parts.js"
 hash = "c2194c3a7203aa71da9b92500216ecc9111578b41167969401e738db86aa340c"
 
@@ -630,7 +634,7 @@ hash = "1bae98876456466ffc1ec60d4ec133b0ddff71612f0a6db315f12280e7320e24"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "be48a398d9d892dfff47ee11d880eefc776456478896417229fc1d1c370a4aef"
+hash = "4d0b99c764ef2bb538918a5dca781f1162947a92aefa4ed271afa2956caabc1a"
 
 [[files]]
 file = "kubejs/startup_scripts/polyethylene.js"
