@@ -147,8 +147,8 @@ def station_site(sites, x, z):
               f"fill {x + 7} 101 {z} {x + 7} 102 {z} minecraft:glass",
               f"fill {x + 9} 101 {z} {x + 9} 102 {z} minecraft:glass",
               f"setblock {x + 8} 100 {z} minecraft:campfire[lit=true]")
-    sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])
-    sites.turtle(x + 8, 101, z, ["bake 4"])
+    sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 3)])
+    sites.turtle(x + 8, 101, z, ["bake 3"])
     sites.expect(x + 8, 102, z, ("odd:carbon_slug", 4))
 
 
