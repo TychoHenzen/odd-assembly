@@ -1,4 +1,4 @@
-"""Independent fixture from protected main before spawn walls."""
+"""Independent reward IDs from protected main and the EV entrance quest."""
 import subprocess
 import unittest
 from pathlib import Path
@@ -7,7 +7,7 @@ import snbt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Preserve exact coin rewards and IDs from cd34a760, including the team flag.
+# Preserve the original four tier rewards and the EV entrance team reward.
 EXPECTED = {
     "steam": ("7EBF0F45DD8AC3F1", [("2FCE9471898CDAEC", "odd:bronze_coin", 9)]),
     "lv": ("63AAA4E5929974CF", [("5FDB99BF4AC46050", "odd:steel_coin", 4),
@@ -16,6 +16,8 @@ EXPECTED = {
                                 ("1E4FA6C0EE6B14AB", "odd:steel_coin", 5)]),
     "hv": ("4C4CB97483A98CC7", [("143654CE9E56465B", "odd:aluminium_coin", 2),
                                 ("5B86DA815DD3A9A5", "odd:steel_coin", 9)]),
+    "ev": ("516C151CB81E4F57", [("457E605B6105C211", "odd:aluminium_coin", 5),
+                                ("55A609D45B50B100", "odd:steel_coin", 3)]),
 }
 
 
@@ -25,6 +27,9 @@ class SpawnRewardParity(unittest.TestCase):
 
     def test_turtle_fixture_respects_spawn_guard(self):
         subprocess.run(['node', str(ROOT / 'scripts/test-turtle-area.cjs')], check=True)
+
+    def test_ev_perimeter_and_guard(self):
+        subprocess.run(['node', str(ROOT / 'scripts/test-spawn-walls.mjs')], check=True)
 
     def test_native_rewards_preserve_ids_counts_and_team_flags(self):
         for tier, (quest_id, expected) in EXPECTED.items():
