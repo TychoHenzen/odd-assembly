@@ -246,6 +246,7 @@ jobs:
             throw "Expected bounded startup failure, got exit $code"
           }
           Write-Host 'PASS: real early exit and deadline fail closed'
+          exit 0
   actionlint:
     name: GitHub Actions lint
     runs-on: ubuntu-latest
