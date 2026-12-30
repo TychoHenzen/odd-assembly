@@ -1899,7 +1899,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
         self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
                          [True, True, True, True, True, True])
-        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], ["ev_casing"])
+        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], [])
         self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):

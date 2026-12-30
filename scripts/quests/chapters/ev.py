@@ -22,7 +22,7 @@ QUESTS = [
                "For a steady line, feed plates to the first deployer with a pattern provider. Let a belt return "
                "the unfinished mechanism to that deployer until it has made four passes, then use a filtered "
                "funnel to take finished mechanisms off the belt."]),
-    gate("ev_casing", "EV Machine Casing", -1.5, 4.5, item("gtceu:ev_machine_casing", 4),
+    gate("ev_casing", "EV Machine Casing", -1.75, 1.5, item("gtceu:ev_machine_casing", 4),
          after=["hv/ore_factory", "steam/blaze_burner", "mv/mv_circuit_assembler", "mv/polyethylene",
                 "hv/plastic_board", "hv/hv_assembler", "hv/hv_mechanism"],
          text=["Four EV casings take 32 titanium plates and four filled casing cores. Make each core by mixing "
@@ -31,8 +31,7 @@ QUESTS = [
                "each core.",
                "Feed the finished cores and titanium plates into the 8x8 mechanical crafter array, and belt the "
                "four casings away. Use a pattern provider or belts for both ingredients and keep the burner "
-               "supplied with blaze cake so the mixer and spout can make cores for repeated batches."],
-         hide_lines=True),
+               "supplied with blaze cake so the mixer and spout can make cores for repeated batches."]),
     gate("void_miner", "Tier-One Void Miner", 3, 1.5,
          [item("gtceu:raw_tungstate"), item("gtceu:platinum_group_sludge_dust")],
          after=["ev_hull", "ev_motor"],

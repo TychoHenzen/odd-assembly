@@ -38,7 +38,7 @@ hash = "d1be8e5ccb6b51b9f77e7507e0f47aa012a90d4bc8c3b0697d4a3a8ff888079e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
-hash = "b67b22b41633259fe43b6496d8a69c92ad2ad2c705aaac1ad97d4985d7f67e41"
+hash = "1745164dcd8df4fc2ea0e0c4d74dd04dc164f47435eb0f1cac197fb06320ef21"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
