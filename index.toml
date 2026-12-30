@@ -50,7 +50,7 @@ hash = "64d042bbe409d801b762c33334219e28fafc388f997281fed88fd0ec04be6d83"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "bda9786db9b7356f8701f3fc2e536a9fe08f10241f1026de46009ec8e756e651"
+hash = "fe6a461c7fd704dd7fdc8c2375a4bf7afdd64584eb0d70aed2dc825d6ec3a0ee"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -58,7 +58,7 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "4b2bd5fafbfcd407b37cc227b359d5b62518633a958e32c877eaa6f713cac5db"
+hash = "8942c978c25c6fd46cce066890b50244b06269c52062bdf76e71c9a7f95f9c2c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
@@ -70,7 +70,7 @@ hash = "f4b5a5193943d848618278938e7a8d6593d64951de3a91203eec70d9bca2c755"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "cef73516fae6a88558f6d3f13dcac852bb694ad0121dc25368982a84c71566c0"
+hash = "2a89a155bfe689d6511ee5c8b6dc5a3ba0d7ecda777908c99af59ae5da3388ae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -102,7 +102,7 @@ hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "72359be8f22fb31a91643b27fe9edaf9e4069eafd445fcc874e7b569ba81a889"
+hash = "a8563055bea13bfa787c36dcbef747b19254d17ed4e65e7992e6d11b0293dbca"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -554,11 +554,11 @@ hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary.js"
-hash = "7878f84647e435ae984926f93a8f706eaf11934471f0f7a454f3df90fbba7f72"
+hash = "f6302f27f9bed3191aee0edf4c3acb3cdf558ca3a3aa86caefb91e420f64019d"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_claims.js"
-hash = "b88705b8214dbfba66a5f188b2ad3aaf23cc92dcd20d6845daa4d913d3dff903"
+hash = "5c163d31793ce493d5f0a620061274b7aa430c72bf47c26536b2b3a60ea4f57e"
 
 [[files]]
 file = "kubejs/server_scripts/spawn_boundary_walls.js"

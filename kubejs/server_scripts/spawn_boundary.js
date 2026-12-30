@@ -31,14 +31,27 @@ function advanceSpawnBoundary(server, target) {
   server.persistentData.putInt(LEVEL_KEY, target)
   return true;
 }
-global.oddSpawnBoundary = {
-  level: boundaryLevel,
-  advance: advanceSpawnBoundary,
+const initialized = server => server.persistentData.contains(LEVEL_KEY)
+
+function initializeSpawnBoundary(server, radius) {
+  // Existing worlds may have already claimed tiers. Never build and later
+  // erase a smaller wall through their existing platform.
+  prepareSpawnBoundary(server, radius)(WALL)
+  server.persistentData.putInt(LEVEL_KEY, radius)
 }
-PlayerEvents.loggedIn(event => {
-  const server = event.player.server
+
+function ensureSpawnBoundary(server, earned) {
+  if (!initialized(server)) return initializeSpawnBoundary(server, earned)
+  if (earned > boundaryLevel(server)) {
+    return advanceSpawnBoundary(server, earned)
+  }
   prepareSpawnBoundary(server, boundaryLevel(server))(WALL)
-});
+}
+
+global.oddSpawnBoundary = {
+  level: boundaryLevel, initialized: initialized,
+  advance: advanceSpawnBoundary, ensure: ensureSpawnBoundary,
+}
 function outsideBoundary(event) {
   const server = event.player.server, pos = event.block.pos
   const {x, z} = boundaryCenter(server), radius = boundaryLevel(server)

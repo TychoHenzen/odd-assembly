@@ -36,16 +36,18 @@ function runtimeClass(name) {
     const file = {getAllChapters: () => collection(fixture.map(chapter))}
     return {INSTANCE: file}
 }
-function create(players, initial = 0) {
+function create(players, initial = null) {
     let level = initial, tick
-    const expansions = []
-    const boundary = {level: () => level, advance: (_, target) => {
-        expansions.push(target)
-        level = target
-    }}
+    const expansions = [], initializations = []
+    const boundary = {level: () => level || 0,
+        initialized: () => level !== null,
+        advance: (_, target) => { expansions.push(target); level = target },
+        ensure: (_, target) => { initializations.push(target); level = target },
+    }
     vm.runInNewContext(source, {
         Java: {loadClass: runtimeClass},
         ServerEvents: {tick: fn => {tick = fn}},
+        PlayerEvents: {loggedIn: () => {}},
         global: {oddSpawnBoundary: boundary},
     })
     const server = {players: {
@@ -53,13 +55,14 @@ function create(players, initial = 0) {
     }}
     return {
         poll() { for (let i = 0; i < 20; ++i) tick({server}) },
-        expansions,
+        expansions, initializations,
     }
 }
 const team = new Set(), a = player(team, 'a'), b = player(team, 'b')
 const fresh = create([a, b])
 fresh.poll()
 assert.deepEqual(fresh.expansions, [])
+assert.deepEqual(fresh.initializations, [0])
 team.add('2FCE9471898CDAEC')
 fresh.poll()
 assert.deepEqual(fresh.expansions, [1])
@@ -71,13 +74,14 @@ fresh.poll()
 assert.deepEqual(fresh.expansions, [1, 2])
 const upgraded = create([b])
 upgraded.poll()
-assert.deepEqual(upgraded.expansions, [2])
+assert.deepEqual(upgraded.expansions, [])
+assert.deepEqual(upgraded.initializations, [2])
 team.add('1E4FA6C0EE6B14AB')
 upgraded.poll()
-assert.deepEqual(upgraded.expansions, [2, 3])
+assert.deepEqual(upgraded.expansions, [3])
 team.add('5B86DA815DD3A9A5')
 upgraded.poll()
-assert.deepEqual(upgraded.expansions, [2, 3, 4])
+assert.deepEqual(upgraded.expansions, [3, 4])
 const reopened = create([a, b], 4)
 reopened.poll()
 assert.deepEqual(reopened.expansions, [])

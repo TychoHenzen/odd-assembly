@@ -11,7 +11,6 @@ const TIERS = [
   ['hv', '4C4CB97483A98CC7', ['143654CE9E56465B', '5B86DA815DD3A9A5']],
 ]
 let ticks = 0
-
 function chapterNamed(file, name) {
   const values = file.getAllChapters().iterator()
   let value
@@ -21,7 +20,6 @@ function chapterNamed(file, name) {
   }
   return null
 }
-
 function objectByCode(collection, id) {
   const values = collection.iterator()
   let value
@@ -31,13 +29,11 @@ function objectByCode(collection, id) {
   }
   return null
 }
-
 function claimedReward(quest, rewardId, claimant) {
   const reward = objectByCode(quest.getRewards(), rewardId)
   return reward && reward.isTeamReward() &&
     claimant.data.isRewardClaimed(claimant.id, reward)
 }
-
 function hasClaim(quest, ids, claimant) {
   for (let i = 0; i < ids.length; ++i) {
     if (claimedReward(quest, ids[i], claimant)) return true
@@ -76,14 +72,26 @@ function highestClaim(players, file, current) {
   return earned
 }
 
+function reconcileClaims(server, boundary, earned) {
+  if (!boundary.initialized(server)) return boundary.ensure(server, earned)
+  if (earned > boundary.level(server)) boundary.advance(server, earned)
+}
+
 function checkClaims(server) {
   const file = Quests.INSTANCE, boundary = global.oddSpawnBoundary
-  if (!file || !boundary) return
+  if (!file || !boundary || !server.players.size()) return
   const current = boundary.level(server)
-  if (current >= TIERS.length) return
   const earned = highestClaim(server.players, file, current)
-  if (earned > current) boundary.advance(server, earned)
+  reconcileClaims(server, boundary, earned)
 }
+
+PlayerEvents.loggedIn(event => {
+  const file = Quests.INSTANCE, boundary = global.oddSpawnBoundary
+  if (!file || !boundary) return
+  const player = event.player, server = player.server
+  const earned = earnedBy(player, file, boundary.level(server))
+  boundary.ensure(server, earned)
+})
 
 ServerEvents.tick(event => {
   if (++ticks % 20 === 0) checkClaims(event.server)
