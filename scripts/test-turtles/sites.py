@@ -284,7 +284,8 @@ def basic(sites):
     sites.turtles = [
         {"id": 901, "jobs": ["frames"], "done": "Field 2 gave"}, {"id": 902, "jobs": ["diamonds 2"], "done": "end diamonds"},
         {"id": 903, "jobs": ["runes fire 1", "runes air 1", "runes water 1", "runes earth 1"], "done": "end runes earth"},
-        {"id": 904, "jobs": ["latex 3"], "done": "end latex"}, {"id": 905, "jobs": ["certus 3"], "done": "end certus"}]
+        {"id": 904, "jobs": ["latex 3"], "done": "end latex"}, {"id": 905, "jobs": ["certus 3"], "done": "end certus"},
+        {"id": 906, "jobs": ["boundary_guard"], "done": "end boundary_guard"}]
     sites.expect(4008, 104, 4007, ("odd:miniaturized_frame", 8))
     sites.expect(4018, 101, 4001, ("minecraft:diamond", 8))
     sites.expect(4026, 100, 4003, *((f"botania:rune_{kind}", 2) for kind in ("fire", "air", "water", "earth")))
@@ -308,7 +309,7 @@ GROUND = {
               ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
-GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),
+GROUPS = {"basic": (basic, "4000 4000 4047 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),
           "world": (world, "4032 4000 4095 4015")}
 
 
