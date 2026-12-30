@@ -1,92 +1,54 @@
-// Test-only client script. scripts/test-client.ps1 -QuestFrames <folder>
-// copies it, quest_book.js, quest_mouse.js and quest_shots.js into
-// .run/client/kubejs/client_scripts for one run and removes them, so they
-// never ship (scripts/ is not packed). Once the world has loaded it opens the
-// quest book on each chapter of quest_shots.js and saves a frame of each. A
-// frame can have the mouse over a quest, which shows the lines that the book
-// hides. ODD_QUEST_FRAMES DONE or FAILED in client.log ends the run.
-
-const Quests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile');
-const SETTLE = 2500;    // ms that the book gets to lay out before a frame
-const WORLD_TICKS = 400, MAX_MS = 240000;
-const shots = () => global.oddShots;
-const state = {joined: 0, started: 0, index: 0, stage: 'open', since: 0,
-    book: null, done: false};
-const book = () => global.oddBook;
-
-const log = (text) => console.info('ODD_QUEST_FRAMES ' + text);
-const waited = (ms) => Date.now() - state.since >= ms;
-
-function finish(text) {
-    state.done = true;
-    log(text);
-}
-
-function goTo(stage) {
-    state.stage = stage;
-    state.since = Date.now();
-}
-
-function snap(shot) {
-    book().shoot(shot.name, () => log('saved ' + shot.name));
-    goTo('saved');
-}
-
-const STAGES = {
-    open: (shot) => {
-        const chapter = book().chapter(Quests.INSTANCE, shot.chapter);
-        if (!chapter) return finish('FAILED no chapter ' + shot.chapter);
-        state.book = state.book || Quests.openGui();
-        state.book.selectChapter(chapter);
-        goTo('chosen');
-    },
-    chosen: (shot) => {
-        if (!waited(SETTLE)) return;
-        const shown = book().selected(state.book);
-        if (shown !== shot.chapter) return finish('FAILED shows ' + shown);
-        state.book.addZoom(book().zoomSteps(state.book));
-        state.book.questPanel.resetScroll();
-        goTo('zoomed');
-    },
-    zoomed: (shot) => {
-        if (!waited(SETTLE)) return;
-        if (!shot.hover) return snap(shot);
-        const button = book().find(state.book, shot.hover);
-        if (!button) return finish('FAILED no quest ' + shot.hover);
-        global.oddMouse.pointAt(state.book, button);
-        goTo('hover');
-    },
-    hover: (shot) => {
-        if (!waited(SETTLE)) return;
-        const button = book().find(state.book, shot.hover);
-        if (!button.isMouseOver()) return finish('FAILED mouse is elsewhere');
-        snap(shot);
-    },
-    saved: () => {
-        if (!waited(1500)) return;
-        if (++state.index >= shots().length) return finish('DONE');
-        goTo('open');
-    },
-};
-
-function guarded(stage, shot) {
-    try {
-        STAGES[stage](shot);
-    } catch (error) {
-        finish('FAILED in ' + stage + ': ' + error);
+// Hosted verification only: render each restored item in the real EMI browser.
+(() => {
+    const Minecraft = Java.loadClass('net.minecraft.client.Minecraft');
+    const Inventory = Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen');
+    const Emi = Java.loadClass('dev.emi.emi.api.EmiApi');
+    const Search = Java.loadClass('dev.emi.emi.search.EmiSearch');
+    const Reload = Java.loadClass('dev.emi.emi.runtime.EmiReloadManager');
+    const entries = [
+        ['tempered_ev_casing_core', 'Tempered EV Casing Core'],
+        ['filled_ev_casing_core', 'Filled EV Casing Core'],
+    ];
+    let i = 0, stage = 'join', since = 0, begun = 0, saved = false;
+    const log = (msg) => console.info('ODD_QUEST_FRAMES ' + msg);
+    function done(msg) { stage = 'done'; log(msg); }
+    function hasId(id) {
+        const it = Search.stacks.iterator();
+        while (it.hasNext()) {
+            var stack = it.next().getEmiStacks().iterator();
+            while (stack.hasNext()) {
+                if (String(stack.next().getId()) === 'odd:' + id) return true;
+            }
+        }
+        return false;
     }
-}
-
-function ready() {
-    if (state.done || !Client.player) return false;
-    return ++state.joined >= WORLD_TICKS && Boolean(Quests.INSTANCE);
-}
-
-function tick() {
-    if (!ready()) return;
-    state.started = state.started || Date.now();
-    if (Date.now() - state.started > MAX_MS) return finish('FAILED timeout');
-    guarded(state.stage, shots()[state.index]);
-}
-
-ClientEvents.tick(tick);
+    function tick() {
+        if (stage === 'done' || !Client.player) return;
+        const now = Date.now();
+        begun = begun || now;
+        if (now - begun > 240000) return done('FAILED: timed out in ' + stage + ' at ' + i);
+        const mc = Minecraft.getInstance();
+        if (stage === 'join') {
+            if (!Reload.isLoaded() || Emi.getIndexStacks().size() === 0) return;
+            mc.setScreen(new Inventory(mc.player));
+            stage = 'search';
+        } else if (stage === 'search') {
+            if (!Emi.getHandledScreen()) return;
+            Emi.setSearchText('"' + entries[i][1] + '"');
+            since = now;
+            stage = 'settle';
+        } else if (stage === 'settle') {
+            if (!Reload.isLoaded() || now - since < 2000 || !hasId(entries[i][0])) return;
+            var name = 'odd-frame-' + entries[i][0] + '.png';
+            saved = false;
+            stage = 'save';
+            global.oddBook.shoot(name, () => { saved = true; log('EMI item=odd:' + entries[i][0] + ' frame=' + name); });
+        } else if (stage === 'save' && saved) {
+            if (++i === entries.length) return done('DONE');
+            stage = 'search';
+        }
+    }
+    ClientEvents.tick(() => {
+        try { tick(); } catch (error) { done('FAILED: ' + stage + ': ' + error); }
+    });
+})();

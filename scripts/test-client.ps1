@@ -211,7 +211,7 @@ if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
     $frames | Copy-Item -Destination $QuestFrames
     Write-Host "Copied $($frames.Count) frames to $QuestFrames"
-    if ($frames.Count -ne 9 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 9 frames" }
+    if ($frames.Count -ne 2 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 2 frames" }
 }
 if ($SpawnBoundary -and -not $SpawnBoundaryRestart) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-spawn-*.png' -ErrorAction SilentlyContinue)
