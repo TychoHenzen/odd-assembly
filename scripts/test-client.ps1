@@ -8,7 +8,7 @@
 # With a world from scripts\test-server.ps1 the client also joins a copy of that world.
 # Exit code 0 means that the game got there without a crash.
 #
-# With -QuestFrames <folder> the run also takes nine screenshots of the quest book from inside
+# With -QuestFrames <folder> the run also takes ten screenshots of the quest book from inside
 # the game, with the test-only scripts scripts\test-client\quest_*.js, and copies them to the
 # folder. It needs the world of a test-server.ps1 boot. The scripts are in the client's
 # kubejs\client_scripts for this run only.
@@ -211,7 +211,7 @@ if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
     $frames | Copy-Item -Destination $QuestFrames
     Write-Host "Copied $($frames.Count) frames to $QuestFrames"
-    if ($frames.Count -ne 9 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 9 frames" }
+    if ($frames.Count -ne 10 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 10 frames" }
 }
 if ($SpawnBoundary -and -not $SpawnBoundaryRestart) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-spawn-*.png' -ErrorAction SilentlyContinue)

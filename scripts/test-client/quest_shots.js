@@ -14,4 +14,5 @@ global.oddShots = [
     {name: 'odd-frame-7-shop-steam.png', chapter: 'shop_steam'},
     {name: 'odd-frame-8-shop-lv.png', chapter: 'shop_lv'},
     {name: 'odd-frame-9-shop-mv.png', chapter: 'shop_mv'},
+    {name: 'odd-frame-10-ev.png', chapter: 'ev'},
 ];
