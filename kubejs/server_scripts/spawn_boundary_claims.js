@@ -32,24 +32,24 @@ function objectByCode(collection, id) {
   return null
 }
 
-function claimedReward(quest, rewardId, data, playerId) {
+function claimedReward(quest, rewardId, claimant) {
   const reward = objectByCode(quest.getRewards(), rewardId)
   return reward && reward.isTeamReward() &&
-    data.isRewardClaimed(playerId, reward)
+    claimant.data.isRewardClaimed(claimant.id, reward)
 }
 
-function hasClaim(quest, ids, data, playerId) {
+function hasClaim(quest, ids, claimant) {
   for (let i = 0; i < ids.length; ++i) {
-    if (claimedReward(quest, ids[i], data, playerId)) return true
+    if (claimedReward(quest, ids[i], claimant)) return true
   }
   return false
 }
 
-function tierClaimed(file, tier, data, playerId) {
+function tierClaimed(file, tier, claimant) {
   const chapter = chapterNamed(file, tier[0])
   if (!chapter) return false
   const quest = objectByCode(chapter.getQuests(), tier[1])
-  return quest && hasClaim(quest, tier[2], data, playerId)
+  return quest && hasClaim(quest, tier[2], claimant)
 }
 
 function uuid(player) {
@@ -59,9 +59,9 @@ function uuid(player) {
 function earnedBy(player, file, current) {
   const data = TeamData.get(player)
   if (!data) return current
-  const id = uuid(player)
+  const claimant = {data: data, id: uuid(player)}
   for (let i = TIERS.length - 1; i >= current; --i) {
-    if (tierClaimed(file, TIERS[i], data, id)) {
+    if (tierClaimed(file, TIERS[i], claimant)) {
       return i + 1
     }
   }
