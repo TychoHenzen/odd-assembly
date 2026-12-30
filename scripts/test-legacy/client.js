@@ -30,9 +30,9 @@ function playerUuid(player) {
 }
 function perform(entry, player) {
     if (state.stage === 'old-partial') {
-        const uuid = playerUuid(player);
+        const legacyPlayerId = playerUuid(player);
         if (!entry.rewards.every(r =>
-            String(entry.data.isRewardClaimed(uuid, r)) === 'false')) {
+            String(entry.data.isRewardClaimed(legacyPlayerId, r)) === 'false')) {
             throw new Error('old reward was auto-claimed');
         }
         click(entry, 1, false);
