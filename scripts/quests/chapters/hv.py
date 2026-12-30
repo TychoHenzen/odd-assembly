@@ -1,12 +1,11 @@
+from field_quests import FIELD_QUESTS
+from hv_parts import HV_PART_QUESTS
 from quest_data import gate, item, quest
-
 TITLE = "7. High Voltage"
 ICON = "gtceu:hv_machine_hull"
 GROUP = "milestone2"
 # The rewards of this chapter may use the stainless steel coin, which no earlier chapter pays.
 COIN = "odd:stainless_steel_coin"
-
-# The slices that add gates (the field cores, Botania and Blood Magic in HV parts) put their quests here as well.
 QUESTS = [
     gate("hv_hull", "HV Machine Hull", 5.5, 3, item("gtceu:hv_machine_hull"),
          after=["stainless", "hv_casing", "mv/milestone"],
@@ -15,12 +14,13 @@ QUESTS = [
                "A hull takes an HV casing from the quest before this one, two polyethylene plates, a stainless "
                "steel plate and two gold cables. Make a few at once, because the polarizer, the forming press and "
                "the assembler below all take one."]),
+    *HV_PART_QUESTS,
     quest("stainless", "Stainless Steel", 0, 1.5, item("gtceu:stainless_steel_ingot", 16), after=["mv/milestone"],
           text=["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel "
                 "dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the "
                 "coins of this tier.",
                 "Chromium comes from chromite, which only an orechid grows, so start that supply before you "
-                "build the machines."]),
+                "build the machines. Claim either coin reward to open a 9-by-9 chunk building area."]),
     quest("hv_motor", "HV Motor", 5.5, 0, item("gtceu:hv_electric_motor", 2),
           after=["stainless", "odd2/magnet_supply"],
           text=["An HV motor takes a magnetic steel rod, two stainless steel rods, four double electrum wires "
@@ -97,4 +97,4 @@ QUESTS = [
                 "about what the aluminium behind it costs.",
                 "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens "
                 "once you have made the item yourself."]),
-]
+] + FIELD_QUESTS

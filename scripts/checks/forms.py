@@ -1,34 +1,10 @@
-"""Forms of crafting that the pack makes a player use, and what a player loses without one.
-
-A form is a station, a tool or a mechanic in the world that has recipes of its own
-(docs/ROADMAP.md, section 7.11). It is a gate when a player who has none of its recipes cannot
-reach a quest item, and when the MV factory takes at least MIN_CRAFTS crafts of its recipes.
-"""
-from checks.old_forms import GATES_TODAY
-from checks.factory import MACHINES, REST
+"""Crafting forms and what becomes unreachable without them."""
+from checks.form_types import FORMS as FORMS, GREGTECH_MACHINES as GREGTECH_MACHINES
+from checks.old_forms import GATES_TODAY, MV_FACTORY_GATES
+from checks.precision_machine_forms import MACHINE_FORMS as MACHINE_FORMS
+from checks.factory import MACHINES, REST, chance_crafts
 
 FACTORY_ITEMS = {*MACHINES, *REST}
-MV_FACTORY_GATES = {
-    "barrel mixing", "barrel solidifying", "blood altar", "botania alternation", "botania apothecary",
-    "botania pure daisy", "botania runic altar", "botania twig wand", "clamp kiln", "composting",
-    "create filling", "create item application", "crook", "crucible", "dripstone", "explosions",
-    "extended crafting", "falling anvil", "fan washing", "hammer", "heat sources", "lightning",
-    "mana pool", "mechanical crafting", "miniaturization", "pools", "precipitation", "sandpaper polishing",
-    "sequenced assembly", "sieve", "tree tap",
-}
-
-# Each form is the set of recipe types that belong to it.
-FORMS = {
-    "hammer": {"exnihilosequentia:crushing"},
-    "crook": {"exnihilosequentia:harvest"},
-    "crucible": {"exnihilosequentia:melting"},
-    "composting": {"exnihilosequentia:compost"},
-    "barrel solidifying": {"exnihilosequentia:solidifying"},
-    "falling anvil": {"lychee:block_crushing"},
-    "bender": {"gtceu:bender"},
-    "wiremill": {"gtceu:wiremill"},
-    "extruder": {"gtceu:extruder"},
-}
 
 # "An unusual craft must make something needed per machine or per circuit, not a one-off item"
 # (docs/ROADMAP.md, section 7). CLAUDE.md calls a craft that the factory needs once or twice a toll.
@@ -36,7 +12,7 @@ MIN_CRAFTS = 10
 
 def kinds_of(form):
     """The recipe types of a form, new or old."""
-    return FORMS.get(form) or GATES_TODAY[form]
+    return FORMS.get(form) or GREGTECH_MACHINES.get(form) or MACHINE_FORMS.get(form) or GATES_TODAY[form]
 
 
 def rules_without(reach, form):
@@ -55,8 +31,9 @@ def crafts_of(reach, form, crafts):
 
 
 def crafts_of_kinds(reach, kinds, crafts):
-    """How many crafts of the given recipe types a factory takes."""
-    return sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
+    """How many crafts of the given recipe types a factory takes. chance_crafts counts a type without a price."""
+    priced = sum(count for name, count in crafts.items() if reach.kinds.get(name) in kinds)
+    return priced + chance_crafts(reach, kinds, crafts)
 
 
 def lost_between(whole, cut, quest_keys):
@@ -69,6 +46,17 @@ def lost_quest_items(reach, form, quest_keys):
     return lost_between(reach.solver(reach.rules), reach.solver(rules_without(reach, form)), quest_keys)
 
 
+def machine_gate_items(reach, quest_keys):
+    """One quest item that each GregTech machine makes unreachable without its recipes."""
+    whole = reach.solver(reach.rules)
+    items = {}
+    for form in GREGTECH_MACHINES:
+        lost = lost_between(whole, reach.solver(rules_without(reach, form)), quest_keys)
+        if lost:
+            items[form] = lost[0]
+    return items
+
+
 def factory_gate_problems(without, form):
     if all(without.reaches(item) for item in FACTORY_ITEMS):
         yield f"the form {form} gates no MV factory item, because a player reaches them all without its recipes"
@@ -76,7 +64,7 @@ def factory_gate_problems(without, form):
 
 def lost_gate_problems(reach, quest_keys):
     whole = reach.solver(reach.rules)
-    for form in {**FORMS, **GATES_TODAY}:
+    for form in {**FORMS, **MACHINE_FORMS, **GATES_TODAY}:
         without = reach.solver(rules_without(reach, form))
         if not lost_between(whole, without, quest_keys):
             yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
@@ -87,14 +75,16 @@ def lost_gate_problems(reach, quest_keys):
 def form_problems(reach, crafts, quest_keys):
     """Report forms that gate no quest item or factory item, and new forms below MIN_CRAFTS."""
     yield from lost_gate_problems(reach, quest_keys)
-    for form in FORMS:
+    for form in {**FORMS, **MACHINE_FORMS}:
         count = crafts_of(reach, form, crafts)
         if count < MIN_CRAFTS:
             yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"
 
-
-def print_form_crafts(reach, crafts):
-    """Prints the crafts of each of the new forms that a factory takes, from the counts per recipe name."""
-    print("Crafts of each form of crafting (scripts/checks/forms.py):")
-    for form in FORMS:
-        print(f"  {form}: {crafts_of(reach, form, crafts):.0f} crafts")
+def machine_gate_problems(reach, crafts, quest_keys):
+    gated_items = machine_gate_items(reach, quest_keys)
+    for form in GREGTECH_MACHINES:
+        if form not in gated_items:
+            yield f"the form {form} gates no quest item, because a player reaches them all without its recipes"
+        count = crafts_of(reach, form, crafts)
+        if count < MIN_CRAFTS:
+            yield f"the MV factory takes {count:.0f} crafts of the form {form}, and a gate needs {MIN_CRAFTS}"

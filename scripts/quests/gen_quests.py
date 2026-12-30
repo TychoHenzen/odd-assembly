@@ -25,33 +25,7 @@ import prices  # noqa: E402
 import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from layout import layout_problems  # noqa: E402
-from quest_data import SHAPES, command  # noqa: E402
-
-
-SPAWN_EXPANSION_QUESTS = {
-    ("steam", "boiler"): "steam",
-    ("lv", "power"): "lv",
-    ("mv", "mv_power"): "mv",
-    ("hv", "stainless"): "hv",
-}
-
-
-def add_spawn_expansion_rewards(modules):
-    """Make each named tier reward grant its coins and expand the boundary in one claim."""
-    for (chapter, key), tier in SPAWN_EXPANSION_QUESTS.items():
-        if chapter not in modules:
-            continue
-        matching = [entry for entry in modules[chapter].QUESTS if entry["key"] == key]
-        if len(matching) != 1:
-            raise ValueError(f"{chapter}/{key}: expected one spawn expansion quest, found {len(matching)}")
-        quest = matching[0]
-        coin_rewards = [entry for entry in quest["rewards"]
-                        if entry["type"] == "item" and entry["item"].startswith("odd:")
-                        and entry["item"].endswith("_coin")]
-        if not coin_rewards:
-            raise ValueError(f"{chapter}/{key}: expected a generated coin reward")
-        quest["rewards"] = [entry for entry in quest["rewards"] if entry not in coin_rewards]
-        quest["rewards"].append(command(f"/execute as {{p}} run odd_spawn_claim {tier}"))
+from quest_data import SHAPES  # noqa: E402
 
 
 def qid(*parts):
@@ -274,7 +248,6 @@ def main(root):
     problems += find_problems(modules, exports)
     files = {}
     if not problems:
-        add_spawn_expansion_rewards(modules)
         files = {"data.snbt": book.BOOK, "chapter_groups.snbt": groups_snbt()}
         for index, (key, module) in enumerate(modules.items()):
             files[f"chapters/{key}.snbt"] = chapter_snbt(index, key, module)

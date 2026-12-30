@@ -57,9 +57,9 @@ QUESTS = [
                     "Failure: drops only fall while the chunk is loaded. The chunk controller is worth more here than "
                     "anywhere else, because this farm earns while you sleep."]),
     quest("boule", "The Boule", 0.75, 4, [item("gtceu:silicon_boule"), item("gtceu:silicon_wafer", 16)],
-          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump"],
-          text="The electric blast furnace pulls 32 silicon dust and eight seeds into a boule, which takes seven and a half "
-               "minutes at MV power. A cutter with water slices it into sixteen wafers. An LV cutter manages, slowly."),
+          after=["seeds", "lv/ebf", "miniature/core_stock", "mv/good_circuit", "mv/mv_pump", "mv/electrolyzer"],
+          text="The electric blast furnace pulls 32 silicon dust, eight seeds and electrolyzed silicon into a boule. "
+               "It takes seven and a half minutes at MV power. A cutter with water slices it into sixteen wafers."),
 
     # Light
     quest("photoresist", "Photoresist", 1.5, 8, item("odd:photoresist_bucket"), after=["steam/latex", "mv/aluminium"],
@@ -93,9 +93,10 @@ QUESTS = [
                     "wafers. Build a filter that can sound an alarm."],
               choice=[reward("minecraft:glowstone", 16), reward("create:spout", 1), reward("odd:photoresist_bucket", 2)]),
     gate("engraver", "Laser Engraver", 2.25, 14, item("gtceu:mv_laser_engraver"),
-         after=["develop", "mv/mv_emitter", "mv/plunger"],
+         after=["develop", "mv/mv_emitter", "mv/plunger", "mv/etched_rod"],
          text=["The engraver burns a circuit into a developed wafer through a coloured lens. The lens is not used up. "
-               "It takes an electric piston, and a piston takes a forged plunger from a smithing table.",
+               "It takes an electric piston, and a piston takes a forged plunger from a smithing table and an "
+               "etched rod from an alchemy array.",
                "Ground gems make the first lenses. Ruby from crushed granite is red, emerald from gravel with an iron mesh is "
                "green, sapphire from crushed diorite is blue and a diamond is light blue."]),
     quest("chips", "Your First Chips", 2.25, 16, [item("gtceu:ilc_chip", 8), item("gtceu:ram_chip", 4)], after=["engraver"],

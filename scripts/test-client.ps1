@@ -18,8 +18,13 @@ param(
     [string]$MultiplayerAddress = '',
     [switch]$SkipLock,
     [switch]$SpawnBoundary,
+    [switch]$SpawnBoundaryRestart,
     [string[]]$JvmArgs = @(),
-    [int]$TimeoutSeconds = 420,
+    # The run fails when the client log has not grown for this long while the game still runs. A
+    # slow load keeps writing lines, and a hung client does not.
+    [int]$StallSeconds = 300,
+    # An outer ceiling for the whole run, whatever the log does.
+    [int]$TimeoutSeconds = 1800,
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
     [int]$MaxMemoryMB = 4096,
     # A folder for the quest book frames. Without it no frame is taken.
@@ -30,7 +35,11 @@ param(
 
 $clientDir = Join-Path $RepoRoot '.run\client'
 New-Item -ItemType Directory -Force $clientDir | Out-Null
-Enter-GameLock -AlreadyHeld:$SkipLock
+if (-not $SkipLock) {
+    Enter-GameLock
+    # The game needs its heap and about 2 GB more for the JVM itself and the window.
+    Wait-FreeMemory ($MaxMemoryMB + 2048)
+}
 Copy-MainDownloads $clientDir
 Update-PackIndex
 $versions = Get-PackVersions
@@ -106,15 +115,17 @@ if (-not (Test-Path $options)) {
 
 $frameScripts = Join-Path $clientDir 'kubejs\client_scripts'
 $frameSources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'quest_*.js')
-$spawnBoundarySource = Join-Path $PSScriptRoot 'test-client\spawn_boundary.js'
+$spawnBoundarySources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'spawn_boundary*.js')
 $frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
 if ($SpawnBoundary) {
     New-Item -ItemType Directory -Force $frameScripts | Out-Null
-    Copy-Item $spawnBoundarySource -Destination $frameScripts
-    Remove-Item (Join-Path $clientDir 'screenshots\odd-spawn-*.png') -ErrorAction SilentlyContinue
+    $spawnBoundarySources | Copy-Item -Destination $frameScripts
+    if (-not $SpawnBoundaryRestart) {
+        Remove-Item (Join-Path $clientDir 'screenshots\odd-spawn-*.png') -ErrorAction SilentlyContinue
+    }
     if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
     $quickPlay += ' --width 1600 --height 900'
-    $goal = 'ODD_SPAWN_BOUNDARY DONE'
+    $goal = if ($SpawnBoundaryRestart) { 'ODD_SPAWN_BOUNDARY PERSISTED' } else { 'ODD_SPAWN_BOUNDARY DONE' }
 }
 if ($QuestFrames) {
     if (-not $quickPlay) { throw '-QuestFrames needs the world of a test-server.ps1 boot' }
@@ -153,6 +164,17 @@ $proc = Start-Process $java -ArgumentList '@java_args.txt' -WorkingDirectory $cl
 $null = $proc.Handle
 $watch = [System.Diagnostics.Stopwatch]::StartNew()
 $result = "FAIL: the client did not get to '$goal' in $TimeoutSeconds s"
+# The size is read through an open handle, because a file that another process writes can show an old
+# size in its directory entry.
+function Get-LogSize([string]$Path) {
+    try {
+        $stream = [System.IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite, Delete')
+        try { return $stream.Length } finally { $stream.Dispose() }
+    }
+    catch { return -1 }
+}
+$logSize = -1
+$lastGrowth = [System.Diagnostics.Stopwatch]::StartNew()
 try {
     while ($watch.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
         Start-Sleep -Seconds 2
@@ -169,12 +191,21 @@ try {
             $result = if ($crashed) { 'FAIL: the game crashed after it loaded' } else { "PASS: the client got to '$goal'" }
             break
         }
+        $size = Get-LogSize $logPath
+        if ($size -ne $logSize) { $logSize = $size; $lastGrowth.Restart() }
+        elseif ($lastGrowth.Elapsed.TotalSeconds -ge $StallSeconds) {
+            $result = "FAIL: the client log did not grow for $([int]$lastGrowth.Elapsed.TotalSeconds) s"; break
+        }
     }
 }
 finally {
     if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
     $frameSources | ForEach-Object { Remove-Item (Join-Path $frameScripts $_.Name) -Force -ErrorAction SilentlyContinue }
-    if ($SpawnBoundary) { Remove-Item (Join-Path $frameScripts 'spawn_boundary.js') -Force -ErrorAction SilentlyContinue }
+    if ($SpawnBoundary) {
+        foreach ($source in $spawnBoundarySources) {
+            Remove-Item (Join-Path $frameScripts $source.Name) -Force -ErrorAction SilentlyContinue
+        }
+    }
 }
 if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
@@ -182,7 +213,7 @@ if ($QuestFrames) {
     Write-Host "Copied $($frames.Count) frames to $QuestFrames"
     if ($frames.Count -ne 9 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 9 frames" }
 }
-if ($SpawnBoundary) {
+if ($SpawnBoundary -and -not $SpawnBoundaryRestart) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-spawn-*.png' -ErrorAction SilentlyContinue)
     Write-Host "Saved $($frames.Count) spawn wall frames in .run/client/screenshots"
     if ($frames.Count -ne 4 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 4 spawn wall frames" }

@@ -9,8 +9,6 @@
 
 param(
     [switch]$Clean,
-    [switch]$KeepAlive,
-    [switch]$SkipLock,
     [object[]]$Commands = @(),
     [int]$WaitSeconds = 330,
     [int]$CommandSeconds = 5,
@@ -23,7 +21,7 @@ param(
 $serverDir = Join-Path $RepoRoot '.run\server'
 if ($Clean -and (Test-Path $serverDir)) { Remove-Item -Recurse -Force $serverDir }
 New-Item -ItemType Directory -Force $serverDir | Out-Null
-Enter-GameLock -AlreadyHeld:$SkipLock
+Enter-GameLock
 Copy-MainDownloads $serverDir
 
 Update-PackIndex
@@ -102,7 +100,6 @@ $bootSeconds = [int]((Get-Date) - $started).TotalSeconds
 $exitedEarly = $proc.HasExited -and -not $reachedDone
 
 if ($reachedDone -and -not $proc.HasExited) {
-    Write-Host "PASS: server reached Done in about $bootSeconds s"
     foreach ($command in $Commands) {
         if ($command -is [scriptblock]) {
             $deadline = (Get-Date).AddSeconds($WaitSeconds)
@@ -111,17 +108,6 @@ if ($reachedDone -and -not $proc.HasExited) {
         }
         $proc.StandardInput.WriteLine($command)
         Start-Sleep -Seconds $CommandSeconds
-    }
-    if ($KeepAlive) {
-        Write-Host 'READY: dedicated server is waiting for the test client'
-        $inputTask = [Console]::In.ReadLineAsync()
-        while (-not $proc.HasExited) {
-            if ($inputTask.IsCompleted) {
-                if ($inputTask.Result -eq 'stop') { break }
-                $inputTask = [Console]::In.ReadLineAsync()
-            }
-            Start-Sleep -Seconds 1
-        }
     }
 }
 

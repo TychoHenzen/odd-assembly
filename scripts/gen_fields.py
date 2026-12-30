@@ -21,6 +21,9 @@ COIL = (("BWB", "WFW", "BWB"), ("W-W", "-F-", "W-W"), ("BWB", "WFW", "BWB"))
 # Four hulls around a wiring harness. The lid, floor, corners and posts tell the cores apart.
 CORE = (("CLC", "LLL", "CLC"), ("PHP", "HXH", "PHP"), ("CLC", "LLL", "CLC"))
 SHELL = (("WWW", "WWW", "WWW"), ("WWW", "WXW", "WWW"), ("WWW", "WWW", "WWW"))
+# The HV core: manasteel blocks round a hull at the top and the bottom, and HV hulls, HV casings and a
+# wiring harness in the middle layer.
+FIELD_CORE = (("MMM", "MHM", "MMM"), ("HEH", "EXE", "HEH"), ("MMM", "MHM", "MMM"))
 HULL, HARNESS = "gtceu:mv_machine_hull", "odd:wiring_harness"
 
 
@@ -35,6 +38,13 @@ def core(name, lid, corner, post, catalyst):
             "blocks": {"H": HULL, "X": HARNESS, "L": lid, "C": corner, "P": post}}
 
 
+def field_core():
+    """Four field cores from a casing of manasteel blocks around six HV hulls, four HV casings and a harness."""
+    return {"layers": FIELD_CORE, "ticks": 400, "catalyst": "odd:field_catalyst", "output": ("odd:field_core", 4),
+            "blocks": {"M": "botania:manasteel_block", "H": "gtceu:hv_machine_hull", "E": "gtceu:hv_machine_casing",
+                       "X": HARNESS}}
+
+
 def room(size, heart):
     return {"layers": SHELL, "ticks": 600, "catalyst": "odd:pocket_anchor",
             "output": (f"compactmachines:machine_{size}", 1), "blocks": {"W": "compactmachines:wall", "X": heart}}
@@ -46,14 +56,15 @@ FIELDS = {
         "blocks": {"W": "gtceu:steel_frame", "X": "minecraft:redstone_block"}},
     "cupronickel_coil": coil("cupronickel", "bronze", "gtceu:tin_alloy_ingot"),
     "kanthal_coil": coil("kanthal", "aluminium", "minecraft:copper_ingot"),
-    "forge_core": core("forge", "odd:clad_steel", "gtceu:steel_frame", "gtceu:steel_gearbox",
+    "forge_core": core("forge", "odd:packed_core_lid", "odd:canned_core_corner", "gtceu:steel_gearbox",
                        "gtceu:lv_electric_piston"),
-    "thermal_core": core("thermal", "odd:clad_steel", "gtceu:firebricks", "gtceu:cupronickel_coil_block",
-                         "minecraft:blaze_powder"),
-    "reaction_core": core("reaction", "create:fluid_tank", "botania:mana_glass", "gtceu:solid_machine_casing",
+    "thermal_core": core("thermal", "odd:packed_core_lid", "odd:canned_core_corner",
+                         "gtceu:cupronickel_coil_block", "minecraft:blaze_powder"),
+    "reaction_core": core("reaction", "odd:packed_core_lid", "odd:canned_core_corner", "gtceu:solid_machine_casing",
                           "bloodmagic:blankslate"),
-    "logic_core": core("logic", "minecraft:redstone_block", "ae2:quartz_glass", "computercraft:computer_normal",
+    "logic_core": core("logic", "odd:packed_core_lid", "odd:canned_core_corner", "computercraft:computer_normal",
                        "ae2:charged_certus_quartz_crystal"),
+    "field_core": field_core(),
     "machine_tiny": room("tiny", "minecraft:copper_block"),
     "machine_small": room("small", "minecraft:iron_block"),
     "machine_normal": room("normal", "minecraft:gold_block"),

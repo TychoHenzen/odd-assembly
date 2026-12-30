@@ -21,6 +21,9 @@ PROXY = 'compactcrafting:match_proxy{{field:{{center:{{X:{x},Y:101,Z:{z}}}}}}}'
 ROOMS = "execute in compactmachines:compact_world run "
 SKIPPED_FIELDS = ("miniaturized_frame", "machine_small", "machine_normal", "machine_large", "machine_giant",
                   "machine_maximum")
+# Each field site takes 16 blocks from x 4032, so the area of the group grows with every new field.
+FIELD_NAMES = [name for name in FIELDS if name not in SKIPPED_FIELDS]
+FIELDS_LAST_X = 4032 + 16 * len(FIELD_NAMES) - 1
 
 
 class Sites:
@@ -118,9 +121,9 @@ def chisel_site(sites, x, z):
 
 
 def fields(sites):
-    sites.add("fill 4032 98 4000 4143 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
-              "fill 4032 99 4000 4143 99 4015 minecraft:stone")
-    for index, name in enumerate(name for name in FIELDS if name not in SKIPPED_FIELDS):
+    sites.add(f"fill 4032 98 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
+              f"fill 4032 99 4000 {FIELDS_LAST_X} 99 4015 minecraft:stone")
+    for index, name in enumerate(FIELD_NAMES):
         field_site(sites, 4040 + 16 * index, 4008, name)
 
 
@@ -137,8 +140,12 @@ def station_site(sites, x, z):
                   f"setblock {at} 100 {z} minecraft:hopper[facing=down]")
         sites.chest(at, 99, z, [])
         sites.expect(at, 99, z, (product, 4))
-    # Stone on the other four sides of the fire, so that a slug cannot pop out sideways.
+    # Enclose the space above the fire so slugs cannot pop over the fire's side walls.
     sites.add(f"fill {x + 7} 100 {z - 1} {x + 9} 100 {z + 1} minecraft:stone",
+              f"fill {x + 7} 101 {z - 1} {x + 9} 102 {z - 1} minecraft:glass",
+              f"fill {x + 7} 101 {z + 1} {x + 9} 102 {z + 1} minecraft:glass",
+              f"fill {x + 7} 101 {z} {x + 7} 102 {z} minecraft:glass",
+              f"fill {x + 9} 101 {z} {x + 9} 102 {z} minecraft:glass",
               f"setblock {x + 8} 100 {z} minecraft:campfire[lit=true]")
     sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])
     sites.turtle(x + 8, 101, z, ["bake 4"])
@@ -175,6 +182,33 @@ def smithing_site(sites, x, z):
     # The plungers stay in the interface, whose storage holds the stock, because a hopper below an interface
     # takes everything that the network holds. Only the assembler can have made them.
     sites.expect(x, 102, z, ("odd:forged_plunger", 4), path="storage")
+
+
+# A fully charged manipulator holds 200000 AE.
+MANIPULATOR = 'ae2:entropy_manipulator{internalCurrentPower:200000.0d}'
+
+
+def ae2_sites(sites, x, z):
+    """AE2's three forms, each in its own place from x to x + 8. A hopper feeds a charger that sits
+    against a creative energy cell, and another hopper takes the charged redstone out. A turtle over a
+    pit of water drops a charged certus crystal, a redstone dust and a nether quartz in, and picks the
+    fluix up. A turtle with a pickaxe heats blocks of sky stone with a charged entropy manipulator."""
+    sites.chest(x, 106, z, [("minecraft:redstone", 4)])
+    sites.add(f"setblock {x} 105 {z} minecraft:hopper[facing=down]", f"setblock {x} 104 {z} ae2:charger",
+              f"setblock {x + 1} 104 {z} ae2:creative_energy_cell",
+              f"setblock {x} 103 {z} minecraft:hopper[facing=down]")
+    sites.chest(x, 102, z, [])
+    sites.expect(x, 102, z, ("appflux:charged_redstone", 4))
+    # The water sits in a pit of stone, so that no current carries the items away.
+    sites.add(f"fill {x + 3} 102 {z - 1} {x + 5} 103 {z + 1} minecraft:stone",
+              f"setblock {x + 4} 103 {z} minecraft:water")
+    sites.chest(x + 4, 105, z, [("ae2:charged_certus_quartz_crystal", 4), ("minecraft:redstone", 4),
+                                ("minecraft:quartz", 4)])
+    sites.turtle(x + 4, 104, z, ["soak 4"])
+    sites.expect(x + 4, 105, z, ("ae2:fluix_crystal", 8))
+    sites.chest(x + 8, 105, z, [(MANIPULATOR, 1), ("ae2:sky_stone_block", 4)])
+    sites.turtle(x + 8, 104, z, ["heat 4"], pickaxe=True)
+    sites.expect(x + 8, 105, z, ("ae2:smooth_sky_stone_block", 4))
 
 
 def world(sites):
@@ -229,6 +263,7 @@ def world(sites):
     chisel_site(sites, 4092, 4011)
     station_site(sites, 4034, 4012)
     smithing_site(sites, 4050, 4013)
+    ae2_sites(sites, 4054, 4013)
     room(sites)
 
 
@@ -273,7 +308,7 @@ GROUND = {
               ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
-GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, "4032 4000 4143 4015"),
+GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),
           "world": (world, "4032 4000 4095 4015")}
 
 

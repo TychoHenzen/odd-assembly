@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 'codex/53-wall-in-the-spawn-chunk-and-push-the-walls-out-with-ea']
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
         run: python scripts/test_checks.py
 
       - name: Check the syntax of the KubeJS scripts
-        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' 'scripts/test-client/*.js' | xargs -0 -n1 node --check
+        run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' | xargs -0 -n1 node --check
 
       - name: Check the syntax of the turtle programs
         run: |
@@ -54,7 +54,8 @@ jobs:
   server-boot:
     name: Server boot and recipe checks
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Leave room for the separately bounded dedicated survival test after the ordinary checks.
+    timeout-minutes: 75
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -133,7 +134,9 @@ jobs:
           xvfb-run -a pwsh -File scripts/test-client.ps1 -PrismDir "$PWD/.run/prism"
 
       - name: Check recipes and progression
-        run: python scripts/check_pack.py
+        run: |
+          python scripts/check_pack.py
+          python scripts/check_pack.py --factory
 
       - name: Run the tests that need a fresh export
         run: python scripts/test_checks.py
@@ -179,34 +182,9 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
 
-  spawn-boundary:
-    name: Spawn boundary on a dedicated server
-    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/53-wall-in-the-spawn-chunk-and-push-the-walls-out-with-ea'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Java
-        id: java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: 1.25.0
-          cache: false
-
-      - name: Install packwiz
-        run: |
-          go install github.com/packwiz/packwiz@170b22d78595
-          go env GOPATH | sed 's|$|/bin|' >> "$GITHUB_PATH"
-
-      - name: Verify the spawn boundary with a survival client
+      - name: Verify the spawn boundary on a dedicated server
+        timeout-minutes: 45
+        if: hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
         shell: pwsh
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
@@ -214,13 +192,14 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           pwsh -File scripts/install-test-client.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pwsh -File scripts/test-spawn-boundary.ps1
 
-      - name: Upload spawn boundary evidence
-        if: always()
+      - name: Upload dedicated spawn boundary evidence
+        if: always() && hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: spawn-boundary-evidence
+          name: spawn-boundary-evidence-${{ github.sha }}
           path: |
             .run/spawn-boundary
             .run/server/logs
@@ -229,7 +208,6 @@ jobs:
             .run/client/crash-reports
             .run/client/screenshots
           include-hidden-files: true
-          if-no-files-found: ignore
 
   actionlint:
     name: GitHub Actions lint

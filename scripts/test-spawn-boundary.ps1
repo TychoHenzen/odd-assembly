@@ -3,10 +3,11 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $runRoot = Join-Path $repoRoot '.run'
 $evidenceDir = Join-Path $runRoot 'spawn-boundary'
 $serverDir = Join-Path $runRoot 'server'
-$serverLog = Join-Path $serverDir 'logs\latest.log'
+$serverLog = Join-Path $serverDir 'logs/latest.log'
+$probeLog = Join-Path $serverDir 'logs/kubejs/server.log'
+$clientLog = Join-Path $runRoot 'client/logs/kubejs/client.log'
+$marker = Join-Path $serverDir 'odd-spawn-probe.json'
 $assertions = [System.Collections.Generic.List[string]]::new()
-$serverProcess = $null
-. (Join-Path $PSScriptRoot 'common.ps1')
 
 New-Item -ItemType Directory -Force $evidenceDir | Out-Null
 Remove-Item (Join-Path $evidenceDir '*') -Force -ErrorAction SilentlyContinue
@@ -16,68 +17,151 @@ function Save-Results {
     [System.IO.File]::WriteAllLines($path, $assertions, [System.Text.UTF8Encoding]::new($false))
 }
 
+function Has-Marker([string]$Path, [string]$Text) {
+    return (Test-Path -LiteralPath $Path) -and (
+        Select-String -LiteralPath $Path -SimpleMatch $Text -Quiet
+    )
+}
+
 function Assert-Result([string]$Name, [bool]$Passed, [string]$Details) {
     $state = if ($Passed) { 'PASS' } else { 'FAIL' }
     $line = "$state $Name - $Details"
     $assertions.Add($line)
     Write-Host $line
     Save-Results
-    if (-not $Passed) { throw $line }
+
 }
 
-function Start-Server {
-    $powerShell = (Get-Command pwsh).Source
-    $startInfo = [System.Diagnostics.ProcessStartInfo]::new()
-    $startInfo.FileName = $powerShell
-    $startInfo.WorkingDirectory = $repoRoot
-    $startInfo.UseShellExecute = $false
-    $startInfo.RedirectStandardInput = $true
-    $startInfo.ArgumentList.Add('-File')
-    $startInfo.ArgumentList.Add((Join-Path $PSScriptRoot 'test-server.ps1'))
-    $startInfo.ArgumentList.Add('-Clean')
-    $startInfo.ArgumentList.Add('-KeepAlive')
-    $startInfo.ArgumentList.Add('-SkipLock')
-    $startInfo.ArgumentList.Add('-MaxMemoryMB')
-    $startInfo.ArgumentList.Add('5120')
-    $process = [System.Diagnostics.Process]::new()
-    $process.StartInfo = $startInfo
-    $process.Start() | Out-Null
-    return $process
+function Copy-ProbeEvidence([string]$Phase) {
+    $target = Join-Path $evidenceDir $Phase
+    New-Item -ItemType Directory -Force $target | Out-Null
+    $logs = @{
+        'server-latest.log' = $serverLog
+        'server-kubejs.log' = $probeLog
+        'client-kubejs.log' = $clientLog
+    }
+    foreach ($name in $logs.Keys) {
+        if (Test-Path -LiteralPath $logs[$name]) {
+            Copy-Item -LiteralPath $logs[$name] -Destination (Join-Path $target $name)
+        }
+    }
+    Copy-Item -LiteralPath (Join-Path $evidenceDir 'assertions.txt') -Destination $target
+}
+
+# test-server owns the game lock and invokes its command probe only after
+# the dedicated server reaches Done. Capture launch failures so the server
+# is allowed to finish its shutdown path.
+$probe = @{
+    ran = $false; exitCode = -1; error = ''
+    mode = 'odd-spawn-probe-v1'; restart = $false; clientTimeout = 500
+}
+$clientArgs = @(
+    '-a', 'pwsh', '-File', (Join-Path $PSScriptRoot 'test-client.ps1')
+    '-PrismDir', (Join-Path $repoRoot '.run/prism')
+    '-MultiplayerAddress', '127.0.0.1:25565', '-SpawnBoundary', '-SkipLock'
+)
+$play = {
+    $probe.ran = $true
+    try {
+        $token = ConvertTo-Json -InputObject $probe.mode -Compress
+        Set-Content -LiteralPath $marker -Value $token -Encoding utf8NoBOM
+        $xvfb = (Get-Command xvfb-run -ErrorAction Stop).Source
+        $argsForRun = $clientArgs + @('-TimeoutSeconds', [string]$probe.clientTimeout)
+        if ($probe.restart) { $argsForRun += '-SpawnBoundaryRestart' }
+        & $xvfb @argsForRun | Out-Host
+        $probe.exitCode = $LASTEXITCODE
+    }
+    catch {
+        $probe.error = $_.Exception.Message
+    }
+    finally {
+        Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
+    }
+    # The callback has finished; don't rerun it in the server polling loop.
+    return $true
 }
 
 try {
-    Enter-GameLock
-    $serverProcess = Start-Server
-    $ready = $false
-    while (-not $ready -and -not $serverProcess.HasExited) {
-        Start-Sleep -Seconds 2
-        $ready = (Test-Path $serverLog) -and (Select-String -Path $serverLog -Pattern 'Done \(\d' -Quiet)
-    }
-    Assert-Result 'DEDICATED_SERVER_READY' $ready 'fresh server reached Done and remains running'
-
-    & (Get-Command xvfb-run).Source -a pwsh -File (Join-Path $PSScriptRoot 'test-client.ps1') `
-        -PrismDir (Join-Path $repoRoot '.run/prism') -MultiplayerAddress '127.0.0.1:25565' -SpawnBoundary -SkipLock
-    Assert-Result 'SURVIVAL_CLIENT_CONNECTED' ($LASTEXITCODE -eq 0) 'offline client connected to the dedicated server'
+    & (Join-Path $PSScriptRoot 'test-server.ps1') -Clean -Commands @($play) -TimeoutSeconds 500 -MaxMemoryMB 5120
+    $serverExit = $LASTEXITCODE
+    Assert-Result 'DEDICATED_SERVER_READY' $probe.ran 'fresh dedicated server reached Done before starting the client'
 
     $joined = Select-String -Path $serverLog -Pattern 'OddTester joined the game' -Quiet
     $operatorsPath = Join-Path $serverDir 'ops.json'
     $operators = if (Test-Path $operatorsPath) { @(Get-Content $operatorsPath -Raw | ConvertFrom-Json) } else { @() }
     $notOperator = -not ($operators | Where-Object { $_.name -eq 'OddTester' })
-    Assert-Result 'NON_OPERATOR_JOINED' ($joined -and $notOperator) `
-        'server log confirms the offline survival player joined and ops.json does not grant operator status'
+    Assert-Result 'NON_OPERATOR_JOINED' ($joined -and $notOperator) 'server confirmed the non-operator player joined'
+    Assert-Result 'INSIDE_SURVIVAL_ACTIONS' $(
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS inside placement and mining'
+    ) 'server observed a real survival placement and break inside'
+    Assert-Result 'OUTSIDE_SURVIVAL_ACTIONS_DENIED' $(
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS outside placement and mining'
+    ) 'server observed no placement and preserved a non-wall dirt sample outside'
+    Assert-Result 'STEAM_REWARD' $(
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS steam claimed'
+    ) 'the player claimed Steam Power, received the coins, and 1 chunk became 9'
+    Assert-Result 'LV_REWARD' $(
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PASS lv claimed'
+    ) 'the player claimed LV Power, received the coins, and 9 chunks became 25'
+    Assert-Result 'FORMER_WALL_SURVIVAL_ACTIONS' $(
+        Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS former placement and mining'
+    ) 'non-operator survival actions worked on the formerly walled line'
+    Assert-Result 'SPAWN_PRESERVATION' $(
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS steam platform, boiler and void') -and
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS lv platform, boiler and void')
+    ) 'original platform sample, real boiler and sampled void kept through Steam and LV'
+    Assert-Result 'GAMEPLAY_PROBE_DONE' $(
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY DONE'
+    ) 'the client finished all gameplay checks'
 
-    $serverProcess.StandardInput.WriteLine('stop')
-    $serverProcess.WaitForExit()
-    Assert-Result 'DEDICATED_SERVER_CLEAN_EXIT' ($serverProcess.ExitCode -eq 0) "test-server exited with code $($serverProcess.ExitCode)"
+    $visual = (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY READY') -and
+        -not (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY VISUAL FAIL')
+    $names = @('north', 'south', 'east', 'west')
+    $missing = @($names | Where-Object {
+        $path = Join-Path $runRoot "client/screenshots/odd-spawn-$_.png"
+        -not (Test-Path -LiteralPath $path -PathType Leaf)
+    })
+    Assert-Result 'SPAWN_WALL_FRAMES_SAVED' ($visual -and $missing.Count -eq 0) (
+        "visual marker=$visual; missing frames: $($missing -join ', ')"
+    )
+    Assert-Result 'CLIENT_CLEAN_EXIT' ($probe.exitCode -eq 0) "client exited $($probe.exitCode) $($probe.error)"
+    Assert-Result 'DEDICATED_SERVER_CLEAN_EXIT' ($serverExit -eq 0) "test-server exited with code $serverExit"
+    Copy-ProbeEvidence 'initial'
+    if ($assertions -match '^FAIL ') { throw 'Initial spawn checks failed; see assertions.txt' }
+
+    $balance = Select-String -LiteralPath $clientLog -Pattern 'ODD_SPAWN_BOUNDARY BALANCE (\d+) (\d+)' |
+        Select-Object -Last 1
+    $worldSave = Join-Path $serverDir 'world/level.dat'
+    if (-not $balance -or -not (Test-Path -LiteralPath $worldSave -PathType Leaf)) {
+        throw 'Missing first-run coin balance or saved world; restart was not verified'
+    }
+    $probe.mode = @(
+        'odd-spawn-probe-restart-v1',
+        [int]$balance.Matches[0].Groups[1].Value,
+        [int]$balance.Matches[0].Groups[2].Value
+    )
+    $probe.restart = $true
+    $probe.clientTimeout = 400
+    $probe.ran = $false
+    $probe.exitCode = -1
+    $probe.error = ''
+    # Deliberately omit -Clean and use the exact same server directory.
+    & (Join-Path $PSScriptRoot 'test-server.ps1') -Commands @($play) -TimeoutSeconds 360 -MaxMemoryMB 5120
+    $restartExit = $LASTEXITCODE
+    Assert-Result 'RESTART_SERVER_BOUNDARY' $(
+        $probe.ran -and (Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS saved server boundary level 2')
+    ) 'the saved world still has the LV 25-chunk server footprint'
+    Assert-Result 'RESTART_NO_DUPLICATE_REWARDS' $(
+        Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY PERSISTED 25 chunks; repeat claims paid no coins'
+    ) 'the same non-operator still has the original claimed rewards and coins'
+    Assert-Result 'RESTART_CLEAN_EXITS' ($restartExit -eq 0 -and $probe.exitCode -eq 0) (
+        "restart server=$restartExit, client=$($probe.exitCode) $($probe.error)"
+    )
+    Copy-ProbeEvidence 'restart'
+    if ($assertions -match '^FAIL ') { throw 'Restart verification failed; see assertions.txt' }
 }
 catch {
     Write-Host "FAIL: $($_.Exception.Message)"
     Save-Results
     throw
-}
-finally {
-    if ($serverProcess -and -not $serverProcess.HasExited) {
-        $serverProcess.StandardInput.WriteLine('stop')
-        $serverProcess.WaitForExit()
-    }
 }

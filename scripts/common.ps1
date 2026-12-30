@@ -62,8 +62,7 @@ function Initialize-Bootstrap {
     }
 }
 
-function Enter-GameLock([switch]$AlreadyHeld) {
-    if ($AlreadyHeld) { return }
+function Enter-GameLock {
     # Two games at once would share a port and run this machine out of memory, and worktrees
     # build in parallel. The lock ends with this PowerShell process.
     $script:gameLock = New-Object System.Threading.Mutex($false, 'Global\OddAssemblyGame')
@@ -76,6 +75,34 @@ function Enter-GameLock([switch]$AlreadyHeld) {
     }
     catch [System.Threading.AbandonedMutexException] {
         # Its owner died, and the lock is ours now.
+    }
+}
+
+function Wait-FreeMemory([int]$NeededMB) {
+    # A game that starts with too little free memory pages to disk and loads many times slower,
+    # which looks like a hang. This waits for the other programs to give memory back, and says
+    # BUSY, as Enter-GameLock does, when they do not.
+    $inGB = { param($mb) ($mb / 1024).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture) }
+    $deadline = (Get-Date).AddMinutes(15)
+    $announced = $false
+    while ($true) {
+        if (Test-Path '/proc/meminfo') {
+            $available = Select-String -Path '/proc/meminfo' -Pattern '^MemAvailable:\s+(\d+)\s+kB$'
+            if (-not $available) { throw '/proc/meminfo has no MemAvailable value' }
+            $freeMB = [double]$available.Matches[0].Groups[1].Value / 1024
+        }
+        else {
+            $freeMB = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024
+        }
+        if ($freeMB -ge $NeededMB) { return }
+        if ((Get-Date) -ge $deadline) {
+            throw "BUSY: only $(& $inGB $freeMB) GB of memory is free and the client needs about $(& $inGB $NeededMB) GB. Nothing was tested. Run this again."
+        }
+        if (-not $announced) {
+            Write-Host "Only $(& $inGB $freeMB) GB of memory is free and the client needs about $(& $inGB $NeededMB) GB. Waiting for it, for at most 15 minutes."
+            $announced = $true
+        }
+        Start-Sleep -Seconds 10
     }
 }
 

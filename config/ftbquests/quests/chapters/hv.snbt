@@ -5,7 +5,7 @@
 	group: "55BB643D9357B238"
 	icon: "gtceu:hv_machine_hull"
 	id: "344CDFC156790F28"
-	order_index: 12
+	order_index: 13
 	quest_links: [ ]
 	quests: [
 		{
@@ -21,10 +21,42 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["6130F0CE0D0BD231" "62144FA904A77786" "1C3EEF27B35FBA08" "4E04E8E9E5E420F4" "12CBFD035B785BA3"]
+			description: ["The HV emitter takes seasonal runes, gold cables and HV circuits. Make the runes on the runic altar with the turtle program runes. HV circuits start with a plastic board; feed the ingredients into the blood altar with pipes to make reinforced slates for those boards. The assembler finishes the emitter."]
+			id: "04BC84CB14DC9B8C"
+			rewards: [{ id: "252FC0086A9297A4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1C9202E42258D5E7", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "3416E9747AA157A2", item: "gtceu:hv_emitter", type: "item" }]
+			title: "HV Emitter"
+			x: 11.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["53F9B1F2A490070D" "62144FA904A77786"]
+			description: ["A chemical reactor or large chemical reactor makes two boards from polyethylene plates, copper foils, sulfuric acid and a reinforced slate. Keep the altar supplied with pipes, and route the boards out of the reactor into your circuit line."]
+			id: "1C3EEF27B35FBA08"
+			rewards: [{ count: 5, id: "19D1F01ACA346B2D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "48C58FC0BC35AF65", item: "gtceu:plastic_circuit_board", type: "item" }]
+			title: "Plastic Circuit Board"
+			x: 10.5d
+			y: 9.25d
+		}
+		{
+			dependencies: ["53F9B1F2A490070D"]
+			description: ["Drop bare gold wire into a one-block-deep pool of liquid polyethylene. Each wire soaks for two seconds and comes out as gold cable, the cable of HV machines. A bucket treats about eight wires." "" "A turtle running dip gold or a Create spout can keep the pool supplied. The bucket comes from the same polyethylene that GregTech makes for the rest of the tier."]
+			id: "7C0E7B59E9389CBD"
+			optional: true
+			rewards: [{ count: 2, id: "0113041AB4A0F382", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "diamond"
+			tasks: [{ id: "0AD7E6DDAC2CD590", item: "gtceu:gold_single_cable", type: "item" }]
+			title: "Gold Cable"
+			x: 8.0d
+			y: 9.75d
+		}
+		{
 			dependencies: ["148CF903A222AD9E"]
-			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines."]
+			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines. Claim either coin reward to open a 9-by-9 chunk building area."]
 			id: "4C4CB97483A98CC7"
-			rewards: [{ command: "/execute as {p} run odd_spawn_claim hv", elevate_perms: true, id: "143654CE9E56465B", type: "command" }]
+			rewards: [{ count: 2, id: "143654CE9E56465B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "5B86DA815DD3A9A5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "0F34C36F534951B8", item: "gtceu:stainless_steel_ingot", type: "item" }]
 			title: "Stainless Steel"
 			x: 0.0d
@@ -54,7 +86,7 @@
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B"]
 			description: ["The forming press of this tier runs at 480 EU per tick, and it is the only one that can press the coin of HV. Its piston is the part that takes a motor." "" "Keep the coin mold in its slot. The press never uses the mold up."]
 			id: "4D8FE9AB7EA02656"
-			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 7, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "45C7D29AFB2A82CC", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "3323DF28E25515B9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "74827B5732EC00DD", item: "gtceu:hv_forming_press", type: "item" }]
 			title: "HV Forming Press"
 			x: 10.5d
@@ -64,7 +96,7 @@
 			dependencies: ["170AAE7D05D29AB9" "710B7921E3B55A6B" "3E5AB71FA5DB5760"]
 			description: ["It takes two conveyor modules and two robot arms, and every one of them is built around HV motors. The assembler makes the storage component of a 16k cell, which runs at 480 EU per tick, and so it cannot be an MV one." "" "Most HV parts have an assembler recipe that saves material, the same as at MV."]
 			id: "00823EB9D6991B7F"
-			rewards: [{ id: "5C8E27268173303E", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { id: "38701ABFCC1A8B9B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "5C8E27268173303E", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 2, id: "38701ABFCC1A8B9B", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "528F94F3A5A711C9", item: "gtceu:hv_assembler", type: "item" }]
 			title: "HV Assembler"
 			x: 7.5d
@@ -74,7 +106,7 @@
 			dependencies: ["4C4CB97483A98CC7" "148CF903A222AD9E"]
 			description: ["Every HV robot arm and every HV conveyor module takes one HV mechanism, and in the arm it takes the place of one gold cable. The assembler below needs both parts." "" "Start with a stainless steel plate. Deployers add a small stainless steel gear, a small steel spring (GregTech has no stainless one) and a gold cable, and then a press closes it. The part goes through all of this three times, one more than at MV." "" "To automate it, take the line of three deployers and a press from the MV mechanism. Put a pattern provider next to the first deployer's belt so that it hands out plates, let the belt bring the part back to the first deployer until it has been round three times, and let a funnel with a filter take the finished mechanisms off."]
 			id: "3E5AB71FA5DB5760"
-			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "1404B188EBE8881D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "30C5CE424AA0B2D4", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "46BFE4215D5047F4", item: "odd:hv_mechanism", type: "item" }]
@@ -121,11 +153,45 @@
 			dependencies: ["4D8FE9AB7EA02656"]
 			description: ["The HV forming press and the coin mold press 14 stainless steel plates into one coin. Ten aluminium coins are worth one of these, and an ATM changes one for the other, so a coin costs about what the aluminium behind it costs." "" "These coins buy the goods of the new shop chapter, Shop: High Voltage. A quest there opens once you have made the item yourself."]
 			id: "735F961825C32F87"
-			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "2302C54B0688CBB5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "4925B9B235530B35", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2B30F38E86FACDC6", item: "odd:stainless_steel_coin", type: "item" }]
 			title: "Stainless Steel Coin"
 			x: 12.5d
 			y: 1.5d
+		}
+		{
+			dependencies: ["170AAE7D05D29AB9" "37FE44D4EED11E54" "4DF03256270DF3B1"]
+			description: ["Combination crafting is the first craft that fuses a Botania and a Blood Magic material. Build a crafting core, put pedestals around it, and lay a manasteel ingot on the core. A mana pearl and a reinforced slate go on two pedestals. The core fuses the three into one field catalyst." "" "The core uses 51200 Forge Energy, 512 per tick. An MV GregTech cable that touches it gives that, because GregTech turns its EU into FE on the cable itself. To automate it, point a hopper into the core and one into each pedestal, and put a third hopper under the core to carry the catalyst away. Each catalyst starts one field, so one set of the three items makes four cores."]
+			id: "7D93912F8DDBB904"
+			rewards: [{ count: 6, id: "249C35D43E5A8EA2", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "1C9D5FD8D295166D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 4L, id: "3EFC7EA8CC889F20", item: "odd:field_catalyst", type: "item" }]
+			title: "Field Catalyst"
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7D93912F8DDBB904"]
+			description: ["Manasteel blocks make the casing of a 3x3x3 field, and its middle holds six HV hulls, four HV casings and a wiring harness. Throw a field catalyst into the field. It shrinks and drops four field cores." "" "Make the catalysts without a player too: hoppers that point into the crafting core and into each of its pedestals keep them stocked, and a hopper under the core carries the catalyst away." "" "A turtle runs this field like the cores of MV. Put the blocks and the catalysts in its chest and type field field_core. Add a number, as in field field_core 5, to stop after five fields. The turtle builds the layout itself and picks up the cores, with no player online."]
+			id: "2750D57A24EE2710"
+			rewards: [{ id: "3BF8882D0D98F8CB", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 9, id: "5E3B879C7FCD3923", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "A field generator should come from a field"
+			tasks: [{ count: 4L, id: "2800C08F3B799BC0", item: "odd:field_core", type: "item" }]
+			title: "Field Core"
+			x: 9.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D" "1C3EEF27B35FBA08"]
+			description: ["Every field generator from HV up takes one field core, and an assembler makes it. The EV generator and every one above it take a core too, so a factory needs dozens of them, and the field of the quest before this one is what to automate first." "" "No crafting grid has a cell left for the core, so the hand recipes are gone."]
+			hide_dependency_lines: true
+			id: "031786B2D085A0D3"
+			rewards: [{ count: 9, id: "751717C64A755C40", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "0A6D457B8DFE7246", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "0D39202DC3D925CD", item: "gtceu:hv_field_generator", type: "item" }]
+			title: "HV Field Generator"
+			x: 11.5d
+			y: 5.5d
 		}
 	]
 	title: "7. High Voltage"

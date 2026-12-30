@@ -1,77 +1,80 @@
-// Test-only client capture for the spawn wall check in test-spawn-boundary.ps1.
-
-const Minecraft = Java.loadClass('net.minecraft.client.Minecraft');
-const BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
-const BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
-const Screenshot = Java.loadClass('net.minecraft.client.Screenshot');
-const directions = [
-    {name: 'south', yaw: 0},
-    {name: 'west', yaw: 90},
-    {name: 'north', yaw: 180},
-    {name: 'east', yaw: -90},
-];
-const state = {ticks: 0, index: 0, started: false, capturing: false, failed: false};
+// Test-only orchestration for test-spawn-boundary.ps1.
+const probeChannel = 'odd_spawn_probe';
+const state = {ticks: 0, failed: false, started: false};
 
 function log(message) {
     console.info('ODD_SPAWN_BOUNDARY ' + message);
 }
 
-function tick() {
-    if (state.failed || !Client.player || !Client.level) return;
-    state.ticks++;
-    if (state.ticks < 200) return;
-
-    try {
-        const player = Client.player;
-        const chunkX = Math.floor(player.getX() / 16);
-        const chunkZ = Math.floor(player.getZ() / 16);
-        const y = Math.floor(player.getY());
-        const samples = [
-            new BlockPos(chunkX * 16 + 8, y, (chunkZ + 1) * 16),
-            new BlockPos(chunkX * 16 - 1, y, chunkZ * 16 + 8),
-            new BlockPos(chunkX * 16 + 8, y, chunkZ * 16 - 1),
-            new BlockPos((chunkX + 1) * 16, y, chunkZ * 16 + 8),
-        ];
-        for (let index = 0; index < samples.length; index++) {
-            const block = String(BuiltInRegistries.BLOCK.getKey(
-                Client.level.getBlockState(samples[index]).getBlock()));
-            if (!block.includes('compactmachines:wall')) {
-                state.failed = true;
-                log(`FAILED ${directions[index].name} edge is ${block}`);
-                return;
-            }
-        }
-
-        if (!state.started) {
-            state.started = true;
-            state.originalYaw = player.getYRot();
-            state.originalPitch = player.getXRot();
-            state.nextCapture = state.ticks;
-            log('PASS all four spawn chunk edges contain Compact Machines walls');
-        }
-        if (state.capturing || state.ticks < state.nextCapture) return;
-
-        const direction = directions[state.index];
-        state.capturing = true;
-        player.setYRot(direction.yaw);
-        player.setXRot(0);
-        const minecraft = Minecraft.getInstance();
-        Screenshot.grab(minecraft.gameDirectory, `odd-spawn-${direction.name}.png`,
-            minecraft.getMainRenderTarget(), () => {
-                state.index++;
-                state.capturing = false;
-                if (state.index === directions.length) {
-                    player.setYRot(state.originalYaw);
-                    player.setXRot(state.originalPitch);
-                    log('DONE four player-view frames saved');
-                } else {
-                    state.nextCapture = state.ticks + 40;
-                }
-            });
-    } catch (error) {
-        state.failed = true;
-        log(`FAILED ${error}`);
-    }
+function send(player, stage) {
+    player.sendData(probeChannel, {stage: stage});
 }
 
-ClientEvents.tick(tick);
+function fail(error) {
+    state.failed = true;
+    log('FAILED ' + error);
+}
+
+global.oddSpawnClient = {
+    log: log, send: send, ticks: () => state.ticks,
+};
+
+NetworkEvents.dataReceived(probeChannel, event => {
+    const stage = String(event.data.getString('stage'));
+    if (stage === 'failed') return fail('server refused the probe stage');
+    if (stage === 'restart-origin') {
+        return global.oddSpawnRestart.receive(event.data);
+    }
+    if (stage === 'origin') {
+        return global.oddSpawnGeometry.useServerOrigin(event.data);
+    }
+    if (stage === 'world-checked') return log('DONE 1 to 9 to 25 via claims');
+    if (['inside', 'outside', 'former', 'former-mine'].includes(stage)) {
+        global.oddSpawnActions.receive(stage, event.data);
+    }
+});
+
+function start(player) {
+    state.started = true;
+    send(player, 'start');
+}
+
+function advance(player) {
+    const restart = global.oddSpawnRestart;
+    if (restart.requested()) return restart.advance(player, state.ticks);
+    return advanceInitial(player);
+}
+
+function advanceInitial(player) {
+    const views = global.oddSpawnViews, actions = global.oddSpawnActions;
+    if (!views.done()) return views.advance(player, state.ticks);
+    if (!state.started) return start(player);
+    if (!actions.done() || actions.pending()) {
+        return actions.advance(player, state.ticks);
+    }
+    global.oddSpawnRewards.advance(player);
+}
+
+function inspect(event) {
+    if (state.ticks === 1) log('TRACE first in-world tick');
+    if (state.ticks !== 200) return;
+    global.oddSpawnGeometry.captureOrigin(event.getPlayer(), event.getLevel());
+    send(event.getPlayer(), 'survey');
+}
+
+function surveyed() {
+    if (global.oddSpawnGeometry.surveyed()) return true;
+    if (state.ticks >= 360) fail('no authoritative origin from server');
+    return false;
+}
+
+ClientEvents.tick(event => {
+    if (state.failed) return;
+    if (++state.ticks > 14000) return fail('spawn evidence timed out');
+    try {
+        inspect(event);
+        if (state.ticks >= 200 && surveyed()) advance(event.getPlayer());
+    } catch (error) {
+        fail(error);
+    }
+});
