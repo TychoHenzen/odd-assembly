@@ -117,12 +117,25 @@ try {
     $visual = (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY READY') -and
         -not (Has-Marker $clientLog 'ODD_SPAWN_BOUNDARY VISUAL FAIL')
     $names = @('north', 'south', 'east', 'west')
+    $framesDir = Join-Path $runRoot 'client/screenshots'
     $missing = @($names | Where-Object {
-        $path = Join-Path $runRoot "client/screenshots/odd-spawn-$_.png"
-        -not (Test-Path -LiteralPath $path -PathType Leaf)
+        -not (Test-Path -LiteralPath (Join-Path $framesDir "odd-spawn-$_.png") -PathType Leaf)
     })
-    Assert-Result 'SPAWN_WALL_FRAMES_SAVED' ($visual -and $missing.Count -eq 0) (
-        "visual marker=$visual; missing frames: $($missing -join ', ')"
+    $angles = @($names | Where-Object {
+        Has-Marker $clientLog "ODD_SPAWN_BOUNDARY FRAME odd-spawn-$_.png expected="
+    })
+    $distinct = $false
+    if ($visual -and $missing.Count -eq 0 -and $angles.Count -eq 4) {
+        $java = Join-Path $env:JAVA17_HOME 'bin/java'
+        try {
+            & $java '-Djava.awt.headless=true' (Join-Path $PSScriptRoot 'SpawnFrameDistinct.java') $framesDir
+            $distinct = $LASTEXITCODE -eq 0
+        } catch {
+            Write-Host "Frame comparison failed: $_"
+        }
+    }
+    Assert-Result 'SPAWN_WALL_FRAMES_SAVED' ($visual -and $distinct) (
+        "visual=$visual; camera angles=$($angles.Count); distinct=$distinct; missing=$($missing -join ', ')"
     )
     Assert-Result 'CLIENT_CLEAN_EXIT' ($probe.exitCode -eq 0) "client exited $($probe.exitCode) $($probe.error)"
     Assert-Result 'DEDICATED_SERVER_CLEAN_EXIT' ($serverExit -eq 0) "test-server exited with code $serverExit"
