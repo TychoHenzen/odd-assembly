@@ -118,12 +118,13 @@ NetworkEvents.dataReceived(channel, event => {
     if (!player || String(player.name.string) !== 'OddTester' ||
         player.hasPermissions(2) || player.isCreative() ||
         player.isSpectator()) return;
+    let input, stage;
     try {
-        const input = JSON.parse(String(JsonIO.readString('odd-legacy.json')));
+        input = JSON.parse(String(JsonIO.readString('odd-legacy.json')));
         if (!Array.isArray(input) || !modes[input[0]]) {
             throw new Error('legacy fixture is not enabled');
         }
-        const stage = String(event.data.getString('stage'));
+        stage = String(event.data.getString('stage'));
         if (stage === 'start' && !state.started) start(player, input);
         else if (stage === 'verify') verify(player);
         else throw new Error('unexpected legacy stage');
