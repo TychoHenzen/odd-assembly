@@ -25,48 +25,7 @@ import prices  # noqa: E402
 import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from layout import layout_problems  # noqa: E402
-from quest_data import SHAPES, command  # noqa: E402
-
-
-SPAWN_EXPANSION_QUESTS = {
-    ("steam", "boiler"): "steam",
-    ("lv", "power"): "lv",
-    ("mv", "mv_power"): "mv",
-    ("hv", "stainless"): "hv",
-}
-
-
-def is_coin_reward(entry):
-    return entry["type"] == "item" and entry["item"].startswith("odd:") and entry["item"].endswith("_coin")
-
-
-def expansion_quest(chapter, key, quests):
-    matching = [entry for entry in quests if entry["key"] == key]
-    if len(matching) != 1:
-        raise ValueError(f"{chapter}/{key}: expected one spawn expansion quest, found {len(matching)}")
-    return matching[0]
-
-
-def team_coin_claim(coins, quest_name, tier):
-    if not coins or not all(entry["team"] for entry in coins):
-        raise ValueError(f"{quest_name}: expected generated team coin rewards")
-    claim = command(f"/execute as {{p}} run odd_spawn_claim {tier}")
-    return {**claim, "team": True}
-
-
-def with_expansion_reward(rewards, quest_name, tier):
-    others = [entry for entry in rewards if not is_coin_reward(entry)]
-    coins = [entry for entry in rewards if is_coin_reward(entry)]
-    return [*others, team_coin_claim(coins, quest_name, tier)]
-
-
-def add_spawn_expansion_rewards(modules):
-    """Make each named tier reward grant its coins and expand the boundary in one claim."""
-    for (chapter, key), tier in SPAWN_EXPANSION_QUESTS.items():
-        if chapter not in modules:
-            continue
-        quest = expansion_quest(chapter, key, modules[chapter].QUESTS)
-        quest["rewards"] = with_expansion_reward(quest["rewards"], f"{chapter}/{key}", tier)
+from quest_data import SHAPES  # noqa: E402
 
 
 def qid(*parts):
@@ -94,9 +53,7 @@ def fields_snbt(fields):
 
 def dependency(chapter, name):
     """Turns "key" or "chapter/key" into (chapter, key)."""
-    if "/" in name:
-        return tuple(name.split("/", 1))
-    return chapter, name
+    return tuple(name.split("/", 1)) if "/" in name else (chapter, name)
 
 
 def task_snbt(chapter, quest, index):
@@ -120,11 +77,11 @@ def reward_snbt(chapter, quest, index):
         fields["item"] = text_snbt(given["item"])
         if given["count"] > 1:
             fields["count"] = str(given["count"])
+        if given["team"]:
+            fields["team_reward"] = "true"
     else:
         # Without elevate_perms the command fails for players who are not operators.
         fields.update(command=text_snbt(given["command"]), elevate_perms="true")
-    if given.get("team"):
-        fields["team_reward"] = "true"
     return fields_snbt(fields)
 
 
@@ -291,7 +248,6 @@ def main(root):
     problems += find_problems(modules, exports)
     files = {}
     if not problems:
-        add_spawn_expansion_rewards(modules)
         files = {"data.snbt": book.BOOK, "chapter_groups.snbt": groups_snbt()}
         for index, (key, module) in enumerate(modules.items()):
             files[f"chapters/{key}.snbt"] = chapter_snbt(index, key, module)

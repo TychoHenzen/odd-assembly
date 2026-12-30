@@ -919,26 +919,6 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual((stall["progression_mode"], buy["dependencies"]), ("linear", [first["id"]]))
         self.assertEqual((buy["rewards"][0]["team_reward"], buy["tasks"][0]["consume_items"]), (True, True))
 
-    def test_each_spawn_expansion_points_to_one_quest(self):
-        for chapter, key in gen_quests.SPAWN_EXPANSION_QUESTS:
-            source = importlib.import_module(f"chapters.{chapter}")
-            self.assertEqual([entry["key"] for entry in source.QUESTS].count(key), 1)
-
-    def test_claiming_each_tier_coin_reward_also_expands_the_boundary(self):
-        for (chapter, key), tier in gen_quests.SPAWN_EXPANSION_QUESTS.items():
-            entry = quest(key, key, 0, 0, check(), rewards=[
-                reward("odd:steel_coin", 4, team=True),
-                reward("odd:bronze_coin", 6, team=True),
-            ])
-            gen_quests.add_spawn_expansion_rewards({chapter: types.SimpleNamespace(QUESTS=[entry])})
-            generated = snbt.parse("".join(gen_quests.quest_snbt(chapter, entry)))
-            self.assertEqual(len(entry["rewards"]), 1)
-            claim = generated["rewards"][0]
-            self.assertEqual(claim["id"], gen_quests.part_id(chapter, entry, "reward", 0))
-            self.assertEqual(claim["command"], f"/execute as {{p}} run odd_spawn_claim {tier}")
-            self.assertTrue(claim["elevate_perms"])
-            self.assertTrue(claim["team_reward"])
-
     def test_writes_nothing_for_a_part_that_no_shop_sells(self):
         self.modules["one"].QUESTS.append(quest("emitter", "MV Emitter", 4, 0, item("gtceu:mv_emitter"), text="T"))
         gen_quests.load_exports = lambda root: types.SimpleNamespace(**dict(vars(fake_exports()), items={

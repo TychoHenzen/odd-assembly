@@ -4,12 +4,6 @@ const SPAWN_DIMENSION = 'minecraft:overworld'
 const LEVEL_KEY = 'odd_spawn_boundary_level'
 const SPAWN_CENTER_X = 'odd_spawn_boundary_center_x',
   SPAWN_CENTER_Z = 'odd_spawn_boundary_center_z'
-const SPAWN_BOUNDARY_TIERS = {
-  steam: [1, [['odd:bronze_coin', 9]]],
-  lv: [2, [['odd:steel_coin', 4], ['odd:bronze_coin', 7]]],
-  mv: [3, [['odd:aluminium_coin', 2], ['odd:steel_coin', 5]]],
-  hv: [4, [['odd:aluminium_coin', 2], ['odd:steel_coin', 9]]]
-}
 const SkyblockData = Java.loadClass(
   'de.melanx.skyblockbuilder.data.SkyblockSavedData')
 function boundaryCenter(server) {
@@ -27,8 +21,8 @@ const WALL = 'compactmachines:wall'
 function prepareSpawnBoundary(server, radius) {
   return global.oddSpawnWalls.prepare(server, boundaryCenter(server), radius)
 }
-function advanceSpawnBoundary(server, tier) {
-  const target = SPAWN_BOUNDARY_TIERS[tier][0], current = boundaryLevel(server)
+function advanceSpawnBoundary(server, target) {
+  const current = boundaryLevel(server)
   if (target <= current) return false
   const previous = prepareSpawnBoundary(server, current)
   const next = prepareSpawnBoundary(server, target)
@@ -37,38 +31,10 @@ function advanceSpawnBoundary(server, tier) {
   server.persistentData.putInt(LEVEL_KEY, target)
   return true;
 }
-function giveTierCoins(source, tier) {
-  const player = source.entity, server = source.server
-  if (!player || !player.isPlayer()) return false
-  const give = ([item, count]) =>
-    server.runCommandSilent(`give ${player.name.string} ${item} ${count}`)
-  SPAWN_BOUNDARY_TIERS[tier][1].forEach(give)
-  return true
+global.oddSpawnBoundary = {
+  level: boundaryLevel,
+  advance: advanceSpawnBoundary,
 }
-function spawnStatus(tier, size, claim, changed) {
-  const prefix = claim ? 'Tier reward claimed. ' : ''
-  if (changed) return `${prefix}Spawn footprint expanded to ${size}`;
-  if (claim) return `${prefix}Spawn footprint remains ${size}`;
-  return `Spawn footprint already includes the ${tier} tier.`;
-}
-function boundaryMessage(source, tier, claim) {
-  if (claim && !giveTierCoins(source, tier)) return 0
-  const changed = advanceSpawnBoundary(source.server, tier)
-  const width = 2 * boundaryLevel(source.server) + 1
-  const size = `${width} by ${width} chunks.`
-  source.sendSuccess(Text.of(spawnStatus(tier, size, claim, changed)), false)
-  return 1
-}
-ServerEvents.commandRegistry(event => {
-  ['odd_spawn_expand', 'odd_spawn_claim'].forEach(name => {
-    let line = event.commands.literal(name)
-    Object.keys(SPAWN_BOUNDARY_TIERS).forEach(tier => {
-      line = line.then(event.commands.literal(tier).executes(context =>
-        boundaryMessage(context.source, tier, name === 'odd_spawn_claim')))
-    })
-    event.register(line.requires(source => source.hasPermission(2)))
-  });
-});
 PlayerEvents.loggedIn(event => {
   const server = event.player.server
   prepareSpawnBoundary(server, boundaryLevel(server))(WALL)

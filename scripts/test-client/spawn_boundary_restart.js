@@ -16,15 +16,17 @@ function coinsMatch(player, rewards) {
 
 function savedClaims(player, rewards) {
     const uuid = global.oddSpawnRewards.playerUuid(player);
-    const claimed = entry => entry.data.isRewardClaimed(uuid, entry.reward);
+    const claimed = entry => entry.rewards.every(r => entry.data.isRewardClaimed(uuid, r));
     return rewards.every(claimed);
 }
 
-function replayReward({quest, reward}) {
+function replayReward({quest, rewards}) {
     const book = Quests.openGui(quest, false);
-    const button = new RewardButton(book.viewQuestPanel, reward);
     // Exercise the real network claim path even if the UI disables a retry.
-    reward.onButtonClicked(button, true);
+    rewards.forEach(reward => {
+        const button = new RewardButton(book.viewQuestPanel, reward);
+        reward.onButtonClicked(button, true);
+    });
 }
 
 function radiusIsReady() {
