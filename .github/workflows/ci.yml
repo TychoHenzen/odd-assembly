@@ -116,6 +116,20 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+      - name: Verify GregTech cable powers Create load (disposable server)
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+        run: scripts/test-create-power.ps1
+
+      - name: Upload Create power proof
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: create-power-evidence-${{ github.sha }}
+          path: .run/server/logs/latest.log
+          if-no-files-found: error
+
       - name: Check that the pack index is current
         run: git diff --exit-code --stat -- index.toml pack.toml
 
