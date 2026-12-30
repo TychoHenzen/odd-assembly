@@ -1,0 +1,57 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ev"
+	group: "55BB643D9357B238"
+	icon: "gtceu:ev_machine_hull"
+	id: "7669BBE1BF69A145"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["156BEEF18DB127EA" "031786B2D085A0D3" "04BC84CB14DC9B8C" "735F961825C32F87"]
+			description: ["Extreme Voltage starts with an EV machine hull. Make it after the HV ore factory so the tungsten supply is ready for the machines ahead."]
+			id: "516C151CB81E4F57"
+			rewards: [{ count: 5, id: "457E605B6105C211", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "5A21D4686C28934C", item: "gtceu:ev_machine_hull", type: "item" }]
+			title: "EV Machine Hull"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["516C151CB81E4F57"]
+			description: ["The EV motor is the moving part in the tier's first large machine. Build a pair before you assemble the void miner."]
+			id: "729075698835D43F"
+			rewards: [{ count: 3, id: "360DCD21FE404874", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "343CAE373D0644F5", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "2E9E5AD2F60B8BD9", item: "gtceu:ev_electric_motor", type: "item" }]
+			title: "EV Electric Motor"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["516C151CB81E4F57" "729075698835D43F"]
+			description: ["The tier-one void miner runs without an ore vein. It supplies tungsten and platinum-group sludge. Feed the sludge to the chemical reactor for iridium, osmium and platinum." "" "Use EV power and keep the output buses clear so the miner can keep producing."]
+			id: "72838FBE14CE6AC0"
+			rewards: [{ count: 2, id: "382DE875C7DD0200", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "727FB79EDB3DED1B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "16688D614966CA10", item: "gtceu:raw_tungstate", type: "item" } { id: "50E70581683DF1D4", item: "gtceu:platinum_group_sludge_dust", type: "item" }]
+			title: "Tier-One Void Miner"
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["72838FBE14CE6AC0"]
+			description: ["A chemical reactor combines four platinum-group sludge dust with sulfuric acid to recover platinum, iridium and osmium. This route works in a void world without natural ore veins."]
+			id: "2072831FB5BBC33A"
+			rewards: [{ id: "14DFFE98B316F728", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "0E2D13C74BBDE10B", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 4L, id: "006DD9C0BEEB9F73", item: "gtceu:raw_platinum", type: "item" } { count: 2L, id: "1F1CBE1A757887E9", item: "gtceu:iridium_dust", type: "item" } { count: 2L, id: "7948938EB8C41427", item: "gtceu:osmium_dust", type: "item" }]
+			title: "Platinum-Group Sludge"
+			x: 6.0d
+			y: 1.5d
+		}
+	]
+	title: "8. Extreme Voltage"
+}

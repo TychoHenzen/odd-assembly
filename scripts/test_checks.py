@@ -27,6 +27,7 @@ import chapters as book  # noqa: E402
 import gen_quests  # noqa: E402
 import goods  # noqa: E402
 import layout  # noqa: E402
+import prices  # noqa: E402
 import shop  # noqa: E402
 import snbt  # noqa: E402
 from checks import costs  # noqa: E402
@@ -872,7 +873,7 @@ class GeneratorTest(unittest.TestCase):
         gen_quests.load_exports = lambda root: fake_exports()
         gen_quests.prices = types.SimpleNamespace(
             Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2},
-            coin_chain=lambda root: [("a:stone", 1)])
+            coin_chain=lambda root, through=None: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
         shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])
@@ -1071,6 +1072,28 @@ class PriceTest(unittest.TestCase):
         cheap = Prices({"a:small": 1, "a:middle": 9, "a:gem": 60}, COINS)
         paid = sum(dict(COINS)[coin] * count for coin, count in cheap.price("a:gem", 1))
         self.assertGreaterEqual(paid / 10 * 9, 60 * 1.5)
+
+    def test_item_costs_include_ev_and_keep_earlier_tier_costs(self):
+        exports = types.SimpleNamespace(load_recipes=lambda: None)
+        tiers = [
+            ({"ev_only": 30, "shared": 30}, {}),
+            ({"hv_only": 20, "shared": 20}, {}),
+            ({"mv_only": 10, "shared": 10}, {}),
+        ]
+        with mock.patch("prices.Reach", return_value=object()), mock.patch(
+                "prices.cheapest", side_effect=tiers) as cheapest:
+            found = prices.item_costs(exports)
+
+        self.assertEqual(found, {"ev_only": 30, "hv_only": 20, "mv_only": 10, "shared": 10})
+        self.assertEqual([call.args[2] if len(call.args) > 2 else prices.TOO_LATE
+                          for call in cheapest.call_args_list],
+                         [prices.TOO_LATE_EV, prices.TOO_LATE_HV, prices.TOO_LATE])
+
+    def test_ev_prices_stop_at_the_titanium_coin(self):
+        root = os.path.dirname(HERE)
+        chain = prices.coin_chain(root, "odd:titanium_coin")
+        self.assertEqual(chain[-1], ("odd:titanium_coin", 10000))
+        self.assertNotIn(("odd:tungsten_steel_coin", 100000), chain)
 
 
 def rule(name, wants, makes):
@@ -1826,6 +1849,7 @@ class ShopTest(unittest.TestCase):
         modules, _, problems = self.real_shop()
         ev = {entry["key"]: entry for entry in modules["ev"].QUESTS}
         self.assertEqual(problems, [])
+        self.assertEqual(modules["ev"].COIN, "odd:titanium_coin")
         self.assertEqual(ev["ev_hull"]["after"], [
             "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin"])
         self.assertEqual(ev["ev_motor"]["after"], ["ev_hull"])
@@ -1838,8 +1862,8 @@ class ShopTest(unittest.TestCase):
             recipes = file.read()
         with open(os.path.join(root, "kubejs", "startup_scripts", "void_miner.js"), encoding="utf-8") as file:
             machine = file.read()
-        for material in ("raw_tungstate", "raw_iridium", "raw_osmium", "platinum_group_sludge"):
-            self.assertIn(f"odd:{material}" if material == "platinum_group_sludge" else f"gtceu:{material}", recipes)
+        for material in ("raw_tungstate", "platinum_group_sludge_dust", "raw_platinum", "iridium_dust", "osmium_dust"):
+            self.assertIn(f"gtceu:{material}", recipes)
         self.assertIn("event.recipes.gtceu.chemical_reactor('odd:recover_platinum')", recipes)
         self.assertIn("inputFluids('#forge:sulfuric_acid 1000')", recipes)
         self.assertIn("event.create('void_miner', 'multiblock')", machine)
@@ -1851,9 +1875,14 @@ class ShopTest(unittest.TestCase):
         ev_buys = self.buys(stalls["shop_ev"])
         self.assertEqual(problems, [])
         self.assertEqual(stalls["shop_ev"].QUESTS[0]["icon"], "minecraft:iron_pickaxe")
-        for sold in ("gtceu:raw_tungstate", "gtceu:raw_iridium", "gtceu:raw_osmium"):
+        expected_first_quest = {
+            "gtceu:raw_tungstate": "ev/void_miner",
+            "gtceu:iridium_dust": "ev/platinum_group_sludge",
+            "gtceu:osmium_dust": "ev/platinum_group_sludge",
+        }
+        for sold, first_quest in expected_first_quest.items():
             buy = ev_buys["buy_" + sold.replace(":", "_")]
-            self.assertEqual(buy["after"], ["ev/void_miner"])
+            self.assertEqual(buy["after"], [first_quest])
             self.assertEqual(buy["tasks"][0]["item"], "odd:titanium_coin")
         self.assertNotIn("gtceu:ev_machine_hull", shop.sold_items())
         self.assertNotIn("gtceu:ev_electric_motor", shop.sold_items())

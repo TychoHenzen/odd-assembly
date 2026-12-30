@@ -26,7 +26,7 @@ from stock import ev, hv, lv, mv, steam
 GROUP = "shop"
 COLUMNS = 8
 # The highest coin that a price or a reward may use. A player holds no coin of a tier that they
-# have not reached, so only the HV shop and the HV chapter go above aluminium.
+# have not reached, so the HV and EV shops top out at their tier's coin.
 MV_COIN = "odd:aluminium_coin"
 TOP_COIN = {"hv": "odd:stainless_steel_coin", "ev": "odd:titanium_coin"}
 # The icon of each section heading. A heading must not look like goods, so no page sells its icon and none

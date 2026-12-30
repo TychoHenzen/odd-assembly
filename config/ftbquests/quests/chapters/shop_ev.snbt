@@ -1,0 +1,74 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "shop_ev"
+	group: "163DE572F1755FB3"
+	icon: "odd:titanium_coin"
+	id: "139B3E037EB6D513"
+	order_index: 22
+	progression_mode: "linear"
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "minecraft:iron_pickaxe"
+			id: "0BC5391128F3201F"
+			tasks: [{ id: "513756AB57D60235", type: "checkmark" }]
+			title: "Raw Materials"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["72838FBE14CE6AC0"]
+			icon: "gtceu:raw_tungstate"
+			id: "529792CC39198886"
+			rewards: [{ count: 4, id: "04F83E62EF45D7B2", item: "gtceu:raw_tungstate", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "0E09A6A09E518E09", item: "odd:titanium_coin", type: "item" }]
+			title: "4 Raw Tungstate"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["2072831FB5BBC33A"]
+			icon: "gtceu:iridium_dust"
+			id: "0E3B31010BE7EECC"
+			rewards: [{ count: 4, id: "4B6B9DA66D5AC976", item: "gtceu:iridium_dust", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "5362BE38548A4D6D", item: "odd:titanium_coin", type: "item" }]
+			title: "4 Iridium Dust"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["2072831FB5BBC33A"]
+			icon: "gtceu:osmium_dust"
+			id: "5F2DB45B86EA1760"
+			rewards: [{ count: 4, id: "599F9C915F92CD66", item: "gtceu:osmium_dust", team_reward: true, type: "item" }]
+			tasks: [{ consume_items: true, id: "777F0DFDA789B788", item: "odd:titanium_coin", type: "item" }]
+			title: "4 Osmium Dust"
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "minecraft:comparator"
+			id: "596A9EABC43FD2AB"
+			tasks: [{ id: "74E35A5D73119BFB", type: "checkmark" }]
+			title: "Components"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			description: ["Click a coin task to pay, then take your goods. A quest here opens when you have made the item yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, and an ATM gives change."]
+			icon: "minecraft:lantern"
+			id: "7A13AC70FCA4AF86"
+			tasks: [{ id: "6FB81E6A43B92286", type: "checkmark" }]
+			title: "Quality of Life"
+			x: 0.0d
+			y: 3.0d
+		}
+	]
+	title: "Shop: Extreme Voltage"
+}

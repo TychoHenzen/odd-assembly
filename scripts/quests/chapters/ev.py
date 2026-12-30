@@ -3,6 +3,7 @@ from quest_data import gate, item, quest
 TITLE = "8. Extreme Voltage"
 ICON = "gtceu:ev_machine_hull"
 GROUP = "milestone2"
+COIN = "odd:titanium_coin"
 
 QUESTS = [
     gate("ev_hull", "EV Machine Hull", 0, 1.5, item("gtceu:ev_machine_hull"),
@@ -14,13 +15,14 @@ QUESTS = [
           text=["The EV motor is the moving part in the tier's first large machine. Build a pair before "
                 "you assemble the void miner."]),
     gate("void_miner", "Tier-One Void Miner", 4, 1.5,
-         [item("gtceu:raw_tungstate"), item("gtceu:raw_iridium"), item("gtceu:raw_osmium")],
+         [item("gtceu:raw_tungstate"), item("gtceu:platinum_group_sludge_dust")],
          after=["ev_hull", "ev_motor"],
-         text=["The tier-one void miner runs without an ore vein. Its output supplies tungsten, iridium and "
-               "osmium; platinum-group sludge from the miner feeds the chemistry route below.",
+         text=["The tier-one void miner runs without an ore vein. It supplies tungsten and platinum-group "
+               "sludge. Feed the sludge to the chemical reactor for iridium, osmium and platinum.",
                "Use EV power and keep the output buses clear so the miner can keep producing."]),
     quest("platinum_group_sludge", "Platinum-Group Sludge", 6, 1.5,
-          item("gtceu:raw_platinum", 4), after=["void_miner"],
-          text=["Process the sludge from the tier-one void miner to recover platinum-group material. "
-                "This route works in a void world without natural ore veins."]),
+          [item("gtceu:raw_platinum", 4), item("gtceu:iridium_dust", 2), item("gtceu:osmium_dust", 2)],
+          after=["void_miner"],
+          text=["A chemical reactor combines four platinum-group sludge dust with sulfuric acid to recover "
+                "platinum, iridium and osmium. This route works in a void world without natural ore veins."]),
 ]

@@ -3,8 +3,8 @@
 PAGE = ("ev", "Shop: Extreme Voltage", "odd:titanium_coin", {
     "Raw Materials": [
         ("gtceu:raw_tungstate", 4, "Raw Tungstate"),
-        ("gtceu:raw_iridium", 4, "Raw Iridium"),
-        ("gtceu:raw_osmium", 4, "Raw Osmium"),
+        ("gtceu:iridium_dust", 4, "Iridium Dust"),
+        ("gtceu:osmium_dust", 4, "Osmium Dust"),
     ],
     "Components": [],
     "Quality of Life": [],
