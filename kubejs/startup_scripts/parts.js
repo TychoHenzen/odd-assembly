@@ -1,7 +1,6 @@
 // The parts that the pack's own gates make (docs/ROADMAP.md, section 7).
 // The recipes are in server_scripts/compact_crafting.js,
-// server_scripts/create.js and server_scripts/stations.js. The blocks
-// among them are in blocks.js.
+// server_scripts/create.js and server_scripts/stations.js; blocks are in blocks.js.
 StartupEvents.registry('item', event => {
   event.create('odd:miniaturized_frame')
     .displayName('Miniaturized Frame')

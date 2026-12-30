@@ -58,6 +58,7 @@ from test_forms_parts import FormPartsTest  # noqa: E402, F401  (unittest.main r
 from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_ev_create import EvCreateTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_spawn_rewards import SpawnRewardParity  # noqa: E402, F401
 
