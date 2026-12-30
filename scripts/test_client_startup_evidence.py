@@ -6,6 +6,8 @@ import signal
 import subprocess
 import time
 
+from test_client_startup_process import java_child
+
 CLIENT = Path(".run/client").resolve()
 LOG = CLIENT / "logs/latest.log"
 GOAL = "Reloaded EMI in"
@@ -20,29 +22,6 @@ def launch(args, path):
         ], stdout=log, stderr=subprocess.STDOUT)
 
 
-def descendant(pid, root):
-    while pid > 1:
-        if pid == root:
-            return True
-        status = Path(f"/proc/{pid}/status").read_text().splitlines()
-        pid = int(next(line.split()[1] for line in status if line.startswith("PPid:")))
-    return False
-
-
-def java_child(root):
-    for proc in Path("/proc").iterdir():
-        if not proc.name.isdecimal():
-            continue
-        try:
-            if (proc / "cwd").resolve(strict=True) != CLIENT:
-                continue
-            if (proc / "comm").read_text().strip() == "java" and descendant(int(proc.name), root):
-                return os.pidfd_open(int(proc.name))
-        except (OSError, StopIteration, ValueError):
-            continue
-    return None
-
-
 def read_log():
     return LOG.read_text(errors="replace") if LOG.exists() else ""
 
@@ -54,7 +33,7 @@ def delay_before_emi(process):
         if GOAL in text:
             raise RuntimeError("EMI completed before the controlled delay")
         if "Sound engine started" in text:
-            fd = java_child(process.pid)
+            fd = java_child(process.pid, CLIENT)
             if fd is not None:
                 break
         time.sleep(0.1)
