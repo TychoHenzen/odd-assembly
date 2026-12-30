@@ -59,6 +59,7 @@ from test_forms_scripts import FormScriptsTest  # noqa: E402, F401  (unittest.ma
 from test_create_form_scripts import CreateFormScriptsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_create import HvCreatePartsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_ore_factory import OreFactoryTest  # noqa: E402, F401  (unittest.main runs it from here)
+from test_spawn_rewards import SpawnRewardParity  # noqa: E402, F401
 
 OFFLINE = "--offline" in sys.argv
 if OFFLINE:
@@ -885,7 +886,11 @@ class GeneratorTest(unittest.TestCase):
 
     def run_generator(self):
         real = os.listdir
-        os.listdir = lambda path: ["one.py", "two.py"] if path.startswith(HERE) else real(path)
+        def listdir(path):
+            if path.startswith(HERE):
+                return ["one.py", "two.py"]
+            return real(path)
+        os.listdir = listdir
         output = io.StringIO()
         try:
             with contextlib.redirect_stdout(output):

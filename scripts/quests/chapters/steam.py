@@ -27,7 +27,7 @@ QUESTS = [
          choice=[reward("gtceu:firebricks", 8), reward("gtceu:coke_gem", 16), reward("minecraft:campfire", 8)]),
     quest("boiler", "Steam Power", 8, 7.5, item("gtceu:lp_steam_solid_boiler"), after=["tools", "sifting/bronze"],
           text="Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before "
-               "adding water."),
+               "adding water. Claim the bronze coin reward to open a 3-by-3 chunk building area."),
     quest("macerator", "Steam Macerator", 12, 7.5, item("gtceu:lp_steam_macerator"), after=["odd2/plate_anvil"],
           text="Grinds raw ore into crushed ore, which gives more metal than smelting the raw ore does."),
     quest("alloy", "Steam Alloy Smelter", 12, 5.25, item("gtceu:lp_steam_alloy_smelter"), after=["odd2/plate_anvil"],
