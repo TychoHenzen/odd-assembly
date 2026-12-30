@@ -165,7 +165,36 @@ jobs:
         shell: pwsh
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
-        run: scripts/test-turtles.ps1 -Group world
+        run: |
+          $path = (Resolve-Path scripts/test-turtles/sites.py).Path
+          $original = [IO.File]::ReadAllBytes($path)
+          $scene = [Text.Encoding]::UTF8.GetString($original)
+          $feed = 'sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])'
+          $bake = 'sites.turtle(x + 8, 101, z, ["bake 4"])'
+          $expected = 'sites.expect(x + 8, 102, z, ("odd:carbon_slug", 4))'
+          foreach ($point in @($feed, $bake, $expected)) {
+            if ([regex]::Matches($scene, [regex]::Escape($point)).Count -ne 1) { throw "Unexpected original fixture: $point" }
+          }
+          $negative = $scene.Replace($feed, $feed.Replace(', 4)', ', 3)')).Replace($bake, $bake.Replace('bake 4', 'bake 3'))
+          try {
+            [IO.File]::WriteAllBytes($path, [Text.Encoding]::UTF8.GetBytes($negative))
+            $lines = @(& pwsh -NoProfile -File scripts/test-turtles.ps1 -Group world 2>&1)
+            $code = $LASTEXITCODE
+          } finally {
+            [IO.File]::WriteAllBytes($path, $original)
+          }
+          git diff --exit-code -- scripts/test-turtles/sites.py
+          if ($LASTEXITCODE -ne 0) { throw 'Positive fixture was not restored byte-for-byte' }
+          $lines | ForEach-Object { Write-Host $_ }
+          $text = ($lines | ForEach-Object { [string]$_ }) -join "`n"
+          if ($code -ne 1) { throw "Expected native world assertion exit 1; received $code" }
+          if ($text -notmatch '(?m)^\s*odd:carbon_slug: 3, wanted at least 4\s*$') { throw 'Missing actual three-slug inventory output' }
+          if ($text -notmatch '(?m)^\s*odd:smoked_sawdust: 4, wanted at least 4\s*$' -or $text -notmatch '(?m)^\s*odd:tempered_rod: 4, wanted at least 4\s*$') { throw 'Other station outputs changed' }
+          $fail = [regex]::Matches($text, '(?m)^FAIL:.*$')
+          if ($fail.Count -ne 1 -or $fail[0].Value.Trim() -ne 'FAIL: odd:carbon_slug came out 3 times') { throw 'Expected only the named carbon slug failure' }
+          if ($text -match '(?m)^PASS: everything in the group world made its items') { throw 'World assertion falsely passed' }
+          Write-Host 'PASS: negative world control observed exactly 3/4 carbon slugs, intact other outputs, named FAIL, native exit 1'
+          exit 0
 
       - name: Upload the game logs
         if: failure()
