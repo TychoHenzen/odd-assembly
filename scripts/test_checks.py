@@ -1856,7 +1856,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(modules["ev"].COIN, "odd:titanium_coin")
         self.assertEqual(ev["ev_hull"]["after"], [
-            "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin"])
+            "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"])
         self.assertEqual(ev["ev_motor"]["after"], ["ev_hull"])
         self.assertEqual(ev["void_miner"]["after"], ["ev_hull", "ev_motor"])
         self.assertEqual(ev["platinum_group_sludge"]["after"], ["void_miner"])
@@ -1898,7 +1898,7 @@ class ShopTest(unittest.TestCase):
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
         self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
-                         [True, True, False, True, True, True])
+                         [True, True, True, True, True, True])
         self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], ["ev_casing"])
         self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
 

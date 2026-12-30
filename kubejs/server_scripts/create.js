@@ -89,8 +89,8 @@ ServerEvents.recipes(event => {
   // GregTech has no stainless steel small spring, so HV takes the steel one.
   const mechanism = (tier, metal, spring, cable, loops) => {
     const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
-    const step = (type, held) => ({
-      type, ingredients: [incomplete, ...held], results: [incomplete]
+    const step = (recipeType, held) => ({
+      'type': recipeType, ingredients: [incomplete].concat(held), results: [incomplete]
     })
     // check_pack: types
     const [deploying, pressing] = ['create:deploying', 'create:pressing']
@@ -115,7 +115,7 @@ ServerEvents.recipes(event => {
   mechanism('lv', 'steel', 'steel', 'tin', 1)
   mechanism('mv', 'aluminium', 'aluminium', 'copper', 2)
   mechanism('hv', 'stainless_steel', 'steel', 'gold', 3)
-  mechanism('ev', 'titanium', 'titanium', 'platinum', 4)
+  mechanism('ev', 'titanium', 'platinum', 'platinum', 4)
 
   // Vacuum tubes only come from a line of deployers, so a player builds the first one at the
   // end of the steam age. Each LV circuit takes two tubes. One pass makes two, which is what

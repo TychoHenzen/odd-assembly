@@ -60,6 +60,9 @@ StartupEvents.registry('item', event => {
   // Made in a superheated mixer. The HV machine casing takes them
   // (server_scripts/create.js).
   part('tempered_rivets', 'Tempered Rivets')
+  // EV casing line intermediates made by Create's mixer and spout.
+  part('tempered_ev_casing_core', 'Tempered EV Casing Core')
+  part('filled_ev_casing_core', 'Filled EV Casing Core')
   // What a vanilla station makes (docs/ROADMAP.md, section 7.10).
   // The recipes are in server_scripts/stations.js.
   part('carbon_slug', 'Carbon Slug')

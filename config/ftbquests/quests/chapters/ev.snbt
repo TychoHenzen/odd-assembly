@@ -9,10 +9,10 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["156BEEF18DB127EA" "031786B2D085A0D3" "04BC84CB14DC9B8C" "735F961825C32F87"]
-			description: ["Extreme Voltage starts with an EV machine hull. Make it after the HV ore factory so the tungsten supply is ready for the machines ahead."]
+			dependencies: ["156BEEF18DB127EA" "031786B2D085A0D3" "04BC84CB14DC9B8C" "735F961825C32F87" "5E18BA26D7647857"]
+			description: ["Extreme Voltage starts with an EV machine hull. Make it after the HV ore factory and EV casing line so the tungsten supply is ready for the machines ahead."]
 			id: "516C151CB81E4F57"
-			rewards: [{ count: 5, id: "457E605B6105C211", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 5, id: "457E605B6105C211", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "55A609D45B50B100", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "5A21D4686C28934C", item: "gtceu:ev_machine_hull", type: "item" }]
@@ -32,8 +32,9 @@
 		}
 		{
 			dependencies: ["729075698835D43F"]
-			description: ["Every EV robot arm and conveyor module takes an EV mechanism. Start with a titanium plate: deployers add a small titanium gear, a small titanium spring and a platinum cable, then a mechanical press closes the part. It makes one mechanism after four passes around the line." "" "For a steady line, feed plates to the first deployer with a pattern provider. Let a belt return the unfinished mechanism to that deployer until it has made four passes, then use a filtered funnel to take finished mechanisms off the belt."]
+			description: ["Every EV robot arm and conveyor module takes an EV mechanism. Start with a titanium plate: deployers add a small titanium gear, a small platinum spring and a platinum cable, then a mechanical press closes the part. It makes one mechanism after four passes around the line." "" "For a steady line, feed plates to the first deployer with a pattern provider. Let a belt return the unfinished mechanism to that deployer until it has made four passes, then use a filtered funnel to take finished mechanisms off the belt."]
 			id: "6D2A0AE2964DCF93"
+			rewards: [{ id: "09C00CBE79C0882B", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 2, id: "3327A9A8D352218F", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "32156EF52A68CA97", item: "odd:ev_mechanism", type: "item" }]
@@ -42,15 +43,16 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["516C151CB81E4F57" "4C2591E6F904E16D"]
+			dependencies: ["156BEEF18DB127EA" "4C2591E6F904E16D" "12CBFD035B785BA3" "53F9B1F2A490070D" "1C3EEF27B35FBA08" "00823EB9D6991B7F" "3E5AB71FA5DB5760"]
 			description: ["Four EV casings take 32 titanium plates and four filled casing cores. Make each core by mixing four titanium bolts with blaze powder in a basin under a mixer and a blaze burner fed with blaze cake for superheated mixing; ordinary heat does not work. Then a spout pours 250 mB of lava onto each core." "" "Feed the finished cores and titanium plates into the 8x8 mechanical crafter array, and belt the four casings away. Use a pattern provider or belts for both ingredients and keep the burner supplied with blaze cake so the mixer and spout can make cores for repeated batches."]
 			hide_dependency_lines: true
 			id: "5E18BA26D7647857"
+			rewards: [{ count: 2, id: "1BE271F6C5284221", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { id: "32DAB4E53BFD8ACC", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 4L, id: "16308F3BC040C3E4", item: "gtceu:ev_machine_casing", type: "item" }]
 			title: "EV Machine Casing"
-			x: 6.0d
+			x: -1.5d
 			y: 4.5d
 		}
 		{
