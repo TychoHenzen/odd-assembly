@@ -1,4 +1,4 @@
-// The coins of the shop (docs/ROADMAP.md, section 11). startup_scripts/coins.js makes the
+// Shop coins (docs/ROADMAP.md, section 11). startup_scripts/coins.js makes the
 // items, and config/lightmanscurrency/MasterCoinList.json sets that ten coins of one tier are
 // worth one coin of the next.
 //
@@ -18,7 +18,7 @@ const COIN_RECIPES = {
   steel: [3, 2, 30],
   aluminium: [4, 1, 120],
   stainless_steel: [14, 1, 480],
-  titanium: [8, 1, 1920],
+  titanium: [42, 1, 1920],
   tungsten_steel: [16, 1, 7680],
   rhodium_plated_palladium: [16, 1, 30720],
   naquadah_alloy: [16, 1, 122880],

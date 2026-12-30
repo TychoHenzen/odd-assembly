@@ -28,7 +28,7 @@ class GeneratorTestFixture:
         gen_quests.load_exports = lambda root: fake_exports()
         gen_quests.prices = types.SimpleNamespace(
             Prices=Prices, item_costs=lambda exports: {"a:stone": 1, "a:dirt": 2},
-            coin_chain=lambda root: [("a:stone", 1)])
+            coin_chain=lambda root, through=None: [("a:stone", 1)])
         shop.SHOP = [("lv", "Shop", "a:stone", {"Raw Materials": [("a:dirt", 4, "Dirt")]})]
         shop.MV_COIN = "a:stone"
         gen_quests.importlib = types.SimpleNamespace(import_module=lambda name: self.modules[name.split(".")[1]])

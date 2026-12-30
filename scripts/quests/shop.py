@@ -15,19 +15,20 @@ them, such as a circuit, may be sold. goods.py says which items a quest asks for
 or a part, and so have to be sold unless a reason there keeps them out. Tools, storage and other handy
 blocks need no entry: the list of them in stock/ stays as it is.
 """
+import math
 from types import SimpleNamespace
 
 import goods
 import layout
 from quest_data import check, item, quest, reward
-from stock import hv, lv, mv, steam
+from stock import ev, hv, lv, mv, steam
 
 GROUP = "shop"
 COLUMNS = 8
 # The highest coin that a price or a reward may use. A player holds no coin of a tier that they
-# have not reached, so only the HV shop and the HV chapter go above aluminium.
+# have not reached, so the HV and EV shops top out at their tier's coin.
 MV_COIN = "odd:aluminium_coin"
-TOP_COIN = {"hv": "odd:stainless_steel_coin"}
+TOP_COIN = {"hv": "odd:stainless_steel_coin", "ev": "odd:titanium_coin"}
 # The icon of each section heading. A heading must not look like goods, so no page sells its icon and none
 # looks like a thing that a page sells. The Steam page sells drawers and vaults, which look like a chest, so
 # a lantern heads Quality of Life (judged on the frames of test-client.ps1 -QuestFrames).
@@ -35,7 +36,7 @@ HEADING_ICONS = {"Raw Materials": "minecraft:iron_pickaxe", "Components": "minec
                  "Quality of Life": "minecraft:lantern"}
 
 
-SHOP = [steam.PAGE, lv.PAGE, mv.PAGE, hv.PAGE]
+SHOP = [steam.PAGE, lv.PAGE, mv.PAGE, hv.PAGE, ev.PAGE]
 
 HELP = ("Click a coin task to pay, then take your goods. A quest here opens when you have made the item "
         "yourself, and you can buy it again and again. Coins must be in your inventory, not in your wallet, "
@@ -124,8 +125,13 @@ class Page:
     def buy(self, entry, index):
         """Returns the buy quest of an entry, the `index`th of its section."""
         sold, count, name = entry
-        cost = [item(coin, amount, consume=True)
-                for coin, amount in self.prices.price(sold, count, TOP_COIN.get(self.key, MV_COIN))]
+        prices = self.prices.price(sold, count, TOP_COIN.get(self.key, MV_COIN))
+        if self.key == "ev":
+            coin_worth = dict(self.prices.coins)
+            amount = sum(coin_worth[coin] * amount for coin, amount in prices)
+            titanium = "odd:titanium_coin"
+            prices = [(titanium, max(1, math.ceil(amount / coin_worth[titanium])))]
+        cost = [item(coin, amount, consume=True) for coin, amount in prices]
         return quest("buy_" + sold.replace(":", "_"), label(count, name),
                      1.5 + index % COLUMNS, self.y + index // COLUMNS, cost,
                      after=["/".join(self.first[sold])], rewards=reward(sold, count, team=True), icon=sold, repeat=True)

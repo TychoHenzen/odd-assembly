@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:stainless_steel_coin"
 	id: "645CAD900D081FD5"
-	order_index: 20
+	order_index: 21
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [

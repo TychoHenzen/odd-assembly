@@ -90,4 +90,9 @@ SOLD_BEFORE = {
         expatternprovider:ex_pattern_provider""",
 }
 SOLD_BEFORE = {page: set(text.split()) for page, text in SOLD_BEFORE.items()}
-LATER_TIERS = {"shop_steam": {"lv", "mv", "hv"}, "shop_lv": {"mv", "hv"}, "shop_mv": {"hv"}}
+LATER_TIERS = {
+    "shop_steam": {"lv", "mv", "hv", "ev"},
+    "shop_lv": {"mv", "hv", "ev"},
+    "shop_mv": {"hv", "ev"},
+    "shop_hv": {"ev"},
+}

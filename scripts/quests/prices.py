@@ -17,6 +17,8 @@ MINT_SPREAD = 1.15
 # Nothing that needs HV power may set the price of what a player can make at MV, because a
 # recipe of a later tier must never change what an MV shop or an MV quest pays.
 TOO_LATE = ["@power:3"]
+# Items that only EV can make get their price from recipes up to EV power.
+TOO_LATE_EV = ["@power:5"]
 # Items that only HV can make get their price from recipes up to HV power.
 TOO_LATE_HV = ["@power:4"]
 
@@ -30,15 +32,17 @@ def cheapest(exports, reach, banned=TOO_LATE):
 
 
 def item_costs(exports):
-    """Returns {item: cost of one in raw materials} for all that a player can make up to HV.
-    An item that exists at MV keeps its MV cost, and only an item that needs HV takes its cost
-    from the HV recipes."""
+    """Returns {item: cost of one} up to EV, keeping the cost from the earliest tier."""
     exports.load_recipes()
     reach = Reach(exports)
-    return {**cheapest(exports, reach, TOO_LATE_HV)[0], **cheapest(exports, reach)[0]}
+    return {
+        **cheapest(exports, reach, TOO_LATE_EV)[0],
+        **cheapest(exports, reach, TOO_LATE_HV)[0],
+        **cheapest(exports, reach)[0],
+    }
 
 
-def coin_chain(root):
+def coin_chain(root, through=None):
     """Returns [(coin, worth in the smallest coin)] from the list that Lightman's Currency reads."""
     with open(os.path.join(root, COIN_LIST), encoding="utf-8") as file:
         chain = json.load(file)["Chains"][0]["CoreChain"]
@@ -46,6 +50,8 @@ def coin_chain(root):
     for entry in chain:
         worth *= entry.get("exchangeRate", 1)
         coins.append((entry["Coin"], worth))
+    if through is not None:
+        coins = coins[:[coin for coin, _ in coins].index(through) + 1]
     return coins
 
 

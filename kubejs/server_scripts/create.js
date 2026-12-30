@@ -89,13 +89,13 @@ ServerEvents.recipes(event => {
   // GregTech has no stainless steel small spring, so HV takes the steel one.
   const mechanism = (tier, metal, spring, cable, loops) => {
     const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
-    const step = (type, held) => ({ type: type, ingredients: [incomplete].concat(held), results: [incomplete] })
+    const step = (recipeType, held) => ({
+      'type': recipeType, ingredients: [incomplete].concat(held),
+      results: [incomplete] })
     // check_pack: types
-    const deploying = 'create:deploying'
-    const pressing = 'create:pressing'
+    const [deploying, pressing] = ['create:deploying', 'create:pressing']
     // check_pack: end
-    const sequence = [
-      step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
+    const sequence = [step(deploying, [{ tag: `forge:small_gears/${metal}` }]),
       step(deploying, [{ tag: `forge:small_springs/${spring}` }]),
       step(deploying, [{ item: `gtceu:${cable}_single_cable` }])
     ]
@@ -115,6 +115,7 @@ ServerEvents.recipes(event => {
   mechanism('lv', 'steel', 'steel', 'tin', 1)
   mechanism('mv', 'aluminium', 'aluminium', 'copper', 2)
   mechanism('hv', 'stainless_steel', 'steel', 'gold', 3)
+  mechanism('ev', 'titanium', 'platinum', 'platinum', 4)
 
   // Vacuum tubes only come from a line of deployers, so a player builds the first one at the
   // end of the steam age. Each LV circuit takes two tubes. One pass makes two, which is what
@@ -175,6 +176,7 @@ ServerEvents.recipes(event => {
   movingParts('lv', 'steel', 'tin')
   movingParts('mv', 'aluminium', 'copper')
   movingParts('hv', 'stainless_steel', 'gold')
+  movingParts('ev', 'titanium', 'platinum')
 
   // The LV and MV casing lines heat one plate with lava and quench it in the
   // washing fan before it enters the crafter wall. Counting that plate, each casing still
@@ -235,6 +237,33 @@ ServerEvents.recipes(event => {
   ], {
     P: { tag: 'forge:plates/stainless_steel' },
     R: { item: 'odd:tempered_rivets' }
+  })
+  event.custom({
+    type: 'create:mixing',
+    heatRequirement: 'superheated',
+    ingredients: [
+      { tag: 'forge:bolts/titanium' },
+      { tag: 'forge:bolts/titanium' },
+      { tag: 'forge:bolts/titanium' },
+      { tag: 'forge:bolts/titanium' },
+      { item: 'minecraft:blaze_powder' }
+    ],
+    results: [{ item: 'odd:tempered_ev_casing_core' }]
+  }).id('odd:create/tempered_ev_casing_core')
+  event.custom({
+    type: 'create:filling',
+    ingredients: [
+      { item: 'odd:tempered_ev_casing_core' },
+      { fluid: 'minecraft:lava', nbt: {}, amount: 250 }
+    ],
+    results: [{ item: 'odd:filled_ev_casing_core' }]
+  }).id('odd:create/fill_ev_casing_core')
+  casing('ev')(4, [
+    'PPPPPPPP', 'P      P', 'P R  PP ', 'P R  PP ',
+    'P R  PP ', 'P R  PP ', 'P      P', 'PPPPPPPP'
+  ], {
+    P: { tag: 'forge:plates/titanium' },
+    R: { item: 'odd:filled_ev_casing_core' }
   })
 
   // Superheated mixing makes one part per tier from HV on. The basin has to
