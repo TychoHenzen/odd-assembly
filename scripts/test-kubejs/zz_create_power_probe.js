@@ -3,8 +3,7 @@
 const Pos = Java.loadClass('net.minecraft.core.BlockPos');
 const Dir = Java.loadClass('net.minecraft.core.Direction');
 const Machine = Java.loadClass('com.gregtechceu.gtceu.api.machine.MetaMachine');
-const Registry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries');
-const Resource = Java.loadClass('net.minecraft.resources.ResourceLocation');
+const Tag = Java.loadClass('net.minecraft.nbt.CompoundTag');
 const FluidStack = Java.loadClass('net.minecraftforge.fluids.FluidStack');
 const Action = Java.loadClass('net.minecraftforge.fluids.capability.IFluidHandler$FluidAction');
 const points = {source: [66,100,66], cable: [67,100,66], motor: [68,100,66],
@@ -48,8 +47,12 @@ function stage(server) {
     state.phase = 'unpowered'; state.ticks = 0;
 }
 function fillSteam() {
-    const fluid = Registry.FLUIDS.getValue(new Resource('gtceu:steam'));
-    const inserted = Number(state.source.importFluids.fill(new FluidStack(fluid,16000), Action.EXECUTE));
+    // Forge 47.4.32's static loader chooses the exact Fluid,int constructor internally.
+    const tag = new Tag();
+    tag.putString('FluidName','gtceu:steam'); tag.putInt('Amount',16000);
+    const steamStack = FluidStack.loadFluidStackFromNBT(tag);
+    must(Number(steamStack.getAmount()) === 16000, 'Forge did not resolve actual steam');
+    const inserted = Number(state.source.importFluids.fill(steamStack, Action.EXECUTE));
     must(steam() >= 6400, 'not enough actual steam, inserted=' + inserted + ' stored=' + steam());
     return steam();
 }
