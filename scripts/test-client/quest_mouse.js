@@ -32,4 +32,9 @@ function pointAt(screen, button) {
     move(minecraft, at.x * factor, at.y * factor);
 }
 
-global.oddMouse = {pointAt: pointAt};
+function park() {
+    // At the outer window edge, not over the centered quest panel.
+    move(Game.getInstance(), 1, 1);
+}
+
+global.oddMouse = {pointAt: pointAt, park: park};

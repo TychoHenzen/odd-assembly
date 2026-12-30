@@ -83,4 +83,4 @@ const selected = (screen) => {
 };
 
 global.oddBook = {chapter: chapter, find: find, zoomSteps: zoomSteps,
-    selected: selected, shoot: shoot};
+    selected: selected, shoot: shoot, buttons: buttons, quest: quest};

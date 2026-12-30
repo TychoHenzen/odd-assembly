@@ -24,7 +24,8 @@ param(
     # Prism gives an imported pack 4 GB, so the pack has to load with that.
     [int]$MaxMemoryMB = 4096,
     # A folder for the quest book frames. Without it no frame is taken.
-    [string]$QuestFrames = ''
+    [string]$QuestFrames = '',
+    [int]$ExpectedQuestFrames = 9
 )
 
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -185,7 +186,7 @@ if ($QuestFrames) {
     $frames = @(Get-ChildItem (Join-Path $clientDir 'screenshots') -Filter 'odd-frame-*.png' -ErrorAction SilentlyContinue)
     $frames | Copy-Item -Destination $QuestFrames
     Write-Host "Copied $($frames.Count) frames to $QuestFrames"
-    if ($frames.Count -ne 9 -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of 9 frames" }
+    if ($frames.Count -ne $ExpectedQuestFrames -and $result -like 'PASS*') { $result = "FAIL: $($frames.Count) of $ExpectedQuestFrames frames" }
 }
 Write-Host "$result (after $([int]$watch.Elapsed.TotalSeconds) s). Logs: $logPath"
 if ($result -notlike 'PASS*') { exit 1 }

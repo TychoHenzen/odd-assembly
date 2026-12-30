@@ -28,8 +28,11 @@ function goTo(stage) {
 }
 
 function snap(shot) {
-    book().shoot(shot.name, () => log('saved ' + shot.name));
-    goTo('saved');
+    goTo('capturing');
+    book().shoot(shot.name, reply => {
+        log('saved ' + shot.name + ': ' + String(reply));
+        goTo('saved');
+    });
 }
 
 const STAGES = {
@@ -44,23 +47,20 @@ const STAGES = {
         if (!waited(SETTLE)) return;
         const shown = book().selected(state.book);
         if (shown !== shot.chapter) return finish('FAILED shows ' + shown);
-        state.book.addZoom(book().zoomSteps(state.book));
+        global.oddMouse.park();
+        const zoom = Number(state.book.getZoom());
+        const steps = shot.normal ? (16 - zoom) / 4 : book().zoomSteps(state.book);
+        if (steps) state.book.addZoom(steps);
         state.book.questPanel.resetScroll();
         goTo('zoomed');
     },
     zoomed: (shot) => {
         if (!waited(SETTLE)) return;
-        if (!shot.hover) return snap(shot);
-        const button = book().find(state.book, shot.hover);
-        if (!button) return finish('FAILED no quest ' + shot.hover);
-        global.oddMouse.pointAt(state.book, button);
-        goTo('hover');
-    },
-    hover: (shot) => {
-        if (!waited(SETTLE)) return;
-        const button = book().find(state.book, shot.hover);
-        if (!button.isMouseOver()) return finish('FAILED mouse is elsewhere');
+        global.oddLayout.verify(state.book, Quests.INSTANCE, shot);
         snap(shot);
+    },
+    capturing: () => {
+        if (waited(10000)) finish('FAILED screenshot callback timeout');
     },
     saved: () => {
         if (!waited(1500)) return;
