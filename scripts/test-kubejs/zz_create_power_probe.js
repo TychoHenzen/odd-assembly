@@ -3,8 +3,6 @@
 const Pos = Java.loadClass('net.minecraft.core.BlockPos');
 const Dir = Java.loadClass('net.minecraft.core.Direction');
 const Machine = Java.loadClass('com.gregtechceu.gtceu.api.machine.MetaMachine');
-const Tag = Java.loadClass('net.minecraft.nbt.CompoundTag');
-const FluidStack = Java.loadClass('net.minecraftforge.fluids.FluidStack');
 const Action = Java.loadClass('net.minecraftforge.fluids.capability.IFluidHandler$FluidAction');
 const points = {source: [66,100,66], cable: [67,100,66], motor: [68,100,66],
     press: [69,100,66], depot: [69,98,66]};
@@ -51,16 +49,13 @@ function fillSteam() {
     const tank = state.source.importFluids;
     const amount = Math.min(16000, Number(tank.getTankCapacity(0)));
     must(amount >= 6400, 'unexpected steam input capacity=' + amount);
-    const tag = new Tag();
-    tag.putString('FluidName','gtceu:steam'); tag.putInt('Amount',amount);
-    const steamStack = FluidStack.loadFluidStackFromNBT(tag);
-    must(Number(steamStack.getAmount()) === amount, 'Forge did not resolve actual steam');
+    // KubeJS's Forge type wrapper expects FluidStackJS, not a native Forge stack.
+    const steamStack = Fluid.of('gtceu:steam',amount);
+    must(Number(steamStack.getFluidStack().getAmount()) === amount, 'KubeJS did not resolve actual steam');
     must(tank.isFluidValid(0,steamStack), 'turbine rejects steam as a valid fuel');
     const inserted = Number(tank.fill(steamStack, Action.EXECUTE));
     console.info('ODD_CREATE_POWER TRACE steam input capacity=' + amount + ' capability=' + tank.getCapabilityIO() + ' inserted=' + inserted + ' stored=' + steam());
-    // This fixture supplies actual fuel, not electricity; fluid pipe IO is not under test.
-    if (steam() < 6400) tank.setFluidInTank(0,steamStack);
-    must(steam() >= 6400 && steam() <= amount, 'actual turbine fuel not seeded, stored=' + steam());
+    must(steam() >= 6400 && steam() <= amount, 'ordinary turbine fuel input failed, stored=' + steam());
     return steam();
 }
 function tick(server) {
