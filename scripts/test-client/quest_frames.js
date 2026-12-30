@@ -20,7 +20,7 @@
     function hasId(id) {
         const it = Search.stacks.iterator();
         while (it.hasNext()) {
-            const stack = it.next().getEmiStacks().iterator();
+            var stack = it.next().getEmiStacks().iterator();
             while (stack.hasNext()) {
                 if (String(stack.next().getId()) === 'odd:' + id) return true;
             }
@@ -44,7 +44,7 @@
             stage = 'settle';
         } else if (stage === 'settle') {
             if (now - since < 1500 || !hasId(entries[i][0])) return;
-            const name = 'odd-frame-' + entries[i][0] + '.png';
+            var name = 'odd-frame-' + entries[i][0] + '.png';
             saved = false;
             stage = 'save';
             global.oddBook.shoot(name, () => { saved = true; log('EMI item=odd:' + entries[i][0] + ' frame=' + name); });
