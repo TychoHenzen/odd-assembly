@@ -23,6 +23,9 @@ class SpawnRewardParity(unittest.TestCase):
     def test_native_claim_observer(self):
         subprocess.run(['node', str(ROOT / 'scripts/test-spawn-claims.cjs')], check=True)
 
+    def test_turtle_fixture_respects_spawn_guard(self):
+        subprocess.run(['node', str(ROOT / 'scripts/test-turtle-area.cjs')], check=True)
+
     def test_native_rewards_preserve_ids_counts_and_team_flags(self):
         for tier, (quest_id, expected) in EXPECTED.items():
             with self.subTest(tier=tier):

@@ -15,8 +15,24 @@ if turtle.getItemDetail(16) then
   print("placed the proxy: " .. tostring(turtle.placeUp()))
 end
 
+-- Probe an air target across the staged chunk edge, then an identical target inside.
+local function boundaryGuard()
+  turtle.select(1)
+  if turtle.detect() then return false end
+  local outside, reason = turtle.place()
+  print("outside place: " .. tostring(outside) .. " " .. tostring(reason))
+  if outside or turtle.detect() then return false end
+  turtle.turnRight()
+  if turtle.detect() then return false end
+  local inside = turtle.place()
+  print("inside place: " .. tostring(inside))
+  return inside and turtle.detect()
+end
+
 -- The test writes one job on each line.
 for job in io.lines("/jobs.txt") do
   print("start " .. job)
-  print((shell.run(job) and "end " or "failed ") .. job)
+  local ok
+  if job == "boundary_guard" then ok = boundaryGuard() else ok = shell.run(job) end
+  print((ok and "end " or "failed ") .. job)
 end
