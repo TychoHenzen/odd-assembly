@@ -47,13 +47,17 @@ def expansion_quest(chapter, key, quests):
     return matching[0]
 
 
-def with_expansion_reward(rewards, quest_name, tier):
-    others = [entry for entry in rewards if not is_coin_reward(entry)]
-    coins = [entry for entry in rewards if is_coin_reward(entry)]
+def team_coin_claim(coins, quest_name, tier):
     if not coins or not all(entry["team"] for entry in coins):
         raise ValueError(f"{quest_name}: expected generated team coin rewards")
     claim = command(f"/execute as {{p}} run odd_spawn_claim {tier}")
-    return [*others, {**claim, "team": True}]
+    return {**claim, "team": True}
+
+
+def with_expansion_reward(rewards, quest_name, tier):
+    others = [entry for entry in rewards if not is_coin_reward(entry)]
+    coins = [entry for entry in rewards if is_coin_reward(entry)]
+    return [*others, team_coin_claim(coins, quest_name, tier)]
 
 
 def add_spawn_expansion_rewards(modules):

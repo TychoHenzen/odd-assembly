@@ -4,8 +4,6 @@ const RewardButton = Java.loadClass(
     'dev.ftb.mods.ftbquests.client.gui.quests.RewardButton');
 const MouseButton = Java.loadClass(
     'dev.ftb.mods.ftblibrary.ui.input.MouseButton');
-// Expected coin deltas from protected quest exports at cd34a760,
-// independent of the server claim implementation.
 const tiers = [
     {chapter: 'steam', quest: '7EBF0F45DD8AC3F1',
         reward: '2FCE9471898CDAEC', coins: [['odd:bronze_coin', 9]]},
