@@ -54,7 +54,7 @@ hash = "64d042bbe409d801b762c33334219e28fafc388f997281fed88fd0ec04be6d83"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "e7745a9af3cc799bc9649e652504c1a6eab77cc6f0acf42eda7ec55ad4717e29"
+hash = "0bd3cc8248399da5647e87982f170def5ac5656fdeda45e067b07b60d3e0d801"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -62,7 +62,7 @@ hash = "cd2ba67bd6ea21d3205980b497fb6bd0475cc3d757c46016d510886004568412"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "4b2bd5fafbfcd407b37cc227b359d5b62518633a958e32c877eaa6f713cac5db"
+hash = "8942c978c25c6fd46cce066890b50244b06269c52062bdf76e71c9a7f95f9c2c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
@@ -74,7 +74,7 @@ hash = "f9eb36e8562638fb5410ad5b003996676115806b32a9b26cd3b490d941bed072"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "499372cfaa6b787eca8a1b3e6ba4e366e25dbbc0d07c2b1519279bb1200c6a78"
+hash = "8531d5f6a285f25a403793c581d61821806c559905532de3f3ba00a37f4783a6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -106,7 +106,7 @@ hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "0bdc79bc33bf4da3cf2567a99486d439d87254ddbbbdeea8a38be1629043c3a3"
+hash = "1eed9e4095a96041393ffdecdca0802f0c896d9026a5018dadaa268f167353bd"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -555,6 +555,18 @@ hash = "12d8eaa7f2637fee63a6de2331f898c611dad7c9dd9240c3b79d74210cf09c92"
 [[files]]
 file = "kubejs/server_scripts/sifting.js"
 hash = "ab76d9c24e6cdf1c35885d1fd0e3827e42823cb0d82683a11088420f9bb20db8"
+
+[[files]]
+file = "kubejs/server_scripts/spawn_boundary.js"
+hash = "f6302f27f9bed3191aee0edf4c3acb3cdf558ca3a3aa86caefb91e420f64019d"
+
+[[files]]
+file = "kubejs/server_scripts/spawn_boundary_claims.js"
+hash = "5c163d31793ce493d5f0a620061274b7aa430c72bf47c26536b2b3a60ea4f57e"
+
+[[files]]
+file = "kubejs/server_scripts/spawn_boundary_walls.js"
+hash = "6253c557ca1c6d70d6ae6bf4565f897855cabd2dc4507fc7500fc18a10b369ea"
 
 [[files]]
 file = "kubejs/server_scripts/stations.js"

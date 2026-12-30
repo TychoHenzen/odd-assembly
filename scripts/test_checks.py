@@ -69,6 +69,7 @@ from test_forms_scripts import FormScriptsTest
 from test_create_form_scripts import CreateFormScriptsTest
 from test_hv_create import HvCreatePartsTest
 from test_ore_factory import OreFactoryTest
+from test_spawn_rewards import SpawnRewardParity
 from test_quest_visibility import QuestVisibilityTest
 from test_relax_layout import RelaxLayoutTests
 from test_storm_fixture import StormFixtureTest

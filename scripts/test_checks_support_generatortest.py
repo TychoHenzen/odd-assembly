@@ -40,7 +40,11 @@ class GeneratorTestFixture:
 
     def run_generator(self):
         real = os.listdir
-        os.listdir = lambda path: ["one.py", "two.py"] if path.startswith(HERE) else real(path)
+        def listdir(path):
+            if path.startswith(HERE):
+                return ["one.py", "two.py"]
+            return real(path)
+        os.listdir = listdir
         output = io.StringIO()
         try:
             with contextlib.redirect_stdout(output):

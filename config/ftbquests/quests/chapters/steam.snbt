@@ -64,7 +64,7 @@
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "4BD03139D2942ABB"]
-			description: ["Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before adding water."]
+			description: ["Boilers burn fuel to make steam for steam machines. Never let a hot boiler run dry before adding water. Claim the bronze coin reward to open a 3-by-3 chunk building area."]
 			id: "7EBF0F45DD8AC3F1"
 			rewards: [{ count: 9, id: "2FCE9471898CDAEC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "20B3697653C81F14", item: "gtceu:lp_steam_solid_boiler", type: "item" }]
