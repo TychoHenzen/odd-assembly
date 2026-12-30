@@ -54,7 +54,7 @@
 		}
 		{
 			dependencies: ["148CF903A222AD9E"]
-			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines." "" "Claim either coin reward to open a 9-by-9 chunk building area."]
+			description: ["A mixer blends six iron, one nickel, one manganese and one chromium dust into stainless steel dust, and the blast furnace smelts it into ingots. HV machines are made of it, and so are the coins of this tier." "" "Chromium comes from chromite, which only an orechid grows, so start that supply before you build the machines. Claim either coin reward to open a 9-by-9 chunk building area."]
 			id: "4C4CB97483A98CC7"
 			rewards: [{ count: 2, id: "143654CE9E56465B", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "5B86DA815DD3A9A5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "0F34C36F534951B8", item: "gtceu:stainless_steel_ingot", type: "item" }]
