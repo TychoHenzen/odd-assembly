@@ -165,7 +165,36 @@ jobs:
         shell: pwsh
         env:
           JAVA17_HOME: ${{ steps.java.outputs.path }}
-        run: scripts/test-turtles.ps1 -Group world
+        run: |
+          $path = (Resolve-Path scripts/test-turtles.ps1).Path
+          $original = [IO.File]::ReadAllBytes($path)
+          $script = [Text.Encoding]::UTF8.GetString($original)
+          $point = '$commands += $allDone'
+          if ([regex]::Matches($script, [regex]::Escape($point)).Count -ne 1) { throw 'Diagnostic insertion point changed' }
+          $snapshot = @'
+          $commands += $allDone
+          $commands += @('say ODD_CAMPFIRE_DIAGNOSTIC BEGIN',
+              'data get block 4042 100 4012',
+              'data get block 4042 101 4012',
+              'data get block 4042 102 4012',
+              'execute as @e[type=minecraft:item,x=4042,y=100,z=4012,distance=..8] run data get entity @s',
+              'say ODD_CAMPFIRE_DIAGNOSTIC END')
+          '@
+          try {
+            [IO.File]::WriteAllBytes($path, [Text.Encoding]::UTF8.GetBytes($script.Replace($point, $snapshot)))
+            $lines = @(& pwsh -NoProfile -File scripts/test-turtles.ps1 -Group world 2>&1)
+            $code = $LASTEXITCODE
+          } finally {
+            [IO.File]::WriteAllBytes($path, $original)
+          }
+          $lines | ForEach-Object { Write-Host $_ }
+          $log = Get-Content .run/server/logs/latest.log -Raw
+          $diagnostic = [regex]::Match($log, '(?s)ODD_CAMPFIRE_DIAGNOSTIC BEGIN.*?ODD_CAMPFIRE_DIAGNOSTIC END')
+          if (!$diagnostic.Success) { throw 'Missing actual hosted campfire diagnostics' }
+          Write-Host $diagnostic.Value
+          git diff --exit-code -- scripts/test-turtles.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture not restored byte-for-byte' }
+          exit $code
 
       - name: Upload the game logs
         if: failure()
