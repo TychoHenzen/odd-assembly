@@ -498,7 +498,7 @@ hash = "044877737befbe2e57724ce36e864b85648bafd84cee7988cbee3e02fcde6a0b"
 
 [[files]]
 file = "kubejs/server_scripts/create.js"
-hash = "e9417f2ff21eec31430d736e8f01c8e77ce15ff3d0ab99303191e133b5b805c1"
+hash = "da87e9595d6260ef2e102c9127083a39848fbc14118e5510ef2c3782b55205cf"
 
 [[files]]
 file = "kubejs/server_scripts/electronics.js"

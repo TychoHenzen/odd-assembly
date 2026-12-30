@@ -90,8 +90,8 @@ ServerEvents.recipes(event => {
   const mechanism = (tier, metal, spring, cable, loops) => {
     const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
     const step = (recipeType, held) => ({
-      'type': recipeType, ingredients: [incomplete].concat(held), results: [incomplete]
-    })
+      'type': recipeType, ingredients: [incomplete].concat(held),
+      results: [incomplete] })
     // check_pack: types
     const [deploying, pressing] = ['create:deploying', 'create:pressing']
     // check_pack: end
