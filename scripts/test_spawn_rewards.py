@@ -16,7 +16,8 @@ EXPECTED = {
                                 ("1E4FA6C0EE6B14AB", "odd:steel_coin", 5)]),
     "hv": ("4C4CB97483A98CC7", [("143654CE9E56465B", "odd:aluminium_coin", 2),
                                 ("5B86DA815DD3A9A5", "odd:steel_coin", 9)]),
-    "ev": ("516C151CB81E4F57", [("457E605B6105C211", "odd:aluminium_coin", 5)]),
+    "ev": ("516C151CB81E4F57", [("457E605B6105C211", "odd:aluminium_coin", 5),
+                                ("55A609D45B50B100", "odd:steel_coin", 3)]),
 }
 
 
