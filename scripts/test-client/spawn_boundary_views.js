@@ -6,7 +6,6 @@ const directions = [
     {name: 'north', yaw: 180}, {name: 'east', yaw: -90},
 ];
 const state = {index: 0, ticks: 0, next: 0};
-
 function log(message) {
     global.oddSpawnClient.log(message);
 }
@@ -26,24 +25,23 @@ function finishFrame(index, reply) {
     state.oriented = false;
     state.next = state.ticks + 40;
 }
-
 function rotateTo(index) {
-    global.oddSpawnCamera.rotate(state.camera, directions[index].yaw, 0);
+    const yaw = directions[index].yaw;
+    state.gate = global.oddSpawnCamera.begin(state.camera, yaw, state.ticks);
     state.oriented = true;
-    // At least one render must observe the new camera angle before the grab.
-    state.next = state.ticks + 2;
+    state.next = state.ticks + 3;
 }
 
-function captureFrame(index) {
+function captureFrame(index, minecraft, observed) {
     state.capturing = true;
     state.frameDeadline = state.ticks + 120;
-    const minecraft = Minecraft.getInstance();
     const filename = 'odd-spawn-' + directions[index].name + '.png';
-    log('TRACE screenshot requested ' + filename);
+    const yaw = global.oddSpawnCamera.normalize(directions[index].yaw);
+    log('FRAME ' + filename + ' expected=' + yaw + ',0 rendered=' +
+        observed.yaw + ',' + observed.pitch + ' stable=' + state.gate.stable);
     Screenshot.grab(minecraft.gameDirectory, filename,
         minecraft.getMainRenderTarget(), reply => finishFrame(index, reply));
 }
-
 function finishVisuals() {
     global.oddSpawnCamera.restore(state.camera);
     state.saved = true;
@@ -60,23 +58,25 @@ function visualFailure(reason) {
         log('TRACE could not restore camera: ' + error);
     }
 }
-
 function waitForWalls(ticks) {
     if (ticks % 80 === 0 || !state.watched) global.oddSpawnGeometry.trace();
     state.watched = true;
     if (ticks >= 440) visualFailure('initial walls not seen by client');
 }
-
 function waitForCallback(ticks) {
     if (ticks >= state.frameDeadline) visualFailure('callback timed out');
 }
-
 function takeNext(ticks) {
     if (state.index === directions.length) return finishVisuals();
     if (state.capturing) return waitForCallback(ticks);
     if (ticks < state.next) return;
     if (!state.oriented) return rotateTo(state.index);
-    captureFrame(state.index);
+    captureOrWait(ticks);
+}
+function captureOrWait(ticks) {
+    const minecraft = Minecraft.getInstance();
+    const observed = global.oddSpawnCamera.poll(state.gate, minecraft, ticks);
+    if (observed) captureFrame(state.index, minecraft, observed);
 }
 
 function advance(viewer, ticks) {
@@ -94,7 +94,6 @@ function advance(viewer, ticks) {
         visualFailure(String(error));
     }
 }
-
 const done = () => state.failed || state.saved;
 global.oddSpawnViews = {advance: advance, done: done};
 })();
