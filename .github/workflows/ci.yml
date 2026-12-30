@@ -209,6 +209,43 @@ jobs:
             .run/client/screenshots
           include-hidden-files: true
 
+      - name: Verify disposable watchdog and server failure paths
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+        run: |
+          $props = @(Get-Content .run/server/server.properties | Where-Object { $_ -match '^max-tick-time=' })
+          if ($props.Count -ne 1 -or $props[0] -ne 'max-tick-time=300000') { throw 'Wrong live watchdog setting' }
+          Write-Host "PASS: actual hosted server retained $($props[0])"
+          $env:ODD_REAL_JAVA = Join-Path $env:JAVA17_HOME 'bin/java'
+          $env:JAVA17_HOME = Join-Path $env:RUNNER_TEMP 'odd-harness-jvm-shim'
+          $bin = Join-Path $env:JAVA17_HOME 'bin'
+          New-Item -ItemType Directory -Force $bin | Out-Null
+          $shim = Join-Path $bin 'java'
+          $program = @(
+            '#!/bin/sh',
+            'case "$1" in',
+            '  @user_jvm_args.txt) if [ "$ODD_BOOT_PROBE" = "early-exit" ]; then exec "$ODD_REAL_JAVA" -XX:OddHarnessInvalidOption "$@"; fi ;;',
+            'esac',
+            'exec "$ODD_REAL_JAVA" "$@"'
+          )
+          [IO.File]::WriteAllText($shim, (($program -join "`n") + "`n"))
+          chmod +x $shim
+          $env:ODD_BOOT_PROBE = 'early-exit'
+          $out = & pwsh -NoProfile -File scripts/test-server.ps1 -MaxMemoryMB 5120 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Host $out
+          if ($code -ne 1 -or $out -notmatch 'server exited after \d+ s without reaching Done' -or $out -match 'PASS: server reached Done') {
+            throw "Expected early-exit failure, got exit $code"
+          }
+          $env:ODD_BOOT_PROBE = 'deadline'
+          $out = & pwsh -NoProfile -File scripts/test-server.ps1 -TimeoutSeconds 1 -MaxMemoryMB 5120 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Host $out
+          if ($code -ne 1 -or $out -notmatch 'server did not reach Done within 1 s' -or $out -match 'PASS: server reached Done') {
+            throw "Expected bounded startup failure, got exit $code"
+          }
+          Write-Host 'PASS: real early exit and deadline fail closed'
   actionlint:
     name: GitHub Actions lint
     runs-on: ubuntu-latest
