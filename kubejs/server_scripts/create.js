@@ -88,7 +88,9 @@ ServerEvents.recipes(event => {
   // at its end. A later tier sends the part around the line more often.
   // GregTech has no stainless steel small spring, so HV takes the steel one.
   const mechanism = (tier, metal, spring, cable, loops) => {
-    const incomplete = { item: `odd:incomplete_${tier}_mechanism` }
+    const incomplete = {
+      item: `odd:incomplete_${tier}_mechanism`
+    }
     const step = (type, held) => ({ type: type, ingredients: [incomplete].concat(held), results: [incomplete] })
     // check_pack: types
     const deploying = 'create:deploying'
