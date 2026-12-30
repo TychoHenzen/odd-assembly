@@ -16,7 +16,7 @@ import shop  # noqa: E402
 from prices import Prices  # noqa: E402
 
 COIN_CHAIN = [("odd:bronze_coin", 1), ("odd:steel_coin", 10), ("odd:aluminium_coin", 100),
-              ("odd:stainless_steel_coin", 1000)]
+              ("odd:stainless_steel_coin", 1000), ("odd:titanium_coin", 10000)]
 # The coin takes the press that prints it, and the 16k component takes the HV assembler.
 WANTED_DEPENDENCIES = {("hv", "hv_hull"): "stainless", ("hv", "hv_polarizer"): "hv_hull",
                        ("hv", "hv_press"): "hv_hull", ("hv", "hv_assembler"): "hv_hull",

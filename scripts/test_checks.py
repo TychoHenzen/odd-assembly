@@ -1751,13 +1751,22 @@ SOLD_BEFORE = {page: set(text.split()) for page, text in SOLD_BEFORE.items()}
 
 
 # The chapters of the tiers after each page's own tier.
-LATER_TIERS = {"shop_steam": {"lv", "mv", "hv"}, "shop_lv": {"mv", "hv"}, "shop_mv": {"hv"}}
+LATER_TIERS = {"shop_steam": {"lv", "mv", "hv", "ev"}, "shop_lv": {"mv", "hv", "ev"},
+               "shop_mv": {"hv", "ev"}, "shop_hv": {"ev"}}
 
 
-def needed(quests, where):
+def needed(quests, where, found=None):
     """Returns (chapter, key) of every quest that the quest `where` needs, directly or not."""
+    if found is None:
+        found = {}
+    if where in found:
+        return found[where]
     direct = {layout.chapter_and_name(where[0], name) for name in quests[where]["after"]}
-    return direct.union(*(needed(quests, before) for before in direct))
+    result = set(direct)
+    for before in direct:
+        result.update(needed(quests, before, found))
+    found[where] = result
+    return result
 
 
 class ShopTest(unittest.TestCase):
@@ -1812,6 +1821,47 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(buys["buy_gtceu_mv_emitter"]["after"], ["mv/mv_emitter"])
         self.assertEqual(buys["buy_gtceu_mv_sensor"]["after"], ["mv/mv_sensor"])
+
+    def test_ev_route_waits_for_hv_and_orders_the_void_miner_after_its_machines(self):
+        modules, _, problems = self.real_shop()
+        ev = {entry["key"]: entry for entry in modules["ev"].QUESTS}
+        self.assertEqual(problems, [])
+        self.assertEqual(ev["ev_hull"]["after"], [
+            "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin"])
+        self.assertEqual(ev["ev_motor"]["after"], ["ev_hull"])
+        self.assertEqual(ev["void_miner"]["after"], ["ev_hull", "ev_motor"])
+        self.assertEqual(ev["platinum_group_sludge"]["after"], ["void_miner"])
+
+    def test_void_miner_produces_the_ev_materials_and_sludge_without_veins(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "kubejs", "server_scripts", "void_miner.js"), encoding="utf-8") as file:
+            recipes = file.read()
+        with open(os.path.join(root, "kubejs", "startup_scripts", "void_miner.js"), encoding="utf-8") as file:
+            machine = file.read()
+        for material in ("raw_tungstate", "raw_iridium", "raw_osmium", "platinum_group_sludge"):
+            self.assertIn(f"odd:{material}" if material == "platinum_group_sludge" else f"gtceu:{material}", recipes)
+        self.assertIn("event.recipes.gtceu.chemical_reactor('odd:recover_platinum')", recipes)
+        self.assertIn("inputFluids('#forge:sulfuric_acid 1000')", recipes)
+        self.assertIn("event.create('void_miner', 'multiblock')", machine)
+        self.assertIn(".setMaxIOSize(0, 4, 0, 0)", machine)
+        self.assertIn("FactoryBlockPattern.start()", machine)
+
+    def test_ev_shop_uses_titanium_and_only_sells_after_first_production(self):
+        modules, stalls, problems = self.real_shop()
+        ev_buys = self.buys(stalls["shop_ev"])
+        self.assertEqual(problems, [])
+        self.assertEqual(stalls["shop_ev"].QUESTS[0]["icon"], "minecraft:iron_pickaxe")
+        for sold in ("gtceu:raw_tungstate", "gtceu:raw_iridium", "gtceu:raw_osmium"):
+            buy = ev_buys["buy_" + sold.replace(":", "_")]
+            self.assertEqual(buy["after"], ["ev/void_miner"])
+            self.assertEqual(buy["tasks"][0]["item"], "odd:titanium_coin")
+        self.assertNotIn("gtceu:ev_machine_hull", shop.sold_items())
+        self.assertNotIn("gtceu:ev_electric_motor", shop.sold_items())
+        self.assertIsNotNone(goods.reason_to_keep_out("gtceu:ev_electric_motor"))
+
+    def test_ev_chapter_layout_has_no_overlapping_icons_or_crossing_lines(self):
+        modules, _, _ = self.real_shop()
+        self.assertEqual(list(layout.layout_problems({"ev": modules["ev"]})), [])
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):
         modules, _, _ = self.real_shop()
