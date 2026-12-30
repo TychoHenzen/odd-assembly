@@ -1,8 +1,10 @@
 """Tests for HV production lines and their progression gates."""
 import importlib
 import os
+import types
 import unittest
 
+import check_pack
 from test_hv import HERE
 
 
@@ -12,6 +14,41 @@ class HvPartsTest(unittest.TestCase):
 
     def needs(self, key):
         return [task["item"] for task in self.quest(key)["tasks"] if task["type"] == "item"]
+
+    def ev_recipe(self, part, items):
+        return {
+            "id": f"gtceu:assembler/ev_{part}",
+            "json": {
+                "inputs": {"item": [
+                    {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
+                    for item in items]},
+                "outputs": {"item": [
+                    {"content": {"type": "gtceu:sized", "count": 1,
+                                 "ingredient": {"item": f"gtceu:ev_{part}"}}}]}
+            }
+        }
+
+    def test_every_ev_emitter_and_sensor_recipe_takes_terrasteel(self):
+        recipes = [
+            self.ev_recipe("emitter", ("botania:terrasteel_ingot", "gtceu:ev_circuit")),
+            self.ev_recipe("sensor", ("botania:terrasteel_ingot", "gtceu:ev_circuit")),
+        ]
+        self.assertEqual(check_pack.ev_terrasteel_problems(types.SimpleNamespace(recipes=recipes)), [])
+
+    def test_rejects_ev_emitter_or_sensor_recipes_without_terrasteel(self):
+        recipes = [
+            self.ev_recipe("emitter", ("gtceu:ev_circuit",)),
+            self.ev_recipe("sensor", ("botania:terrasteel_ingot",)),
+        ]
+        self.assertEqual(check_pack.ev_terrasteel_problems(types.SimpleNamespace(recipes=recipes)), [
+            "the EV emitter recipe gtceu:assembler/ev_emitter does not take Terrasteel",
+        ])
+
+    def test_requires_an_ev_emitter_and_sensor_recipe(self):
+        self.assertEqual(check_pack.ev_terrasteel_problems(types.SimpleNamespace(recipes=[])), [
+            "no recipe makes an EV emitter",
+            "no recipe makes an EV sensor",
+        ])
 
     def test_hv_parts_have_quests_that_explain_their_automation(self):
         emitter = self.quest("hv_emitter")
@@ -61,3 +98,33 @@ class HvPartsTest(unittest.TestCase):
         self.assertIn("mechanism('hv', 'stainless_steel', 'steel', 'gold', 3)", create)
         self.assertNotIn("gtceu:hv_machine_hull", "\n".join(
             line for line in (botania + create).splitlines() if "event.remove" in line))
+
+    def test_ev_emitters_and_sensors_require_terrasteel(self):
+        with open(os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts", "botania.js"),
+                  encoding="utf-8") as file:
+            script = file.read()
+        for part in ("emitter", "sensor"):
+            output = f"gtceu:ev_{part}"
+            self.assertIn(f"event.remove({{ output: '{output}' }})", script)
+            recipe_start = script.index(f"gtceu.assembler('odd:ev_{part}')")
+            recipe_end = script.index(".itemOutputs", recipe_start)
+            recipe = script[recipe_start:recipe_end]
+            self.assertIn("'botania:terrasteel_ingot'", recipe)
+
+    def test_ev_quests_explain_the_plate_and_altar_automation_before_parts(self):
+        quests = {entry["key"]: entry for entry in importlib.import_module("chapters.ev").QUESTS}
+        terrasteel = quests["terrasteel"]
+        imbued_slates = quests["imbued_slates"]
+        epoxy_board = quests["epoxy_board"]
+        emitters = quests["emitters_and_sensors"]
+        self.assertIn("botania/rune_turtle", terrasteel["after"])
+        self.assertIn("blood/well", imbued_slates["after"])
+        self.assertIn("terrasteel", epoxy_board["after"])
+        self.assertIn("imbued_slates", epoxy_board["after"])
+        self.assertIn("epoxy_board", emitters["after"])
+        self.assertIn("terrasteel", emitters["after"])
+        self.assertIn("terrestrial agglomeration plate", " ".join(terrasteel["text"]).lower())
+        self.assertIn("open crate", " ".join(terrasteel["text"]).lower())
+        self.assertIn("hopperhock", " ".join(terrasteel["text"]).lower())
+        self.assertIn("pipes", " ".join(imbued_slates["text"]).lower())
+        self.assertIn("life essence", " ".join(imbued_slates["text"]).lower())

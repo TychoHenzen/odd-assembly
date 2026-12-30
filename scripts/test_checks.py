@@ -1555,7 +1555,25 @@ class GateTest(unittest.TestCase):
                     "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_circuit_board"}}}]},
                     "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
                 }
-            }])
+            }, {
+                "id": "gtceu:assembler/epoxy_board",
+                "json": {
+                    "inputs": {"item": [{"content": {"ingredient": {"item": "bloodmagic:infusedslate"}}}]},
+                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:epoxy_circuit_board"}}}]}
+                }
+            }, {
+                "id": "gtceu:chemical_reactor/epoxy_printed_circuit_board",
+                "json": {
+                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:epoxy_circuit_board"}}}]},
+                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:epoxy_printed_circuit_board"}}}]}
+                }
+            }, *[{
+                "id": f"gtceu:assembler/ev_{part}",
+                "json": {
+                    "inputs": {"item": [{"content": {"ingredient": {"item": "botania:terrasteel_ingot"}}}]},
+                    "outputs": {"item": [{"content": {"ingredient": {"item": f"gtceu:ev_{part}"}}}]}
+                }
+            } for part in ("emitter", "sensor")]])
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
@@ -1897,9 +1915,9 @@ class ShopTest(unittest.TestCase):
         modules, _, _ = self.real_shop()
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
-        self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
-                         [True, True, True, True, True, True])
-        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], [])
+        self.assertEqual(sum(shown for _, _, shown in layout.same_chapter_lines("ev", chapter)), 7)
+        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]],
+                         ["epoxy_board", "emitters_and_sensors"])
         self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):

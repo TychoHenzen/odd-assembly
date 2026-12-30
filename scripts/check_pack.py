@@ -83,7 +83,7 @@ def plastic_etching_problems(exports):
     """Checks the final GregTech recipes that turn plastic boards into printed boards."""
     printed_board = "gtceu:plastic_printed_circuit_board"
     bare_board = "gtceu:plastic_circuit_board"
-    recipes = plastic_etching_recipes(exports.recipes, printed_board)
+    recipes = recipes_with_output(exports.recipes, printed_board)
     if not recipes:
         return ["no recipe etches a plastic board into a plastic printed board"]
 
@@ -92,10 +92,53 @@ def plastic_etching_problems(exports):
     ))
 
 
-def plastic_etching_recipes(recipes, printed_board):
+def epoxy_board_problems(exports):
+    """Checks that imbued slates are charged once, when bare epoxy boards are made."""
+    bare_board = "gtceu:epoxy_circuit_board"
+    infused_slate = "bloodmagic:infusedslate"
+    bare_recipes = [
+        recipe for recipe in exports.recipes
+        if bare_board in recipe_item_names(recipe_data(recipe).get("outputs", {}))
+    ]
+    problems = []
+    if not bare_recipes:
+        problems.append("no recipe makes a bare epoxy circuit board")
+    for recipe in bare_recipes:
+        if infused_slate not in recipe_item_names(recipe_data(recipe).get("inputs", {})):
+            problems.append(f"the bare epoxy board recipe {recipe['id']} does not take an imbued slate")
+
+    printed_board = "gtceu:epoxy_printed_circuit_board"
+    printed_recipes = recipes_with_output(exports.recipes, printed_board)
+    if not printed_recipes:
+        problems.append("no recipe etches an epoxy board into a printed epoxy board")
+    for recipe in printed_recipes:
+        input_names = recipe_item_names(recipe_data(recipe).get("inputs", {}))
+        if bare_board not in input_names:
+            problems.append(f"the printed epoxy board recipe {recipe['id']} does not take a bare epoxy board")
+        if any("slate" in name for name in input_names):
+            problems.append(f"the printed epoxy board recipe {recipe['id']} takes a slate")
+    return problems
+
+
+def ev_terrasteel_problems(exports):
+    """Checks every EV emitter and sensor recipe for its Terrasteel gate."""
+    problems = []
+    terrasteel = "botania:terrasteel_ingot"
+    for part in ("emitter", "sensor"):
+        output = f"gtceu:ev_{part}"
+        recipes = recipes_with_output(exports.recipes, output)
+        if not recipes:
+            problems.append(f"no recipe makes an EV {part}")
+        for recipe in recipes:
+            if terrasteel not in recipe_item_names(recipe_data(recipe).get("inputs", {})):
+                problems.append(f"the EV {part} recipe {recipe['id']} does not take Terrasteel")
+    return problems
+
+
+def recipes_with_output(recipes, output_item):
     return [
         recipe for recipe in recipes
-        if printed_board in recipe_item_names(recipe_data(recipe).get("outputs", {}))
+        if output_item in recipe_item_names(recipe_data(recipe).get("outputs", {}))
     ]
 
 
@@ -184,6 +227,8 @@ def check(exports, reach):
     quests = read_quests(os.path.join(ROOT, "config", "ftbquests"))
     problems += [(text, None) for text in references.problems + list(quest_problems(quests, exports))]
     problems.extend((text, None) for text in plastic_etching_problems(exports))
+    problems.extend((text, None) for text in epoxy_board_problems(exports))
+    problems.extend((text, None) for text in ev_terrasteel_problems(exports))
     quest_keys = {key for _, _, key in quest_tasks(quests)}
     problems += [(text, None) for text in coil_problems(reach.rules)]
     problems += [(text, None) for text in field_core_problems(reach.rules)]
