@@ -56,6 +56,7 @@ def station_site(sites, x, z):
               f"fill {x + 7} 101 {z + 1} {x + 9} 102 {z + 1} minecraft:glass",
               f"fill {x + 7} 101 {z} {x + 7} 102 {z} minecraft:glass",
               f"fill {x + 9} 101 {z} {x + 9} 102 {z} minecraft:glass",
+              f"fill {x + 7} 103 {z - 1} {x + 9} 103 {z + 1} minecraft:glass",
               f"setblock {x + 8} 100 {z} minecraft:campfire[lit=true]")
     sites.chest(x + 8, 102, z, [("gtceu:charcoal_dust", 4)])
     sites.turtle(x + 8, 101, z, ["bake 4"])
