@@ -55,17 +55,19 @@ global.oddEvFactorySite = (() => {
       'Wrong native fixture block ' + state)
   }
 
+  function placeRow(server, zIndex, yIndex) {
+    for (var xIndex = 0; xIndex < 3; xIndex++) {
+      var symbol = aisles[zIndex][yIndex][xIndex]
+      if (symbol === '#' || symbol === 'S') continue
+      place(server, [7 + xIndex, 238 + yIndex, 7 + zIndex], ids[symbol])
+    }
+  }
+
   function shell(server) {
     preflight(server.overworld())
     // Install controller last so native pattern evaluation can see its shell.
     for (var zIndex = 0; zIndex < aisles.length; zIndex++) {
-      for (var yIndex = 0; yIndex < 4; yIndex++) {
-        for (var xIndex = 0; xIndex < 3; xIndex++) {
-          var symbol = aisles[zIndex][yIndex][xIndex]
-          if (symbol === '#' || symbol === 'S') continue
-          place(server, [7 + xIndex, 238 + yIndex, 7 + zIndex], ids[symbol])
-        }
-      }
+      for (var yIndex = 0; yIndex < 4; yIndex++) placeRow(server, zIndex, yIndex)
     }
     place(server, center, ids.S)
     // Directly adjacent AE2 full blocks connect exposed UP sides, no cable NBT.

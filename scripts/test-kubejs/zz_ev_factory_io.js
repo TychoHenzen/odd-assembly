@@ -34,11 +34,11 @@ global.oddEvFactoryFixtureIO = (() => {
     require(found !== null, 'Configurable slot list absent')
     found.getConfigurableSlot(0).setConfig(stack)
   }
-  function stockTargets(connection, keys, dustAmount, hydrogenAmount) {
+  function stockTargets(connection, keys, amounts) {
     configure(connection.ports['gtceu:me_input_bus'],
-      dustAmount ? new Stack(keys.dust, dustAmount) : null)
+      amounts[0] ? new Stack(keys.dust, amounts[0]) : null)
     configure(connection.ports['gtceu:me_input_hatch'],
-      hydrogenAmount ? new Stack(keys.hydrogen, hydrogenAmount) : null)
+      amounts[1] ? new Stack(keys.hydrogen, amounts[1]) : null)
   }
   function supplyPower(server) {
     var machine = global.oddEvFactorySite.energyHatch(server)

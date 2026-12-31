@@ -29,11 +29,8 @@
       return
     }
     var controller = ownership.ownedController(machine)
-    if (!controller) {
-      tracked.delete(team)
-      return
-    }
-    observeController(team, machine, controller)
+    if (controller) observeController(team, machine, controller)
+    else tracked.delete(team)
   }
 
   function observeController(team, machine, controller) {
@@ -43,13 +40,18 @@
       machine.attempt = null
       return
     }
-    var attempt = global.oddEvFactoryAttempt.continueAttempt(machine.attempt, controller, connected, values)
-    if (attempt && attempt.completed) {
-      earned[team] = true
-      tracked.delete(team)
-      console.info('ODD_EV_FACTORY BANKED item=1 fluid=3000')
-    }
+    var attempt = global.oddEvFactoryAttempt.continueAttempt(machine.attempt, {
+      controller: controller, connected: connected, values: values,
+    })
+    recordCompletion(team, attempt)
     machine.attempt = earned[team] ? null : attempt
+  }
+
+  function recordCompletion(team, attempt) {
+    if (!attempt || !attempt.completed) return
+    earned[team] = true
+    tracked.delete(team)
+    console.info('ODD_EV_FACTORY BANKED item=1 fluid=3000')
   }
 
   // Read-only measurements and isolated transition for the disposable World fixture.

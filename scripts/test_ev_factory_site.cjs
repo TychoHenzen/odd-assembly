@@ -38,10 +38,13 @@ for (const id of ['electric_blast_furnace', 'lv_muffler_hatch', 'hv_energy_input
 assert.equal(counts['ae2:drive'], 4)
 assert.equal(counts['ae2:creative_energy_cell'], 1)
 assert.equal(run.blocks.get('8 242 8'), undefined, 'muffler exhaust must be open')
-for (const match of run.commands) {
+function verifyLocation(match) {
   const [x,y,z] = match.slice(1,4).map(Number)
-  assert.ok(x >= 0 && x < 16 && z >= 0 && z < 16 && y >= 237 && y <= 243)
+  assert.ok(x >= 0 && x < 16)
+  assert.ok(z >= 0 && z < 16)
+  assert.ok(y >= 237 && y <= 243)
 }
+run.commands.forEach(verifyLocation)
 const occupied = build([['7 238 7', 'minecraft:stone']])
 assert.throws(() => occupied.site.shell(occupied.server))
 assert.equal(occupied.commands.length, 0)

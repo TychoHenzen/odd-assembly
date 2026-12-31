@@ -22,15 +22,20 @@
   function recipeRunning(machine) {
     var logic = machine.getRecipeLogic()
     var recipe = logic.getLastOriginRecipe()
-    return logic.isWorking() && recipe &&
-      String(recipe.id) === 'gtceu:electric_blast_furnace/titanium_trifluoride_separation'
+    var id = recipe ? String(recipe.id) : ''
+    return logic.isWorking() && id === 'gtceu:electric_blast_furnace/titanium_trifluoride_separation'
   }
 
   function finish() { state = null }
 
+  function checkCounts(values, expected, message) {
+    Object.keys(expected).forEach(key => require(values[key] === expected[key], message + ': ' + key))
+  }
+
   function context(server, machine, connection) {
+    var values = connection ? probe().snapshot(connection) : null
     return {state: state, server: server, machine: machine, connection: connection,
-      values: connection ? probe().snapshot(connection) : null,
+      values: values, counts: (expected, message) => checkCounts(values, expected, message),
       site: site(), io: io(), probe: probe(), next: next, marker: marker,
       require: require, recipeRunning: recipeRunning, finish: finish}
   }

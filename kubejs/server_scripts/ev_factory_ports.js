@@ -21,8 +21,7 @@ global.oddEvFactoryPorts = (() => {
     return true
   }
 
-  function network(controller) {
-    if (!controller.isFormed()) return null
+  function collectPorts(controller) {
     var parts = controller.getParts().iterator()
     var connection = {grid: null, ports: {}}
     while (parts.hasNext()) {
@@ -31,7 +30,13 @@ global.oddEvFactoryPorts = (() => {
       if (ids.indexOf(id) < 0) continue
       if (!addPort(part, connection, id)) return null
     }
-    return Object.keys(connection.ports).length === 4 ? connection : null
+    return connection
+  }
+
+  function network(controller) {
+    if (!controller.isFormed()) return null
+    var connection = collectPorts(controller)
+    return connection && Object.keys(connection.ports).length === 4 ? connection : null
   }
 
   function samePorts(a, b) {

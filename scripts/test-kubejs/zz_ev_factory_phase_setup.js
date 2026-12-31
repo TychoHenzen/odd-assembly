@@ -27,20 +27,20 @@
 
   function manual(ctx) {
     if (!ctx.values || ctx.state.age < 20) return
-    ctx.require(ctx.values.stockDust === 0 && ctx.values.stockHydrogen === 0,
-      'Unexpected stock before actual input')
+    ctx.counts({stockDust: 0, stockHydrogen: 0}, 'Unexpected stock before actual input')
     var blank = {baseline: ctx.values}
     ctx.io.insert(ctx.connection, ctx.state.keys.titanium, 1)
     ctx.io.insert(ctx.connection, ctx.state.keys.acid, 3000)
     var deposited = ctx.probe.snapshot(ctx.connection)
-    ctx.require(deposited && deposited.titanium === ctx.values.titanium + 1 &&
-      deposited.acid === ctx.values.acid + 3000, 'Manual test storage deposit missing')
+    ctx.require(deposited, 'Manual test storage snapshot missing')
+    ctx.require(deposited.titanium === ctx.values.titanium + 1, 'Manual item storage deposit missing')
+    ctx.require(deposited.acid === ctx.values.acid + 3000, 'Manual fluid storage deposit missing')
     ctx.require(!ctx.probe.advance(blank, deposited, false), 'Manual output gave native witness')
     ctx.require(!ctx.machine.getRecipeLogic().isWorking(), 'Manual deposit started recipe')
     ctx.io.extract(ctx.connection, ctx.state.keys.titanium, 1)
     ctx.io.extract(ctx.connection, ctx.state.keys.acid, 3000)
     ctx.marker('MANUAL_DEPOSIT_NEGATIVE')
-    ctx.io.stockTargets(ctx.connection, ctx.state.keys, 4, 3000)
+    ctx.io.stockTargets(ctx.connection, ctx.state.keys, [4, 3000])
     ctx.io.insert(ctx.connection, ctx.state.keys.dust, 4)
     ctx.machine.getRecipeLogic().setWorkingEnabled(true)
     ctx.next('partial')

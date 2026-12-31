@@ -35,9 +35,12 @@ global.oddEvFactoryOwner = (() => {
     return null
   }
 
+  function realSurvival(player) {
+    return player && !(player instanceof FakePlayer) && !player.isCreative() && !player.isSpectator()
+  }
+
   function teamOf(player) {
-    if (!player || player instanceof FakePlayer) return null
-    if (player.isCreative() || player.isSpectator()) return null
+    if (!realSurvival(player)) return null
     var data = TeamData.get(player)
     return data ? String(data.getTeamId()) : null
   }
@@ -47,9 +50,14 @@ global.oddEvFactoryOwner = (() => {
     if (!team || !level.hasChunkAt(pos)) return null
     var controller = machineController(MetaMachine.getMachine(level, pos))
     if (!factory(controller)) return null
-    var owner = controller.getOwnerUUID()
-    if (!owner || !owner.equals(uuid(player))) return null
+    var owner = ownedBy(controller, player)
+    if (!owner) return null
     return {team: team, machine: {level: level, pos: controller.getPos(), owner: owner, attempt: null}}
+  }
+
+  function ownedBy(controller, player) {
+    var owner = controller.getOwnerUUID()
+    return owner && owner.equals(uuid(player)) ? owner : null
   }
 
   function available(server, team, machine) {

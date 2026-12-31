@@ -22,15 +22,22 @@ global.oddEvFactoryAttempt = (() => {
 
   function expectedRecipe(logic) {
     var recipe = logic.getLastOriginRecipe()
-    return logic.isWorking() && recipe && String(recipe.id) === RECIPE
+    var id = recipe ? String(recipe.id) : ''
+    return logic.isWorking() && id === RECIPE
   }
 
-  function continueAttempt(attempt, controller, connected, values) {
-    if (!attempt || !sameAttempt(attempt, controller, connected)) return newAttempt(controller, connected, values)
-    var logic = controller.getRecipeLogic()
+  function expired(attempt, logic, running) {
+    return ++attempt.age > 2400 || (logic.isWorking() && !running)
+  }
+
+  function continueAttempt(attempt, reading) {
+    if (!attempt || !sameAttempt(attempt, reading.controller, reading.connected)) {
+      return newAttempt(reading.controller, reading.connected, reading.values)
+    }
+    var logic = reading.controller.getRecipeLogic()
     var running = expectedRecipe(logic)
-    if (++attempt.age > 2400 || (logic.isWorking() && !running)) return null
-    attempt.completed = global.oddEvFactoryProof.advance(attempt, values, running)
+    if (expired(attempt, logic, running)) return null
+    attempt.completed = global.oddEvFactoryProof.advance(attempt, reading.values, running)
     return attempt.invalid ? null : attempt
   }
 
