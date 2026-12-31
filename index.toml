@@ -569,6 +569,10 @@ file = "kubejs/server_scripts/gregtech_gates.js"
 hash = "ae587c1aa97b3d610acd1c1a17c46e2a7661ebac69628a22cfa254cbd9062000"
 
 [[files]]
+file = "kubejs/server_scripts/hv_lpic.js"
+hash = "a7c05003087bf7b9087139f1fb66eec8732312ef9bc033a401100eb05faff091"
+
+[[files]]
 file = "kubejs/server_scripts/latex.js"
 hash = "af00259c92c8bd8548b007aa1abce0a5f9e67f703a2bde56f35f0f58917cb4fb"
 

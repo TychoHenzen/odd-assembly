@@ -40,3 +40,12 @@ class EvControllersTest(unittest.TestCase):
         self.assertIn("}, 3)", cleanroom)
         for controller in (assembly, cleanroom):
             self.assertIn("{ tag: 'gtceu:circuits/ev' }", controller)
+
+    def test_only_the_slow_water_lpic_cut_bootstraps_the_hv_transformer(self):
+        path = os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts", "hv_lpic.js")
+        with open(path, encoding="utf-8") as file:
+            body = file.read()
+        self.assertIn("{ id: 'gtceu:cutter/cut_lpic_water' }", body)
+        self.assertEqual(body.count("recipe.json.remove('recipeConditions')"), 1)
+        self.assertNotIn("cut_lpic_distilled_water", body)
+        self.assertNotIn("gtceu:cutter/cut_lpic'", body)
