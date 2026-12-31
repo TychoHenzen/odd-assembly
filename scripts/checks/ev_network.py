@@ -27,14 +27,15 @@ def port_recipe_problems(exports):
         if not recipes:
             problems.append(f"no recipe makes {output} from its EV port")
             continue
-        problems.extend(port_recipe_mismatches(recipes[0], output, ev_port, recipe_id))
+        problems.extend(port_recipe_mismatches(recipes[0], output, ev_port))
     return problems
 
 
-def port_recipe_mismatches(recipe, output, ev_port, recipe_id):
+def port_recipe_mismatches(recipe, output, ev_port):
     data = recipe_data(recipe)
     inputs = recipe_item_names(data.get("inputs", {}).get("item", {}))
     outputs = recipe_item_names(data.get("outputs", {}).get("item", {}))
+    recipe_id = recipe["id"]
     problems = []
     if output not in outputs:
         problems.append(f"the ME port recipe {recipe_id} does not make {output}")
@@ -67,12 +68,14 @@ def recipes_with_id(exports, recipe_id):
 
 def recipe_fluid_names(value):
     """Returns the fluid IDs and tags named in an exported fluid slot."""
-    if isinstance(value, dict):
-        names = {value[key] for key in ("fluid", "tag") if isinstance(value.get(key), str)}
-        children = value.values()
-    elif isinstance(value, list):
-        names = set()
-        children = value
-    else:
+    if isinstance(value, list):
+        return set().union(*(recipe_fluid_names(child) for child in value))
+    if not isinstance(value, dict):
         return set()
+    names = direct_fluid_names(value)
+    children = value.values()
     return names.union(*(recipe_fluid_names(child) for child in children))
+
+
+def direct_fluid_names(value):
+    return {value[key] for key in ("fluid", "tag") if isinstance(value.get(key), str)}
