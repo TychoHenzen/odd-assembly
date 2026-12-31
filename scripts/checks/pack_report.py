@@ -14,11 +14,21 @@ def report_problems(problems, allowed):
 
 def classify_problems(problems, allowed):
     classified = [(text, matches_for_problem(text, name, allowed)) for text, name in problems]
-    used = set().union(*(matches for _, matches in classified))
-    open_problems = [text for text, matches in classified if not matches]
-    open_problems.extend(f"allowlist.txt line {allowed[name]}: {name} matches no problem, so delete it"
-                         for name in allowed.keys() - used)
-    return open_problems, used
+    return open_problems(classified) + unused_allowlist_entries(classified, allowed), used_allowlist_names(classified)
+
+
+def open_problems(classified):
+    return [text for text, matches in classified if not matches]
+
+
+def used_allowlist_names(classified):
+    return set().union(*(matches for _, matches in classified))
+
+
+def unused_allowlist_entries(classified, allowed):
+    used = used_allowlist_names(classified)
+    return [f"allowlist.txt line {allowed[name]}: {name} matches no problem, so delete it"
+            for name in allowed.keys() - used]
 
 
 def matches_for_problem(text, name, allowed):

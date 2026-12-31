@@ -1,8 +1,17 @@
 """Prints the pack checker summary."""
+from dataclasses import dataclass
+
 from .forms import machine_gate_items
 from .reach import describe
 from .references import quest_tasks
 from .stations import gate_lines
+
+
+@dataclass
+class ReachabilityDetails:
+    quests: object
+    solver: object
+    gates: object
 
 
 def print_check_header(exports, references, quests):
@@ -11,8 +20,9 @@ def print_check_header(exports, references, quests):
         print(f"  {references.unchecked} IDs built from template strings are left to the server boot")
 
 
-def print_reachability_summary(context, quests, solver, gates):
+def print_reachability_summary(context, details):
     exports, reach = context.exports, context.reach
+    quests, solver, gates = details.quests, details.solver, details.gates
     for kind, count in reach.no_adapter.most_common():
         print(f"WARNING: no adapter for the recipe type {kind}, so its {count} recipes do not count")
     print(f"Reachable: {sum(key in solver.supply for key in exports.items)} of {len(exports.items)} items")

@@ -7,7 +7,7 @@ from .coil import coil_problems
 from .ev import epoxy_board_problems, ev_terrasteel_problems, plastic_etching_problems
 from .field_core import field_core_problems
 from .needs import order_problems
-from .pack_display import print_check_header, print_reachability_summary
+from .pack_display import ReachabilityDetails, print_check_header, print_reachability_summary
 from .pack_report import report_problems
 from .references import References, quest_problems, quest_tasks, read_quests
 
@@ -27,7 +27,7 @@ def check(context):
     references, quests, problems, gates = collect_problems(context)
     solver = context.solve(context.reach)
     print_check_header(context.exports, references, quests)
-    print_reachability_summary(context, quests, solver, gates)
+    print_reachability_summary(context, ReachabilityDetails(quests, solver, gates))
     problems.extend(quest_reach_problems(quests, solver, context.exports))
     problems.extend((text, None) for text in order_problems(quests, solver, world.START))
     return report_problems(problems, allowed)
