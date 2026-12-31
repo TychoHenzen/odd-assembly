@@ -35,9 +35,11 @@ global.oddEvDiagnostic = (() => {
     const ingredients = c.call(recipe, ['getIngredients', 'm_7527_'], [])
     c.require(ingredients.size() === 49, 'Live recipe input count is not 49')
     for (let i = 0; i < 49; ++i) {
-      if (!ingredients.get(i).test(handler.getStackInSlot(i))) mismatches.push(i)
+      if (!ingredients.get(i).test(handler.getStackInSlot(i))) {
+        mismatches.push(i)
+      }
     }
-    console.info(`ODD_EV_DIAG ${stage} ingredientMismatch=${mismatches.join(',')}`)
+    console.info(`ODD_EV_DIAG ${stage} ingredientMismatch=` + mismatches.join(','))
     const match = recipe.matches(handler)
     console.info(`ODD_EV_DIAG ${stage} nativeMatches=${match}`)
   }
@@ -61,7 +63,8 @@ global.oddEvDiagnostic = (() => {
     const Menu = Java.loadClass(
       'com.blakebr0.extendedcrafting.container.EliteTableContainer')
     const inv = craft().inventory(spec.player)
-    const actual = Menu.create(0, inv, spec.handler, spec.at)
+    function newMenu() { return Menu.create(0, inv, spec.handler, spec.at) }
+    const actual = newMenu()
     try {
       const c = craft(), slot = c.call(actual, ['getSlot', 'm_38853_'], [0])
       const output = describe(c.call(slot, ['getItem', 'm_7993_'], []))
