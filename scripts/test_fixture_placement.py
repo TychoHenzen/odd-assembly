@@ -27,10 +27,8 @@ def plan(group, folder):
         sites.main(group, path)
     return {f.stem: f.read_text() for f in path.glob("*.mcfunction")}, json.loads(output.getvalue())
 
-
 def points(line):
     return [tuple(map(float, match.groups())) for match in COORD.finditer(line)]
-
 
 def starter(point):
     x, y, z = point
@@ -84,8 +82,8 @@ class FixturePlacementTest(unittest.TestCase):
         proxies = [line for line in files["build"].splitlines() if "with compactcrafting:match_proxy" in line]
         for index, name in enumerate(sites.FIELD_NAMES):
             self.check_field(files["build"], proxies[index], (index, name))
-        self.assertIn({"item": "odd:ev_motor_core", "count": 4},
-                      [want for chest in evidence["chests"] for want in chest["wants"]])
+        ev_chest = evidence["chests"][sites.FIELD_NAMES.index("ev_motor_core")]
+        self.assertIn({"item": "odd:ev_motor_core", "count": 4}, ev_chest["wants"])
 
     def check_field(self, build, proxy, index_and_name):
         index, name = index_and_name
