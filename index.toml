@@ -454,7 +454,7 @@ hash = "ecfa053d9fdf2600b69578d8f8a6882cdd41f3c52c6ae97ade64dc70c759bb34"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/ev_motor_core.json"
-hash = "5b36e135ad214c6c9201ba471d9afca8fed064698f6840e67e52a92df9b78bfa"
+hash = "9debbf97ada3ee621bed6e25aa511e8baa984eb6d7a3f1023da3ce70069b152b"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/field_core.json"

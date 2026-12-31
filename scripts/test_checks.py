@@ -1816,11 +1816,24 @@ class FieldTest(unittest.TestCase):
         self.assertEqual(recipe["recipeSize"], 5)
         self.assertEqual(len(recipe["layers"]), 5)
 
-    def test_compact_crafting_patterns_transpose_the_turtle_layer_axes(self):
+    def test_compact_crafting_patterns_reverse_x_and_layers_for_compact_crafting(self):
         field = gen_fields.FIELDS["ev_motor_core"]
         recipe = json.loads(gen_fields.recipe(field))
-        expected = [[field["layers"][0][z][x] for z in range(5)] for x in range(5)]
-        self.assertEqual(recipe["layers"][0]["pattern"], [list(row) for row in expected])
+        self.assertEqual(len(recipe["layers"]), 5)
+        expected_patterns = [
+            [[layer[z][4 - x] for z in range(5)] for x in range(5)]
+            for layer in reversed(field["layers"])
+        ]
+        self.assertEqual([layer["pattern"] for layer in recipe["layers"]], expected_patterns)
+
+        # The bottom authored row has a notch at x=3; reversed X puts it at pattern x=1.
+        bottom_pattern = recipe["layers"][-1]["pattern"]
+        self.assertEqual(bottom_pattern[1][0], "-")
+        self.assertEqual(bottom_pattern[3][0], "T")
+        self.assertEqual(bottom_pattern, [
+            [field["layers"][0][z][4 - x] for z in range(5)]
+            for x in range(5)
+        ])
 
 
 # What the four shop pages sold before the pages of #21 were completed, from the shop.py of that time.

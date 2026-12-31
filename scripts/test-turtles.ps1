@@ -69,7 +69,8 @@ foreach ($spot in $plan.ground) {
 }
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
-& (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $WaitSeconds -CommandSeconds 1
+$groupWaitSeconds = if ($Group -eq 'fields') { [Math]::Max($WaitSeconds, 600) } else { $WaitSeconds }
+& (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $groupWaitSeconds -CommandSeconds 1
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # Later boots of this world must not build the sites again or run the turtles.
