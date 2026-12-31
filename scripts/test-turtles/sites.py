@@ -126,7 +126,7 @@ def fields(sites):
     sites.add(f"fill 4032 96 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
               f"fill 4032 97 4000 {FIELDS_LAST_X} 97 4015 minecraft:stone")
     for index, name in enumerate(FIELD_NAMES):
-        field_site(sites, 4040 + 16 * index, 4008, name, batches=2 if name == "ev_motor_core" else 1)
+        field_site(sites, 4040 + 16 * index, 4008, name, batches={"ev_motor_core": 2}.get(name, 1))
 
 
 def station_site(sites, x, z):

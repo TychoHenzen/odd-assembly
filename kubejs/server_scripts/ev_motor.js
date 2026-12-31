@@ -2,7 +2,8 @@
 ServerEvents.recipes(event => {
   event.remove({ output: 'gtceu:ev_electric_motor' })
   event.recipes.gtceu.assembler('odd:ev_electric_motor')
-    .itemInputs('odd:ev_motor_core', 'gtceu:titanium_rod', '4x gtceu:platinum_cable', 'gtceu:ev_circuit')
+    .itemInputs('odd:ev_motor_core', 'gtceu:titanium_rod',
+      '4x gtceu:platinum_cable', 'gtceu:ev_circuit')
     .itemOutputs('gtceu:ev_electric_motor')
     .duration(200)
     .EUt(1920)

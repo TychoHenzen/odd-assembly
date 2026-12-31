@@ -46,6 +46,7 @@ from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_parts import HvPartsTest  # noqa: E402, F401
+from test_ev_controllers import EvControllersTest  # noqa: E402, F401
 from test_ev_parts import EvPartsTest  # noqa: E402, F401
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -1349,10 +1350,9 @@ class GateTest(unittest.TestCase):
         index = sites.FIELD_NAMES.index("ev_motor_core")
         x = 4040 + 16 * index
         z = 4008
-        self.assertTrue(any(command.startswith(
-            "setblock {} 101 {} compactcrafting:field_projector".format(x, z - 6)) for command in built.commands))
-        self.assertTrue(any(command.startswith(
-            "setblock {} 101 {} compactcrafting:field_projector".format(x + 6, z)) for command in built.commands))
+        commands = "\n".join(built.commands)
+        self.assertIn(f"setblock {x} 101 {z - 6} compactcrafting:field_projector", commands)
+        self.assertIn(f"setblock {x + 6} 101 {z} compactcrafting:field_projector", commands)
         turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
         self.assertEqual(turtle["done"], "end field ev_motor_core 2")
         product = next(chest for chest in built.chests if chest["at"] == f"{x} 104 {z - 1}")
@@ -1599,7 +1599,8 @@ class GateTest(unittest.TestCase):
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "field_core_problems": mock.Mock(return_value=[]), "ev_motor_core_problems": mock.Mock(return_value=[])}
+                 "field_core_problems": mock.Mock(return_value=[]),
+                 "ev_motor_core_problems": mock.Mock(return_value=[])}
         printed = io.StringIO()
         with mock.patch.multiple(pack_checks, **stubs), \
                 mock.patch.object(pack_display, "machine_gate_items", return_value=machine_gates or {}), \
@@ -1791,11 +1792,10 @@ class FieldTest(unittest.TestCase):
         field = gen_fields.FIELDS["ev_motor_core"]
         self.assertEqual(field["output"], ("odd:ev_motor_core", 2))
         self.assertEqual(len(field["layers"]), 5)
-        self.assertTrue(all(len(layer) == 5 and all(len(row) == 5 for row in layer) for layer in field["layers"]))
-        self.assertNotIn("odd:ev_motor_core", {
-            output for name, previous in gen_fields.FIELDS.items() if name != "ev_motor_core"
-            for output, _ in (previous["output"],)
-        })
+        self.assertEqual({len(layer) for layer in field["layers"]}, {5})
+        self.assertEqual({len(row) for layer in field["layers"] for row in layer}, {5})
+        outputs = [previous["output"][0] for previous in gen_fields.FIELDS.values()]
+        self.assertEqual(outputs.count("odd:ev_motor_core"), 1)
         recipe = json.loads(gen_fields.recipe(field))
         self.assertEqual(recipe["recipeSize"], 5)
         self.assertEqual(len(recipe["layers"]), 5)

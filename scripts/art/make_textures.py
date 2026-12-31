@@ -400,7 +400,8 @@ def main():
     for name, (accent, symbol) in SYMBOLS.items():
         block[f"{name}_core"] = core(accent, symbol)
     item = {
-        "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False), "developed_wafer": wafer((88, 96, 134), True),
+        "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False),
+        "developed_wafer": wafer((88, 96, 134), True),
         "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
         "glass_wool": wool(), "plant_fibre": fibre(), "salt_crust": crust(), "carbon_sheet": sheet(),
         "heated_lv_casing_plate": casing_plate((154, 160, 172), False),
