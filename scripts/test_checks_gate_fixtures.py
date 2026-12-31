@@ -24,4 +24,24 @@ def gate_test_pack():
                                     f"gtceu:ev_{part}") for part in ("emitter", "sensor"))
     recipes.append(gate_test_recipe("gtceu:assembler/ev_electric_motor", "odd:ev_motor_core",
                                     "gtceu:ev_electric_motor"))
+    for kind, source, recipe in (
+            ("input_bus", "ev_input_bus", "import_bus"),
+            ("output_bus", "ev_output_bus", "export_bus"),
+            ("input_hatch", "ev_input_hatch", "import_hatch"),
+            ("output_hatch", "ev_output_hatch", "export_hatch")):
+        recipes.append(gate_test_recipe(f"gtceu:assembler/me_{recipe}", f"gtceu:{source}",
+                                        f"gtceu:me_{kind}"))
+    recipes.append({
+        "id": "gtceu:electric_blast_furnace/titanium_trifluoride_separation",
+        "json": {
+            "inputs": {
+                "item": [{"content": {"ingredient": {"tag": "forge:dusts/titanium_trifluoride"}}}],
+                "fluid": [{"content": {"value": [{"tag": "forge:hydrogen"}]}}]
+            },
+            "outputs": {
+                "item": [{"content": {"ingredient": {"item": "gtceu:hot_titanium_ingot"}}}],
+                "fluid": [{"content": {"value": [{"fluid": "gtceu:hydrofluoric_acid"}]}}]
+            }
+        }
+    })
     return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)

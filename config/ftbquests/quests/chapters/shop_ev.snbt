@@ -5,7 +5,7 @@
 	group: "163DE572F1755FB3"
 	icon: "odd:titanium_coin"
 	id: "139B3E037EB6D513"
-	order_index: 22
+	order_index: 25
 	progression_mode: "linear"
 	quest_links: [ ]
 	quests: [

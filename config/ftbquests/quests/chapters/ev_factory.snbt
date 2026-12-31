@@ -1,0 +1,24 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ev_factory"
+	group: "55BB643D9357B238"
+	icon: "gtceu:hot_titanium_ingot"
+	id: "43BA6E5C2765E93A"
+	order_index: 17
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["516C151CB81E4F57" "0D89839D5E3B5440" "729075698835D43F" "6D2A0AE2964DCF93" "5E18BA26D7647857" "72838FBE14CE6AC0" "2072831FB5BBC33A" "3C1A32E7099CA5A2" "5A8E8EF129ECC5D6" "206D513E2C9FF645" "1894DACF9AE0D9CA" "20CD1240A27C0108" "56FD3A5762AF0B17" "4A1AA6D703199548" "6A97B06E5964C7F9" "46E4E67C707433F6" "792DF5348148C778" "70357C5BCED9816E" "0D4C9F42C0DF7C8F" "529792CC39198886"]
+			description: ["In an Electric Blast Furnace, the titanium trifluoride recipe takes titanium trifluoride dust and hydrogen, then returns a hot titanium ingot and hydrofluoric acid. Encode it as a processing pattern and run the furnace with GregTech ME input and output buses and hatches connected to the AE2 network." "" "Take the hot titanium ingot from the network terminal after the batch. This confirms the item output was banked; the hydrofluoric acid should be available on the network as well."]
+			id: "0DB11647E32E6279"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ id: "27A216D3E970F6C3", type: "checkmark" }]
+			title: "Network-Fed EV Production"
+			x: 0.0d
+			y: 0.0d
+		}
+	]
+	title: "10. EV Factory"
+}

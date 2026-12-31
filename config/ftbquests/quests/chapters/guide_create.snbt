@@ -5,7 +5,7 @@
 	group: "3C304D7725174FD3"
 	icon: "create:mechanical_arm"
 	id: "05FFDE7BDB2B0E5E"
-	order_index: 15
+	order_index: 18
 	quest_links: [ ]
 	quests: [
 		{

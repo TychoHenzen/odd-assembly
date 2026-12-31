@@ -1,0 +1,23 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ev_network"
+	group: "3C304D7725174FD3"
+	icon: "gtceu:me_input_bus"
+	id: "5EB7C21D2B606022"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["516C151CB81E4F57" "729075698835D43F" "6D2A0AE2964DCF93"]
+			description: ["GregTech's ME input and output buses carry items; its ME input and output hatches carry fluids. Make all four from the matching EV port, an AE2 cable interface and speed cards, then install them in the matching input and output positions of a multiblock." "" "For a recipe with item and fluid inputs and outputs, connect the multiblock to the ME network. The input bus and input hatch pull the ingredients, and the output bus and output hatch return products. The EV titanium route in the milestone chapter uses this to return hot titanium and hydrofluoric acid."]
+			id: "46E4E67C707433F6"
+			rewards: [{ count: 29, id: "6E2717F8CA2B5526", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "1B495CFDF28B4052", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "120122AE8E31ACF8", item: "gtceu:me_input_bus", type: "item" } { id: "3A6BF2D4420AA857", item: "gtceu:me_output_bus", type: "item" } { id: "08B48D39AA404FC5", item: "gtceu:me_input_hatch", type: "item" } { id: "676F709A3A88CB21", item: "gtceu:me_output_hatch", type: "item" }]
+			title: "GregTech ME Buses and Hatches"
+			x: 0.0d
+			y: 0.0d
+		}
+	]
+	title: "EV Network Connections"
+}
