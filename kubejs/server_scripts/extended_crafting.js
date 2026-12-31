@@ -64,7 +64,7 @@ ServerEvents.recipes(event => {
       'CVEERVC', 'CMVVMCC', 'CCCCCCC'], {
       C: { item: 'gtceu:ev_machine_casing' },
       M: { item: 'gtceu:ev_electric_motor' },
-      V: { item: 'gtceu:ev_circuit' },
+      V: { tag: 'gtceu:circuits/ev' },
       E: { item: 'gtceu:ev_emitter' },
       R: { item: 'gtceu:ev_robot_arm' },
       S: { item: 'gtceu:ev_sensor' }
@@ -76,7 +76,7 @@ ServerEvents.recipes(event => {
       'CVPMPVC', 'CMVPMCC', 'CCCCCCC'], {
       C: { item: 'gtceu:ev_machine_casing' },
       M: { item: 'gtceu:ev_electric_motor' },
-      V: { item: 'gtceu:ev_circuit' },
+      V: { tag: 'gtceu:circuits/ev' },
       P: { item: 'gtceu:epoxy_printed_circuit_board' },
       T: { item: 'botania:terrasteel_ingot' }
     }, 3)

@@ -554,11 +554,11 @@ hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/ev_motor.js"
-hash = "cf38d2d7d26bff50d040d030c54d843eae8c5f1acd5ab1e974979c48e41c1d28"
+hash = "278469738924c1844b2a801a944851891abfa0a8dca38314a42db7e1952fb104"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "d7cb690f26e81de18079e5af14753efb8727f303843e39995b76605b3feb6214"
+hash = "450b0ddbbe77e27372ac5312fa0e110a26345879b8c27ce7d761ef5a376969f7"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"

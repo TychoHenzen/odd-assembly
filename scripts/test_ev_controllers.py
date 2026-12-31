@@ -38,3 +38,5 @@ class EvControllersTest(unittest.TestCase):
         self.assertIn("item: 'gtceu:cleanroom'", cleanroom)
         self.assertIn("}, 3)", assembly)
         self.assertIn("}, 3)", cleanroom)
+        for controller in (assembly, cleanroom):
+            self.assertIn("{ tag: 'gtceu:circuits/ev' }", controller)

@@ -60,6 +60,8 @@ class EvPartsTest(unittest.TestCase):
             script = file.read()
         self.assertIn("event.remove({ output: 'gtceu:ev_electric_motor' })", script)
         self.assertIn(".itemInputs('odd:ev_motor_core'", script)
+        self.assertIn("4x gtceu:platinum_single_cable", script)
+        self.assertIn("#gtceu:circuits/ev", script)
         self.assertIn(".itemOutputs('gtceu:ev_electric_motor')", script)
 
     def test_ev_quests_explain_the_plate_and_altar_automation_before_parts(self):
