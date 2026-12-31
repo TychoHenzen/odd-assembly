@@ -43,4 +43,39 @@ QUESTS = [
           after=["void_miner"],
           text=["A chemical reactor combines four platinum-group sludge dust with sulfuric acid to recover "
                 "platinum, iridium and osmium. This route works in a void world without natural ore veins."]),
+    quest("terrasteel", "Terrasteel for the EV Line", 1.5, 6.5, item("botania:terrasteel_ingot", 2),
+          after=["ev_hull", "botania/runic_altar", "botania/rune_turtle"],
+          text=["The Terrestrial Agglomeration Plate makes Terrasteel with mana. Stage the ingredients shown by the "
+                "recipe viewer on the plate and drop them with an Open Crate. Keep a buffer pool beside the plate's "
+                "dedicated spreader, and aim another spreader from the flower line at the pool so it refills while "
+                "ingredients are staged.",
+                "A Hopperhock beside the plate collects the finished ingots. The plate's spreader keeps delivering "
+                "mana while the Hopperhock handles collection."]),
+    quest("imbued_slates", "Supply the Tier-Three Altar", -1.5, 6.5,
+          item("bloodmagic:infusedslate", 4),
+          after=["blood/third_tier", "blood/well"],
+          optional=True,
+          text=["A tier-three blood altar makes imbued slates. The Well of Suffering supplies life essence while "
+                "you work, so keep its ritual running and the altar supplied with stone.",
+                "Use a hopper or filtered item pipes to feed one stone at a time, then filter imbued slates from "
+                "the altar into a chest. Keep the input and output routes separate so finished slates do not cycle "
+                "back into the altar."]),
+    gate("epoxy_board", "Epoxy Circuit Board", 3.5, 7.5, item("gtceu:epoxy_circuit_board", 2),
+         after=["terrasteel", "imbued_slates", "hv/plastic_board", "ev_motor", "ev_mechanism"],
+         hide_lines=True,
+         text=["One imbued slate presses two bare epoxy boards in the assembler. Etching each bare board into a "
+               "printed board takes silver foil, glass wool and etchant, but no second slate."]),
+    gate("printed_epoxy_board", "Print the Epoxy Boards", 4.5, 9,
+         item("gtceu:epoxy_printed_circuit_board", 2),
+         after=["epoxy_board"],
+         hide_lines=True,
+         text=["Etch the slate-fed bare boards with silver foil, glass wool and etchant. This step makes the printed "
+               "boards needed for EV emitters and sensors and does not use another slate."]),
+    quest("emitters_and_sensors", "EV Emitters and Sensors", 5.5, 10.5,
+          [item("gtceu:ev_emitter"), item("gtceu:ev_sensor")],
+          after=["ev_hull", "ev_motor", "terrasteel", "printed_epoxy_board"],
+          hide_lines=True,
+          text=["Every EV emitter and sensor takes Terrasteel from the Terrestrial Agglomeration Plate. Make the "
+                "epoxy printed boards from the slate-fed bare boards first, then use the recipe viewer to build "
+                "both parts. Keep the plate's buffered mana supply and the altar's slate line running for batches."]),
 ]
