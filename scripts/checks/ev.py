@@ -34,8 +34,6 @@ def bare_epoxy_board_problems(recipes):
         if infused_slate not in inputs:
             problems.append(f"the bare epoxy board recipe {recipe['id']} does not take an imbued slate")
     return problems
-
-
 def printed_epoxy_board_problems(recipes):
     bare_board = "gtceu:epoxy_circuit_board"
     printed_recipes = recipes_with_output(recipes, "gtceu:epoxy_printed_circuit_board")
@@ -78,4 +76,3 @@ def plastic_etching_recipe_problems(recipe, bare_board):
     if any("slate" in name for name in inputs):
         problems.append(f"the plastic printed-board recipe {recipe['id']} takes a slate")
     return problems
-
