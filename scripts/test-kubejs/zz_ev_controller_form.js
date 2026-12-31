@@ -47,7 +47,9 @@ global.oddEvFormation = (() => {
     return machineClass.getMachine(level, at)
   }
   function smallShape(definition) {
-    var shapes = definition.getMatchingShapes()
+    // Rhino cannot reflect get(index) on Java's package-private ListN.
+    var ArrayList = Java.loadClass('java.util.ArrayList')
+    var shapes = new ArrayList(definition.getMatchingShapes())
     for (var shapeIndex = 0; shapeIndex < shapes.size(); ++shapeIndex) {
       var blocks = shapes.get(shapeIndex).getBlocks()
       if (blocks.length <= 5 && blocks[0].length <= 5 &&
