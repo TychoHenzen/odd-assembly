@@ -52,10 +52,12 @@ global.oddEvFactoryMeasure = (() => {
   function bufferRef(port) {
     var fields = port.getHolder().getRootStorage().getPersistedFields()
     var result = null
+    var found = false
     for (var fieldIndex = 0; fieldIndex < fields.length; fieldIndex++) {
       var field = fields[fieldIndex]
       if (String(field.getKey().getName()) !== 'internalBuffer') continue
-      if (result !== null) return null
+      if (found) return null
+      found = true
       result = field.readRaw()
     }
     return result

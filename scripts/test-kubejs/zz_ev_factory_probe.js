@@ -33,7 +33,7 @@
   }
 
   function context(server, machine, connection) {
-    var values = connection ? probe().snapshot(connection) : null
+    var values = connection && state.phase !== 'grid' ? probe().snapshot(connection) : null
     return {state: state, server: server, machine: machine, connection: connection,
       values: values, counts: (expected, message) => checkCounts(values, expected, message),
       site: site(), io: io(), probe: probe(), next: next, marker: marker,
