@@ -76,12 +76,12 @@ global.oddEvCraft = (() => {
     const handler = tile.getInventory()
     require(handler.getSlots() === 49, 'Not an Elite table inventory')
     for (let i = 0; i < 48; ++i) handler.setStackInSlot(i, Item.of(items[i]))
-    const Menu = Java.loadClass(
-      'com.blakebr0.extendedcrafting.container.EliteTableContainer')
-    function newMenu() { return Menu.create(0, inventory(player), handler, at) }
-    require(empty(outputSlot(newMenu())), 'Missing cell still crafts')
+    const ctx = { level: level, player: player, at: at, target: target,
+      handler: handler, items: items }
+    const diag = global.oddEvDiagnostic
+    require(empty(outputSlot(diag.menu(ctx, 48))), 'Missing cell still crafts')
     handler.setStackInSlot(48, Item.of(items[48]))
-    const menu = newMenu()
+    const menu = diag.menu(ctx, 49)
     const available = outputSlot(menu)
     require(!empty(available) && id(available) === target, 'Wrong table result')
     require(count(available) === 1, 'Wrong table result count')
