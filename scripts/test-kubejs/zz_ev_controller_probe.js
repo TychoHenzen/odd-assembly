@@ -21,25 +21,31 @@
   function controllerTags() {
     return read('item_tags').tags
   }
-  function requireEmpty(level, x, y, z) {
-    const block = String(level.getBlock(x, y, z).id)
+  function requireEmpty(level, at) {
+    const found = level.getBlock(at[0], at[1], at[2])
+    const block = String(found.id)
     craft().require(block === 'minecraft:air',
-      `Occupied E3 fixture ${x} ${y} ${z}: ${block}`)
+      `Occupied E3 fixture ${at.join(' ')}: ${block}`)
+  }
+  function guardRow(level, xy, centerZ) {
+    for (let z = centerZ - 4; z <= centerZ + 4; ++z) {
+      requireEmpty(level, [xy[0], xy[1], z])
+    }
+  }
+  function guardBox(level, c) {
+    // Both minimum GT patterns are at most 5 on each axis. Guard every
+    // possible controller-relative offset including the temporary support.
+    for (let x = c[0] - 4; x <= c[0] + 4; ++x) {
+      for (let y = c[1] - 4; y <= c[1] + 4; ++y) {
+        guardRow(level, [x, y], c[2])
+      }
+    }
   }
   function preflight(server) {
     const level = server.overworld()
     for (const site of sites) {
-      const table = site.table, c = site.center
-      requireEmpty(level, table[0], table[1], table[2])
-      // Both minimum GT patterns are at most 5 on each axis. Guard every
-      // possible controller-relative offset including the temporary support.
-      for (let x = c[0] - 4; x <= c[0] + 4; ++x) {
-        for (let y = c[1] - 4; y <= c[1] + 4; ++y) {
-          for (let z = c[2] - 4; z <= c[2] + 4; ++z) {
-            requireEmpty(level, x, y, z)
-          }
-        }
-      }
+      requireEmpty(level, site.table)
+      guardBox(level, site.center)
     }
   }
   function run(server) {
