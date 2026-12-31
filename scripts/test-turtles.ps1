@@ -11,7 +11,8 @@
 # test-turtles/sites.py builds the sites of a group over the void. After that only the
 # turtles' chunk controllers keep the chunks loaded.
 
-param([ValidateSet('basic', 'fields', 'world')][string]$Group = 'basic', [int]$WaitSeconds = 240)
+param([ValidateSet('basic', 'fields', 'world')][string]$Group = 'basic',
+    [int]$WaitSeconds = 240, [int]$MaxMemoryMB = 6144)
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 
@@ -89,7 +90,7 @@ if ($Group -eq 'world') {
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
 $commands += $mainTurtles | ForEach-Object { "computercraft shutdown #$($_.id)" }
 $groupWaitSeconds = if ($Group -in @('fields', 'world')) { [Math]::Max($WaitSeconds, 600) } else { $WaitSeconds }
-& (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $groupWaitSeconds -CommandSeconds 1
+& (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $groupWaitSeconds -CommandSeconds 1 -MaxMemoryMB $MaxMemoryMB
 $serverExit = $LASTEXITCODE
 Clear-FixtureReady @($plan.turtles.id)
 if ($serverExit -ne 0) { exit 1 }
