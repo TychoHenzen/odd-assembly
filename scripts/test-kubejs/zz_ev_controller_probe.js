@@ -5,28 +5,15 @@
   function craft() { return global.oddEvCraft }
   function formation() { return global.oddEvFormation }
   function read(name) {
-    return JsonIO.readJson(`kubejs/exported/${name}.json`).getAsJsonObject()
+    return JSON.parse(String(JsonIO.readString(`kubejs/exported/${name}.json`)))
   }
   function controllerRecipes() {
-    const entries = read('recipes').getAsJsonArray('recipes')
-    const recipes = []
-    for (let i = 0; i < entries.size(); ++i) {
-      const entry = entries.get(i).getAsJsonObject()
-      const id = String(entry.get('id').getAsString())
-      if (id === 'odd:extended_crafting/ev_assembly_line' ||
-          id === 'odd:extended_crafting/ev_cleanroom') {
-        recipes.push(JSON.parse(String(entry)))
-      }
-    }
-    craft().require(recipes.length === 2, 'Missing exact controller exports')
+    const recipes = read('ev_controller_test').recipes
+    craft().require(recipes.length === 2, `Exact controller exports: ${recipes.length}`)
     return recipes
   }
   function controllerTags() {
-    const key = 'gtceu:circuits/ev'
-    const members = read('item_tags').getAsJsonObject('tags').get(key)
-    const tags = {}
-    tags[key] = JSON.parse(String(members))
-    return tags
+    return read('item_tags').tags
   }
   function run(server) {
     const Pos = Java.loadClass('net.minecraft.core.BlockPos')

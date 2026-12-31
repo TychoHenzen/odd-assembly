@@ -29,6 +29,14 @@ ServerEvents.recipes(event => {
   event.addedRecipes.forEach(add)
 })
 
+// Small exact projection for the World canary; avoid Rhino iterating 46k Gson rows.
+function exportEvControllerTest(recipes) {
+  const ids = ['odd:extended_crafting/ev_assembly_line',
+    'odd:extended_crafting/ev_cleanroom']
+  const exact = recipes.filter(recipe => { return ids.indexOf(recipe.id) >= 0 })
+  JsonIO.write('kubejs/exported/ev_controller_test.json', { recipes: exact })
+}
+
 ServerEvents.loaded(event => {
   const recipes = []
   const missing = []
@@ -48,6 +56,7 @@ ServerEvents.loaded(event => {
   })
   // "missing" holds recipes the game loaded but this script could not write.
   JsonIO.write('kubejs/exported/recipes.json', { recipes: recipes, missing: missing })
+  exportEvControllerTest(recipes)
   // Lets check_pack.py tell a removal filter that worked from one naming an ID that never existed.
   JsonIO.write('kubejs/exported/removed_recipe_ids.json', { ids: exportRemoved })
 })
