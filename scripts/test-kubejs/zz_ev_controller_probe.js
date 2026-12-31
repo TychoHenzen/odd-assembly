@@ -40,7 +40,8 @@
   })
   ServerEvents.tick(event => {
     if (pending.length === 0) return
-    if (pending.length === 2 && pending.every(machine => { return machine.isFormed() })) {
+    const formed = pending.every(machine => { return machine.isFormed() })
+    if (pending.length === 2 && formed) {
       targets.forEach(target => {
         console.info(`ODD_EV_CONTROLLERS FORMED ${target}`)
       })

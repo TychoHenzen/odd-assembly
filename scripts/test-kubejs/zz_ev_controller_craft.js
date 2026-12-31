@@ -60,7 +60,7 @@ global.oddEvCraft = (() => {
       require(row.length === 7, 'Not a 7x7 table row')
       for (let i = 0; i < row.length; ++i) {
         const ingredient = data.key[row[i]]
-        items.push(ingredientItem(ingredient, tags))
+        items.push(ingredientItem(ingredient, tags));
       }
     }
     return items

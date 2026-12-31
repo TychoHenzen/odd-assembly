@@ -15,7 +15,7 @@ global.oddEvFormation = (() => {
   }
   function blockId(level, pos) {
     const c = craft()
-    const state = c.call(level, ['getBlockState', 'm_8055_'], [pos])
+    const state = c.call(level, ['getBlockState', 'm_8055_'], [pos]);
     return String(state.getBlock().getId())
   }
   function place(server, fake, spec) {
@@ -80,7 +80,7 @@ global.oddEvFormation = (() => {
     const definition = machine.getDefinition()
     const blocks = smallShape(definition)
     supplyShape(fake, blocks)
-    c.require(c.actualStack(fake, target) === null, 'Structure granted controller')
+    c.require(c.actualStack(fake, target) === null, 'Granted controller')
     const pattern = definition.getPatternFactory().get()
     pattern.autoBuild(fake, machine.getMultiblockState())
     console.info(`ODD_EV_CONTROLLERS BUILT ${target}`)
