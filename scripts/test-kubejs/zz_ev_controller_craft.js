@@ -21,13 +21,12 @@ global.oddEvCraft = (() => {
     return call(player, ['getInventory', 'm_150109_'], [])
   }
   function actualStack(player, target) {
-    const inv = inventory(player)
-    let found = null
-    for (let i = 0; i < 36; ++i) {
-      const stack = call(inv, ['getItem', 'm_8020_'], [i])
-      if (!empty(stack) && id(stack) === target) {
-        require(found === null && count(stack) === 1, `Duplicate ${target}`)
-        found = stack
+    var playerInv = inventory(player), found = null
+    for (var slotIndex = 0; slotIndex < 36; ++slotIndex) {
+      var seen = call(playerInv, ['getItem', 'm_8020_'], [slotIndex])
+      if (!empty(seen) && id(seen) === target) {
+        require(found === null && count(seen) === 1, `Duplicate ${target}`)
+        found = seen
       }
     }
     return found
