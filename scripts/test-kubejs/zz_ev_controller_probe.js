@@ -1,6 +1,11 @@
 // Explicit hosted World canary. Wait for normal GT formation, never set formed.
 (() => {
   const targets = ['gtceu:assembly_line', 'gtceu:cleanroom']
+  // Actual starter tree ends at y73; Fields fixtures begin at y96.
+  const sites = [
+    { table: [2, 76, 2], center: [8, 80, 8] },
+    { table: [4, 76, 2], center: [8, 90, 8] }
+  ]
   let pending = [], ticks = 0
   function craft() { return global.oddEvCraft }
   function formation() { return global.oddEvFormation }
@@ -16,18 +21,41 @@
   function controllerTags() {
     return read('item_tags').tags
   }
+  function requireEmpty(level, x, y, z) {
+    const block = String(level.getBlock(x, y, z).id)
+    craft().require(block === 'minecraft:air',
+      `Occupied E3 fixture ${x} ${y} ${z}: ${block}`)
+  }
+  function preflight(server) {
+    const level = server.overworld()
+    for (const site of sites) {
+      const table = site.table, c = site.center
+      requireEmpty(level, table[0], table[1], table[2])
+      // Both minimum GT patterns are at most 5 on each axis. Guard every
+      // possible controller-relative offset including the temporary support.
+      for (let x = c[0] - 4; x <= c[0] + 4; ++x) {
+        for (let y = c[1] - 4; y <= c[1] + 4; ++y) {
+          for (let z = c[2] - 4; z <= c[2] + 4; ++z) {
+            requireEmpty(level, x, y, z)
+          }
+        }
+      }
+    }
+  }
   function run(server) {
     const Pos = Java.loadClass('net.minecraft.core.BlockPos')
     const recipes = controllerRecipes(), tags = controllerTags()
     pending = []
+    preflight(server)
     for (let i = 0; i < targets.length; ++i) {
       const target = targets[i], fake = formation().player(server)
+      const table = sites[i].table, c = sites[i].center
       const actual = craft().craft(server, fake, {
-        at: new Pos(2 + 2 * i, 72, 2), target: target,
+        at: new Pos(table[0], table[1], table[2]), target: target,
         recipes: recipes, tags: tags
       })
       const machine = formation().place(server, fake, {
-        at: new Pos(8, 78 + 12 * i, 8), target: target, actual: actual
+        at: new Pos(c[0], c[1], c[2]), target: target, actual: actual
       })
       pending.push(formation().build(machine, fake, target))
     }
