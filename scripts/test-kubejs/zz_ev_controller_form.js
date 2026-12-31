@@ -81,7 +81,8 @@ global.oddEvFormation = (() => {
     c.require(machine !== null && !machine.isFormed(), 'Not a new controller')
     const definition = machine.getDefinition()
     const blocks = smallShape(definition)
-    supplyShape(fake, blocks)
+    if (target === 'gtceu:cleanroom') global.oddEvCleanroomSupply(fake)
+    if (target !== 'gtceu:cleanroom') supplyShape(fake, blocks)
     c.require(c.actualStack(fake, target) === null, 'Granted controller')
     const pattern = definition.getPatternFactory().get()
     var ctx = {machine: machine, fake: fake, target: target, blocks: blocks}
