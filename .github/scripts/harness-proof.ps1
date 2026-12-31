@@ -135,6 +135,9 @@ function ServerPids {
 $Evidence = Join-Path $root '.run/harness-proof-evidence'
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $expectedBase = '968f37fd04a9328798673287afc9f67517878075'
+$startedHead = git rev-parse HEAD
+"Canonical=$expectedBase canary=$startedHead time=$(Get-Date -Format o)" |
+    Set-Content (Join-Path $Evidence 'preflight.txt')
 git merge-base --is-ancestor $expectedBase HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Canary is not descended from exact canonical #77' }
 $changed = @(git diff --name-only $expectedBase HEAD)
