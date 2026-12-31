@@ -6,7 +6,7 @@ const vm = require('node:vm')
 // Execute the actual production transition function (no Java or game objects).
 const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory.js'), 'utf8')
 const start = source.indexOf('  function advance(')
-const end = source.indexOf('\n  BlockEvents.placed', start)
+const end = source.indexOf('\n  // Read-only native measurements', start)
 const advance = vm.runInNewContext('(' + source.slice(start, end).trim() + ')')
 const baseline = {dust: 4, hydrogen: 3000, titanium: 8, acid: 6000,
   stockDust: 0, stockHydrogen: 0, bufferTitanium: 0, bufferAcid: 0}

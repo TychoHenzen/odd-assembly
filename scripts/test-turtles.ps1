@@ -81,12 +81,14 @@ if ($Group -eq 'world') {
     $commands += @('forceload add 0 0',
         'execute if score origin odd_test matches 1 run odd_test_ev_controllers',
         { Select-String -Path $serverLog -Pattern 'ODD_EV_CONTROLLERS (DONE|FAIL)' -Quiet },
+        'execute if score origin odd_test matches 1 run odd_test_ev_factory',
+        { Select-String -Path $serverLog -Pattern 'ODD_EV_FACTORY_TEST (DONE|FAIL)' -Quiet },
         'forceload remove 0 0')
 }
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
 $commands += $mainTurtles | ForEach-Object { "computercraft shutdown #$($_.id)" }
-$groupWaitSeconds = if ($Group -eq 'fields') { [Math]::Max($WaitSeconds, 600) } else { $WaitSeconds }
+$groupWaitSeconds = if ($Group -in @('fields', 'world')) { [Math]::Max($WaitSeconds, 600) } else { $WaitSeconds }
 & (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $groupWaitSeconds -CommandSeconds 1
 $serverExit = $LASTEXITCODE
 Clear-FixtureReady @($plan.turtles.id)
@@ -111,6 +113,22 @@ if ($Group -eq 'world') {
         }
     }
     if (-not ($evidence -match 'ODD_EV_CONTROLLERS DONE')) { $failures += 'EV controllers did not both form' }
+    $factory = $log | Where-Object { $_ -match 'ODD_EV_FACTORY' }
+    $factory | ForEach-Object { Write-Host $_ }
+    foreach ($marker in @('KEYS dust hydrogen hot_titanium hydrofluoric_acid', 'BOUND 27A216D3E970F6C3')) {
+        if (-not ($factory -match [regex]::Escape("ODD_EV_FACTORY $marker"))) {
+            $failures += "EV task marker missing: $marker"
+        }
+    }
+    foreach ($marker in @('FORMED', 'DISCONNECTED_NEGATIVE', 'MANUAL_DEPOSIT_NEGATIVE',
+            'MISSING_HYDROGEN_NEGATIVE', 'STOCK_FROM_ME dust=4 hydrogen=3000',
+            'NATIVE_INPUT_CONSUMED dust=4 hydrogen=3000', 'NATIVE_OUTPUT_PENDING item=1 fluid=3000',
+            'NO_RECEIPT_NEGATIVE', 'BANKED_IN_ACTUAL_CELLS item=1 fluid=3000', 'ONE_BATCH', 'DONE')) {
+        if (-not ($factory -match [regex]::Escape("ODD_EV_FACTORY_TEST $marker"))) {
+            $failures += "EV factory native marker missing: $marker"
+        }
+    }
+    if ($factory -match 'ODD_EV_FACTORY_TEST FAIL') { $failures += 'EV factory fixture failed' }
 }
 if ($Group -eq 'basic') { $failures += Boundary-Failures $log }
 if ($Group -eq 'fields') {

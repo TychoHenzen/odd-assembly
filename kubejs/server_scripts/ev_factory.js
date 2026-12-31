@@ -81,6 +81,19 @@
     return null
   }
 
+  function uuid(player) {
+    return player.getClass().getMethod('m_20148_', []).invoke(player, [])
+  }
+
+  function onlineOwner(server, owner) {
+    var players = server.players
+    for (var playerIndex = 0; playerIndex < players.size(); playerIndex++) {
+      var player = players.get(playerIndex)
+      if (owner.equals(uuid(player))) return player
+    }
+    return null
+  }
+
   function teamOf(player) {
     if (!player || player instanceof FakePlayer || player.isCreative() || player.isSpectator()) return null
     var data = TeamData.get(player)
@@ -93,7 +106,7 @@
     var controller = machineController(MetaMachine.getMachine(level, pos))
     if (!controller || String(controller.getDefinition().getId()) !== EBF) return
     var owner = controller.getOwnerUUID()
-    if (!owner || !owner.equals(player.getUUID())) return
+    if (!owner || !owner.equals(uuid(player))) return
     var prior = tracked.get(team)
     if (prior && prior.pos.equals(controller.getPos()) && prior.level.equals(level)) return
     tracked.set(team, {level: level, pos: controller.getPos(), owner: owner, attempt: null})
@@ -175,7 +188,7 @@
   function observe(server, team, trackedMachine) {
     var level = trackedMachine.level
     var pos = trackedMachine.pos
-    var owner = server.getPlayerList().getPlayer(trackedMachine.owner)
+    var owner = onlineOwner(server, trackedMachine.owner)
     if (teamOf(owner) !== team || !level.hasChunkAt(pos)) {
       trackedMachine.attempt = null
       return
@@ -242,6 +255,14 @@
     return !attempt.invalid && attempt.itemBanked && attempt.fluidBanked &&
       values.bufferTitanium === 0 && values.bufferAcid === 0 &&
       values.titanium - baseline.titanium === 1 && values.acid - baseline.acid === 3000
+  }
+
+  // Read-only native measurements for the disposable World fixture. The fixture
+  // cannot access tracked teams, earned witnesses, or FTB progress setters.
+  global.oddEvFactoryTelemetry = {
+    connect: network,
+    snapshot: measure,
+    advance: advance,
   }
 
   BlockEvents.placed(event => discover(event.level, event.block.pos, event.player))
