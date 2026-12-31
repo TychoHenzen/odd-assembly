@@ -24,7 +24,7 @@ ServerEvents.recipes(event => {
   // The wiring harness is the middle of every machine core field, so a factory needs one for
   // each four MV machines. Its 25 cells are more than a pattern provider's nine, so it runs on
   // an advanced auto table or on Applied Extended Crafting's assembler.
-  function big(name, output, pattern, key, tier = 2) {
+  function big(name, output, pattern, key, tier) {
     return event.custom({
       type: 'extendedcrafting:shaped_table',
       tier: tier,
@@ -40,7 +40,7 @@ ServerEvents.recipes(event => {
     L: { tag: 'gtceu:circuits/lv' },
     S: { tag: 'forge:small_springs/copper' },
     M: { item: 'odd:mv_mechanism' }
-  })
+  }, 2)
 
   // Each Compact Machines room spends one anchor made from MV odd crafts.
   big('pocket_anchor', { item: 'odd:pocket_anchor', count: 4 },
@@ -56,7 +56,7 @@ ServerEvents.recipes(event => {
     // The MV field generator would require an HV blast furnace.
     E: { item: 'gtceu:mv_emitter' },
     S: { item: 'gtceu:mv_sensor' }
-  })
+  }, 2)
 
   event.remove({ output: 'gtceu:assembly_line' })
   big('ev_assembly_line', { item: 'gtceu:assembly_line' },
