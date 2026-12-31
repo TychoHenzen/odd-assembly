@@ -84,7 +84,10 @@ global.oddEvFormation = (() => {
     supplyShape(fake, blocks)
     c.require(c.actualStack(fake, target) === null, 'Granted controller')
     const pattern = definition.getPatternFactory().get()
+    var ctx = {machine: machine, fake: fake, target: target, blocks: blocks}
+    global.oddEvFormationDiag.before(ctx)
     pattern.autoBuild(fake, machine.getMultiblockState())
+    global.oddEvFormationDiag.after(ctx)
     console.info(`ODD_EV_CONTROLLERS BUILT ${target}`)
     return machine
   }

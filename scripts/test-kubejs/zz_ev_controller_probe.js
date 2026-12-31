@@ -30,8 +30,7 @@
     }
   }
   function guardBox(level, c) {
-    // Both minimum GT patterns are at most 5 on each axis. Guard every
-    // possible controller-relative offset including the temporary support.
+    // Both minimum patterns fit 4 offsets on each axis, including support.
     for (let x = c[0] - 4; x <= c[0] + 4; ++x) {
       for (let y = c[1] - 4; y <= c[1] + 4; ++y) {
         guardRow(level, [x, y], c[2])
@@ -49,6 +48,7 @@
     const Pos = Java.loadClass('net.minecraft.core.BlockPos')
     const recipes = controllerRecipes(), tags = read('item_tags').tags
     pending = []
+    global.oddEvFormationDiag.reset()
     preflight(server)
     for (var siteIndex = 0; siteIndex < targets.length; ++siteIndex) {
       var siteTarget = targets[siteIndex], fake = formation().player(server)
@@ -82,19 +82,19 @@
   })
   ServerEvents.tick(event => {
     if (pending.length === 0) return
-    const formed = pending.every(machine => { return machine.isFormed() })
-    if (pending.length === 2 && formed) {
+    var tickStates = global.oddEvFormationDiag.states(pending)
+    if (pending.length === 2 && tickStates[0] && tickStates[1]) {
+      pending = []
       targets.forEach(target => {
         console.info(`ODD_EV_CONTROLLERS FORMED ${target}`)
       })
       console.info('ODD_EV_CONTROLLERS DONE')
-      pending = []
       return
     }
     if (++ticks >= 400) {
-      const state = pending.map(m => { return m.isFormed() })
-      console.error(`ODD_EV_CONTROLLERS FAIL formed=${state}`)
       pending = []
-    }
+      console.error(`ODD_EV_CONTROLLERS FAIL formed=${tickStates}`)
+      global.oddEvFormationDiag.timeout(ticks)
+    } else { global.oddEvFormationDiag.waiting(ticks) }
   })
 })()
