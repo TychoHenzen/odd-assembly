@@ -109,7 +109,8 @@
       var id = String(part.getDefinition().getId())
       if (id.indexOf('gtceu:me_') !== 0 ||
           ['gtceu:me_input_bus', 'gtceu:me_output_bus', 'gtceu:me_input_hatch', 'gtceu:me_output_hatch'].indexOf(id) < 0) continue
-      if (!(part instanceof GridPort) || ports[id] || !part.isOnline()) return null
+      if (!(part instanceof GridPort) || ports[id] || !part.isOnline() ||
+          part.getControllers().size() !== 1) return null
       var node = part.getMainNode().getNode()
       if (!node || !node.isActive()) return null
       var current = node.getGrid()
@@ -205,10 +206,14 @@
       }
     } else if (++attempt.age > 2400 || (logic.isWorking() && !running)) {
       attempt = null
-    } else if (advance(attempt, values, running)) {
-      earned.add(team)
-      tracked.delete(team)
-      console.info('ODD_EV_FACTORY BANKED item=1 fluid=3000')
+    } else {
+      var complete = advance(attempt, values, running)
+      if (attempt.invalid) attempt = null
+      else if (complete) {
+        earned.add(team)
+        tracked.delete(team)
+        console.info('ODD_EV_FACTORY BANKED item=1 fluid=3000')
+      }
     }
     trackedMachine.attempt = earned.has(team) ? null : attempt
   }
@@ -222,15 +227,19 @@
     if (attempt.inputStocked && running && values.stockDust === 0 && values.stockHydrogen === 0) {
       attempt.inputConsumed = true
     }
-    if (!attempt.inputConsumed) return false
+    if (!attempt.inputConsumed || attempt.invalid) return false
     // The two native buffers can flush independently on different ticks.
     if (values.bufferTitanium === 1 && values.titanium === baseline.titanium) attempt.itemPending = true
     if (values.bufferAcid === 3000 && values.acid === baseline.acid) attempt.fluidPending = true
-    if (attempt.itemPending && values.bufferTitanium === 0 &&
-        values.titanium - baseline.titanium === 1) attempt.itemBanked = true
-    if (attempt.fluidPending && values.bufferAcid === 0 &&
-        values.acid - baseline.acid === 3000) attempt.fluidBanked = true
-    return attempt.itemBanked && attempt.fluidBanked &&
+    if (attempt.itemPending && !attempt.itemBanked && values.bufferTitanium === 0) {
+      attempt.itemBanked = values.titanium - baseline.titanium === 1
+      if (!attempt.itemBanked) attempt.invalid = true
+    }
+    if (attempt.fluidPending && !attempt.fluidBanked && values.bufferAcid === 0) {
+      attempt.fluidBanked = values.acid - baseline.acid === 3000
+      if (!attempt.fluidBanked) attempt.invalid = true
+    }
+    return !attempt.invalid && attempt.itemBanked && attempt.fluidBanked &&
       values.bufferTitanium === 0 && values.bufferAcid === 0 &&
       values.titanium - baseline.titanium === 1 && values.acid - baseline.acid === 3000
   }
