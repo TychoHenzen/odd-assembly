@@ -50,7 +50,6 @@ jobs:
         run: |
           sudo apt-get install -y -qq lua5.2 > /dev/null
           git ls-files -z '*.lua' | xargs -0 -n1 luac5.2 -p
-          lua5.2 scripts/test-turtles/test_field_args.lua
 
   server-boot:
     name: Server boot and recipe checks

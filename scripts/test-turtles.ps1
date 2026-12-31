@@ -27,6 +27,11 @@ $plan = python (Join-Path $source 'sites.py') $Group (Join-Path $pack 'data\odd_
 if ($LASTEXITCODE -ne 0) { throw 'sites.py failed' }
 
 $computers = Join-Path $world 'computercraft\computer'
+$serverLog = Join-Path $RepoRoot '.run/server/logs/latest.log'
+. (Join-Path $source 'fixture-run.ps1')
+$mainTurtles = @($plan.turtles | Where-Object { $_.id -ne 906 })
+# These are only this disposable test suite's turtle IDs.
+Clear-FixtureReady @(901..906 + 910..930)
 foreach ($turtle in $plan.turtles) {
     $folder = Join-Path $computers $turtle.id
     if (Test-Path $folder) { Remove-Item -Recurse -Force $folder }
@@ -40,17 +45,22 @@ function Read-TurtleLog($id) {
     [string](Get-Content (Join-Path $computers "$id\log.txt") -Raw -ErrorAction SilentlyContinue)
 }
 # The server script runs these blocks until they return true.
-$allStarted = { -not ($plan.turtles | Where-Object { (Read-TurtleLog $_.id) -notmatch 'start ' }) }
+$allStarted = {
+    -not ($mainTurtles | Where-Object { (Read-TurtleLog $_.id) -notmatch 'start ' })
+}
 $allDone = {
-    foreach ($turtle in $plan.turtles) {
+    foreach ($turtle in $mainTurtles) {
         $text = Read-TurtleLog $turtle.id
         if ($text -match '(?m)^(failed|ERROR)') { return $true }
         if ($text -notmatch [regex]::Escape($turtle.done)) { return $false }
     }
     $true
 }
-$commands = @('odd_test_room', 'function odd_test:load', $allStarted, 'forceload remove all',
-    'execute in compactmachines:compact_world run forceload remove all')
+$commands = @('odd_test_room')
+if ($Group -eq 'basic') { $commands += Boundary-Commands }
+$commands += @('function odd_test:load',
+    { Confirm-FixtureReady "ODD_TURTLE_FIXTURE READY $Group" @($mainTurtles.id) }, $allStarted)
+$commands += @('forceload remove all', 'execute in compactmachines:compact_world run forceload remove all')
 if ($Group -eq 'basic') {
     # Long enough for the frames turtle to place a part of the pattern, and then it restarts.
     $commands += @({ Start-Sleep -Seconds 10; $true }, 'computercraft shutdown #901', 'computercraft turn-on #901')
@@ -69,9 +79,12 @@ foreach ($spot in $plan.ground) {
 }
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
+$commands += $mainTurtles | ForEach-Object { "computercraft shutdown #$($_.id)" }
 $groupWaitSeconds = if ($Group -eq 'fields') { [Math]::Max($WaitSeconds, 600) } else { $WaitSeconds }
 & (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $groupWaitSeconds -CommandSeconds 1
-if ($LASTEXITCODE -ne 0) { exit 1 }
+$serverExit = $LASTEXITCODE
+Clear-FixtureReady @($plan.turtles.id)
+if ($serverExit -ne 0) { exit 1 }
 
 # Later boots of this world must not build the sites again or run the turtles.
 Remove-Item -Recurse -Force $pack
@@ -83,6 +96,14 @@ foreach ($turtle in $plan.turtles) {
     Get-Content (Join-Path $computers "$($turtle.id)\log.txt") -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $_" }
 }
 $failures = @()
+if ($Group -eq 'basic') { $failures += Boundary-Failures $log }
+if ($Group -eq 'fields') {
+    $evLog = Read-TurtleLog 917
+    foreach ($marker in @('PASS field batch argument validation', 'Field 1 gave 2 odd:ev_motor_core.',
+                          'Field 2 gave 2 odd:ev_motor_core.', 'end field ev_motor_core 2')) {
+        if ($evLog -notmatch [regex]::Escape($marker)) { $failures += "missing EV turtle evidence: $marker" }
+    }
+}
 foreach ($chest in $plan.chests) {
     $x, $y, $z = $chest.at -split ' '
     $line = $log | Where-Object { $_ -match "\b$x, $y, $z has the following block data" } | Select-Object -Last 1

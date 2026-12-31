@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = ".editorconfig"
+hash = "dc16a11408df803928efbb5218f5c58e6e257304f901dee0cff1231db93c4ee2"
+
+[[files]]
 file = "config/almostunified/unify.json"
 hash = "35daff5b6299cf2a92ace34d6c42e14db5c46d5246a1b39d2afef7fa68df3116"
 
@@ -22,11 +26,11 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "6b68ba9bbd32c9e88382f3b8f614104465df4673be65d983f100d37286fb66b9"
+hash = "6dce270ffb33731cba6dedd58c29ed04b7ce8037b201a22d6efeeb7c324b47e5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
-hash = "228fcd1c81ea7d8c8144539131460c826fb767d5e38d3bbc5082baf8ffb68312"
+hash = "3f945d6f39e28d3c2c3e2944c4104e410707c752581e48cd46849d225bd29bac"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/botania.snbt"
@@ -34,7 +38,7 @@ hash = "9bc764d703569c73836b97ff1be912c4d00258cc73a7cb2fe1f44381d5a0f080"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electronics.snbt"
-hash = "d1be8e5ccb6b51b9f77e7507e0f47aa012a90d4bc8c3b0697d4a3a8ff888079e"
+hash = "1fee90c49df8f94c4cc214f5bdc9c7d7a8476033a7c5b96b911539bc48d8d96f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
@@ -54,7 +58,7 @@ hash = "0477102a70e9710c603c9392549abff11fe3b0855d555ae36d3c71564622d163"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "c4ccd6a35e557c9e83ec6a3c7e14c548359d2956ec27bdaa15132ecc87789976"
+hash = "597878350ded4778b9f5ceee39bfd2e18e6d0acbbafec83afc4b4ce84b3c880e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -66,19 +70,19 @@ hash = "e807355f7667f8d51bc6e72996e7e612b57e73b11b31da28f74b111daa30134b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
-hash = "1f6326307980f5b9951fff1c9611e423f40c142ab35481d9bdc665d94b64ed8d"
+hash = "b7d4fbc3785756af801818b03731706b8abf45bc8e7499e1050f84a0773ed65d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "f4b5a5193943d848618278938e7a8d6593d64951de3a91203eec70d9bca2c755"
+hash = "f9eb36e8562638fb5410ad5b003996676115806b32a9b26cd3b490d941bed072"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "40da6084b87c350875c432e73b506c27dce3fc8151c8035d9f9c28911017b83b"
+hash = "acfbfafd2bf6d6590040605191b5a9d4351cb2f225f16380a0b7c4feb77be783"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
-hash = "745d097e04036aa3944d9732bc9f063b0e9623f2f99a0731df666f4785ae7e9a"
+hash = "a5c3812935ba6e4b6881460e417cc2b224c15c75bb059a898a2e8df502fd7e66"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/pocket.snbt"
@@ -110,7 +114,7 @@ hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "a8563055bea13bfa787c36dcbef747b19254d17ed4e65e7992e6d11b0293dbca"
+hash = "1eed9e4095a96041393ffdecdca0802f0c896d9026a5018dadaa268f167353bd"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -566,7 +570,7 @@ hash = "cc2564f45e724cb6051fc0cdc924780eb7c97116c82a52925dcee8df6daeb9d0"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "8fe1ef9b01a3b9a583948c3e57149c42b9aa1b741f8ee471e51e87980890b877"
+hash = "ae97b0c3d52b58d771a53c94cdeef567155c7d52a968138d43415c05e924df46"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"

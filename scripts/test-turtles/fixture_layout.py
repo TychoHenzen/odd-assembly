@@ -7,6 +7,7 @@ import re
 STORIES = {"fields": (4032, 9, 0, 12), "basic": (4000, 2, 112, 14), "world": (4032, 4, 146, 16)}
 POINT = re.compile(r"(?<![\w.:+-])(4\d{3}(?:\.\d+)?) (-?\d+(?:\.\d+)?) (4\d{3}(?:\.\d+)?)(?![\w.])")
 PROXY = re.compile(r"X:(4\d{3}),Y:(-?\d+),Z:(4\d{3})")
+SELECTOR = re.compile(r"x=(4\d{3}),y=(-?\d+),z=(4\d{3})")
 AREA = "0 0 15 15"
 
 
@@ -29,15 +30,20 @@ def point(group, coords):
     return tuple(f"{value:g}" for value in at)
 
 
+def command_stories(group, line):
+    return {story(group, match[1]) for pattern in (POINT, PROXY, SELECTOR) for match in pattern.finditer(line)}
+
+
 def command(group, line):
     """Only the test datapack's known absolute coordinates, never the compact room."""
     if line.lstrip().startswith("#") or line.startswith("execute in compactmachines:"):
         return line
-    stories = {story(group, match[1]) for match in POINT.finditer(line)}
+    stories = command_stories(group, line)
     if len(stories) > 1:
         raise ValueError(f"{group} fixture crosses stories: {line}")
     line = POINT.sub(lambda match: " ".join(point(group, match.groups())), line)
-    return PROXY.sub(lambda match: "X:{},Y:{},Z:{}".format(*point(group, match.groups())), line)
+    line = PROXY.sub(lambda match: "X:{},Y:{},Z:{}".format(*point(group, match.groups())), line)
+    return SELECTOR.sub(lambda match: "x={},y={},z={}".format(*point(group, match.groups())), line)
 
 
 def commands(group, lines):

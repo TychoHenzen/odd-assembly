@@ -652,7 +652,7 @@ after a recipe change.
 | Machine cores | 60 (15 fields) | `field forge_core` and so on |
 | Wiring harnesses | 15 | Advanced auto table |
 | MV mechanisms | 63 | Deployer line |
-| Doped junctions | 137 (34 piles, 136000 mana) | Dropper and hopper on a mana pool |
+| Doped junctions | 56 (14 piles, 56000 mana) | Dropper and hopper on a mana pool |
 | Slates and heart valves | 62 and 36 (80000 life essence) | Pipes on the altar, Well of Suffering |
 | Oiled bearings | 46 crafts for 186 | Hoppers on the alchemy table |
 | Etched rods | 50 | A turtle that draws an alchemy array again for each rod |
@@ -668,6 +668,9 @@ after a recipe change.
 | Charged redstone | 140 (one in every processor) | Hoppers around a charger |
 | Fluix crystals grown in water | 38 crafts of 2, with 34 more for certus quartz | `soak`, a turtle over a pit of water |
 | Smooth sky stone | 24 (12 in every controller) | `heat`, a turtle with a charged entropy manipulator |
+
+Each pile gives four doped junctions for 4,000 mana. The earlier 137-junction example needs
+35 whole piles (140,000 mana), not 34.
 
 Vacuum tubes are missing, because integrated circuits replace them once the laser engraver
 runs. Until then each LV circuit takes two, and only a deployer line makes them.

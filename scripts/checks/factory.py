@@ -1,6 +1,7 @@
 """Works out what an MV factory takes from each of the pack's own crafts. The numbers show
 whether a craft is a step in a supply chain or a toll that a player pays once."""
 from collections import Counter
+from math import ceil
 
 from .costs import ONLY_CHANCES
 
@@ -21,7 +22,6 @@ REST = {
     "ae2:storage_bus": 4, "ae2:import_bus": 8, "ae2:export_bus": 8, "ae2:interface": 8,
     "merequester:requester": 1,
 }
-
 
 def demand(basket, cost, recipe, priced):
     """Returns ({item: amount}, {recipe name: crafts}) for everything that goes into the
@@ -61,22 +61,18 @@ def demand(basket, cost, recipe, priced):
                 total[name] += count * amount
     return items, crafts
 
-
 def factory_demand(cost, recipe, priced):
     """What the MV factory of MACHINES and REST takes as demand items and crafts."""
     return demand({**MACHINES, **REST}, cost, recipe, priced)
-
 
 def chance_made(reach, kinds):
     """What the recipes of the types in kinds make, as far as those types only give chances."""
     chancy = kinds & ONLY_CHANCES
     return {key for rule in reach.rules if reach.kinds.get(rule.name) in chancy for key, _ in rule.outputs}
 
-
 def uses_up(rule, keys):
     """How much one craft of the rule uses up in the slots that take one of the keys and nothing else."""
     return sum(slot.amount for slot in rule.slots if slot.consumed and slot.options and keys.issuperset(slot.options))
-
 
 def chance_crafts(reach, kinds, crafts):
     """Counts chance-only recipes used by factory crafts.
@@ -88,7 +84,6 @@ def chance_crafts(reach, kinds, crafts):
     used = {rule.name: uses_up(rule, made) for rule in reach.rules if rule.name in crafts}
     return sum(crafts[name] * amount for name, amount in used.items())
 
-
 def print_factory(cost, recipe, priced):
     items, crafts = factory_demand(cost, recipe, priced)
     print(f"What {sum(MACHINES.values())} MV machines, 12 buffers, a blast furnace, 64 circuits and ME take:")
@@ -97,4 +92,4 @@ def print_factory(cost, recipe, priced):
     for name, count in sorted(crafts.items()):
         if name.startswith("odd:"):
             made = [key for key, chosen in recipe.items() if chosen == name and items[key]]
-            print(f"  {name}: {count:.0f} crafts for " + ", ".join(f"{items[key]:.0f} {key}" for key in made))
+            print(f"  {name}: {ceil(count)} crafts for " + ", ".join(f"{items[key]:.0f} {key}" for key in made))

@@ -28,7 +28,7 @@ QUESTS = [
           after=["drive"],
           text="An MV assembler makes the storage component. Each cell holds up to 63 kinds of items, so use cells for "
                "many different things and drawers for large amounts of one thing."),
-    quest("cell_4k", "4k Storage Cell", 14, 9.75, item("ae2:item_storage_cell_4k"),
+    quest("cell_4k", "4k Storage Cell", 14, 12, item("ae2:item_storage_cell_4k"),
           after=["cell_1k"],
           text="Three 1k components make one 4k component. Larger cells come with the next tiers: 16k at HV, 64k at EV "
                "and 256k at IV."),
@@ -36,8 +36,8 @@ QUESTS = [
           after=["controller", "drive"],
           text="Put the terminal on a cable to see everything in the network. A storage bus on your drawer controller or "
                "on an item vault adds what is in there, so nothing has to move."),
-    quest("cell_16k", "16k Storage Cell", 17, 9.75, item("ae2:item_storage_cell_16k"),
-          after=["cell_4k", "hv/hv_assembler"], hide_lines=True,
+    quest("cell_16k", "16k Storage Cell", 17, 13.5, item("ae2:item_storage_cell_16k"),
+          after=["cell_4k", "hv/hv_assembler"],
           text="An HV assembler makes the storage component from three 4k components, a calculation processor and "
                "an HV circuit. A 16k cell holds four times as much as a 4k one, and it is the largest cell that "
                "this tier makes."),

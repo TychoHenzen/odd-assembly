@@ -3,7 +3,6 @@ import json
 import unittest
 from form_fixtures import CORE_GATES, GATES, MACHINE_GATES, STATION_GATES
 
-
 class FormQuestTest(unittest.TestCase):
     def quest_of(self, chapter, key):
         module = importlib.import_module(f"chapters.{chapter}")
@@ -56,10 +55,12 @@ class FormQuestTest(unittest.TestCase):
             for gate in gates:
                 self.assertIn(gate, after, f"{chapter}/{key}")
 
-    def test_a_hidden_line_is_only_used_where_a_crossing_cannot_be_avoided(self):
-        hidden = [key for key in ("good_circuit", "mv_casing", "mv_pump", "mv_sensor")
-                  if self.quest_of("mv", key)["hide_lines"]]
-        self.assertEqual(hidden, ["good_circuit", "mv_casing", "mv_sensor"])
+    def test_only_proven_hidden_targets_and_visible_ae2_storage_progression(self):
+        mv = importlib.import_module("chapters.mv")
+        hidden = {entry["key"] for entry in mv.QUESTS if entry["hide_lines"]}
+        self.assertEqual(hidden, {"mv_chem", "mv_power", "pyrolyse_oven"})
+        for key in ("cell_1k", "cell_4k", "cell_16k"):
+            self.assertFalse(self.quest_of("ae2", key)["hide_lines"], key)
 
     def test_every_gregtech_machine_gate_names_its_output_and_how_to_automate_it(self):
         for form, part, key, chapter, _, machine in MACHINE_GATES:

@@ -7,7 +7,7 @@ GROUP = "milestone1"
 QUESTS = [
     gate("packer", "Packed Core Lid", 0, 0, item("odd:packed_core_lid", 10),
          after=["lv/hull", "steam/macerator", "steam/latex", "steam/rubber", "steam/saw_deployer", "steam/lv_mechanism",
-                "lv/slug", "lv/motor", "lv/circuit", "lv/power", "electronics/tubes", "odd2/clad"], hide_lines=True,
+                "lv/slug", "lv/motor", "lv/circuit", "lv/power", "electronics/tubes", "odd2/clad"],
          text=["Every MV core needs ten packed core lids. Only the LV packer turns explosion-clad steel "
                "into a lid.",
                "To automate it, feed clad steel from a chest or belt into the packer's input bus and route "
@@ -15,7 +15,7 @@ QUESTS = [
                "Keep enough material moving for each field."]),
     gate("fluid_heater", "Core Steam", 0, 3, fluid("odd:core_steam", 1000),
          after=["lv/hull", "steam/macerator", "steam/latex", "steam/rubber", "steam/saw_deployer", "steam/lv_mechanism",
-                "lv/slug", "lv/motor", "lv/circuit", "lv/power", "electronics/tubes"], hide_lines=True,
+                "lv/slug", "lv/motor", "lv/circuit", "lv/power", "electronics/tubes"],
          text=["The canner needs steam for every canned core corner, and only the LV fluid heater makes this "
                "core steam.",
                "To automate it, pipe water into the fluid heater and pipe core steam from its output to the canner. "
@@ -24,7 +24,7 @@ QUESTS = [
          after=["lv/hull", "steam/macerator", "steam/latex", "steam/rubber", "steam/saw_deployer", "steam/lv_mechanism",
                 "lv/slug", "lv/motor", "lv/circuit", "lv/power", "electronics/tubes",
                 "miniature/coil_field", "fluid_heater"],
-         hide_lines=True,
+
          text=["Every MV core needs eight canned core corners. Only the LV canner seals a steel frame, "
                "firebricks, a cupronickel coil block, mana glass or quartz glass with core steam.",
                "To automate it, feed core material from a chest or belt, pipe in core steam from the fluid "
