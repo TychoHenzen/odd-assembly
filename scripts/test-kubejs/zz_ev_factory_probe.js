@@ -150,17 +150,111 @@
     next('once')
   }
 
-  function once(machine, values) {
+  function firstOnce(machine, connection, values) {
     if (state.age < 60) return
     require(values && values.titanium === 1 && values.acid === 3000 &&
       !machine.getRecipeLogic().isWorking(), 'Unexpected duplicate native batch')
     marker('ONE_BATCH')
+    // Keep the original cells and banked products connected and untouched.
+    machine.getRecipeLogic().setWorkingEnabled(false)
+    io().stockTargets(connection, state.keys, 0, 0)
+    io().insert(connection, state.keys.dust, 4)
+    io().insert(connection, state.keys.hydrogen, 3000)
+    next('ordinary_baseline')
+  }
+
+  function ordinaryBaseline(connection, values) {
+    if (!values || values.dust !== 4 || values.hydrogen !== 3000) return
+    require(values.titanium === 1 && values.acid === 3000 &&
+      values.stockDust === 0 && values.stockHydrogen === 0 &&
+      values.bufferTitanium === 0 && values.bufferAcid === 0,
+    'Connected-cell ordinary baseline changed')
+    require(io().cellCount(state.drive, 0, state.keys.dust) === 4 &&
+      io().cellCount(state.drive, 1, state.keys.hydrogen) === 3000,
+    'Ordinary inputs missing in connected cells')
+    state.attempt = {baseline: values}
+    state.ordinary = {itemTick: null, fluidTick: null, bothTick: null, started: false, finished: false}
+    io().stockTargets(connection, state.keys, 4, 3000)
+    next('ordinary_stock')
+  }
+
+  function ordinaryStock(machine, values) {
+    if (!values) return
+    require(!probe().advance(state.attempt, values, false), 'Ordinary credit before recipe')
+    if (!state.attempt.inputStocked) return
+    require(io().cellCount(state.drive, 0, state.keys.dust) === 0 &&
+      io().cellCount(state.drive, 1, state.keys.hydrogen) === 0, 'Ordinary native debit missing')
+    marker('ORDINARY_STOCK_FROM_ME dust=4 hydrogen=3000')
+    // No cell removal, output setup, or storage capacity manipulation in this batch.
+    machine.getRecipeLogic().setWorkingEnabled(true)
+    next('ordinary_craft')
+  }
+
+  function ordinaryReceipts(values) {
+    var receipt = state.ordinary
+    var itemDelta = values.titanium - 1
+    var fluidDelta = values.acid - 3000
+    require(itemDelta >= 0 && itemDelta <= 1 && fluidDelta >= 0 && fluidDelta <= 3000,
+      'Unexpected ordinary batch storage delta')
+    if (itemDelta === 1 && receipt.itemTick === null) {
+      require(io().cellCount(state.drive, 0, state.keys.titanium) === 2,
+        'Ordinary item backing cell receipt missing')
+      receipt.itemTick = state.age
+      marker('ORDINARY_ITEM_RECEIPT delta=1 tick=' + receipt.itemTick)
+    }
+    if (fluidDelta === 3000 && receipt.fluidTick === null) {
+      require(io().cellCount(state.drive, 1, state.keys.acid) === 6000,
+        'Ordinary fluid backing cell receipt missing')
+      receipt.fluidTick = state.age
+      marker('ORDINARY_FLUID_RECEIPT delta=3000 tick=' + receipt.fluidTick)
+    }
+    if (receipt.itemTick !== null && receipt.fluidTick !== null && receipt.bothTick === null) {
+      receipt.bothTick = state.age
+    }
+  }
+
+  function ordinaryCraft(machine, values) {
+    if (!values) return
+    var nativeRunning = recipeRunning(machine)
+    var complete = probe().advance(state.attempt, values, nativeRunning)
+    if (nativeRunning && state.attempt.inputConsumed && !state.ordinary.started) {
+      state.ordinary.started = true
+      marker('ORDINARY_NATIVE_INPUT_CONSUMED dust=4 hydrogen=3000')
+    }
+    var receipt = state.ordinary
+    if (receipt.started && !machine.getRecipeLogic().isWorking() && !receipt.finished) {
+      receipt.finished = true
+      marker('ORDINARY_NATIVE_FINISH tick=' + state.age)
+    }
+    // Confirm both real mounted cells remain present for every observed tick.
+    io().cellCount(state.drive, 0, state.keys.titanium)
+    io().cellCount(state.drive, 1, state.keys.acid)
+    ordinaryReceipts(values)
+    if (receipt.bothTick !== null && !complete && state.age - receipt.bothTick >= 20) {
+      throw 'ORDINARY_WITNESS_MISSED actual receipts itemTick=' + receipt.itemTick +
+        ' fluidTick=' + receipt.fluidTick + ' itemPending=' + state.attempt.itemPending +
+        ' fluidPending=' + state.attempt.fluidPending
+    }
+    if (!complete || !receipt.finished) return
+    require(receipt.started && receipt.itemTick !== null && receipt.fluidTick !== null &&
+      state.attempt.itemBanked && state.attempt.fluidBanked, 'Ordinary witness not native')
+    marker('ORDINARY_WITNESS item=1 fluid=3000')
+    next('ordinary_once')
+  }
+
+  function ordinaryOnce(machine, values) {
+    if (state.age < 60) return
+    require(values && values.titanium === 2 && values.acid === 6000 &&
+      !machine.getRecipeLogic().isWorking(), 'Unexpected duplicate ordinary batch')
+    require(io().cellCount(state.drive, 0, state.keys.titanium) === 2 &&
+      io().cellCount(state.drive, 1, state.keys.acid) === 6000, 'Final actual cell totals changed')
+    marker('ORDINARY_ONE_BATCH')
     marker('DONE')
     state = null
   }
 
   function tick(server) {
-    require(++state.ticks < 2200, 'Timed out EV factory phase ' + state.phase)
+    require(++state.ticks < 3800, 'Timed out EV factory phase ' + state.phase)
     state.age++
     var machine = site().machine(server)
     if (state.phase === 'form') return formed(server, machine)
@@ -179,7 +273,11 @@
     if (phase === 'craft') return craft(machine, values)
     if (phase === 'blocked') return blocked(values)
     if (phase === 'bank') return bank(values)
-    if (phase === 'once') return once(machine, values)
+    if (phase === 'once') return firstOnce(machine, connection, values)
+    if (phase === 'ordinary_baseline') return ordinaryBaseline(connection, values)
+    if (phase === 'ordinary_stock') return ordinaryStock(machine, values)
+    if (phase === 'ordinary_craft') return ordinaryCraft(machine, values)
+    if (phase === 'ordinary_once') return ordinaryOnce(machine, values)
     throw 'Unknown EV factory phase ' + phase
   }
 

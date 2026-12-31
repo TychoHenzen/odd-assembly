@@ -123,7 +123,10 @@ if ($Group -eq 'world') {
     foreach ($marker in @('FORMED', 'DISCONNECTED_NEGATIVE', 'MANUAL_DEPOSIT_NEGATIVE',
             'MISSING_HYDROGEN_NEGATIVE', 'STOCK_FROM_ME dust=4 hydrogen=3000',
             'NATIVE_INPUT_CONSUMED dust=4 hydrogen=3000', 'NATIVE_OUTPUT_PENDING item=1 fluid=3000',
-            'NO_RECEIPT_NEGATIVE', 'BANKED_IN_ACTUAL_CELLS item=1 fluid=3000', 'ONE_BATCH', 'DONE')) {
+            'NO_RECEIPT_NEGATIVE', 'BANKED_IN_ACTUAL_CELLS item=1 fluid=3000', 'ONE_BATCH',
+            'ORDINARY_STOCK_FROM_ME dust=4 hydrogen=3000', 'ORDINARY_NATIVE_INPUT_CONSUMED dust=4 hydrogen=3000',
+            'ORDINARY_NATIVE_FINISH tick=', 'ORDINARY_ITEM_RECEIPT delta=1 tick=', 'ORDINARY_FLUID_RECEIPT delta=3000 tick=',
+            'ORDINARY_WITNESS item=1 fluid=3000', 'ORDINARY_ONE_BATCH', 'DONE')) {
         if (-not ($factory -match [regex]::Escape("ODD_EV_FACTORY_TEST $marker"))) {
             $failures += "EV factory native marker missing: $marker"
         }

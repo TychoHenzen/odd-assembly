@@ -52,4 +52,17 @@ assert.equal(advance(postDrainDeposit, {...consumed, bufferTitanium: 1, bufferAc
 assert.equal(advance(postDrainDeposit, consumed, false), false)
 assert.equal(postDrainDeposit.invalid, true)
 assert.equal(advance(postDrainDeposit, output, false), false)
-console.log('PASS seven actual-source transition scenarios (not native gameplay evidence)')
+const secondBaseline = {...baseline, titanium: 1, acid: 3000}
+const secondStock = {...secondBaseline, dust: 0, hydrogen: 0, stockDust: 4, stockHydrogen: 3000}
+const secondConsumed = {...secondStock, stockDust: 0, stockHydrogen: 0}
+const ordinary = {...fresh(), baseline: secondBaseline}
+assert.equal(advance(ordinary, secondStock, false), false)
+assert.equal(advance(ordinary, secondConsumed, true), false)
+assert.equal(advance(ordinary, {...secondConsumed, bufferAcid: 3000}, false), false)
+assert.equal(advance(ordinary, {...secondConsumed, acid: 6000, bufferTitanium: 1}, false), false)
+assert.equal(advance(ordinary, {...secondConsumed, acid: 6000, titanium: 2}, false), true)
+const missed = {...fresh(), baseline: secondBaseline}
+assert.equal(advance(missed, secondStock, false), false)
+assert.equal(advance(missed, secondConsumed, true), false)
+assert.equal(advance(missed, {...secondConsumed, acid: 6000, titanium: 2}, false), false)
+console.log('PASS nine actual-source transition scenarios (not native gameplay evidence)')
