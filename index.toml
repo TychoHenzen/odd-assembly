@@ -237,6 +237,14 @@ file = "kubejs/assets/odd/textures/item/carbon_slug.png"
 hash = "d780411a204640e5b9313aefdcdcc0d153a16bb08ad3cf6fecb9c468b429e578"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/coke_oven_coke.png"
+hash = "468f35551a26faead0af358989ff5bc4194e1b52a4993d793545d705518a6945"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/crushed_rock.png"
+hash = "40c04bfccf0d64d6c4e039ee4807479f00cfe587e4e63ede1acd36369be21ec8"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/cut_gasket.png"
 hash = "62bd694db39c84a6926f4afd800458f43fc28181d248cfdeb304b22333fabe9b"
 
@@ -265,8 +273,16 @@ file = "kubejs/assets/odd/textures/item/field_catalyst.png"
 hash = "063873e62a9753b9e0c25467f870060ca52fd18e329c74b3f5dc3083ba34f484"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/filled_ev_casing_core.png"
+hash = "1aaa6dd7f492457308389021ae3776e2cedd70df3dea556b63f2ce9c9ece8ddc"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/forged_plunger.png"
 hash = "333e19915e6f92398dff22e2eb1fb7e7bbb52241472534b6f6bfab1cd2d3e736"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/forged_steel_plate.png"
+hash = "9a6def8b78c40ee4e91dc62fa7f261e92ea0cb32aeceeb6826d4de44e02489ec"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/glass_wool.png"
@@ -293,6 +309,22 @@ file = "kubejs/assets/odd/textures/item/heated_mv_casing_plate.png"
 hash = "7eac7937912cc53b8189237e8483e8eb0e0c28df9737597c88cacb1ba3132117"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/mv_blended_core.png"
+hash = "3cd8eea4cf5b1f4793c85aafd717cb8a8d931ebac82895a9b8586c0852ecc3df"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/mv_compacted_core.png"
+hash = "1ed0d63dc6845c02c0b1f0f846c0f5e9c7ef42d673efe7dbbc6d8bdf61b66a0d"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/mv_grit.png"
+hash = "22ccddc300dece823ddb81687b05810fbb0840afb42b7472ce49b248d3696fa9"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/mv_pressed_core.png"
+hash = "48d287a362766b05640d1b0eefd9be952ab412c171bd82700864560ebd870a05"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/oiled_bearing.png"
 hash = "c386f9f9ecb3ae5d12581190c8cadaaac55bff81f80b5b3e2e6c015a8a8ee28e"
 
@@ -303,6 +335,10 @@ hash = "450ec831f65af7687660dc84f86fdb7b505709adae6b11028e5267c2a8e037fc"
 [[files]]
 file = "kubejs/assets/odd/textures/item/pocket_anchor.png"
 hash = "5cbbdb8d5c152788ec0e0acc08e1bc2133acea5c0b3367af70a0763fde868558"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/pyrolyse_oven_liner.png"
+hash = "f2a00f3fb032ea45b22da3426ce4ca4fefec5144e0d739fa9828cf1dc77cb99e"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/quenched_lv_casing_plate.png"
@@ -335,6 +371,10 @@ hash = "89d6384bafecb3fa3e4475283c24fb30802470548868db4a776fa6bb4049ced3"
 [[files]]
 file = "kubejs/assets/odd/textures/item/smoked_sawdust.png"
 hash = "39fca650a8dacfb1683352c7455aedce1282db5946b78cabbea372f581e8dded"
+
+[[files]]
+file = "kubejs/assets/odd/textures/item/tempered_ev_casing_core.png"
+hash = "69a2c5a1495ef4e16dac305485a91863919be666d070755b36902c9ad6d4e2af"
 
 [[files]]
 file = "kubejs/assets/odd/textures/item/tempered_rivets.png"
@@ -654,7 +694,7 @@ hash = "5b41afcb2e3e40a664ebbd55e1c7e016d01df40697059d54a0ee5552d4ecea25"
 
 [[files]]
 file = "kubejs/startup_scripts/steam_parts.js"
-hash = "aea8fa34e91ecd853bcdee10ef643a01cfc7033e30227de6039eeca8e0595e2c"
+hash = "24b18b98a3b377a88fe075c0f36d3b40ff4575d8a8be818c611ebe752d2963b9"
 
 [[files]]
 file = "kubejs/startup_scripts/void_miner.js"
