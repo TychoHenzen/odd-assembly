@@ -18,7 +18,7 @@ QUESTS = [
                "It takes five layers, so a 3x3x3 field cannot make this pattern.",
                "Build the four projectors six blocks from the field's center, with the Match Field Proxy linked "
                "to one projector. Put a turtle with an Advanced Peripherals chunk controller "
-               "one block above the center, "
+               "centered over the field with one empty block above its top layer, "
                "a supply chest in front and an output chest behind. Give it fuel, field blocks and catalysts, "
                "then run `field ev_motor_core list` to check the supply counts and `field ev_motor_core 2` "
                "to make two batches without a player online. Keep the turtle's chunk loaded while it works."]),

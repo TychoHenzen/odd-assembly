@@ -1352,10 +1352,11 @@ class GateTest(unittest.TestCase):
         z = 4008
         commands = "\n".join(built.commands)
         self.assertIn(f"setblock {x} 101 {z - 6} compactcrafting:field_projector", commands)
-        self.assertIn(f"setblock {x + 6} 101 {z} compactcrafting:field_projector", commands)
+        active = f"setblock {x + 6} 101 {z} compactcrafting:field_projector[facing=west,field=medium]"
+        self.assertIn(active, built.commands)
         turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
         self.assertEqual(turtle["done"], "end field ev_motor_core 2")
-        product = next(chest for chest in built.chests if chest["at"] == f"{x} 104 {z - 1}")
+        product = next(chest for chest in built.chests if chest["at"] == f"{x} 105 {z - 1}")
         self.assertIn({"item": "odd:ev_motor_core", "count": 4}, product["wants"])
 
     def test_the_world_test_looks_six_blocks_around_an_anvil_and_three_around_the_rest(self):
