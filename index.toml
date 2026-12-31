@@ -558,7 +558,7 @@ hash = "cc2564f45e724cb6051fc0cdc924780eb7c97116c82a52925dcee8df6daeb9d0"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "e0a92b756c4d1b73b4bba3ccc25ed77113b4443a673b8426499b629d1f4c8cfa"
+hash = "8fe1ef9b01a3b9a583948c3e57149c42b9aa1b741f8ee471e51e87980890b877"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"
