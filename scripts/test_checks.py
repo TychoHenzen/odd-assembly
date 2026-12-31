@@ -1972,11 +1972,28 @@ class ShopTest(unittest.TestCase):
         modules, _, _ = self.real_shop()
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
-        self.assertEqual(sum(shown for _, _, shown in layout.same_chapter_lines("ev", chapter)), 4)
-        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]],
-                         ["ev_motor_core", "ev_motor", "void_miner", "epoxy_board", "printed_epoxy_board",
-                          "elite_table", "assembly_line", "cleanroom", "emitters_and_sensors"])
-        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 10)
+        lines = layout.same_chapter_lines("ev", chapter)
+        self.assertEqual(len(lines), 28)
+        self.assertEqual(sum(shown for _, _, shown in lines), 23)
+        self.assertEqual({entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]},
+                         {"terrasteel", "emitters_and_sensors"})
+        x = [entry["x"] for entry in chapter.QUESTS]
+        self.assertLessEqual(max(x) - min(x), 16)
+
+    def test_ev_visible_prerequisite_graph_is_connected(self):
+        chapter = importlib.import_module("chapters.ev")
+        neighbors = collections.defaultdict(set)
+        for start, end, shown in layout.same_chapter_lines("ev", chapter):
+            if shown:
+                neighbors[start["key"]].add(end["key"])
+                neighbors[end["key"]].add(start["key"])
+        visited = {chapter.QUESTS[0]["key"]}
+        pending = list(visited)
+        while pending:
+            more = neighbors[pending.pop()] - visited
+            visited.update(more)
+            pending.extend(more)
+        self.assertEqual(visited, {entry["key"] for entry in chapter.QUESTS})
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):
         modules, _, _ = self.real_shop()
