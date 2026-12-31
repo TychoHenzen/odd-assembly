@@ -198,7 +198,7 @@
 			icon: "gtceu:mv_emitter"
 			id: "6426A67DEE7187C3"
 			rewards: [{ count: 2, id: "3EA04273D75AB8B2", item: "gtceu:mv_emitter", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 8L, id: "38450F8445ED9852", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 8L, id: "53DCE5F73263F41E", item: "odd:steel_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 8L, id: "38450F8445ED9852", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 7L, id: "53DCE5F73263F41E", item: "odd:steel_coin", type: "item" }]
 			title: "2 MV Emitters"
 			x: 8.5d
 			y: 2.0d
@@ -242,7 +242,7 @@
 			icon: "gtceu:polyethylene_plate"
 			id: "60A411DB1516244B"
 			rewards: [{ count: 8, id: "394F627651688B0A", item: "gtceu:polyethylene_plate", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 7L, id: "73135FCED9DCC33A", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 6L, id: "7974609A020819A7", item: "odd:bronze_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 7L, id: "73135FCED9DCC33A", item: "odd:steel_coin", type: "item" } { consume_items: true, count: 4L, id: "7974609A020819A7", item: "odd:bronze_coin", type: "item" }]
 			title: "8 Polyethylene Sheets"
 			x: 4.5d
 			y: 3.0d
@@ -295,7 +295,7 @@
 			icon: "toms_storage:ts.adv_wireless_terminal"
 			id: "383385AA691127A9"
 			rewards: [{ id: "421B7EA34C9C2404", item: "toms_storage:ts.adv_wireless_terminal", team_reward: true, type: "item" }]
-			tasks: [{ consume_items: true, count: 6L, id: "20097CFA16AF257D", item: "odd:aluminium_coin", type: "item" }]
+			tasks: [{ consume_items: true, count: 5L, id: "20097CFA16AF257D", item: "odd:aluminium_coin", type: "item" } { consume_items: true, count: 9L, id: "35A0B32A49E5BD67", item: "odd:steel_coin", type: "item" }]
 			title: "Advanced Wireless Terminal"
 			x: 2.5d
 			y: 5.0d

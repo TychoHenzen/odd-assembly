@@ -89,7 +89,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["It works faster than steam and also takes machines apart: a machine that you no longer need becomes dust of all its metals. Nothing you build by mistake is lost."]
 			id: "18729FD68EF30A29"
-			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "0D8A35EBB2D7D362", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "423CAEE87CCE8D6D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "79ED7001B7D45707", item: "gtceu:lv_macerator", type: "item" }]
 			title: "LV Macerator"
 			x: 8.0d
@@ -121,7 +121,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["Every MV electric motor takes four cupronickel double wires, and only the wiremill makes them. The packer's and crafting-grid routes are gone, so the motor line waits for this machine." "" "To automate it, feed cupronickel ingots from a chest with a hopper or conveyor, and point the output side into a chest with a filtered pipe. Keep the wiremill powered; the LV machine can make the MV wire."]
 			id: "5F74C76CE6970F25"
-			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 4, id: "3EBC23B4BFCA3BE4", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6E45C4B7D97DB9C5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ id: "714F2403B8F74BD3", item: "gtceu:lv_wiremill", type: "item" }]
@@ -179,7 +179,7 @@
 			dependencies: ["4D04E53CBEF0EF61"]
 			description: ["Plastics, acids and etchants start here. The reactor etches a bare phenolic board with silver foil and an etchant into a printed board. The slate went into the bare board in the assembler, so the reactor takes none." "" "Build two. One of them will be busy with polyethylene for the rest of the tier."]
 			id: "5A8165C499D82609"
-			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 3, id: "3F3B63CEA9ACC946", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6D22684B497703D4", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "533FA96956E743C0", item: "gtceu:lv_chemical_reactor", type: "item" }]
 			title: "LV Chemical Reactor"
 			x: 14.0d
@@ -189,7 +189,7 @@
 			dependencies: ["63AAA4E5929974CF"]
 			description: ["The sifter sieves without you. It gives the same drops as a sieve, and it takes compressed blocks too." "" "Put a mesh in the second input slot. The sifter does not use the mesh up, but a better mesh gives better drops, just as it does in a sieve."]
 			id: "3AC68D892CBCAA69"
-			rewards: [{ count: 7, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "6AB9366A9E2FC3E9", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "0D624136D261F0B8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "649C26FEF8AE4D51", item: "gtceu:lv_sifter", type: "item" }]
 			title: "LV Sifter"
 			x: 18.0d
