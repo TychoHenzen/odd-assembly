@@ -1,21 +1,10 @@
-"""The layout rules of the quest book, which the generator enforces for every chapter.
-
-1. No two quest icons cover each other at the size the book draws them.
-2. No line runs under a quest other than the two it joins.
-3. No two lines that the book shows when the chapter opens cross. A quest with
-   hide_lines=True shows the lines to its prerequisites only when the player points at
-   it, so those lines count as hidden, and they may cross.
-4. A chapter reads in one direction, the DIRECTION of its module: "right" (the default)
-   or "down". A quest stands after every quest it needs from the same chapter, which means
-   to the right of it, or below it.
-
-A line joins the centres of two quests, and only quests of the same chapter get one.
-geometry.py holds the shapes.
-"""
+"""Check icon spacing, visible prerequisite geometry, and chapter reading order."""
 
 from itertools import combinations
 
 from geometry import EPSILON, covers, cross, passes_under
+from visibility import visibility_problems
+from visibility_proofs import PROOFS
 
 # The axis a chapter reads along, and how the book words a quest that stands before its prerequisite.
 READING = {"right": ("x", "left of"), "down": ("y", "above")}
@@ -71,11 +60,15 @@ def crossing_problems(key, lines):
                    f"{second[0]['key']} to {second[1]['key']}")
 
 
-def order_problems(key, lines, direction):
+def order_problems(lines, direction):
     axis, word = READING[direction]
     for needed, quest, _ in lines:
         if quest[axis] <= needed[axis] + EPSILON:
-            yield f"{key}/{quest['key']}: stands {word} or level with {needed['key']}, which it needs"
+            yield f"{quest['key']}: stands {word} or level with {needed['key']}, which it needs"
+
+
+def qualified(key, problems):
+    return (f"{key}/{text}" for text in problems)
 
 
 def chapter_problems(key, module):
@@ -84,10 +77,12 @@ def chapter_problems(key, module):
         yield f"{key}: unknown reading direction {direction}"
         return
     lines = same_chapter_lines(key, module)
+    hidden = {quest["key"] for quest in module.QUESTS if quest["hide_lines"]}
+    yield from qualified(key, visibility_problems(lines, hidden, PROOFS.get(key, {})))
     yield from overlap_problems(key, module.QUESTS)
     yield from under_problems(key, module.QUESTS, lines)
     yield from crossing_problems(key, lines)
-    yield from order_problems(key, lines, direction)
+    yield from qualified(key, order_problems(lines, direction))
 
 
 def layout_problems(modules):

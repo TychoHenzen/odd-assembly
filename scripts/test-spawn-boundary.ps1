@@ -23,6 +23,19 @@ function Has-Marker([string]$Path, [string]$Text) {
     )
 }
 
+# The fresh KubeJS server probe has an exact named PlayerEvents.loggedIn callback.
+# Unlike vanilla latest.log, its log does not roll during a midnight-spanning probe.
+function Test-NonOperatorJoined([string]$ServerLog, [string]$ProbeLog, [string]$OperatorsPath) {
+    $joined = ((Test-Path -LiteralPath $ServerLog) -and
+        (Select-String -LiteralPath $ServerLog -Pattern ': OddTester joined the game$' -Quiet)) -or
+        ((Test-Path -LiteralPath $ProbeLog) -and
+        (Select-String -LiteralPath $ProbeLog -Pattern ': ODD_SPAWN_PROBE TRACE OddTester login$' -Quiet))
+    $operators = if (Test-Path -LiteralPath $OperatorsPath) {
+        @(Get-Content -LiteralPath $OperatorsPath -Raw | ConvertFrom-Json)
+    } else { @() }
+    return $joined -and -not ($operators | Where-Object { $_.name -eq 'OddTester' })
+}
+
 function Assert-Result([string]$Name, [bool]$Passed, [string]$Details) {
     $state = if ($Passed) { 'PASS' } else { 'FAIL' }
     $line = "$state $Name - $Details"
@@ -86,11 +99,8 @@ try {
     $serverExit = $LASTEXITCODE
     Assert-Result 'DEDICATED_SERVER_READY' $probe.ran 'fresh dedicated server reached Done before starting the client'
 
-    $joined = Select-String -Path $serverLog -Pattern 'OddTester joined the game' -Quiet
     $operatorsPath = Join-Path $serverDir 'ops.json'
-    $operators = if (Test-Path $operatorsPath) { @(Get-Content $operatorsPath -Raw | ConvertFrom-Json) } else { @() }
-    $notOperator = -not ($operators | Where-Object { $_.name -eq 'OddTester' })
-    Assert-Result 'NON_OPERATOR_JOINED' ($joined -and $notOperator) 'server confirmed the non-operator player joined'
+    Assert-Result 'NON_OPERATOR_JOINED' (Test-NonOperatorJoined $serverLog $probeLog $operatorsPath) 'server confirmed the non-operator player joined'
     Assert-Result 'INSIDE_SURVIVAL_ACTIONS' $(
         Has-Marker $probeLog 'ODD_SPAWN_PROBE PASS inside placement and mining'
     ) 'server observed a real survival placement and break inside'
