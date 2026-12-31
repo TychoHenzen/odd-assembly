@@ -49,7 +49,7 @@ class FixturePlacementTest(unittest.TestCase):
             for group, count in (("basic", 2), ("fields", 9), ("world", 4)):
                 files, evidence = plan(group, folder)
                 self.assertIn("forceload add 0 0 15 15", files["load"])
-                self.assertIn("execute store success score origin odd_test run odd_test_origin", files["load"])
+                self.assertIn("execute store result score origin odd_test run odd_test_origin", files["load"])
                 self.assertIn("execute if loaded 0 100 0", files["wait"])
                 clear = [tuple(map(int, match.groups())) for line in files["build"].splitlines()
                          if (match := CLEAR.fullmatch(line))]

@@ -339,7 +339,7 @@ def main(group, folder):
         "build": placement.commands(group, sites.commands),
         "feed": placement.commands(group, sites.later),
         "load": "scoreboard objectives add odd_test dummy\n"
-                "execute store success score origin odd_test run odd_test_origin\n"
+                "execute store result score origin odd_test run odd_test_origin\n"
                 f"execute if score origin odd_test matches 1 run forceload add {placement.AREA}\n"
                 f"execute if score origin odd_test matches 1 run {ROOMS}forceload add 0 -1024\n"
                 "execute if score origin odd_test matches 1 run function odd_test:wait",
