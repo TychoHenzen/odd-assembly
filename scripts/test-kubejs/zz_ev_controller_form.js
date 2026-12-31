@@ -16,7 +16,7 @@ global.oddEvFormation = (() => {
   function blockId(level, pos) {
     const c = craft()
     const state = c.call(level, ['getBlockState', 'm_8055_'], [pos]);
-    return String(state.getBlock().getId())
+    return `${state.getBlock().getId()}`
   }
   function place(server, fake, spec) {
     const {at, target, actual} = spec
