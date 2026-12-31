@@ -135,8 +135,9 @@ function ServerPids {
 $Evidence = Join-Path $root '.run/harness-proof-evidence'
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $expectedBase = '968f37fd04a9328798673287afc9f67517878075'
-if ((git rev-parse HEAD^) -ne $expectedBase) { throw 'Canary parent is not exact canonical #77' }
-$changed = @(git diff --name-only HEAD^ HEAD)
+git merge-base --is-ancestor $expectedBase HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Canary is not descended from exact canonical #77' }
+$changed = @(git diff --name-only $expectedBase HEAD)
 $allowed = @('.github/scripts/harness-proof.ps1','.github/workflows/ci.yml')
 if (@(Compare-Object ($changed | Sort-Object) ($allowed | Sort-Object)).Count) {
     throw "Canary scope changed: $changed"
@@ -154,14 +155,28 @@ $text = [Text.Encoding]::UTF8.GetString($original)
 $needle = 'function exportStructures(definition) {'
 if ([regex]::Matches($text,[regex]::Escape($needle)).Count -ne 1) { throw 'Exact preview insertion point changed' }
 $replacement = @"
-const OddProofPreviewThread = Java.loadClass('java.lang.Thread')
 let oddProofPreviewDelayed = false
+function oddProofSlowPreview(clock) {
+  const started = clock()
+  if (typeof started !== 'number' || !isFinite(started)) throw new Error('ODD_SLOW_PREVIEW invalid starting clock')
+  let now = started
+  let next = started
+  let spins = 0
+  console.info('ODD_SLOW_PREVIEW_BEGIN ' + started)
+  while (now - started < 70000) {
+    next = clock()
+    if (typeof next !== 'number' || !isFinite(next) || next < now || ++spins > 500000000) {
+      throw new Error('ODD_SLOW_PREVIEW clock or iteration bound failed')
+    }
+    now = next
+  }
+  if (now - started < 70000 || now - started > 120000) throw new Error('ODD_SLOW_PREVIEW invalid elapsed time')
+  console.info('ODD_SLOW_PREVIEW_END ' + now)
+}
 function exportStructures(definition) {
   if (!oddProofPreviewDelayed) {
     oddProofPreviewDelayed = true
-    console.info('ODD_SLOW_PREVIEW_BEGIN ' + new Date().getTime())
-    OddProofPreviewThread.sleep(70000)
-    console.info('ODD_SLOW_PREVIEW_END ' + new Date().getTime())
+    oddProofSlowPreview(function () { return Date.now() })
   }
 "@
 try {
