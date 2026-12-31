@@ -8,6 +8,12 @@ StartupEvents.registry('item', event => {
     // check_pack: ignore
     .texture('odd:item/field_catalyst')
     // check_pack: end
+
+  event.create('odd:ev_motor_core')
+    .displayName('EV Motor Core')
+    // check_pack: ignore
+    .texture('odd:item/ev_motor_core')
+    // check_pack: end
 })
 
 StartupEvents.registry('block', event => {

@@ -24,9 +24,9 @@ ServerEvents.recipes(event => {
   // The wiring harness is the middle of every machine core field, so a factory needs one for
   // each four MV machines. Its 25 cells are more than a pattern provider's nine, so it runs on
   // an advanced auto table or on Applied Extended Crafting's assembler.
-  const big = (name, output, pattern, key) => event.custom({
+  const big = (name, output, pattern, key, tier = 2) => event.custom({
     type: 'extendedcrafting:shaped_table',
-    tier: 2,
+    tier: tier,
     pattern: pattern,
     key: key,
     result: output
@@ -54,4 +54,25 @@ ServerEvents.recipes(event => {
     E: { item: 'gtceu:mv_emitter' },
     S: { item: 'gtceu:mv_sensor' }
   })
+
+  event.remove({ output: 'gtceu:assembly_line' })
+  big('ev_assembly_line', { item: 'gtceu:assembly_line' },
+    ['CCCCCCC', 'CMVVMCC', 'CVEERVC', 'CVRRVSC', 'CVEERVC', 'CMVVMCC', 'CCCCCCC'], {
+      C: { item: 'gtceu:ev_machine_casing' },
+      M: { item: 'gtceu:ev_electric_motor' },
+      V: { item: 'gtceu:ev_circuit' },
+      E: { item: 'gtceu:ev_emitter' },
+      R: { item: 'gtceu:ev_robot_arm' },
+      S: { item: 'gtceu:ev_sensor' }
+    }, 3)
+
+  event.remove({ output: 'gtceu:cleanroom' })
+  big('ev_cleanroom', { item: 'gtceu:cleanroom' },
+    ['CCCCCCC', 'CMVPMCC', 'CVPMPVC', 'CPMTPMC', 'CVPMPVC', 'CMVPMCC', 'CCCCCCC'], {
+      C: { item: 'gtceu:ev_machine_casing' },
+      M: { item: 'gtceu:ev_electric_motor' },
+      V: { item: 'gtceu:ev_circuit' },
+      P: { item: 'gtceu:epoxy_printed_circuit_board' },
+      T: { item: 'botania:terrasteel_ingot' }
+    }, 3)
 })

@@ -188,6 +188,18 @@ def catalyst():
     return image
 
 
+def ev_motor_core():
+    """A titanium armature wound around a dark central hub."""
+    image, draw = canvas()
+    draw.ellipse((2, 2, 13, 13), fill=(58, 64, 78), outline=(24, 28, 38))
+    draw.ellipse((5, 5, 10, 10), fill=(192, 154, 52), outline=(82, 64, 28))
+    for angle in range(0, 360, 90):
+        draw.arc((1, 1, 14, 14), angle, angle + 52, fill=(190, 198, 210), width=2)
+    draw.point((7, 7), fill=(245, 220, 112))
+    draw.point((8, 8), fill=(245, 220, 112))
+    return image
+
+
 def anchor():
     image, draw = canvas()
     draw.rectangle((2, 2, 13, 13), outline=(96, 220, 200))
@@ -397,7 +409,7 @@ def main():
         "quenched_mv_casing_plate": casing_plate((202, 212, 228), True),
         "sawn_aluminium_rod": sawn_rod(), "deployed_board": deployed_board(),
         "glue_bead": glue_bead(), "haunted_silica": haunted_silica(),
-        "tempered_rivets": rivets(), "field_catalyst": catalyst(),
+        "tempered_rivets": rivets(), "field_catalyst": catalyst(), "ev_motor_core": ev_motor_core(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
         "oiled_bearing": bearing(), "etched_rod": etched_rod(), "cut_gasket": gasket(),
         "electrolyzed_silicon": seed(), "separated_magnetite": canvas((76, 80, 90), 10, 47)[0],

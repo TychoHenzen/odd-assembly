@@ -1189,6 +1189,8 @@ def gate_test_pack():
     ]
     recipes.extend(gate_test_recipe(f"gtceu:assembler/ev_{part}", "botania:terrasteel_ingot",
                                     f"gtceu:ev_{part}") for part in ("emitter", "sensor"))
+    recipes.append(gate_test_recipe("gtceu:assembler/ev_electric_motor", "odd:ev_motor_core",
+                                    "gtceu:ev_electric_motor"))
     return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)
 
 
@@ -1327,15 +1329,34 @@ class GateTest(unittest.TestCase):
         spec.loader.exec_module(sites)
         built = sites.Sites()
         sites.fields(built)
-        floor = next(command for command in built.commands if command.endswith("99 4015 minecraft:stone"))
+        floor = next(command for command in built.commands if command.endswith("97 4015 minecraft:stone"))
         last = int(floor.split()[4])
         self.assertIn("field_core", sites.FIELD_NAMES)
+        self.assertIn("ev_motor_core", sites.FIELD_NAMES)
         self.assertIn("machine_tiny", sites.FIELD_NAMES)
         self.assertEqual(len(built.turtles), len(sites.FIELD_NAMES))
         for chest in built.chests:
             x = int(chest["at"].split()[0])
-            self.assertTrue(4032 <= x - 4 and x + 4 <= last, f"the site at x {x} is off the floor, ends at {last}")
+            self.assertTrue(4032 <= x - 6 and x + 6 <= last, f"the site at x {x} is off the floor, ends at {last}")
         self.assertIn(f"4032 4000 {last} 4015", sites.GROUPS["fields"][1])
+
+    def test_the_ev_motor_field_site_runs_two_batches_with_five_projector_spacing(self):
+        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+        sites = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sites)
+        built = sites.Sites()
+        sites.fields(built)
+        index = sites.FIELD_NAMES.index("ev_motor_core")
+        x = 4040 + 16 * index
+        z = 4008
+        self.assertTrue(any(command.startswith(
+            "setblock {} 101 {} compactcrafting:field_projector".format(x, z - 6)) for command in built.commands))
+        self.assertTrue(any(command.startswith(
+            "setblock {} 101 {} compactcrafting:field_projector".format(x + 6, z)) for command in built.commands))
+        turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
+        self.assertEqual(turtle["done"], "end field ev_motor_core 2")
+        product = next(chest for chest in built.chests if chest["at"] == f"{x} 104 {z - 1}")
+        self.assertIn({"item": "odd:ev_motor_core", "count": 4}, product["wants"])
 
     def test_the_world_test_looks_six_blocks_around_an_anvil_and_three_around_the_rest(self):
         sites, _ = world_sites()
@@ -1578,7 +1599,7 @@ class GateTest(unittest.TestCase):
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "field_core_problems": mock.Mock(return_value=[])}
+                 "field_core_problems": mock.Mock(return_value=[]), "ev_motor_core_problems": mock.Mock(return_value=[])}
         printed = io.StringIO()
         with mock.patch.multiple(pack_checks, **stubs), \
                 mock.patch.object(pack_display, "machine_gate_items", return_value=machine_gates or {}), \
@@ -1751,7 +1772,8 @@ class FieldTest(unittest.TestCase):
             self.assertEqual(marks, set(field["blocks"]), name)
 
     def test_the_lv_and_mv_fields_make_what_they_made_before_the_field_core(self):
-        made = {name: field["output"] for name, field in gen_fields.FIELDS.items() if name != "field_core"}
+        made = {name: field["output"] for name, field in gen_fields.FIELDS.items()
+                if name not in ("field_core", "ev_motor_core")}
         self.assertEqual(made, {
             "miniaturized_frame": ("odd:miniaturized_frame", 4),
             "cupronickel_coil": ("gtceu:cupronickel_coil_block", 6),
@@ -1764,6 +1786,19 @@ class FieldTest(unittest.TestCase):
             "machine_giant": ("compactmachines:machine_giant", 1),
             "machine_maximum": ("compactmachines:machine_maximum", 1)})
         self.assertEqual(gen_fields.FIELDS["forge_core"]["catalyst"], "gtceu:lv_electric_piston")
+
+    def test_the_ev_motor_core_uses_all_five_layers_and_has_no_small_field_bypass(self):
+        field = gen_fields.FIELDS["ev_motor_core"]
+        self.assertEqual(field["output"], ("odd:ev_motor_core", 2))
+        self.assertEqual(len(field["layers"]), 5)
+        self.assertTrue(all(len(layer) == 5 and all(len(row) == 5 for row in layer) for layer in field["layers"]))
+        self.assertNotIn("odd:ev_motor_core", {
+            output for name, previous in gen_fields.FIELDS.items() if name != "ev_motor_core"
+            for output, _ in (previous["output"],)
+        })
+        recipe = json.loads(gen_fields.recipe(field))
+        self.assertEqual(recipe["recipeSize"], 5)
+        self.assertEqual(len(recipe["layers"]), 5)
 
 
 # What the four shop pages sold before the pages of #21 were completed, from the shop.py of that time.
@@ -1876,7 +1911,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(modules["ev"].COIN, "odd:titanium_coin")
         self.assertEqual(ev["ev_hull"]["after"], [
             "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"])
-        self.assertEqual(ev["ev_motor"]["after"], ["ev_hull"])
+        self.assertEqual(ev["ev_motor"]["after"], ["ev_hull", "ev_motor_core"])
         self.assertEqual(ev["void_miner"]["after"], ["ev_hull", "ev_motor"])
         self.assertEqual(ev["platinum_group_sludge"]["after"], ["void_miner"])
 
@@ -1916,10 +1951,11 @@ class ShopTest(unittest.TestCase):
         modules, _, _ = self.real_shop()
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
-        self.assertEqual(sum(shown for _, _, shown in layout.same_chapter_lines("ev", chapter)), 7)
+        self.assertEqual(sum(shown for _, _, shown in layout.same_chapter_lines("ev", chapter)), 4)
         self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]],
-                         ["epoxy_board", "printed_epoxy_board", "emitters_and_sensors"])
-        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
+                         ["ev_motor_core", "ev_motor", "void_miner", "epoxy_board", "printed_epoxy_board",
+                          "elite_table", "assembly_line", "cleanroom", "emitters_and_sensors"])
+        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 10)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):
         modules, _, _ = self.real_shop()

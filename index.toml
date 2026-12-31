@@ -257,6 +257,10 @@ file = "kubejs/assets/odd/textures/item/etched_rod.png"
 hash = "136d2c096af614c3900964564a40a1d333ba4e25ad67368331790c619de0c419"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/ev_motor_core.png"
+hash = "68bed7140b036738f53edfb740662a68e898241819117b4ca517e4beeae47c57"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/field_catalyst.png"
 hash = "063873e62a9753b9e0c25467f870060ca52fd18e329c74b3f5dc3083ba34f484"
 
@@ -346,7 +350,7 @@ hash = "c930ab6488ae3062935c68aeab143de025e0f4a56f6924681604ed307d00216b"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/modules/turtle/odd_fields.lua"
-hash = "9776ad84ec7be8e0ea596e399b72bab18835fe0faf854aa803bb7a235c9b6e23"
+hash = "b6c752c32e4ecab3d592ca24309d0d357e38bb9c6fd64ca1f1f946bde6255fd1"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/bake.lua"
@@ -370,7 +374,7 @@ hash = "c80caabd6c511da407031ca8a59d2cd5d6c0df4df845d218009f52573849e9f4"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/field.lua"
-hash = "592ee62c48cb422d6617510678933a8afc5eaa00dce0d17962a9a74b30fb980e"
+hash = "e30036db8f4f912c4990ea1ab821e815063264b37195744dacaadc5fdb1e3da1"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/frames.lua"
@@ -407,6 +411,10 @@ hash = "e85c95911e24b051c41aafc89c516b4d61fa1caf9a65d46d1625dc5bb7c1dc08"
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/cupronickel_coil.json"
 hash = "ecfa053d9fdf2600b69578d8f8a6882cdd41f3c52c6ae97ade64dc70c759bb34"
+
+[[files]]
+file = "kubejs/data/odd/recipes/compact_crafting/ev_motor_core.json"
+hash = "6d9a963c4ad3f685427c4a168860e7d31deb583d6b3cba6fdfc5107803d6abfa"
 
 [[files]]
 file = "kubejs/data/odd/recipes/compact_crafting/field_core.json"
@@ -513,8 +521,12 @@ file = "kubejs/server_scripts/electronics.js"
 hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
+file = "kubejs/server_scripts/ev_motor.js"
+hash = "d27a724d8934afcb7b075348550d62d15f5a10d4250b0f0d37393a64f8046bfb"
+
+[[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "7ee295907ff73f12436532d7bd6046a421a2c2019447845f882438bd8027e30c"
+hash = "ef60729537c1948582fe0bcd55a4152be6b05ac3775d0b1a55b910366f669fc8"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"
@@ -622,7 +634,7 @@ hash = "fd15256d72b63f387f5a6a102129e5652819e45945760b669532e69f19dacdb0"
 
 [[files]]
 file = "kubejs/startup_scripts/field_parts.js"
-hash = "c2194c3a7203aa71da9b92500216ecc9111578b41167969401e738db86aa340c"
+hash = "8a934df581186268e8dd9964e01f8c49f78045a8d6d1b2e5f618712c676e20c6"
 
 [[files]]
 file = "kubejs/startup_scripts/latex.js"

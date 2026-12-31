@@ -10,9 +10,21 @@ QUESTS = [
          after=["hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"],
          text=["Extreme Voltage starts with an EV machine hull. Make it after the HV ore factory and EV casing "
                "line so the tungsten supply is ready for the machines ahead."]),
-    quest("ev_motor", "EV Electric Motor", 1.5, 2.75, item("gtceu:ev_electric_motor", 2),
-          after=["ev_hull"],
-          text=["The EV motor is the moving part in the tier's first large machine. Build a pair before "
+    gate("ev_motor_core", "Miniaturized EV Motor Cores", 1.5, 1.5, item("odd:ev_motor_core", 2),
+         after=["ev_hull", "hv/field_catalyst"],
+         hide_lines=True,
+         text=["The 5x5x5 field makes two EV motor cores from titanium frames, EV hulls and a wiring harness. "
+               "It takes five layers, so a 3x3x3 field cannot make this pattern.",
+               "Build the four projectors six blocks from the field's center, with the Match Field Proxy linked "
+               "to one projector. Put a turtle with an Advanced Peripherals chunk controller one block above the center, "
+               "a supply chest in front and an output chest behind. Give it fuel, field blocks and catalysts, "
+               "then run `field ev_motor_core list` to check the supply counts and `field ev_motor_core 2` "
+               "to make two batches without a player online. Keep the turtle's chunk loaded while it works."]),
+    quest("ev_motor", "EV Electric Motor", 2, 2.75, item("gtceu:ev_electric_motor", 2),
+          after=["ev_hull", "ev_motor_core"],
+          hide_lines=True,
+          text=["Every EV electric motor recipe takes an EV motor core made in the 5x5x5 field, along with an "
+                "EV circuit, titanium rod and platinum cable. The assembler makes the motor. Build a pair before "
                 "you assemble the void miner."]),
     gate("ev_mechanism", "EV Mechanism", 3, 4.5, item("odd:ev_mechanism", 4),
          after=["ev_motor"],
@@ -35,6 +47,7 @@ QUESTS = [
     gate("void_miner", "Tier-One Void Miner", 3, 1.5,
          [item("gtceu:raw_tungstate"), item("gtceu:platinum_group_sludge_dust")],
          after=["ev_hull", "ev_motor"],
+         hide_lines=True,
          text=["The tier-one void miner runs without an ore vein. It supplies tungsten and platinum-group "
                "sludge. Feed the sludge to the chemical reactor for iridium, osmium and platinum.",
                "Use EV power and keep the output buses clear so the miner can keep producing."]),
@@ -71,6 +84,28 @@ QUESTS = [
          hide_lines=True,
          text=["Etch the slate-fed bare boards with silver foil, glass wool and etchant. This step makes the printed "
                "boards needed for EV emitters and sensors and does not use another slate."]),
+    gate("elite_table", "The Elite 7x7 Table", 7.5, 4.5, item("extendedcrafting:elite_table"),
+         after=["ev_hull", "ev_motor", "printed_epoxy_board", "emitters_and_sensors"],
+         hide_lines=True,
+         text=["The Elite table is the EV 7x7 table. Its recipe viewer entries make the assembly line controller "
+               "from EV casings, motors, circuits, emitters, a robot arm and a sensor, and the cleanroom controller "
+               "from EV casings, motors, circuits, printed epoxy boards and Terrasteel.",
+               "Craft each controller here by hand first. The 7x7 pattern can then run in an Elite Auto Table or "
+               "an Applied Extended Crafting assembler with a matching processing pattern; keep the ingredients "
+               "supplied and route each controller to a separate chest."]),
+    gate("assembly_line", "Assembly Line Controller", 9.5, 3, item("gtceu:assembly_line"),
+         after=["elite_table", "ev_mechanism", "emitters_and_sensors"],
+         hide_lines=True,
+         text=["The Elite 7x7 table makes the assembly line controller. Its recipe needs EV casings, EV motors, "
+               "EV circuits, EV emitters, an EV robot arm and an EV sensor. Make the robot arm on the EV mechanism "
+               "line, then automate the table with the Elite Auto Table or a compatible Applied Extended Crafting "
+               "assembler as described in The Elite 7x7 Table."]),
+    gate("cleanroom", "Cleanroom Controller", 9.5, 6, item("gtceu:cleanroom"),
+         after=["elite_table", "printed_epoxy_board", "terrasteel"],
+         hide_lines=True,
+         text=["The Elite 7x7 table makes the cleanroom controller from EV casings, EV motors, EV circuits, "
+               "printed epoxy boards and Terrasteel. Automate its pattern with the Elite Auto Table or a compatible "
+               "Applied Extended Crafting assembler, and route the controller to the cleanroom build."]),
     quest("emitters_and_sensors", "EV Emitters and Sensors", 5.5, 10.5,
           [item("gtceu:ev_emitter"), item("gtceu:ev_sensor")],
           after=["ev_hull", "ev_motor", "terrasteel", "printed_epoxy_board"],
