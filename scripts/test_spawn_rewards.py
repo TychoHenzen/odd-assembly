@@ -31,6 +31,9 @@ class SpawnRewardParity(unittest.TestCase):
     def test_ev_perimeter_and_guard(self):
         subprocess.run(['node', str(ROOT / 'scripts/test-spawn-walls.mjs')], check=True)
 
+    def test_non_operator_login_proof_survives_log_rotation(self):
+        subprocess.run(['pwsh', '-NoProfile', '-File', str(ROOT / 'scripts/test-spawn-login.ps1')], check=True)
+
     def test_native_rewards_preserve_ids_counts_and_team_flags(self):
         for tier, (quest_id, expected) in EXPECTED.items():
             with self.subTest(tier=tier):
