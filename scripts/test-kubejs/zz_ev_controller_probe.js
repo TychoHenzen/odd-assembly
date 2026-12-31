@@ -5,11 +5,32 @@
   function craft() { return global.oddEvCraft }
   function formation() { return global.oddEvFormation }
   function read(name) {
-    return JSON.parse(String(JsonIO.readString(`kubejs/exported/${name}.json`)))
+    return JsonIO.readJson(`kubejs/exported/${name}.json`).getAsJsonObject()
+  }
+  function controllerRecipes() {
+    const entries = read('recipes').getAsJsonArray('recipes')
+    const recipes = []
+    for (let i = 0; i < entries.size(); ++i) {
+      const entry = entries.get(i).getAsJsonObject()
+      const id = String(entry.get('id').getAsString())
+      if (id === 'odd:extended_crafting/ev_assembly_line' ||
+          id === 'odd:extended_crafting/ev_cleanroom') {
+        recipes.push(JSON.parse(String(entry)))
+      }
+    }
+    craft().require(recipes.length === 2, 'Missing exact controller exports')
+    return recipes
+  }
+  function controllerTags() {
+    const key = 'gtceu:circuits/ev'
+    const members = read('item_tags').getAsJsonObject('tags').get(key)
+    const tags = {}
+    tags[key] = JSON.parse(String(members))
+    return tags
   }
   function run(server) {
     const Pos = Java.loadClass('net.minecraft.core.BlockPos')
-    const recipes = read('recipes').recipes, tags = read('item_tags').tags
+    const recipes = controllerRecipes(), tags = controllerTags()
     pending = []
     for (let i = 0; i < targets.length; ++i) {
       const target = targets[i], fake = formation().player(server)
