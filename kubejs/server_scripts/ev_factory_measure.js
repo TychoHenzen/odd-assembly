@@ -2,29 +2,42 @@
 global.oddEvFactoryMeasure = (() => {
   var SlotList = Java.loadClass('com.gregtechceu.gtceu.integration.ae2.slot.IConfigurableSlotList')
   var KeyStorage = Java.loadClass('com.gregtechceu.gtceu.integration.ae2.utils.KeyStorage')
-  var GTMaterials = Java.loadClass('com.gregtechceu.gtceu.common.data.GTMaterials')
-  var GenericStack = Java.loadClass('appeng.api.stacks.GenericStack')
-  var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+  var AEItemKey = Java.loadClass('appeng.api.stacks.AEItemKey')
+  var AEFluidKey = Java.loadClass('appeng.api.stacks.AEFluidKey')
   var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var keys = null
-
-  function itemKey(id) {
-    var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id))
-    return GenericStack.fromItemStack(new ItemStack(item, 1)).what()
+  var initializationFailed = false
+  function registryKey(registry, factory, id) {
+    var value = registry.getValue(new ResourceLocation(id))
+    if (!value || String(registry.getKey(value)) !== id) throw 'Missing native AE key registry entry ' + id
+    // Pinned AE2 has a unique two-argument public overload (ItemLike/Fluid, nullable tag).
+    var key = factory.of(value, null)
+    if (!key || String(key.getId()) !== id) throw 'Unexpected native AE key for ' + id
+    console.info('ODD_EV_FACTORY KEY_VERIFIED ' + id)
+    return key
   }
-
-  function initialize() {
-    if (keys) return
-    keys = {
-      dust: itemKey('gtceu:titanium_trifluoride_dust'),
-      hydrogen: GenericStack.fromFluidStack(GTMaterials.Hydrogen.getFluid(1000)).what(),
-      titanium: itemKey('gtceu:hot_titanium_ingot'),
-      acid: GenericStack.fromFluidStack(GTMaterials.HydrofluoricAcid.getFluid(1000)).what(),
+  function buildKeys() {
+    return {
+      dust: registryKey(ForgeRegistries.ITEMS, AEItemKey, 'gtceu:titanium_trifluoride_dust'),
+      hydrogen: registryKey(ForgeRegistries.FLUIDS, AEFluidKey, 'gtceu:hydrogen'),
+      titanium: registryKey(ForgeRegistries.ITEMS, AEItemKey, 'gtceu:hot_titanium_ingot'),
+      acid: registryKey(ForgeRegistries.FLUIDS, AEFluidKey, 'gtceu:hydrofluoric_acid'),
     }
-    console.info('ODD_EV_FACTORY KEYS dust hydrogen hot_titanium hydrofluoric_acid')
   }
-
+  function initialize() {
+    if (keys) return true
+    if (initializationFailed) return false
+    try {
+      keys = buildKeys()
+      console.info('ODD_EV_FACTORY KEYS dust hydrogen hot_titanium hydrofluoric_acid')
+      return true
+    } catch (error) {
+      initializationFailed = true
+      console.error('ODD_EV_FACTORY KEY_FAIL ' + error)
+      return false
+    }
+  }
   function stockList(port) {
     var traits = port.getTraits().iterator()
     var found = null
@@ -36,7 +49,6 @@ global.oddEvFactoryMeasure = (() => {
     }
     return found
   }
-
   function measureStock(port, key) {
     var list = stockList(port)
     if (!list) return null
@@ -62,12 +74,10 @@ global.oddEvFactoryMeasure = (() => {
     }
     return result
   }
-
   function measureBuffer(port, key) {
     var buffer = bufferRef(port)
     return buffer instanceof KeyStorage ? Number(buffer.storage.getLong(key)) : null
   }
-
   function measure(connected) {
     var inventory = connected.grid.getStorageService().getInventory().getAvailableStacks()
     var ports = connected.ports

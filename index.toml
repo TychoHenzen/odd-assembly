@@ -578,7 +578,7 @@ hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory.js"
-hash = "c08c85e6aaeff00a219019bdbc8398bc1b3695257fab9fcb8c599efc3e34db8f"
+hash = "8bdff045d649efb260d5dbd72429eced0504b2f809cf1690c000182b8ddb9663"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_attempt.js"
@@ -590,7 +590,7 @@ hash = "514ef80cf6e777ea28fb68303d99a652812d4513e84c751f17824a8b480567c3"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_measure.js"
-hash = "0af924a0bd209ecd1efd3cb164bab940a24c8d5f6ebae6ebb31d99c0637dc1ce"
+hash = "6324e6ef892cad6179110252a8a98a874b86b62016b3aee80774c365b96b0c00"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_owner.js"

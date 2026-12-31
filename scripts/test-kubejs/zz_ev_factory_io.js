@@ -1,10 +1,10 @@
 // Test-only APIs: actual native cell inventory and configured stock, never direct stock writes.
 global.oddEvFactoryFixtureIO = (() => {
-  const GT = Java.loadClass('com.gregtechceu.gtceu.common.data.GTMaterials')
+  const AEItemKey = Java.loadClass('appeng.api.stacks.AEItemKey')
+  const AEFluidKey = Java.loadClass('appeng.api.stacks.AEFluidKey')
   const Stack = Java.loadClass('appeng.api.stacks.GenericStack')
   const Items = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   const Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
-  const ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
   const SlotList = Java.loadClass('com.gregtechceu.gtceu.integration.ae2.slot.IConfigurableSlotList')
   const Energy = Java.loadClass('com.gregtechceu.gtceu.api.capability.IEnergyContainer')
   const Direction = Java.loadClass('net.minecraft.core.Direction')
@@ -12,14 +12,24 @@ global.oddEvFactoryFixtureIO = (() => {
   const Source = Java.loadClass('appeng.api.networking.security.IActionSource')
   function require(ok, message) { global.oddEvFactorySite.require(ok, message) }
   function item(id) {
-    return new ItemStack(Items.ITEMS.getValue(new Resource(id)), 1)
+    var stack = Item.of(id, 1)
+    require(!global.oddEvCraft.empty(stack), 'Fixture item empty ' + id)
+    require(global.oddEvCraft.id(stack) === id, 'Fixture item registry mismatch ' + id)
+    return stack
+  }
+  function key(registry, factory, id) {
+    var value = registry.getValue(new Resource(id))
+    require(value && String(registry.getKey(value)) === id, 'Fixture registry mismatch ' + id)
+    var actual = factory.of(value, null)
+    require(actual && String(actual.getId()) === id, 'Fixture AE key mismatch ' + id)
+    return actual
   }
   function keys() {
     return {
-      dust: Stack.fromItemStack(item('gtceu:titanium_trifluoride_dust')).what(),
-      hydrogen: Stack.fromFluidStack(GT.Hydrogen.getFluid(1000)).what(),
-      titanium: Stack.fromItemStack(item('gtceu:hot_titanium_ingot')).what(),
-      acid: Stack.fromFluidStack(GT.HydrofluoricAcid.getFluid(1000)).what(),
+      dust: key(Items.ITEMS, AEItemKey, 'gtceu:titanium_trifluoride_dust'),
+      hydrogen: key(Items.FLUIDS, AEFluidKey, 'gtceu:hydrogen'),
+      titanium: key(Items.ITEMS, AEItemKey, 'gtceu:hot_titanium_ingot'),
+      acid: key(Items.FLUIDS, AEFluidKey, 'gtceu:hydrofluoric_acid'),
     }
   }
   function configure(port, stack) {
@@ -51,7 +61,6 @@ global.oddEvFactoryFixtureIO = (() => {
     }
     require(container !== null && container.inputsEnergy(Direction.EAST), 'Native HV energy input absent')
     // Test-only power source injects one normal HV packet through the hatch.
-    // The recipe logic must consume energy itself; no setProgress or force.
     container.acceptEnergyFromNetwork(Direction.EAST, 512, 1)
   }
   function storage(connection) { return connection.grid.getStorageService().getInventory() }
@@ -85,7 +94,6 @@ global.oddEvFactoryFixtureIO = (() => {
     require(cell !== null, 'Backing cell inventory missing')
     return Number(cell.getAvailableStacks().get(key))
   }
-
   return {keys: keys, stockTargets: stockTargets, supplyPower: supplyPower,
     insert: insert, extract: extract, install: install, remove: remove, cellCount: cellCount,
     newCells: () => [item('ae2:item_storage_cell_1k'), item('ae2:fluid_storage_cell_1k')]}

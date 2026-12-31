@@ -1,0 +1,50 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
+const path = require('node:path')
+const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_measure.js'), 'utf8')
+
+// Exercise exact production key initialization with typed-registry stand-ins.
+function initialize(bad) {
+  const calls = [], errors = [], infos = []
+  function factory(kind) {
+    return {of(value, tag) {
+      calls.push({kind, id: value.id, tag})
+      return {getId: () => value.id === bad ? 'wrong:key' : value.id}
+    }}
+  }
+  const registry = {getValue: id => ({id: String(id)}), getKey: value => value.id}
+  const classes = {
+    'appeng.api.stacks.AEItemKey': factory('item'),
+    'appeng.api.stacks.AEFluidKey': factory('fluid'),
+    'net.minecraftforge.registries.ForgeRegistries': {ITEMS: registry, FLUIDS: registry},
+    'net.minecraft.resources.ResourceLocation': function ResourceLocation(id) {this.toString = () => id},
+  }
+  const globals = {}
+  vm.runInNewContext(source, {
+    Java: {loadClass: name => classes[name] || function Unused() {}},
+    global: globals, console: {info: s => infos.push(s), error: s => errors.push(s)},
+  })
+  const measure = globals.oddEvFactoryMeasure
+  const result = measure.initialize()
+  assert.equal(measure.initialize(), result)
+  return {result, calls, infos, errors}
+}
+const valid = initialize('')
+assert.equal(valid.result, true)
+assert.deepEqual(valid.calls, [
+  {kind: 'item', id: 'gtceu:titanium_trifluoride_dust', tag: null},
+  {kind: 'fluid', id: 'gtceu:hydrogen', tag: null},
+  {kind: 'item', id: 'gtceu:hot_titanium_ingot', tag: null},
+  {kind: 'fluid', id: 'gtceu:hydrofluoric_acid', tag: null},
+])
+assert.equal(valid.errors.length, 0)
+assert.equal(valid.infos.filter(s => s.includes(' KEY_VERIFIED ')).length, 4)
+assert.equal(valid.infos.filter(s => s.includes(' KEYS ')).length, 1)
+const invalid = initialize('gtceu:hydrogen')
+assert.equal(invalid.result, false)
+assert.equal(invalid.calls.length, 2)
+assert.equal(invalid.errors.length, 1)
+assert.ok(invalid.errors[0].includes('gtceu:hydrogen'))
+assert.equal(invalid.infos.filter(s => s.includes(' KEYS ')).length, 0)
+console.log('PASS exact-source key mapping, mismatch rejection and single initialization failure (mock)')

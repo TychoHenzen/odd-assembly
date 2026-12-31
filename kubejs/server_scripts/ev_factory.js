@@ -68,7 +68,7 @@
   BlockEvents.placed(event => discover(event.level, event.block.pos, event.player))
   BlockEvents.rightClicked(event => discover(event.level, event.block.pos, event.player))
   ServerEvents.tick(event => {
-    global.oddEvFactoryMeasure.initialize()
+    if (!global.oddEvFactoryMeasure.initialize()) return
     if (++bindTicks % 20 === 0) global.oddEvFactoryBinding.bind(credit)
     tracked.forEach((value, team) => observe(event.server, team, value))
   })
