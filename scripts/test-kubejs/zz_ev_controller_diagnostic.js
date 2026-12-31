@@ -39,7 +39,8 @@ global.oddEvDiagnostic = (() => {
         mismatches.push(i)
       }
     }
-    console.info(`ODD_EV_DIAG ${stage} ingredientMismatch=` + mismatches.join(','))
+    console.info(`ODD_EV_DIAG ${stage} ingredientMismatch=` +
+      mismatches.join(','))
     const match = recipe.matches(handler)
     console.info(`ODD_EV_DIAG ${stage} nativeMatches=${match}`)
   }
