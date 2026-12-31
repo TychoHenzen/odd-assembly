@@ -53,12 +53,13 @@ global.oddEvCraft = (() => {
     return circuit
   }
   function inputs(data, tags) {
-    const items = []
-    for (const row of data.pattern) {
-      require(row.length === 7, 'Not a 7x7 table row')
-      for (let i = 0; i < row.length; ++i) {
-        const ingredient = data.key[row[i]]
-        items.push(ingredientItem(ingredient, tags));
+    var items = []
+    for (var rowIndex = 0; rowIndex < data.pattern.length; ++rowIndex) {
+      var recipeRow = data.pattern[rowIndex]
+      require(recipeRow.length === 7, 'Not a 7x7 table row')
+      for (var colIndex = 0; colIndex < recipeRow.length; ++colIndex) {
+        var entry = data.key[recipeRow[colIndex]]
+        items.push(ingredientItem(entry, tags));
       }
     }
     require(items.length === 49, 'Not 49 occupied table slots');
