@@ -66,6 +66,17 @@ if ($Group -eq 'basic') {
     # Long enough for the frames turtle to place a part of the pattern, and then it restarts.
     $commands += @({ Start-Sleep -Seconds 10; $true }, 'computercraft shutdown #901', 'computercraft turn-on #901')
 }
+# Independent controller/factory sites are below y96 and at y237..243;
+# World turtles occupy y244+. Run the real probes while turtles are working,
+# but still require every turtle completion and all chest/ground evidence.
+if ($Group -eq 'world') {
+    $commands += @('forceload add 0 0',
+        'execute if score origin odd_test matches 1 run odd_test_ev_controllers',
+        { Select-String -Path $serverLog -Pattern 'ODD_EV_CONTROLLERS (DONE|FAIL)' -Quiet },
+        'execute if score origin odd_test matches 1 run odd_test_ev_factory',
+        { Select-String -Path $serverLog -Pattern 'ODD_EV_FACTORY_TEST (DONE|FAIL)' -Quiet },
+        'forceload remove 0 0')
+}
 $commands += $allDone
 if ($Group -eq 'basic') { $commands += 'function odd_test:anvil' }
 # Anvils need a moment to land, and items to come to rest.
@@ -77,14 +88,6 @@ foreach ($spot in $plan.ground) {
     $reach = if ($spot.reach) { $spot.reach } else { 3 }
     $commands += "say ground $($spot.at)"
     $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..$reach] run data get entity @s Item"
-}
-if ($Group -eq 'world') {
-    $commands += @('forceload add 0 0',
-        'execute if score origin odd_test matches 1 run odd_test_ev_controllers',
-        { Select-String -Path $serverLog -Pattern 'ODD_EV_CONTROLLERS (DONE|FAIL)' -Quiet },
-        'execute if score origin odd_test matches 1 run odd_test_ev_factory',
-        { Select-String -Path $serverLog -Pattern 'ODD_EV_FACTORY_TEST (DONE|FAIL)' -Quiet },
-        'forceload remove 0 0')
 }
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')

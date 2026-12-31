@@ -17,6 +17,7 @@
   }
 
   function grid(ctx) {
+    global.oddEvFactoryGridDiagnostic.report(ctx)
     if (!ctx.connection) return
     ctx.state.grid = ctx.connection.grid
     ctx.state.drive = ctx.site.drive(ctx.server)
