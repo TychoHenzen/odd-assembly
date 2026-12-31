@@ -77,6 +77,12 @@ foreach ($spot in $plan.ground) {
     $commands += "say ground $($spot.at)"
     $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..$reach] run data get entity @s Item"
 }
+if ($Group -eq 'world') {
+    $commands += @('forceload add 0 0',
+        'execute if score origin odd_test matches 1 run odd_test_ev_controllers',
+        { Select-String -Path $serverLog -Pattern 'ODD_EV_CONTROLLERS (DONE|FAIL)' -Quiet },
+        'forceload remove 0 0')
+}
 # The world keeps its rules for the next boot.
 $commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
 $commands += $mainTurtles | ForEach-Object { "computercraft shutdown #$($_.id)" }
@@ -96,6 +102,16 @@ foreach ($turtle in $plan.turtles) {
     Get-Content (Join-Path $computers "$($turtle.id)\log.txt") -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $_" }
 }
 $failures = @()
+if ($Group -eq 'world') {
+    $evidence = $log | Where-Object { $_ -match 'ODD_EV_CONTROLLERS' }
+    $evidence | ForEach-Object { Write-Host $_ }
+    foreach ($target in @('gtceu:assembly_line', 'gtceu:cleanroom')) {
+        foreach ($stage in @('CRAFTED', 'PLACED', 'FORMED')) {
+            if (-not ($evidence -match "ODD_EV_CONTROLLERS $stage $target")) { $failures += "$target $stage missing" }
+        }
+    }
+    if (-not ($evidence -match 'ODD_EV_CONTROLLERS DONE')) { $failures += 'EV controllers did not both form' }
+}
 if ($Group -eq 'basic') { $failures += Boundary-Failures $log }
 if ($Group -eq 'fields') {
     $evLog = Read-TurtleLog 917

@@ -24,10 +24,18 @@ ServerEvents.recipes(event => {
     if (recipe.hasChanged()) recipe.serialize()
     exportScripted[id] = recipe.json
   }
-  // These collections are read directly because forEachRecipe may run in parallel.
+  // Read these collections directly because forEachRecipe may run in parallel.
   event.originalRecipes.values().forEach(add)
   event.addedRecipes.forEach(add)
 })
+
+// World canary uses a small exact projection instead of iterating Gson rows.
+function exportEvControllerTest(recipes) {
+  const ids = ['odd:extended_crafting/ev_assembly_line',
+    'odd:extended_crafting/ev_cleanroom']
+  const exact = recipes.filter(recipe => { return ids.indexOf(recipe.id) >= 0 })
+  JsonIO.write('kubejs/exported/ev_controller_test.json', { recipes: exact })
+}
 
 ServerEvents.loaded(event => {
   const recipes = []
@@ -48,6 +56,7 @@ ServerEvents.loaded(event => {
   })
   // "missing" holds recipes the game loaded but this script could not write.
   JsonIO.write('kubejs/exported/recipes.json', { recipes: recipes, missing: missing })
+  exportEvControllerTest(recipes)
   // Lets check_pack.py tell a removal filter that worked from one naming an ID that never existed.
   JsonIO.write('kubejs/exported/removed_recipe_ids.json', { ids: exportRemoved })
 })

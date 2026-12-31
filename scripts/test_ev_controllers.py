@@ -1,9 +1,45 @@
 """EV controller recipe and quest coverage."""
 import importlib
+import json
 import os
 import unittest
 
 from test_hv import HERE
+
+EXPORT = os.path.join(os.path.dirname(HERE), ".run", "server", "kubejs", "exported", "recipes.json")
+OUTPUTS = {"result", "results", "output", "outputs", "resultItem"}
+INPUTS = {"inputs", "ingredients", "ingredient", "key", "recipeConditions"}
+
+
+def item_paths(value, path=()):
+    if isinstance(value, dict):
+        for key, entry in value.items():
+            yield from item_paths(entry, path + (key,))
+        return
+    if isinstance(value, list):
+        for index, entry in enumerate(value):
+            yield from item_paths(entry, path + (str(index),))
+        return
+    yield path, value
+
+
+def is_output(path):
+    return path[0] not in INPUTS and (path[-1] in {"item", "id"} or path[0] in OUTPUTS)
+
+
+def matching_outputs(data, target):
+    return [path for path, value in item_paths(data) if value == target and is_output(path)]
+
+
+def controller_results(recipes, target):
+    hits = []
+    for recipe in recipes:
+        data = recipe["json"]
+        if target not in json.dumps(data):
+            continue
+        for path in matching_outputs(data, target):
+            hits.append((recipe["id"], recipe["type"], path, data.get("tier")))
+    return hits
 
 
 class EvControllersTest(unittest.TestCase):
@@ -40,6 +76,14 @@ class EvControllersTest(unittest.TestCase):
         self.assertIn("}, 3)", cleanroom)
         for controller in (assembly, cleanroom):
             self.assertIn("{ tag: 'gtceu:circuits/ev' }", controller)
+
+    @unittest.skipUnless(os.path.isfile(EXPORT), "requires exact hosted recipe export")
+    def test_only_elite_table_has_controller_recipe_outputs(self):
+        with open(EXPORT, encoding="utf-8") as file:
+            recipes = json.load(file)["recipes"]
+        for name in ("assembly_line", "cleanroom"):
+            expected = (f"odd:extended_crafting/ev_{name}", "extendedcrafting:shaped_table", ("result", "item"), 3)
+            self.assertEqual(controller_results(recipes, f"gtceu:{name}"), [expected])
 
     def test_only_the_slow_water_lpic_cut_bootstraps_the_hv_transformer(self):
         path = os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts", "hv_lpic.js")
