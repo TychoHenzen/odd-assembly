@@ -24,12 +24,12 @@ ServerEvents.recipes(event => {
     if (recipe.hasChanged()) recipe.serialize()
     exportScripted[id] = recipe.json
   }
-  // These collections are read directly because forEachRecipe may run in parallel.
+  // Read these collections directly because forEachRecipe may run in parallel.
   event.originalRecipes.values().forEach(add)
   event.addedRecipes.forEach(add)
 })
 
-// Small exact projection for the World canary; avoid Rhino iterating 46k Gson rows.
+// World canary uses a small exact projection instead of iterating Gson rows.
 function exportEvControllerTest(recipes) {
   const ids = ['odd:extended_crafting/ev_assembly_line',
     'odd:extended_crafting/ev_cleanroom']

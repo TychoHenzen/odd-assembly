@@ -9,7 +9,8 @@
   }
   function controllerRecipes() {
     const recipes = read('ev_controller_test').recipes
-    craft().require(recipes.length === 2, `Exact controller exports: ${recipes.length}`)
+    craft().require(recipes.length === 2,
+      `Exact controller exports: ${recipes.length}`)
     return recipes
   }
   function controllerTags() {
