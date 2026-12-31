@@ -2,27 +2,30 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
 const path = require('node:path')
-const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_measure.js'), 'utf8')
+const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_measure.js'), 'utf8');
+
+function makeFactory(kind, bad, calls) {
+  function construct(value, tag) {
+    calls.push({kind, id: value.id, tag})
+    const id = value.id === bad ? 'wrong:key' : value.id
+    return {getId: () => id}
+  }
+  return {of: construct}
+}
 
 // Exercise exact production key initialization with typed-registry stand-ins.
 function initialize(bad) {
   const calls = [], errors = [], infos = []
-  function factory(kind) {
-    return {of(value, tag) {
-      calls.push({kind, id: value.id, tag})
-      return {getId: () => value.id === bad ? 'wrong:key' : value.id}
-    }}
-  }
   const registry = {getValue: id => ({id: String(id)}), getKey: value => value.id}
   const classes = {
-    'appeng.api.stacks.AEItemKey': factory('item'),
-    'appeng.api.stacks.AEFluidKey': factory('fluid'),
+    'appeng.api.stacks.AEItemKey': makeFactory('item', bad, calls),
+    'appeng.api.stacks.AEFluidKey': makeFactory('fluid', bad, calls),
     'net.minecraftforge.registries.ForgeRegistries': {ITEMS: registry, FLUIDS: registry},
-    'net.minecraft.resources.ResourceLocation': function ResourceLocation(id) {this.toString = () => id},
+    'net.minecraft.resources.ResourceLocation': String,
   }
   const globals = {}
   vm.runInNewContext(source, {
-    Java: {loadClass: name => classes[name] || function Unused() {}},
+    Java: {loadClass: name => classes[name] || Object},
     global: globals, console: {info: s => infos.push(s), error: s => errors.push(s)},
   })
   const measure = globals.oddEvFactoryMeasure
