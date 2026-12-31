@@ -27,26 +27,31 @@ global.oddEvFactorySite = (() => {
     if (!condition) throw message
   }
 
-  function requireEmpty(level, x, y, z) {
-    require(x >= 0 && x < 16 && z >= 0 && z < 16 && y >= 237 && y <= 243,
-      'EV factory fixture outside starter story')
-    require(String(level.getBlock(x, y, z).id) === 'minecraft:air',
-      'Occupied EV factory site ' + [x, y, z].join(' '))
+  function insideChunk(n) { return n >= 0 && n < 16 }
+  function insideStory(at) {
+    return insideChunk(at[0]) && insideChunk(at[2]) && at[1] >= 237 && at[1] <= 243
+  }
+
+  function requireEmpty(level, at) {
+    require(insideStory(at), 'EV factory fixture outside starter story')
+    require(String(level.getBlock(at[0], at[1], at[2]).id) === 'minecraft:air',
+      'Occupied EV factory site ' + at.join(' '))
   }
 
   function preflight(level) {
     for (var x = 6; x <= 10; x++) {
       for (var y = 237; y <= 243; y++) {
-        for (var z = 6; z <= 10; z++) requireEmpty(level, x, y, z)
+        for (var z = 6; z <= 10; z++) requireEmpty(level, [x, y, z])
       }
     }
   }
 
-  function place(server, x, y, z, state) {
-    var expected = state.split('[')[0]
-    require(server.runCommandSilent('setblock ' + [x, y, z, state].join(' ')) > 0,
+  function blockId(state) { return state.split('[')[0] }
+
+  function place(server, at, state) {
+    require(server.runCommandSilent('setblock ' + at.join(' ') + ' ' + state) > 0,
       'Failed native fixture placement ' + state)
-    require(String(server.overworld().getBlock(x, y, z).id) === expected,
+    require(String(server.overworld().getBlock(at[0], at[1], at[2]).id) === blockId(state),
       'Wrong native fixture block ' + state)
   }
 
@@ -58,20 +63,20 @@ global.oddEvFactorySite = (() => {
         for (var xIndex = 0; xIndex < 3; xIndex++) {
           var symbol = aisles[zIndex][yIndex][xIndex]
           if (symbol === '#' || symbol === 'S') continue
-          place(server, 7 + xIndex, 238 + yIndex, 7 + zIndex, ids[symbol])
+          place(server, [7 + xIndex, 238 + yIndex, 7 + zIndex], ids[symbol])
         }
       }
     }
-    place(server, center[0], center[1], center[2], ids.S)
+    place(server, center, ids.S)
     // Directly adjacent AE2 full blocks connect exposed UP sides, no cable NBT.
-    place(server, 7, 242, 7, 'ae2:drive')
-    place(server, 8, 242, 7, 'ae2:drive')
-    place(server, 9, 242, 7, 'ae2:drive')
-    place(server, 9, 242, 8, 'ae2:creative_energy_cell')
+    place(server, [7, 242, 7], 'ae2:drive')
+    place(server, [8, 242, 7], 'ae2:drive')
+    place(server, [9, 242, 7], 'ae2:drive')
+    place(server, [9, 242, 8], 'ae2:creative_energy_cell')
   }
 
   function completeGrid(server) {
-    place(server, 7, 242, 8, 'ae2:drive')
+    place(server, [7, 242, 8], 'ae2:drive')
   }
 
   function machine(server) {

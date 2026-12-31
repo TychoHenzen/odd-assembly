@@ -4,10 +4,10 @@ const path = require('node:path')
 const vm = require('node:vm')
 
 // Execute the actual production transition function (no Java or game objects).
-const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory.js'), 'utf8')
-const start = source.indexOf('  function advance(')
-const end = source.indexOf('\n  // Read-only native measurements', start)
-const advance = vm.runInNewContext('(' + source.slice(start, end).trim() + ')')
+const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_proof.js'), 'utf8')
+const globals = {}
+vm.runInNewContext(source, {global: globals})
+const advance = globals.oddEvFactoryProof.advance
 const baseline = {dust: 4, hydrogen: 3000, titanium: 8, acid: 6000,
   stockDust: 0, stockHydrogen: 0, bufferTitanium: 0, bufferAcid: 0}
 const stock = {...baseline, dust: 0, hydrogen: 0, stockDust: 4, stockHydrogen: 3000}

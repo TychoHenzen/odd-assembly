@@ -11,11 +11,9 @@ global.oddEvFactoryFixtureIO = (() => {
   const Mode = Java.loadClass('appeng.api.config.Actionable')
   const Source = Java.loadClass('appeng.api.networking.security.IActionSource')
   function require(ok, message) { global.oddEvFactorySite.require(ok, message) }
-
   function item(id) {
     return new ItemStack(Items.ITEMS.getValue(new Resource(id)), 1)
   }
-
   function keys() {
     return {
       dust: Stack.fromItemStack(item('gtceu:titanium_trifluoride_dust')).what(),
@@ -24,7 +22,6 @@ global.oddEvFactoryFixtureIO = (() => {
       acid: Stack.fromFluidStack(GT.HydrofluoricAcid.getFluid(1000)).what(),
     }
   }
-
   function configure(port, stack) {
     var traits = port.getTraits().iterator()
     var found = null
@@ -37,14 +34,12 @@ global.oddEvFactoryFixtureIO = (() => {
     require(found !== null, 'Configurable slot list absent')
     found.getConfigurableSlot(0).setConfig(stack)
   }
-
   function stockTargets(connection, keys, dustAmount, hydrogenAmount) {
     configure(connection.ports['gtceu:me_input_bus'],
       dustAmount ? new Stack(keys.dust, dustAmount) : null)
     configure(connection.ports['gtceu:me_input_hatch'],
       hydrogenAmount ? new Stack(keys.hydrogen, hydrogenAmount) : null)
   }
-
   function supplyPower(server) {
     var machine = global.oddEvFactorySite.energyHatch(server)
     require(machine !== null, 'Missing energy hatch')
@@ -59,19 +54,15 @@ global.oddEvFactoryFixtureIO = (() => {
     // The recipe logic must consume energy itself; no setProgress or force.
     container.acceptEnergyFromNetwork(Direction.EAST, 512, 1)
   }
-
   function storage(connection) { return connection.grid.getStorageService().getInventory() }
-
   function insert(connection, key, amount) {
     require(Number(storage(connection).insert(key, amount, Mode.MODULATE, Source.empty())) === amount,
       'Actual ME storage insertion failed')
   }
-
   function extract(connection, key, amount) {
     require(Number(storage(connection).extract(key, amount, Mode.MODULATE, Source.empty())) === amount,
       'Actual ME storage extraction failed')
   }
-
   function install(drive, stacks) {
     var inventory = drive.getInternalInventory()
     for (var slotIndex = 0; slotIndex < stacks.length; slotIndex++) {
@@ -79,7 +70,6 @@ global.oddEvFactoryFixtureIO = (() => {
       require(global.oddEvCraft.empty(remainder), 'Native drive refused storage cell')
     }
   }
-
   function remove(drive) {
     var inventory = drive.getInternalInventory()
     var removed = []
@@ -90,7 +80,6 @@ global.oddEvFactoryFixtureIO = (() => {
     }
     return removed
   }
-
   function cellCount(drive, slot, key) {
     var cell = drive.getCellInventory(slot)
     require(cell !== null, 'Backing cell inventory missing')
