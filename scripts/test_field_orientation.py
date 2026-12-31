@@ -41,7 +41,8 @@ class FieldOrientationTest(unittest.TestCase):
         wrong = game_positions(layers)
         self.assertEqual(rotation_mismatches(turtle, wrong, 5), [30, 2, 30, 2])
         corrected = json.loads(recipe(FIELDS["ev_motor_core"]))["layers"]
-        self.assertEqual(rotation_mismatches(turtle, game_positions([layer["pattern"] for layer in corrected]), 5)[0], 0)
+        actual = game_positions([layer["pattern"] for layer in corrected])
+        self.assertEqual(rotation_mismatches(turtle, actual, 5), [0, 30, 2, 30])
         # Preserve the physical notch on its authored bottom layer, not a reflected recipe.
         self.assertEqual(turtle[(3, 0, 0)], "-")
         self.assertEqual(turtle[(0, 0, 3)], "T")
