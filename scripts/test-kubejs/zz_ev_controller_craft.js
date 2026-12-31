@@ -63,13 +63,13 @@ global.oddEvCraft = (() => {
         items.push(ingredientItem(ingredient, tags));
       }
     }
+    require(items.length === 49, 'Not 49 occupied table slots')
     return items
   }
   function craft(server, player, spec) {
     const {at, target, recipes, tags} = spec
     const level = server.overworld(), coords = `${at.x} ${at.y} ${at.z}`
     const data = recipeFor(recipes, target), items = inputs(data, tags)
-    require(items.length === 49, 'Not 49 occupied table slots')
     require(actualStack(player, target) === null, 'Controller already held')
     const before = call(level, ['getBlockState', 'm_8055_'], [at])
     require(call(before, ['isAir', 'm_60795_'], []), 'Table site occupied')
