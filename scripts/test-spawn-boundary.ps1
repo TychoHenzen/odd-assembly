@@ -86,7 +86,9 @@ try {
     $serverExit = $LASTEXITCODE
     Assert-Result 'DEDICATED_SERVER_READY' $probe.ran 'fresh dedicated server reached Done before starting the client'
 
-    $joined = Select-String -Path $serverLog -Pattern 'OddTester joined the game' -Quiet
+    # Vanilla latest.log rolls at midnight; the fresh server probe logs the same named login event.
+    $joined = (Has-Marker $serverLog 'OddTester joined the game') -or
+        (Has-Marker $probeLog 'ODD_SPAWN_PROBE TRACE OddTester login')
     $operatorsPath = Join-Path $serverDir 'ops.json'
     $operators = if (Test-Path $operatorsPath) { @(Get-Content $operatorsPath -Raw | ConvertFrom-Json) } else { @() }
     $notOperator = -not ($operators | Where-Object { $_.name -eq 'OddTester' })
