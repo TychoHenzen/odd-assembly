@@ -27,15 +27,18 @@ def is_output(path):
     return path[0] not in INPUTS and (path[-1] in {"item", "id"} or path[0] in OUTPUTS)
 
 
+def matching_outputs(data, target):
+    return [path for path, value in item_paths(data) if value == target and is_output(path)]
+
+
 def controller_results(recipes, target):
     hits = []
     for recipe in recipes:
         data = recipe["json"]
         if target not in json.dumps(data):
             continue
-        for path, value in item_paths(data):
-            if value == target and is_output(path):
-                hits.append((recipe["id"], recipe["type"], path, data.get("tier")))
+        for path in matching_outputs(data, target):
+            hits.append((recipe["id"], recipe["type"], path, data.get("tier")))
     return hits
 
 

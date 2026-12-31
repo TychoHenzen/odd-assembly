@@ -2,8 +2,8 @@
 (() => {
   const targets = ['gtceu:assembly_line', 'gtceu:cleanroom']
   let pending = [], ticks = 0
-  const craft = () => global.oddEvCraft
-  const formation = () => global.oddEvFormation
+  function craft() { return global.oddEvCraft }
+  function formation() { return global.oddEvFormation }
   function read(name) {
     return JSON.parse(String(JsonIO.readString(`kubejs/exported/${name}.json`)))
   }
@@ -40,13 +40,16 @@
   })
   ServerEvents.tick(event => {
     if (pending.length === 0) return
-    if (pending.length === 2 && pending.every(machine => machine.isFormed())) {
-      targets.forEach(target =>
-        console.info(`ODD_EV_CONTROLLERS FORMED ${target}`))
+    if (pending.length === 2 && pending.every(machine => { return machine.isFormed() })) {
+      targets.forEach(target => {
+        console.info(`ODD_EV_CONTROLLERS FORMED ${target}`)
+      })
       console.info('ODD_EV_CONTROLLERS DONE')
       pending = []
-    } else if (++ticks >= 400) {
-      const state = pending.map(m => m.isFormed())
+      return
+    }
+    if (++ticks >= 400) {
+      const state = pending.map(m => { return m.isFormed() })
       console.error(`ODD_EV_CONTROLLERS FAIL formed=${state}`)
       pending = []
     }

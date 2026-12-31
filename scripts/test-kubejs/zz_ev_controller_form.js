@@ -1,6 +1,6 @@
 // Test-only structure assembly from supplied materials. No granted controller.
 global.oddEvFormation = (() => {
-  const craft = () => global.oddEvCraft
+  function craft() { return global.oddEvCraft }
   function player(server) {
     const factory = Java.loadClass(
       'net.minecraftforge.common.util.FakePlayerFactory')
@@ -14,7 +14,8 @@ global.oddEvFormation = (() => {
     return fake
   }
   function blockId(level, pos) {
-    const c = craft(), state = c.call(level, ['getBlockState', 'm_8055_'], [pos])
+    const c = craft()
+    const state = c.call(level, ['getBlockState', 'm_8055_'], [pos])
     return String(state.getBlock().getId())
   }
   function place(server, fake, spec) {
@@ -29,7 +30,7 @@ global.oddEvFormation = (() => {
       'net.minecraft.world.item.context.BlockPlaceContext')
     const below = new Pos(at.x, at.y - 1, at.z)
     const support = `${below.x} ${below.y} ${below.z}`
-    c.require(blockId(level, at) === 'minecraft:air', 'Controller site occupied')
+    c.require(blockId(level, at) === 'minecraft:air', 'Site occupied')
     c.require(blockId(level, below) === 'minecraft:air', 'Support occupied')
     server.runCommandSilent(`setblock ${support} minecraft:stone`)
     const hit = new Hit(new Vec(at.x + 0.5, at.y, at.z + 0.5),
@@ -54,26 +55,31 @@ global.oddEvFormation = (() => {
         return blocks
       }
     }
-    throw new Error('No minimum structure preview fits fixture')
+    throw 'No minimum structure preview fits fixture'
   }
   function supply(fake, info) {
     if (info === null) return
     const c = craft(), stack = info.getItemStackForm()
     if (c.empty(stack)) return
     const name = c.id(stack)
-    const forbidden = ['minecraft:air', 'gtceu:assembly_line', 'gtceu:cleanroom']
+    const forbidden = ['minecraft:air', 'gtceu:assembly_line',
+      'gtceu:cleanroom']
     if (forbidden.indexOf(name) >= 0) return
     const copy = c.call(stack, ['copy', 'm_41777_'], [])
     const added = c.call(c.inventory(fake), ['add', 'm_36054_'], [copy])
-    c.require(added, `No space for structure supply ${name}`)
+    c.require(added && c.empty(copy), `No space for supply ${name}`)
+  }
+  function supplyShape(fake, blocks) {
+    blocks.forEach(layer => {
+      layer.forEach(row => { row.forEach(info => { supply(fake, info) }) })
+    })
   }
   function build(machine, fake, target) {
     const c = craft()
     c.require(machine !== null && !machine.isFormed(), 'Not a new controller')
     const definition = machine.getDefinition()
     const blocks = smallShape(definition)
-    blocks.forEach(layer => layer.forEach(row =>
-      row.forEach(info => supply(fake, info))))
+    supplyShape(fake, blocks)
     c.require(c.actualStack(fake, target) === null, 'Structure granted controller')
     const pattern = definition.getPatternFactory().get()
     pattern.autoBuild(fake, machine.getMultiblockState())

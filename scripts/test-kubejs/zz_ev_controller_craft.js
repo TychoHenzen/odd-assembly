@@ -2,7 +2,7 @@
 // This helper is called only by the explicit hosted World canary command.
 global.oddEvCraft = (() => {
   function require(ok, message) {
-    if (!ok) throw new Error(message)
+    if (!ok) { throw message }
   }
   function call(object, names, args) {
     if (typeof object[names[0]] === 'function') {
@@ -12,12 +12,16 @@ global.oddEvCraft = (() => {
     return object[names[1]].apply(object, args)
   }
   function id(stack) {
-    const registry = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-    return String(registry.ITEMS.getKey(call(stack, ['getItem', 'm_41720_'], [])))
+    const registry = Java.loadClass(
+      'net.minecraftforge.registries.ForgeRegistries')
+    const item = call(stack, ['getItem', 'm_41720_'], [])
+    return String(registry.ITEMS.getKey(item))
   }
-  const empty = stack => call(stack, ['isEmpty', 'm_41619_'], [])
-  const count = stack => call(stack, ['getCount', 'm_41613_'], [])
-  const inventory = player => call(player, ['getInventory', 'm_150109_'], [])
+  function empty(stack) { return call(stack, ['isEmpty', 'm_41619_'], []) }
+  function count(stack) { return call(stack, ['getCount', 'm_41613_'], []) }
+  function inventory(player) {
+    return call(player, ['getInventory', 'm_150109_'], [])
+  }
   function actualStack(player, target) {
     const inv = inventory(player)
     let found = null
@@ -37,7 +41,7 @@ global.oddEvCraft = (() => {
   function recipeFor(recipes, target) {
     const name = target.split(':')[1]
     const recipeId = `odd:extended_crafting/ev_${name}`
-    const hit = recipes.find(entry => entry.id === recipeId)
+    const hit = recipes.find(entry => { return entry.id === recipeId })
     require(hit && hit.type === 'extendedcrafting:shaped_table', recipeId)
     const data = hit.json
     require(data.tier === 3 && data.pattern.length === 7, `Not Elite: ${name}`)
@@ -74,13 +78,13 @@ global.oddEvCraft = (() => {
     for (let i = 0; i < 48; ++i) handler.setStackInSlot(i, Item.of(items[i]))
     const Menu = Java.loadClass(
       'com.blakebr0.extendedcrafting.container.EliteTableContainer')
-    const newMenu = () => Menu.create(0, inventory(player), handler, at)
+    function newMenu() { return Menu.create(0, inventory(player), handler, at) }
     require(empty(outputSlot(newMenu())), 'Missing cell still crafts')
     handler.setStackInSlot(48, Item.of(items[48]))
     const menu = newMenu()
     const available = outputSlot(menu)
-    require(!empty(available) && id(available) === target && count(available) === 1,
-      'Wrong table result')
+    require(!empty(available) && id(available) === target, 'Wrong table result')
+    require(count(available) === 1, 'Wrong table result count')
     call(menu, ['quickMoveStack', 'm_7648_'], [player, 0])
     const actual = actualStack(player, target)
     require(actual !== null && empty(outputSlot(menu)), 'Output not taken')
