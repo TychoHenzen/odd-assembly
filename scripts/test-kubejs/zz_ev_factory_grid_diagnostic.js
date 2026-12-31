@@ -13,6 +13,15 @@ global.oddEvFactoryGridDiagnostic = (() => {
     return grids.length - 1
   }
 
+  function countNodes(grid) {
+    var count = 0, iterator = grid.getNodes().iterator()
+    while (iterator.hasNext()) {
+      iterator.next()
+      count++
+    }
+    return count
+  }
+
   function nativeNode(label, managed, grids) {
     var node = managed.getNode()
     marker(label + ' managed online=' + managed.isOnline() + ' powered=' + managed.isPowered() +
@@ -27,7 +36,7 @@ global.oddEvFactoryGridDiagnostic = (() => {
       ' meets=' + node.meetsChannelRequirements() + ' sides=' + String(node.getConnectedSides()))
     if (grid) {
       marker(label + ' grid=' + indexOf(grids, grid) + ' energy=' + grid.getEnergyService().isNetworkPowered() +
-        ' stored=' + grid.getEnergyService().getStoredPower())
+        ' stored=' + grid.getEnergyService().getStoredPower() + ' nodes=' + countNodes(grid))
     }
   }
 
@@ -35,8 +44,9 @@ global.oddEvFactoryGridDiagnostic = (() => {
     var iterator = machine.getParts().iterator()
     while (iterator.hasNext()) {
       var part = iterator.next().self()
-      if (!(part instanceof GridPort)) continue
       var label = String(part.getDefinition().getId())
+      marker(label + " gridPort=" + (part instanceof GridPort))
+      if (!(part instanceof GridPort)) continue
       marker(label + ' partOnline=' + part.isOnline() + ' controllers=' + part.getControllers().size() +
         ' facing=' + String(part.getFrontFacing()))
       nativeNode(label, part.getMainNode(), grids)
