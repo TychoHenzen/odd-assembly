@@ -1,9 +1,7 @@
 // Test-only: real Elite Table output slot and input consumption, never /give.
 // This helper is called only by the explicit hosted World canary command.
 global.oddEvCraft = (() => {
-  function require(ok, message) {
-    if (!ok) { throw message }
-  }
+  function require(ok, message) { if (!ok) { throw message } }
   function call(object, names, args) {
     if (typeof object[names[0]] === 'function') {
       return object[names[0]].apply(object, args)
@@ -67,7 +65,8 @@ global.oddEvCraft = (() => {
     return items
   }
   function craft(server, player, spec) {
-    const {at, target, recipes, tags} = spec
+    const at = spec.at, target = spec.target
+    const recipes = spec.recipes, tags = spec.tags
     const level = server.overworld(), coords = `${at.x} ${at.y} ${at.z}`
     const data = recipeFor(recipes, target), items = inputs(data, tags)
     require(actualStack(player, target) === null, 'Controller already held')
@@ -96,5 +95,6 @@ global.oddEvCraft = (() => {
     console.info(`ODD_EV_CONTROLLERS CRAFTED ${target} consumed49`)
     return actual
   }
-  return { require, call, id, empty, count, inventory, actualStack, craft }
+  return { require: require, call: call, id: id, empty: empty,
+    count: count, inventory: inventory, actualStack: actualStack, craft: craft }
 })()

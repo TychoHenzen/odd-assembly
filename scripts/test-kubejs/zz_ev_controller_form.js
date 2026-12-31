@@ -19,7 +19,7 @@ global.oddEvFormation = (() => {
     return `${state.getBlock().getId()}`
   }
   function place(server, fake, spec) {
-    const {at, target, actual} = spec
+    const at = spec.at, target = spec.target, actual = spec.actual
     const c = craft(), level = server.overworld()
     const Pos = Java.loadClass('net.minecraft.core.BlockPos')
     const Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
@@ -86,5 +86,5 @@ global.oddEvFormation = (() => {
     console.info(`ODD_EV_CONTROLLERS BUILT ${target}`)
     return machine
   }
-  return { player, place, build }
+  return { player: player, place: place, build: build }
 })()

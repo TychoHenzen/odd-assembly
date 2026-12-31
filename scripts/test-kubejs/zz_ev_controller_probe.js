@@ -35,10 +35,11 @@
     for (let i = 0; i < targets.length; ++i) {
       const target = targets[i], fake = formation().player(server)
       const actual = craft().craft(server, fake, {
-        at: new Pos(2 + 2 * i, 72, 2), target, recipes, tags
+        at: new Pos(2 + 2 * i, 72, 2), target: target,
+        recipes: recipes, tags: tags
       })
       const machine = formation().place(server, fake, {
-        at: new Pos(8, 78 + 12 * i, 8), target, actual
+        at: new Pos(8, 78 + 12 * i, 8), target: target, actual: actual
       })
       pending.push(formation().build(machine, fake, target))
     }
