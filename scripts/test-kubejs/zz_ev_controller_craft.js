@@ -63,7 +63,7 @@ global.oddEvCraft = (() => {
         items.push(ingredientItem(ingredient, tags));
       }
     }
-    require(items.length === 49, 'Not 49 occupied table slots')
+    require(items.length === 49, 'Not 49 occupied table slots');
     return items
   }
   function craft(server, player, spec) {
