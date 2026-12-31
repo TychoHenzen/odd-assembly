@@ -1,4 +1,4 @@
--- field <name> [fields]: builds and runs a 3x3x3 miniaturization field.
+-- field <name> [fields]: builds and runs a miniaturization field.
 --
 -- Type "field" alone for the names of all fields. Put the turtle above the middle of the
 -- field with one empty block between them:
@@ -6,7 +6,7 @@
 --   Match Field Proxy     linked to a projector of this field
 --   turtle                a chest in front with supplies, a chest behind for the products
 --   (empty)
---   field, 3 high         solid ground below it
+--   field                 solid ground below it
 --
 -- The supply chest needs the blocks of the field, its catalyst and coal. "field <name> list"
 -- prints how many of each. The program runs until you stop it, or until it has run the
@@ -27,23 +27,31 @@ if not field then
 end
 
 local CATALYST, PRODUCT = field.catalyst, field.product
+local SIZE = #field.layers[1]
+local CENTER = math.floor(SIZE / 2)
 local PROXY = "compactcrafting:match_proxy"
 local STATE = "/field.state"
--- One field takes about 60 moves.
-local MOVES = 150
+-- Leave enough fuel for a full 5x5x5 placement, catalyst, and collection pass.
+local MOVES = 300
 
--- The cells of one layer as {x, z}, in an order that only needs steps to a neighbor.
-local CELLS = { { 0, 0 }, { 0, 1 }, { 1, 1 }, { 1, 0 }, { 1, -1 }, { 0, -1 }, { -1, -1 }, { -1, 0 }, { -1, 1 } }
+-- Walk each layer in a row snake, so every cell is reached by one step.
+local CELLS = {}
+for z = -CENTER, CENTER do
+  for index = 0, SIZE - 1 do
+    local x = z % 2 == 0 and index - CENTER or CENTER - index
+    CELLS[#CELLS + 1] = { x, z }
+  end
+end
 
 -- What stands in a cell, or nil when it stays empty.
 local function blockAt(layer, cell)
-  local mark = field.layers[layer][cell[2] + 2]:sub(cell[1] + 2, cell[1] + 2)
+  local mark = field.layers[layer][cell[2] + CENTER + 1]:sub(cell[1] + CENTER + 1, cell[1] + CENTER + 1)
   return field.blocks[mark]
 end
 
 -- How many of each block one field takes.
 local needs = {}
-for layer = 1, 3 do
+for layer = 1, SIZE do
   for _, cell in ipairs(CELLS) do
     local block = blockAt(layer, cell)
     if block then needs[block] = (needs[block] or 0) + 1 end
@@ -56,7 +64,7 @@ if limit == "list" then
 end
 
 -- Where the turtle is, counted from its place at the start. It starts facing z+, and
--- facing 1 is x+. step is "supply", a layer from 1 to 3, "throw" or "collect".
+-- facing 1 is x+. step is "supply", a layer number, "throw" or "collect".
 local state = { name = name, x = 0, y = 0, z = 0, facing = 0, step = "supply" }
 
 local function save()
@@ -143,7 +151,7 @@ local function supply()
 end
 
 local function build(layer)
-  goTo(layer - 4)
+  goTo(layer - SIZE - 1)
   for _, cell in ipairs(CELLS) do
     local block = blockAt(layer, cell)
     goAcross(cell[1], cell[2])
@@ -161,24 +169,18 @@ end
 local function throw()
   goHome()
   odd.wait("Waiting for the proxy's signal", matched, 1)
+  -- The center can be air and the proxy stays powered while crafting. Throw once.
+  if odd.count(CATALYST) == 0 then odd.need("front", CATALYST, 1) end
   goTo(-1)
-  while below() do
-    if odd.count(CATALYST) == 0 then
-      goHome()
-      odd.need("front", CATALYST, 1)
-      goTo(-1)
-    end
-    odd.select(CATALYST)
-    turtle.dropDown(1)
-    sleep(3)
-  end
+  odd.select(CATALYST)
+  odd.wait("Cannot throw " .. CATALYST, function() return turtle.dropDown(1) end)
 end
 
 -- Waits for the end of the craft and looks for the product on the ground.
 local function collect()
   goHome()
   odd.wait("Shrinking", function() return not matched() end, 1)
-  goTo(-3)
+  goTo(-SIZE)
   local before = odd.count(PRODUCT)
   for _ = 1, 2 do
     for _, cell in ipairs(CELLS) do
@@ -204,7 +206,10 @@ if state.x == 0 and state.y == 0 and state.z == 0 then
   if not there or block.name ~= PROXY then error("Put a Match Field Proxy on top of me.", 0) end
 end
 
-limit = tonumber(limit)
+if limit ~= nil then
+  limit = tonumber(limit)
+  if not limit or limit <= 0 or limit % 1 ~= 0 then error("Field count must be a positive integer.", 0) end
+end
 local done = 0
 while not limit or done < limit do
   if state.step == "supply" then
@@ -220,6 +225,6 @@ while not limit or done < limit do
     setStep("supply")
   else
     build(state.step)
-    setStep(state.step < 3 and state.step + 1 or "throw")
+    setStep(state.step < SIZE and state.step + 1 or "throw")
   end
 end

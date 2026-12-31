@@ -3,11 +3,11 @@ ServerEvents.recipes(event => {
   const etchants = { iron_iii_chloride: 100, sodium_persulfate: 200 }
 
   // One imbued slate presses two bare epoxy boards. Etching is the next step
-  // and takes no additional slate.
+  // and takes no additional slate. IV polymer would lock the EV cleanroom.
   event.remove({ output: 'gtceu:epoxy_circuit_board' })
   event.recipes.gtceu.assembler('odd:epoxy_board')
     .itemInputs(
-      '2x #forge:plates/polybenzimidazole',
+      '2x #forge:plates/epoxy',
       '8x #forge:foils/gold',
       'bloodmagic:infusedslate'
     )

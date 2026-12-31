@@ -18,6 +18,9 @@ from test_checks_solvertest_1 import SolverTest
 from test_hv import HighVoltageTest
 from test_hv_parts import HvPartsTest
 from test_ev_parts import EvPartsTest
+from test_ev_controllers import EvControllersTest
+from test_fixture_placement import FixturePlacementTest
+from test_boundary_fixture_order import BoundaryFixtureOrderTest
 from test_forms_ae2 import Ae2FormsTest
 from test_field_core import FieldCoreTest
 from test_plastic_etching import PlasticEtchingTest

@@ -22,4 +22,6 @@ def gate_test_pack():
     ]
     recipes.extend(gate_test_recipe(f"gtceu:assembler/ev_{part}", "botania:terrasteel_ingot",
                                     f"gtceu:ev_{part}") for part in ("emitter", "sensor"))
+    recipes.append(gate_test_recipe("gtceu:assembler/ev_electric_motor", "odd:ev_motor_core",
+                                    "gtceu:ev_electric_motor"))
     return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)

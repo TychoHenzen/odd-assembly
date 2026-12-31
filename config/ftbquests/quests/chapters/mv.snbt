@@ -130,7 +130,7 @@
 			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441" "510F7AF3BE23A246" "4AA1017DBEE1AD8A" "538CDBA22BED9903" "619AC4C655615683" "7B662775DB9F6CF4"]
 			description: ["Its phenolic circuit board starts with an LV assembler pressing a blank slate from the blood altar and smoked sawdust with glue. The remaining LV assembler steps bond the fibre, ferment the board and add scrubbed air, using one fluid input per step. One slate makes two boards. The etching then takes two tufts of glass wool." "" "Its diodes take doped junctions from a mana pool, or a silicon wafer. Two magics, a glue pot and an assembler for one circuit."]
 			id: "6CED13200B9D3FDB"
-			rewards: [{ count: 6, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 6, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
 			x: 8.5d

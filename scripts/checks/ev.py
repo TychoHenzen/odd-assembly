@@ -67,6 +67,16 @@ def ev_terrasteel_problems(exports):
     return problems
 
 
+def ev_motor_core_problems(exports):
+    """Checks that every EV motor recipe consumes the field-made motor core."""
+    core = "odd:ev_motor_core"
+    recipes = recipes_with_output(exports.recipes, "gtceu:ev_electric_motor")
+    if not recipes:
+        return ["no recipe makes an EV electric motor"]
+    return [f"the EV motor recipe {recipe['id']} does not take an EV motor core"
+            for recipe in recipes if core not in recipe_item_names(recipe_data(recipe).get("inputs", {}))]
+
+
 def plastic_etching_recipe_problems(recipe, bare_board):
     recipe_json = recipe_data(recipe)
     inputs = recipe_item_names(recipe_json.get("inputs", {}))

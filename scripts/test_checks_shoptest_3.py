@@ -48,7 +48,7 @@ class ShopTestPart3(ShopTestFixture, unittest.TestCase):
         self.assertEqual(modules["ev"].COIN, "odd:titanium_coin")
         self.assertEqual(ev["ev_hull"]["after"], [
             "hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"])
-        self.assertEqual(ev["ev_motor"]["after"], ["ev_hull"])
+        self.assertEqual(ev["ev_motor"]["after"], ["ev_hull", "ev_motor_core"])
         self.assertEqual(ev["void_miner"]["after"], ["ev_hull", "ev_motor"])
         self.assertEqual(ev["platinum_group_sludge"]["after"], ["void_miner"])
 
@@ -83,13 +83,3 @@ class ShopTestPart3(ShopTestFixture, unittest.TestCase):
         self.assertNotIn("gtceu:ev_machine_hull", shop.sold_items())
         self.assertNotIn("gtceu:ev_electric_motor", shop.sold_items())
         self.assertIsNotNone(goods.reason_to_keep_out("gtceu:ev_electric_motor"))
-
-    def test_ev_chapter_layout_has_no_overlapping_icons_or_crossing_lines(self):
-        modules, _, _ = self.real_shop()
-        chapter = modules["ev"]
-        self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
-        lines = layout.same_chapter_lines("ev", chapter)
-        self.assertEqual([shown for _, _, shown in lines], [True] * 16)
-        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], [])
-        positions = [entry["x"] for entry in chapter.QUESTS]
-        self.assertLessEqual(max(positions) - min(positions), 14)

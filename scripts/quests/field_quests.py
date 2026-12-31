@@ -33,5 +33,7 @@ FIELD_QUESTS = [
           text=["Every field generator from HV up takes one field core, and an assembler makes it. The EV "
                 "generator and every one above it take a core too, so a factory needs dozens of them, and the "
                 "field of the quest before this one is what to automate first.",
-                "No crafting grid has a cell left for the core, so the hand recipes are gone."]),
+                "No crafting grid has a cell left for the core, so the hand recipes are gone.",
+                "For power to smelt Nichrome coils, use the HV transformer. Before a cleanroom, cut LPIC "
+                "wafers with ordinary water in an HV cutter to make the transformer's chips."]),
 ]

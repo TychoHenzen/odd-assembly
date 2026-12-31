@@ -6,7 +6,7 @@ FIELDS below is the only place that says what stands where. The script turns it 
 recipe files in kubejs/data/odd/recipes/compact_crafting/ and into the module odd_fields.lua,
 which the turtle program "field" reads. So a turtle never builds an old layout.
 
-A field has three layers of three rows, the bottom layer first. Each letter is a block from
+A field has square layers, the bottom layer first. Each letter is a block from
 the field's "blocks", and "-" stays empty. test_checks.py fails when a file is out of date.
 """
 import json
@@ -16,38 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECIPES = os.path.join("kubejs", "data", "odd", "recipes", "compact_crafting")
 MODULE = os.path.join("kubejs", "data", "computercraft", "lua", "rom", "modules", "turtle", "odd_fields.lua")
 
-# A winding on every edge of the cube, with firebricks through the middle.
-COIL = (("BWB", "WFW", "BWB"), ("W-W", "-F-", "W-W"), ("BWB", "WFW", "BWB"))
-# Four hulls around a wiring harness. The lid, floor, corners and posts tell the cores apart.
-CORE = (("CLC", "LLL", "CLC"), ("PHP", "HXH", "PHP"), ("CLC", "LLL", "CLC"))
-SHELL = (("WWW", "WWW", "WWW"), ("WWW", "WXW", "WWW"), ("WWW", "WWW", "WWW"))
-# The HV core: manasteel blocks round a hull at the top and the bottom, and HV hulls, HV casings and a
-# wiring harness in the middle layer.
-FIELD_CORE = (("MMM", "MHM", "MMM"), ("HEH", "EXE", "HEH"), ("MMM", "MHM", "MMM"))
-HULL, HARNESS = "gtceu:mv_machine_hull", "odd:wiring_harness"
-
-
-def coil(metal, frame, catalyst):
-    # 12 windings hold the 48 wires and 48 foils that GregTech's assembler puts into six coils.
-    return {"layers": COIL, "ticks": 200, "catalyst": catalyst, "output": (f"gtceu:{metal}_coil_block", 6),
-            "blocks": {"W": f"odd:{metal}_winding", "B": f"gtceu:{frame}_frame", "F": "gtceu:firebricks"}}
-
-
-def core(name, lid, corner, post, catalyst):
-    return {"layers": CORE, "ticks": 400, "catalyst": catalyst, "output": (f"odd:{name}_core", 4),
-            "blocks": {"H": HULL, "X": HARNESS, "L": lid, "C": corner, "P": post}}
-
-
-def field_core():
-    """Four field cores from a casing of manasteel blocks around six HV hulls, four HV casings and a harness."""
-    return {"layers": FIELD_CORE, "ticks": 400, "catalyst": "odd:field_catalyst", "output": ("odd:field_core", 4),
-            "blocks": {"M": "botania:manasteel_block", "H": "gtceu:hv_machine_hull", "E": "gtceu:hv_machine_casing",
-                       "X": HARNESS}}
-
-
-def room(size, heart):
-    return {"layers": SHELL, "ticks": 600, "catalyst": "odd:pocket_anchor",
-            "output": (f"compactmachines:machine_{size}", 1), "blocks": {"W": "compactmachines:wall", "X": heart}}
+from field_shapes import SHELL, coil, core, ev_motor_core, field_core, room
 
 
 FIELDS = {
@@ -65,6 +34,7 @@ FIELDS = {
     "logic_core": core("logic", "odd:packed_core_lid", "odd:canned_core_corner", "computercraft:computer_normal",
                        "ae2:charged_certus_quartz_crystal"),
     "field_core": field_core(),
+    "ev_motor_core": ev_motor_core(),
     "machine_tiny": room("tiny", "minecraft:copper_block"),
     "machine_small": room("small", "minecraft:iron_block"),
     "machine_normal": room("normal", "minecraft:gold_block"),
@@ -78,10 +48,12 @@ def recipe(field):
     item, count = field["output"]
     data = {
         "type": "compactcrafting:miniaturization",
-        "recipeSize": 3,
+        "recipeSize": len(field["layers"][0]),
         "craftingTime": field["ticks"],
-        "layers": [{"type": "compactcrafting:mixed", "pattern": [list(row) for row in layer]}
-                   for layer in field["layers"]],
+        "layers": [{"type": "compactcrafting:mixed",
+                    "pattern": [[layer[z][len(layer[0]) - 1 - x] for z in range(len(layer))]
+                                for x in range(len(layer[0]))]}
+                   for layer in reversed(field["layers"])],
         "components": {mark: {"type": "compactcrafting:block", "block": block}
                        for mark, block in field["blocks"].items()},
         "catalyst": {"id": field["catalyst"]},

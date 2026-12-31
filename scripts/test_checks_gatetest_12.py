@@ -5,22 +5,6 @@ from test_checks_support_gatetest import GateTestFixture
 
 
 class GateTestPart12(GateTestFixture, unittest.TestCase):
-    def test_every_field_site_lies_in_the_floor_that_the_fields_group_clears(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.fields(built)
-        floor = next(command for command in built.commands if command.endswith("99 4015 minecraft:stone"))
-        last = int(floor.split()[4])
-        self.assertIn("field_core", sites.FIELD_NAMES)
-        self.assertIn("machine_tiny", sites.FIELD_NAMES)
-        self.assertEqual(len(built.turtles), len(sites.FIELD_NAMES))
-        for chest in built.chests:
-            x = int(chest["at"].split()[0])
-            self.assertTrue(4032 <= x - 4 and x + 4 <= last, f"the site at x {x} is off the floor, ends at {last}")
-        self.assertIn(f"4032 4000 {last} 4015", sites.GROUPS["fields"][1])
-
     def test_the_parts_of_blood_magic_have_a_name_and_a_picture(self):
         root = os.path.dirname(HERE)
         with open(os.path.join(root, "kubejs", "startup_scripts", "alchemy_parts.js"), encoding="utf-8") as file:

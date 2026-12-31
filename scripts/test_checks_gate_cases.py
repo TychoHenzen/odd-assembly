@@ -12,6 +12,7 @@ from test_checks_gatetest_10 import GateTestPart10
 from test_checks_gatetest_11 import GateTestPart11
 from test_checks_gatetest_12 import GateTestPart12
 from test_checks_gatetest_13 import GateTestPart13
+from test_checks_gatetest_14 import GateTestPart14
 
 
 class GateTest(
@@ -28,5 +29,6 @@ class GateTest(
     GateTestPart11,
     GateTestPart12,
     GateTestPart13,
+    GateTestPart14,
 ):
     """Run all gate cases under the stable suite name."""

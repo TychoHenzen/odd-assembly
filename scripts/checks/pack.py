@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from . import world
 from .coil import coil_problems
-from .ev import epoxy_board_problems, ev_terrasteel_problems, plastic_etching_problems
+from .ev import epoxy_board_problems, ev_motor_core_problems, ev_terrasteel_problems, plastic_etching_problems
 from .field_core import field_core_problems
 from .needs import order_problems
 from .pack_display import ReachabilityDetails, print_check_header, print_reachability_summary
@@ -61,6 +61,7 @@ def reference_problems(references, quests, exports):
 def recipe_problems(exports):
     return ([(text, None) for text in plastic_etching_problems(exports)]
             + [(text, None) for text in epoxy_board_problems(exports)]
+            + [(text, None) for text in ev_motor_core_problems(exports)]
             + [(text, None) for text in ev_terrasteel_problems(exports)])
 
 

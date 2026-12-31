@@ -121,6 +121,22 @@ return {
       { "MMM", "MHM", "MMM" },
     },
   },
+  ev_motor_core = {
+    catalyst = "odd:field_catalyst",
+    product = "odd:ev_motor_core",
+    blocks = {
+      T = "gtceu:titanium_frame",
+      H = "gtceu:ev_machine_hull",
+      X = "odd:wiring_harness",
+    },
+    layers = {
+      { "TTT-T", "T---T", "T---T", "T---T", "TTTTT" },
+      { "T---T", "-HHH-", "H---H", "-HHH-", "T---T" },
+      { "T---T", "H---H", "H-X-H", "H---H", "T---T" },
+      { "T---T", "-HHH-", "H---H", "-HHH-", "T---T" },
+      { "TTTTT", "T---T", "T---T", "T---T", "TTTTT" },
+    },
+  },
   machine_tiny = {
     catalyst = "odd:pocket_anchor",
     product = "compactmachines:machine_tiny",

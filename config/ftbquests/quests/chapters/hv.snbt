@@ -183,7 +183,7 @@
 		}
 		{
 			dependencies: ["2750D57A24EE2710" "00823EB9D6991B7F" "12CBFD035B785BA3" "53F9B1F2A490070D" "1C3EEF27B35FBA08"]
-			description: ["Every field generator from HV up takes one field core, and an assembler makes it. The EV generator and every one above it take a core too, so a factory needs dozens of them, and the field of the quest before this one is what to automate first." "" "No crafting grid has a cell left for the core, so the hand recipes are gone."]
+			description: ["Every field generator from HV up takes one field core, and an assembler makes it. The EV generator and every one above it take a core too, so a factory needs dozens of them, and the field of the quest before this one is what to automate first." "" "No crafting grid has a cell left for the core, so the hand recipes are gone." "" "For power to smelt Nichrome coils, use the HV transformer. Before a cleanroom, cut LPIC wafers with ordinary water in an HV cutter to make the transformer's chips."]
 			id: "031786B2D085A0D3"
 			rewards: [{ count: 9, id: "751717C64A755C40", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "0A6D457B8DFE7246", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0D39202DC3D925CD", item: "gtceu:hv_field_generator", type: "item" }]
