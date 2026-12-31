@@ -284,6 +284,7 @@ writes the recipes and the module that the turtle program reads.
 | MV | `kanthal_coil` | 12 kanthal windings, 8 aluminium frame boxes, 3 firebricks, copper ingot | 6 coils | A better blast furnace |
 | MV | `machine_tiny` to `machine_maximum` | 26 walls, a block that sets the size, pocket anchor | 1 room | Compact Machines (section 9) |
 | HV | `field_core` | 16 manasteel blocks, 6 HV hulls, 4 HV casings, harness, field catalyst | 4 cores | Every field generator from HV up |
+| EV | `ev_motor_core` | 5x5x5 layers of titanium frames, EV hulls and a wiring harness, field catalyst | 2 cores | Every EV electric motor |
 
 `MV_CORES` in `compact_crafting.js` says which core each MV machine takes. Hatches, buses,
 buffers, transformers and AE2's blocks keep the plain hull, because players need them by
@@ -296,8 +297,9 @@ the dozen.
   `scripts/checks/field_core.py` fails `check_pack.py` when a recipe of such a machine
   takes no core. The catalyst of the field is the `odd:field_catalyst` of section 7.2. The
   values of both fields (amounts, times) are starting values that a playtest settles.
-- **EV:** recipes grow to 5x5x5 with several layers, so the turtle program has
-  to place layers in order.
+- **EV:** the `ev_motor_core` recipe is a 5x5x5 field with five layers. Every EV
+  electric motor recipe takes a core, and the turtle program places each layer
+  in order.
 - **LuV and up:** 7x7x7 recipes make quantum parts, such as an ingredient of
   `gtceu:quantum_eye`.
 
@@ -332,7 +334,10 @@ recipes, which made diamonds from glass or iron and would bypass section 7.3.
   energy converters off, so the cable touches the core). Hoppers feed the core and the
   pedestals, so the craft automates. Other combination recipes are later slices.
 - **EV:** the Elite 7x7 table makes the GregTech assembly line controller
-  (`gtceu:assembly_line`) and the cleanroom (`gtceu:cleanroom`).
+  (`gtceu:assembly_line`) from EV casings, motors, circuits, emitters, a robot
+  arm and a sensor, and the cleanroom (`gtceu:cleanroom`) from EV casings,
+  motors, circuits, printed epoxy boards and Terrasteel. The Elite Auto Table
+  and Applied Extended Crafting assembler can repeat these recipes.
 - **IV:** the Ender Crafter makes timed recipes for AE2 storage components.
 - **LuV:** the Ultimate 9x9 table makes fusion reactor controllers
   (`gtceu:luv_fusion_reactor`).

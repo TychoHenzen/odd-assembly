@@ -66,21 +66,23 @@ class Sites:
                             "wants": [{"item": item, "count": count} for item, count in wants]})
 
 
-def field_site(sites, x, z, name):
+def field_site(sites, x, z, name, batches=1):
     """One field with its middle at x 101 z."""
     field = FIELDS[name]
-    sites.add(f"setblock {x} 101 {z - 4} compactcrafting:field_projector[facing=south,field=inactive]",
-              f"setblock {x} 101 {z + 4} compactcrafting:field_projector[facing=north,field=inactive]",
-              f"setblock {x - 4} 101 {z} compactcrafting:field_projector[facing=east,field=inactive]",
-              f"setblock {x + 4} 101 {z} compactcrafting:field_projector[facing=west,field=small]")
+    radius = len(field["layers"][0]) + 1
+    sites.add(f"setblock {x} 101 {z - radius} compactcrafting:field_projector[facing=south,field=inactive]",
+              f"setblock {x} 101 {z + radius} compactcrafting:field_projector[facing=north,field=inactive]",
+              f"setblock {x - radius} 101 {z} compactcrafting:field_projector[facing=east,field=inactive]",
+              f"setblock {x + radius} 101 {z} compactcrafting:field_projector[facing=west,field=small]")
     marks = "".join(row for layer in field["layers"] for row in layer)
-    supplies = [("minecraft:coal", 16), (field["catalyst"], 4)]
-    supplies += [(block, marks.count(mark)) for mark, block in field["blocks"].items()]
+    supplies = [("minecraft:coal", 16 * batches), (field["catalyst"], 4 * batches)]
+    supplies += [(block, marks.count(mark) * batches) for mark, block in field["blocks"].items()]
     sites.chest(x, 104, z + 1, supplies)
     sites.chest(x, 104, z - 1, [])
-    sites.turtle(x, 104, z, [f"field {name} 1"])
+    sites.turtle(x, 104, z, [f"field {name} {batches}"])
     sites.add(f"item replace block {x} 104 {z} container.15 with {PROXY.format(x=x, z=z)} 1")
-    sites.expect(x, 104, z - 1, field["output"])
+    product, count = field["output"]
+    sites.expect(x, 104, z - 1, (product, count * batches))
 
 
 def row_site(sites, x, z, kind, raw, products, under=None, over=()):
@@ -121,10 +123,10 @@ def chisel_site(sites, x, z):
 
 
 def fields(sites):
-    sites.add(f"fill 4032 98 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
-              f"fill 4032 99 4000 {FIELDS_LAST_X} 99 4015 minecraft:stone")
+    sites.add(f"fill 4032 96 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
+              f"fill 4032 97 4000 {FIELDS_LAST_X} 97 4015 minecraft:stone")
     for index, name in enumerate(FIELD_NAMES):
-        field_site(sites, 4040 + 16 * index, 4008, name)
+        field_site(sites, 4040 + 16 * index, 4008, name, batches=2 if name == "ev_motor_core" else 1)
 
 
 def station_site(sites, x, z):

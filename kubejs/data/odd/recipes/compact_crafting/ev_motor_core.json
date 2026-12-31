@@ -1,0 +1,230 @@
+{
+  "type": "compactcrafting:miniaturization",
+  "recipeSize": 5,
+  "craftingTime": 800,
+  "layers": [
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "T",
+          "T",
+          "T",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "T",
+          "T",
+          "T",
+          "T"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "-",
+          "H",
+          "H",
+          "H",
+          "-"
+        ],
+        [
+          "H",
+          "-",
+          "-",
+          "-",
+          "H"
+        ],
+        [
+          "-",
+          "H",
+          "H",
+          "H",
+          "-"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "H",
+          "-",
+          "-",
+          "-",
+          "H"
+        ],
+        [
+          "H",
+          "-",
+          "X",
+          "-",
+          "H"
+        ],
+        [
+          "H",
+          "-",
+          "-",
+          "-",
+          "H"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "-",
+          "H",
+          "H",
+          "H",
+          "-"
+        ],
+        [
+          "H",
+          "-",
+          "-",
+          "-",
+          "H"
+        ],
+        [
+          "-",
+          "H",
+          "H",
+          "H",
+          "-"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ]
+      ]
+    },
+    {
+      "type": "compactcrafting:mixed",
+      "pattern": [
+        [
+          "T",
+          "T",
+          "T",
+          "T",
+          "T"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "-",
+          "-",
+          "-",
+          "T"
+        ],
+        [
+          "T",
+          "T",
+          "T",
+          "T",
+          "T"
+        ]
+      ]
+    }
+  ],
+  "components": {
+    "T": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:titanium_frame"
+    },
+    "H": {
+      "type": "compactcrafting:block",
+      "block": "gtceu:ev_machine_hull"
+    },
+    "X": {
+      "type": "compactcrafting:block",
+      "block": "odd:wiring_harness"
+    }
+  },
+  "catalyst": {
+    "id": "odd:field_catalyst"
+  },
+  "outputs": [
+    {
+      "id": "odd:ev_motor_core",
+      "Count": 2
+    }
+  ]
+}

@@ -6,7 +6,7 @@ FIELDS below is the only place that says what stands where. The script turns it 
 recipe files in kubejs/data/odd/recipes/compact_crafting/ and into the module odd_fields.lua,
 which the turtle program "field" reads. So a turtle never builds an old layout.
 
-A field has three layers of three rows, the bottom layer first. Each letter is a block from
+A field has square layers, the bottom layer first. Each letter is a block from
 the field's "blocks", and "-" stays empty. test_checks.py fails when a file is out of date.
 """
 import json
@@ -24,6 +24,13 @@ SHELL = (("WWW", "WWW", "WWW"), ("WWW", "WXW", "WWW"), ("WWW", "WWW", "WWW"))
 # The HV core: manasteel blocks round a hull at the top and the bottom, and HV hulls, HV casings and a
 # wiring harness in the middle layer.
 FIELD_CORE = (("MMM", "MHM", "MMM"), ("HEH", "EXE", "HEH"), ("MMM", "MHM", "MMM"))
+EV_MOTOR_CORE = (
+    ("TTT-T", "T---T", "T---T", "T---T", "TTTTT"),
+    ("T---T", "-HHH-", "H---H", "-HHH-", "T---T"),
+    ("T---T", "H---H", "H-X-H", "H---H", "T---T"),
+    ("T---T", "-HHH-", "H---H", "-HHH-", "T---T"),
+    ("TTTTT", "T---T", "T---T", "T---T", "TTTTT"),
+)
 HULL, HARNESS = "gtceu:mv_machine_hull", "odd:wiring_harness"
 
 
@@ -43,6 +50,13 @@ def field_core():
     return {"layers": FIELD_CORE, "ticks": 400, "catalyst": "odd:field_catalyst", "output": ("odd:field_core", 4),
             "blocks": {"M": "botania:manasteel_block", "H": "gtceu:hv_machine_hull", "E": "gtceu:hv_machine_casing",
                        "X": HARNESS}}
+
+
+def ev_motor_core():
+    """Two armatures from EV hulls and a titanium frame around a wiring harness."""
+    return {"layers": EV_MOTOR_CORE, "ticks": 800, "catalyst": "odd:field_catalyst",
+            "output": ("odd:ev_motor_core", 2),
+            "blocks": {"T": "gtceu:titanium_frame", "H": "gtceu:ev_machine_hull", "X": HARNESS}}
 
 
 def room(size, heart):
@@ -65,6 +79,7 @@ FIELDS = {
     "logic_core": core("logic", "odd:packed_core_lid", "odd:canned_core_corner", "computercraft:computer_normal",
                        "ae2:charged_certus_quartz_crystal"),
     "field_core": field_core(),
+    "ev_motor_core": ev_motor_core(),
     "machine_tiny": room("tiny", "minecraft:copper_block"),
     "machine_small": room("small", "minecraft:iron_block"),
     "machine_normal": room("normal", "minecraft:gold_block"),
@@ -78,7 +93,7 @@ def recipe(field):
     item, count = field["output"]
     data = {
         "type": "compactcrafting:miniaturization",
-        "recipeSize": 3,
+        "recipeSize": len(field["layers"][0]),
         "craftingTime": field["ticks"],
         "layers": [{"type": "compactcrafting:mixed", "pattern": [list(row) for row in layer]}
                    for layer in field["layers"]],
