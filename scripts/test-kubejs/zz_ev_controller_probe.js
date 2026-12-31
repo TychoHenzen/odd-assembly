@@ -18,9 +18,6 @@
       `Exact controller exports: ${recipes.length}`)
     return recipes
   }
-  function controllerTags() {
-    return read('item_tags').tags
-  }
   function requireEmpty(level, at) {
     const found = level.getBlock(at[0], at[1], at[2])
     const block = String(found.id)
@@ -50,7 +47,7 @@
   }
   function run(server) {
     const Pos = Java.loadClass('net.minecraft.core.BlockPos')
-    const recipes = controllerRecipes(), tags = controllerTags()
+    const recipes = controllerRecipes(), tags = read('item_tags').tags
     pending = []
     preflight(server)
     for (let i = 0; i < targets.length; ++i) {
