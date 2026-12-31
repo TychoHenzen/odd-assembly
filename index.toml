@@ -406,7 +406,7 @@ hash = "c80caabd6c511da407031ca8a59d2cd5d6c0df4df845d218009f52573849e9f4"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/field.lua"
-hash = "e30036db8f4f912c4990ea1ab821e815063264b37195744dacaadc5fdb1e3da1"
+hash = "e299cfe67a3c128792dfb06f209142815475441c149ecef46594140234c6e3c7"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/frames.lua"

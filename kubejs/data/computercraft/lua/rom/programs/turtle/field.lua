@@ -169,16 +169,14 @@ end
 local function throw()
   goHome()
   odd.wait("Waiting for the proxy's signal", matched, 1)
-  goTo(-1)
-  while below() do
-    if odd.count(CATALYST) == 0 then
-      goHome()
-      odd.need("front", CATALYST, 1)
-      goTo(-1)
-    end
+  -- The top center can be air. Only the proxy at home tells us whether to throw again.
+  while matched() do
+    if odd.count(CATALYST) == 0 then odd.need("front", CATALYST, 1) end
+    goTo(-1)
     odd.select(CATALYST)
     turtle.dropDown(1)
     sleep(3)
+    goHome()
   end
 end
 
