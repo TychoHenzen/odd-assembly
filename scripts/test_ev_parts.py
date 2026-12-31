@@ -35,21 +35,16 @@ class EvPartsTest(unittest.TestCase):
             "no recipe makes an EV sensor",
         ])
 
-    def test_every_ev_motor_recipe_takes_the_field_made_core(self):
+    def test_ev_motor_recipe_gate_accepts_required_core_and_rejects_bypasses(self):
         recipes = [item_recipe("gtceu:assembler/ev_electric_motor", "gtceu:ev_electric_motor",
                                ("odd:ev_motor_core", "gtceu:ev_circuit")),
                    item_recipe("odd:second_ev_motor", "gtceu:ev_electric_motor",
                                ("odd:ev_motor_core", "gtceu:titanium_rod"))]
         self.assertEqual(ev_motor_core_problems(types.SimpleNamespace(recipes=recipes)), [])
-
-    def test_rejects_an_ev_motor_recipe_that_bypasses_the_field(self):
-        recipes = [item_recipe("gtceu:assembler/ev_electric_motor", "gtceu:ev_electric_motor",
-                               ("gtceu:ev_circuit",))]
+        recipes[-1] = item_recipe("odd:second_ev_motor", "gtceu:ev_electric_motor", ("gtceu:titanium_rod",))
         self.assertEqual(ev_motor_core_problems(types.SimpleNamespace(recipes=recipes)), [
-            "the EV motor recipe gtceu:assembler/ev_electric_motor does not take an EV motor core",
+            "the EV motor recipe odd:second_ev_motor does not take an EV motor core",
         ])
-
-    def test_requires_an_ev_motor_recipe(self):
         self.assertEqual(ev_motor_core_problems(types.SimpleNamespace(recipes=[])), [
             "no recipe makes an EV electric motor",
         ])

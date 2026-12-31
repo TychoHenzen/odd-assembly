@@ -82,6 +82,41 @@ def world_sites():
     return sites, built
 
 
+def field_sites():
+    spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
+    sites = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sites)
+    built = sites.Sites()
+    sites.fields(built)
+    return sites, built
+
+
+def field_sites_fit(chests, last):
+    return all(
+        4032 <= int(chest["at"].split()[0]) - 6
+        and int(chest["at"].split()[0]) + 6 <= last
+        for chest in chests
+    )
+
+
+def require_ev_field_batches(test, sites, built):
+    index = sites.FIELD_NAMES.index("ev_motor_core")
+    x = 4040 + 16 * index
+    z = 4008
+    commands = "\n".join(built.commands)
+    test.assertIn(f"setblock {x} 101 {z - 6} compactcrafting:field_projector", commands)
+    active = f"setblock {x + 6} 101 {z} compactcrafting:field_projector[facing=west,field=medium]"
+    test.assertIn(active, built.commands)
+    turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
+    test.assertEqual(turtle["done"], "end field ev_motor_core 2")
+    product = next(chest for chest in built.chests if chest["at"] == f"{x} 105 {z - 1}")
+    test.assertIn({"item": "odd:ev_motor_core", "count": 4}, product["wants"])
+
+
+def ev_field_shape(field):
+    return tuple(tuple(map(len, layer)) for layer in field["layers"])
+
+
 def server_scripts():
     """Maps the file name of each KubeJS server script to its text."""
     folder = os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts")
@@ -1325,39 +1360,19 @@ class GateTest(unittest.TestCase):
         self.assertIn(["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}], sites.GROUND["world"])
 
     def test_every_field_site_lies_in_the_floor_that_the_fields_group_clears(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.fields(built)
+        sites, built = field_sites()
         floor = next(command for command in built.commands if command.endswith("97 4015 minecraft:stone"))
         last = int(floor.split()[4])
         self.assertIn("field_core", sites.FIELD_NAMES)
         self.assertIn("ev_motor_core", sites.FIELD_NAMES)
         self.assertIn("machine_tiny", sites.FIELD_NAMES)
         self.assertEqual(len(built.turtles), len(sites.FIELD_NAMES))
-        for chest in built.chests:
-            x = int(chest["at"].split()[0])
-            self.assertTrue(4032 <= x - 6 and x + 6 <= last, f"the site at x {x} is off the floor, ends at {last}")
+        self.assertTrue(field_sites_fit(built.chests, last))
         self.assertIn(f"4032 4000 {last} 4015", sites.GROUPS["fields"][1])
 
     def test_the_ev_motor_field_site_runs_two_batches_with_five_projector_spacing(self):
-        spec = importlib.util.spec_from_file_location("sites", os.path.join(HERE, "test-turtles", "sites.py"))
-        sites = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sites)
-        built = sites.Sites()
-        sites.fields(built)
-        index = sites.FIELD_NAMES.index("ev_motor_core")
-        x = 4040 + 16 * index
-        z = 4008
-        commands = "\n".join(built.commands)
-        self.assertIn(f"setblock {x} 101 {z - 6} compactcrafting:field_projector", commands)
-        active = f"setblock {x + 6} 101 {z} compactcrafting:field_projector[facing=west,field=medium]"
-        self.assertIn(active, built.commands)
-        turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
-        self.assertEqual(turtle["done"], "end field ev_motor_core 2")
-        product = next(chest for chest in built.chests if chest["at"] == f"{x} 105 {z - 1}")
-        self.assertIn({"item": "odd:ev_motor_core", "count": 4}, product["wants"])
+        sites, built = field_sites()
+        require_ev_field_batches(self, sites, built)
 
     def test_the_world_test_looks_six_blocks_around_an_anvil_and_three_around_the_rest(self):
         sites, _ = world_sites()
@@ -1598,10 +1613,14 @@ class GateTest(unittest.TestCase):
         pack = gate_test_pack()
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
-        stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
-                 "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "field_core_problems": mock.Mock(return_value=[]),
-                 "ev_motor_core_problems": mock.Mock(return_value=[])}
+        stubs = {
+            "References": mock.Mock(return_value=references),
+            "read_quests": mock.Mock(return_value=files),
+            "quest_problems": mock.Mock(return_value=[]),
+            "coil_problems": mock.Mock(return_value=[]),
+            "field_core_problems": mock.Mock(return_value=[]),
+            "ev_motor_core_problems": mock.Mock(return_value=[]),
+        }
         printed = io.StringIO()
         with mock.patch.multiple(pack_checks, **stubs), \
                 mock.patch.object(pack_display, "machine_gate_items", return_value=machine_gates or {}), \
@@ -1793,10 +1812,11 @@ class FieldTest(unittest.TestCase):
         field = gen_fields.FIELDS["ev_motor_core"]
         self.assertEqual(field["output"], ("odd:ev_motor_core", 2))
         self.assertEqual(len(field["layers"]), 5)
-        self.assertEqual({len(layer) for layer in field["layers"]}, {5})
-        self.assertEqual({len(row) for layer in field["layers"] for row in layer}, {5})
-        outputs = [previous["output"][0] for previous in gen_fields.FIELDS.values()]
-        self.assertEqual(outputs.count("odd:ev_motor_core"), 1)
+        self.assertEqual(ev_field_shape(field), ((5, 5, 5, 5, 5),) * 5)
+        self.assertEqual(
+            sum(previous["output"][0] == "odd:ev_motor_core" for previous in gen_fields.FIELDS.values()),
+            1,
+        )
         recipe = json.loads(gen_fields.recipe(field))
         self.assertEqual(recipe["recipeSize"], 5)
         self.assertEqual(len(recipe["layers"]), 5)

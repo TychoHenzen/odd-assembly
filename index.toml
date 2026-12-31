@@ -406,7 +406,7 @@ hash = "c80caabd6c511da407031ca8a59d2cd5d6c0df4df845d218009f52573849e9f4"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/field.lua"
-hash = "395240e35636afab1a500966123e3b4730e8b33765ac29b6b8924d6a03d972b7"
+hash = "a82c5a1bf8efa65fd23c7e6832a3c7947cce089552958107790929ffba066aaa"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/frames.lua"
@@ -554,11 +554,11 @@ hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/ev_motor.js"
-hash = "f2eddc224ec9c12c0335389a4adc24aa17e6ebf2558547f74d66cb95ef0ea9aa"
+hash = "cc2564f45e724cb6051fc0cdc924780eb7c97116c82a52925dcee8df6daeb9d0"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
-hash = "450b0ddbbe77e27372ac5312fa0e110a26345879b8c27ce7d761ef5a376969f7"
+hash = "e0a92b756c4d1b73b4bba3ccc25ed77113b4443a673b8426499b629d1f4c8cfa"
 
 [[files]]
 file = "kubejs/server_scripts/field_generators.js"

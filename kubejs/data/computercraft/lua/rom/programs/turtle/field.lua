@@ -64,7 +64,7 @@ if limit == "list" then
 end
 
 -- Where the turtle is, counted from its place at the start. It starts facing z+, and
--- facing 1 is x+. step is "supply", a layer from 1 to 3, "throw" or "collect".
+-- facing 1 is x+. step is "supply", a layer number, "throw" or "collect".
 local state = { name = name, x = 0, y = 0, z = 0, facing = 0, step = "supply" }
 
 local function save()

@@ -56,7 +56,8 @@ class Sites:
     def turtle(self, x, y, z, jobs, advanced=False, pickaxe=False):
         kind = "advanced" if advanced else "normal"
         tools = CHUNKY + ("," + PICKAXE if pickaxe else "")
-        self.add(f"setblock {x} {y} {z} computercraft:turtle_{kind}[facing=south]{{ComputerId:{self.next_id},On:1b,{tools}}}")
+        block = f"computercraft:turtle_{kind}[facing=south]{{ComputerId:{self.next_id},On:1b,{tools}}}"
+        self.add(f"setblock {x} {y} {z} {block}")
         self.turtles.append({"id": self.next_id, "jobs": jobs, "done": f"end {jobs[-1]}"})
         self.next_id += 1
 
