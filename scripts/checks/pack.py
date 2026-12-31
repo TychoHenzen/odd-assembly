@@ -76,4 +76,3 @@ def quest_reach_problems(quests, solver, exports):
         if not solver.reaches(key) and (key in exports.items or key.startswith("fluid:")):
             problems.append((f"the quest {chapter} / {title} needs {key}, which a player cannot reach", key))
     return problems
-
