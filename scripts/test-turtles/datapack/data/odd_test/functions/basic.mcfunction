@@ -77,5 +77,13 @@ item replace block 4014 100 4011 container.0 with gtceu:certus_quartz_gem 48
 item replace block 4014 100 4011 container.1 with minecraft:coal 1
 setblock 4014 100 4012 computercraft:turtle_normal[facing=south]{ComputerId:905,On:1b,LeftUpgrade:"advancedperipherals:chunky_turtle"}
 
+# Probe the production guard with both targets loaded, empty and equally supported.
+setblock 4032 100 4000 minecraft:stone
+setblock 4031 100 4001 minecraft:stone
+setblock 4032 101 4000 minecraft:air
+setblock 4031 101 4001 minecraft:air
+setblock 4031 101 4000 computercraft:turtle_normal[facing=east]{ComputerId:906,On:1b,LeftUpgrade:"advancedperipherals:chunky_turtle"}
+item replace block 4031 101 4000 container.0 with minecraft:cobblestone 2
+
 schedule function odd_test:storm 22s
 schedule function odd_test:refill 10s

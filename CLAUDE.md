@@ -42,7 +42,7 @@ changes the design, update the roadmap in the same commit.
   - `scripts/checks/recipes.py` holds one adapter per recipe type. Create, Botania,
     Blood Magic and Lychee have a module of their own next to it, which also lists
     what players do with the mod without a recipe. Add an adapter for each type that
-    the check says it has no adapter for, and a test in `scripts/test_checks.py`.
+    the check says it has no adapter for, and a test in the matching `scripts/test_checks_*.py` module.
   - `scripts/checks/world.py` lists the starting resources and what players can do
     without a recipe, such as farming and mob drops.
   - `scripts/checks/allowlist.txt` holds accepted exceptions, each with a reason.
@@ -53,8 +53,9 @@ changes the design, update the roadmap in the same commit.
   - `scripts/quests/layout.py` holds the layout rules, which the generator enforces: no icons that cover
     each other at drawn size, no line under a quest, no two shown lines that cross, and every quest after
     the quests it needs (to the right, or below it when the chapter sets `DIRECTION = "down"`). A quest
-    with `hide_lines=True` hides its lines until the player points at it, so use that only where a crossing
-    cannot be avoided.
+    with `hide_lines=True` hides its prerequisite lines until pointed at. Only hide when the actual
+    graph proves no crossing-free, forward-only drawing exists; keep the fewest hide groups and
+    visible connectivity. Record an independently verifiable obstruction for each exception.
   - `scripts/quests/shop.py` lists what the shop sells, and `scripts/quests/values.py`
     holds the value of each raw material.
   - Prices and coin rewards also come from the exported recipes and
@@ -117,8 +118,8 @@ server job to verify the following before merge:
    the client to reach `Reloaded EMI in`. A skipped game step proves nothing.
 
 - The CI job `quality-guard` also wants each pull request to remove one old finding from the files it
-  touches, and it reports every new `TestCase` class as dead code. Add tests to a class in
-  `test_checks.py` that exists.
+  touches. Add focused tests to the matching `test_checks_*.py` module, splitting before it
+  reaches 100 lines; import runnable cases from the test_checks.py entry point.
 - A worktree works without setup. The scripts copy Forge and the mods from the main checkout.
 - Keep local test games sequential. Leave other packs running. On `BUSY` or a paging
   failure (errno 1455), use the hosted checks above. Never ask the owner to close Minecraft.

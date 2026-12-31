@@ -164,7 +164,7 @@
 			tasks: [{ id: "416A6EAFEAAB2350", item: "ae2:item_storage_cell_4k", type: "item" }]
 			title: "4k Storage Cell"
 			x: 14.0d
-			y: 9.75d
+			y: 12.0d
 		}
 		{
 			dependencies: ["66523B4931953826" "6F93BA517F8DC049"]
@@ -179,13 +179,12 @@
 		{
 			dependencies: ["6123BD32F7492BE4" "00823EB9D6991B7F"]
 			description: ["An HV assembler makes the storage component from three 4k components, a calculation processor and an HV circuit. A 16k cell holds four times as much as a 4k one, and it is the largest cell that this tier makes."]
-			hide_dependency_lines: true
 			id: "6597345445F9FDE8"
 			rewards: [{ count: 5, id: "380D3C128069F9D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "0B4474AD67882B14", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "10FBCD4E8AA581D5", item: "ae2:item_storage_cell_16k", type: "item" }]
 			title: "16k Storage Cell"
 			x: 17.0d
-			y: 9.75d
+			y: 13.5d
 		}
 		{
 			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F"]

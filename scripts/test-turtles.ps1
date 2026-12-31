@@ -40,7 +40,10 @@ function Read-TurtleLog($id) {
     [string](Get-Content (Join-Path $computers "$id\log.txt") -Raw -ErrorAction SilentlyContinue)
 }
 # The server script runs these blocks until they return true.
-$allStarted = { -not ($plan.turtles | Where-Object { (Read-TurtleLog $_.id) -notmatch 'start ' }) }
+$allStarted = {
+    if ($Group -eq 'basic' -and (Read-TurtleLog 906) -notmatch 'end boundary_guard|failed boundary_guard') { return $false }
+    -not ($plan.turtles | Where-Object { (Read-TurtleLog $_.id) -notmatch 'start ' })
+}
 $allDone = {
     foreach ($turtle in $plan.turtles) {
         $text = Read-TurtleLog $turtle.id
@@ -49,8 +52,13 @@ $allDone = {
     }
     $true
 }
-$commands = @('odd_test_room', 'function odd_test:load', $allStarted, 'forceload remove all',
-    'execute in compactmachines:compact_world run forceload remove all')
+$commands = @('odd_test_room', "odd_test_turtle_area_$Group", 'function odd_test:load', $allStarted)
+if ($Group -eq 'basic') {
+    # Inspect both probe targets while the neighbouring outside chunk is loaded.
+    $commands += @('execute if block 4032 101 4000 minecraft:air run say ODD_TURTLE_GUARD OUTSIDE_AIR',
+        'execute if block 4031 101 4001 minecraft:cobblestone run say ODD_TURTLE_GUARD INSIDE_PLACED')
+}
+$commands += @('forceload remove all', 'execute in compactmachines:compact_world run forceload remove all')
 if ($Group -eq 'basic') {
     # Long enough for the frames turtle to place a part of the pattern, and then it restarts.
     $commands += @({ Start-Sleep -Seconds 10; $true }, 'computercraft shutdown #901', 'computercraft turn-on #901')
@@ -68,7 +76,7 @@ foreach ($spot in $plan.ground) {
     $commands += "execute as @e[type=minecraft:item,x=$x,y=$y,z=$z,distance=..$reach] run data get entity @s Item"
 }
 # The world keeps its rules for the next boot.
-$commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true')
+$commands += @('say ground end', 'gamerule randomTickSpeed 3', 'gamerule doDaylightCycle true', 'odd_test_turtle_area_restore')
 & (Join-Path $PSScriptRoot 'test-server.ps1') -Commands $commands -WaitSeconds $WaitSeconds -CommandSeconds 1
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
@@ -81,6 +89,18 @@ foreach ($turtle in $plan.turtles) {
     Get-Content (Join-Path $computers "$($turtle.id)\log.txt") -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $_" }
 }
 $failures = @()
+$areaLog = Join-Path $RepoRoot '.run/server/logs/kubejs/server.log'
+foreach ($marker in @("ODD_TURTLE_AREA READY $Group ", 'ODD_TURTLE_AREA RESTORED')) {
+    if (-not (Select-String -Path $areaLog -SimpleMatch $marker -Quiet)) { $failures += "missing $marker" }
+}
+if ($Group -eq 'basic') {
+    if ((Read-TurtleLog 906) -notmatch 'end boundary_guard') {
+        $failures += 'the turtle boundary placement probe failed'
+    }
+    foreach ($marker in @('ODD_TURTLE_GUARD OUTSIDE_AIR', 'ODD_TURTLE_GUARD INSIDE_PLACED')) {
+        if (-not ($log | Select-String -SimpleMatch $marker -Quiet)) { $failures += "missing $marker" }
+    }
+}
 foreach ($chest in $plan.chests) {
     $x, $y, $z = $chest.at -split ' '
     $line = $log | Where-Object { $_ -match "\b$x, $y, $z has the following block data" } | Select-Object -Last 1

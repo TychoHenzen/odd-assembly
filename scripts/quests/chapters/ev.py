@@ -6,15 +6,15 @@ GROUP = "milestone2"
 COIN = "odd:titanium_coin"
 
 QUESTS = [
-    gate("ev_hull", "EV Machine Hull", 0, 1.5, item("gtceu:ev_machine_hull"),
+    gate("ev_hull", "EV Machine Hull", 0, 0, item("gtceu:ev_machine_hull"),
          after=["hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"],
          text=["Extreme Voltage starts with an EV machine hull. Make it after the HV ore factory and EV casing "
                "line so the tungsten supply is ready for the machines ahead."]),
-    quest("ev_motor", "EV Electric Motor", 1.5, 2.75, item("gtceu:ev_electric_motor", 2),
+    quest("ev_motor", "EV Electric Motor", 1, 7.75, item("gtceu:ev_electric_motor", 2),
           after=["ev_hull"],
           text=["The EV motor is the moving part in the tier's first large machine. Build a pair before "
                 "you assemble the void miner."]),
-    gate("ev_mechanism", "EV Mechanism", 3, 4.5, item("odd:ev_mechanism", 4),
+    gate("ev_mechanism", "EV Mechanism", 2.5, 4.75, item("odd:ev_mechanism", 4),
          after=["ev_motor"],
          text=["Every EV robot arm and conveyor module takes an EV mechanism. Start with a titanium plate: "
                "deployers add a small titanium gear, a small platinum spring and a platinum cable, then a "
@@ -22,7 +22,7 @@ QUESTS = [
                "For a steady line, feed plates to the first deployer with a pattern provider. Let a belt return "
                "the unfinished mechanism to that deployer until it has made four passes, then use a filtered "
                "funnel to take finished mechanisms off the belt."]),
-    gate("ev_casing", "EV Machine Casing", -1.75, 1.5, item("gtceu:ev_machine_casing", 4),
+    gate("ev_casing", "EV Machine Casing", -1.75, 0, item("gtceu:ev_machine_casing", 4),
          after=["hv/ore_factory", "steam/blaze_burner", "mv/mv_circuit_assembler", "mv/polyethylene",
                 "hv/plastic_board", "hv/hv_assembler", "hv/hv_mechanism"],
          text=["Four EV casings take 32 titanium plates and four filled casing cores. Make each core by mixing "
@@ -32,18 +32,18 @@ QUESTS = [
                "Feed the finished cores and titanium plates into the 8x8 mechanical crafter array, and belt the "
                "four casings away. Use a pattern provider or belts for both ingredients and keep the burner "
                "supplied with blaze cake so the mixer and spout can make cores for repeated batches."]),
-    gate("void_miner", "Tier-One Void Miner", 3, 1.5,
+    gate("void_miner", "Tier-One Void Miner", 1.75, 2,
          [item("gtceu:raw_tungstate"), item("gtceu:platinum_group_sludge_dust")],
          after=["ev_hull", "ev_motor"],
          text=["The tier-one void miner runs without an ore vein. It supplies tungsten and platinum-group "
                "sludge. Feed the sludge to the chemical reactor for iridium, osmium and platinum.",
                "Use EV power and keep the output buses clear so the miner can keep producing."]),
-    quest("platinum_group_sludge", "Platinum-Group Sludge", 4.75, 1.5,
+    quest("platinum_group_sludge", "Platinum-Group Sludge", 3.25, 2.75,
           [item("gtceu:raw_platinum", 4), item("gtceu:iridium_dust", 2), item("gtceu:osmium_dust", 2)],
           after=["void_miner"],
           text=["A chemical reactor combines four platinum-group sludge dust with sulfuric acid to recover "
                 "platinum, iridium and osmium. This route works in a void world without natural ore veins."]),
-    quest("terrasteel", "Terrasteel for the EV Line", 1.5, 6.5, item("botania:terrasteel_ingot", 2),
+    quest("terrasteel", "Terrasteel for the EV Line", 4.5, 1.5, item("botania:terrasteel_ingot", 2),
           after=["ev_hull", "botania/runic_altar", "botania/rune_turtle"],
           text=["The Terrestrial Agglomeration Plate makes Terrasteel with mana. Stage the ingredients shown by the "
                 "recipe viewer on the plate and drop them with an Open Crate. Keep a buffer pool beside the plate's "
@@ -51,7 +51,7 @@ QUESTS = [
                 "ingredients are staged.",
                 "A Hopperhock beside the plate collects the finished ingots. The plate's spreader keeps delivering "
                 "mana while the Hopperhock handles collection."]),
-    quest("imbued_slates", "Supply the Tier-Three Altar", -1.5, 6.5,
+    quest("imbued_slates", "Supply the Tier-Three Altar", 4.5, 3.25,
           item("bloodmagic:infusedslate", 4),
           after=["blood/third_tier", "blood/well"],
           optional=True,
@@ -60,21 +60,18 @@ QUESTS = [
                 "Use a hopper or filtered item pipes to feed one stone at a time, then filter imbued slates from "
                 "the altar into a chest. Keep the input and output routes separate so finished slates do not cycle "
                 "back into the altar."]),
-    gate("epoxy_board", "Epoxy Circuit Board", 3.5, 7.5, item("gtceu:epoxy_circuit_board", 2),
+    gate("epoxy_board", "Epoxy Circuit Board", 6, 3.75, item("gtceu:epoxy_circuit_board", 2),
          after=["terrasteel", "imbued_slates", "hv/plastic_board", "ev_motor", "ev_mechanism"],
-         hide_lines=True,
          text=["One imbued slate presses two bare epoxy boards in the assembler. Etching each bare board into a "
                "printed board takes silver foil, glass wool and etchant, but no second slate."]),
-    gate("printed_epoxy_board", "Print the Epoxy Boards", 4.5, 9,
+    gate("printed_epoxy_board", "Print the Epoxy Boards", 7.75, 2.75,
          item("gtceu:epoxy_printed_circuit_board", 2),
          after=["epoxy_board"],
-         hide_lines=True,
          text=["Etch the slate-fed bare boards with silver foil, glass wool and etchant. This step makes the printed "
                "boards needed for EV emitters and sensors and does not use another slate."]),
-    quest("emitters_and_sensors", "EV Emitters and Sensors", 5.5, 10.5,
+    quest("emitters_and_sensors", "EV Emitters and Sensors", 12.25, 2,
           [item("gtceu:ev_emitter"), item("gtceu:ev_sensor")],
           after=["ev_hull", "ev_motor", "terrasteel", "printed_epoxy_board"],
-          hide_lines=True,
           text=["Every EV emitter and sensor takes Terrasteel from the Terrestrial Agglomeration Plate. Make the "
                 "epoxy printed boards from the slate-fed bare boards first, then use the recipe viewer to build "
                 "both parts. Keep the plate's buffered mana supply and the altar's slate line running for batches."]),

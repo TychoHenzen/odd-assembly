@@ -18,8 +18,8 @@
 			subtitle: "The first line you cannot skip"
 			tasks: [{ count: 8L, id: "76FC5937AE4B61FA", item: "gtceu:vacuum_tube", type: "item" }]
 			title: "Vacuum Tubes"
-			x: 4.5d
-			y: 14.0d
+			x: 3.25d
+			y: 10.75d
 		}
 		{
 			dependencies: ["6F0DFA5E2D54B552"]
@@ -31,8 +31,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "549EB1D98DBA2358", type: "checkmark" } { count: 64L, id: "741B96006B2263D9", item: "gtceu:vacuum_tube", type: "item" }]
 			title: "Tubes by the Hundred"
-			x: 4.5d
-			y: 16.0d
+			x: 3.25d
+			y: 12.25d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -43,7 +43,7 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "6C5E5223F751F4A3", item: "allthecompressed:dirt_2x", type: "item" }]
 			title: "Two Blocks of Soil"
-			x: 1.5d
+			x: 0.75d
 			y: -2.0d
 		}
 		{
@@ -55,8 +55,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "687AE7ACA669CC6A", item: "odd:crystal_bed", type: "item" }]
 			title: "Something to Grow On"
-			x: 1.5d
-			y: 0.25d
+			x: 0.75d
+			y: -0.25d
 		}
 		{
 			dependencies: ["754850A8A2898560"]
@@ -66,8 +66,8 @@
 			subtitle: "Drip. Drip."
 			tasks: [{ count: 8L, id: "7CB777838823DBD4", item: "odd:silicon_seed", type: "item" }]
 			title: "Silicon Seeds"
-			x: 1.5d
-			y: 2.0d
+			x: 0.75d
+			y: 1.25d
 		}
 		{
 			dependencies: ["40443E589CE90B5E" "252F0A1CC0101B8D"]
@@ -79,8 +79,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "5B7878B63504E48F", type: "checkmark" } { count: 16L, id: "55AC573F6C1C6A2F", item: "odd:silicon_seed", type: "item" }]
 			title: "The Crystal Cave"
-			x: 3.0d
-			y: 4.0d
+			x: 1.25d
+			y: 2.75d
 		}
 		{
 			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7" "3395914A9B6A76D6"]
@@ -89,8 +89,8 @@
 			rewards: [{ count: 5, id: "53768184308389C3", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3FFB0216490D88E1", item: "gtceu:silicon_boule", type: "item" } { count: 16L, id: "21BCDB60D364ABC7", item: "gtceu:silicon_wafer", type: "item" }]
 			title: "The Boule"
-			x: 0.75d
-			y: 4.0d
+			x: 0.0d
+			y: 3.25d
 		}
 		{
 			dependencies: ["19372318AE35A161" "6D61973EBE95925A"]
@@ -99,8 +99,8 @@
 			rewards: [{ count: 7, id: "25183A8E090142E2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "01E7AF50B96FF46C", item: "odd:photoresist_bucket", type: "item" }]
 			title: "Photoresist"
-			x: 1.5d
-			y: 8.0d
+			x: 0.75d
+			y: 6.0d
 		}
 		{
 			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
@@ -111,8 +111,8 @@
 			shape: "diamond"
 			tasks: [{ count: 8L, id: "3AE293919C117E20", item: "odd:resist_wafer", type: "item" }]
 			title: "Dip Them"
-			x: 4.5d
-			y: 10.0d
+			x: 2.75d
+			y: 7.5d
 		}
 		{
 			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
@@ -124,7 +124,7 @@
 			tasks: [{ id: "4AC635971F558D68", item: "create:spout", type: "item" } { count: 8L, id: "19E3708E7A6ECE6C", item: "odd:resist_wafer", type: "item" }]
 			title: "Pour It On"
 			x: 0.0d
-			y: 10.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["5BCC5BAF55E8EB7D" "5F6A5BF7E9DF8E91"]
@@ -137,8 +137,8 @@
 			subtitle: "Let there be light"
 			tasks: [{ count: 8L, id: "2763A0DAB00BC056", item: "odd:developed_wafer", type: "item" }]
 			title: "Developed Wafers"
-			x: 0.75d
-			y: 12.0d
+			x: 0.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["38C380486D2C79A1"]
@@ -151,7 +151,7 @@
 			tasks: [{ id: "5AB00D53F801B0FE", type: "checkmark" } { count: 32L, id: "16800D56B633D7C7", item: "odd:developed_wafer", type: "item" }]
 			title: "Lithography"
 			x: 0.0d
-			y: 14.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["38C380486D2C79A1" "50B9FBFE10B36CAA" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
@@ -162,8 +162,8 @@
 			size: 1.5d
 			tasks: [{ id: "233C0E56E442793C", item: "gtceu:mv_laser_engraver", type: "item" }]
 			title: "Laser Engraver"
-			x: 2.25d
-			y: 14.0d
+			x: 1.5d
+			y: 10.75d
 		}
 		{
 			dependencies: ["2B4259BC6FA98434"]
@@ -172,8 +172,8 @@
 			rewards: [{ count: 2, id: "747C4812C3D15CA2", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "7FAA690FE964783D", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "591CEC5078CF67AA", item: "gtceu:ilc_chip", type: "item" } { count: 4L, id: "731BA0894AAF7F3B", item: "gtceu:ram_chip", type: "item" }]
 			title: "Your First Chips"
-			x: 2.25d
-			y: 16.0d
+			x: 1.5d
+			y: 12.25d
 		}
 		{
 			dependencies: ["1E11603893D736DF" "62A2532A310B1993" "094BF50B397569E0" "221C0EA82BB617C3"]
@@ -184,8 +184,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "6996EA7FBA9E5CCF", item: "odd:doped_junction", type: "item" }]
 			title: "Doped Junctions"
-			x: 3.75d
-			y: 2.0d
+			x: 3.25d
+			y: 1.25d
 		}
 		{
 			dependencies: ["43A2258819332165"]
@@ -194,8 +194,8 @@
 			rewards: [{ count: 6, id: "43385AB42F67CECB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "63D0139BCB000B73", item: "gtceu:diode", type: "item" }]
 			title: "Diodes"
-			x: 4.5d
-			y: 4.0d
+			x: 3.25d
+			y: 2.75d
 		}
 		{
 			dependencies: ["17716B4C4DF926BC"]
@@ -207,8 +207,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "3258331F5C98D51D", type: "checkmark" } { count: 32L, id: "12FE1351D6BA41C3", item: "odd:doped_junction", type: "item" }]
 			title: "Mana on Tap"
-			x: 4.5d
-			y: 6.0d
+			x: 3.25d
+			y: 4.25d
 		}
 	]
 	title: "Crystals, Light and Chips"

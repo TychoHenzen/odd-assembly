@@ -56,7 +56,7 @@ def quest(key, title, x, y, tasks, text=(), after=(), rewards=(), icon=None,
     out of sight until its dependencies are done. An optional quest does not count for the
     completion of its chapter. choice lists rewards of which the player picks one.
     hide_lines=True leaves out the lines to the quests before it until the player points at the
-    quest. Use it only where those lines cannot be drawn without crossing others.
+    quest. Use it only with a verified topology or direction obstruction.
 
     The key and the order of tasks and rewards decide the IDs, which hold every
     player's progress. Keep keys as they are, and add new tasks at the end.
