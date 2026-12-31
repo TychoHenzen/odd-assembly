@@ -95,7 +95,8 @@ def recipe(field):
         "type": "compactcrafting:miniaturization",
         "recipeSize": len(field["layers"][0]),
         "craftingTime": field["ticks"],
-        "layers": [{"type": "compactcrafting:mixed", "pattern": [list(row) for row in layer]}
+        "layers": [{"type": "compactcrafting:mixed",
+                    "pattern": [[layer[z][x] for z in range(len(layer))] for x in range(len(layer[0]))]}
                    for layer in field["layers"]],
         "components": {mark: {"type": "compactcrafting:block", "block": block}
                        for mark, block in field["blocks"].items()},

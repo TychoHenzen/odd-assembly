@@ -1816,6 +1816,12 @@ class FieldTest(unittest.TestCase):
         self.assertEqual(recipe["recipeSize"], 5)
         self.assertEqual(len(recipe["layers"]), 5)
 
+    def test_compact_crafting_patterns_transpose_the_turtle_layer_axes(self):
+        field = gen_fields.FIELDS["ev_motor_core"]
+        recipe = json.loads(gen_fields.recipe(field))
+        expected = [[field["layers"][0][z][x] for z in range(5)] for x in range(5)]
+        self.assertEqual(recipe["layers"][0]["pattern"], [list(row) for row in expected])
+
 
 # What the four shop pages sold before the pages of #21 were completed, from the shop.py of that time.
 SOLD_BEFORE = {
