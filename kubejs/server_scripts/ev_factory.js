@@ -29,8 +29,11 @@
       return
     }
     var controller = ownership.ownedController(machine)
-    if (controller) observeController(team, machine, controller)
-    else tracked.delete(team)
+    if (!controller) {
+      tracked.delete(team)
+      return
+    }
+    observeController(team, machine, controller)
   }
 
   function observeController(team, machine, controller) {
