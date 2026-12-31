@@ -95,7 +95,9 @@ def recipe(field):
         "type": "compactcrafting:miniaturization",
         "recipeSize": len(field["layers"][0]),
         "craftingTime": field["ticks"],
-        "layers": [{"type": "compactcrafting:mixed", "pattern": [list(row) for row in layer]}
+        # CompactCrafting 4.0.6 treats the outer pattern index as X, inner as Z.
+        # The shared authored/turtle representation has rows Z, columns X.
+        "layers": [{"type": "compactcrafting:mixed", "pattern": [list(column) for column in zip(*layer)]}
                    for layer in field["layers"]],
         "components": {mark: {"type": "compactcrafting:block", "block": block}
                        for mark, block in field["blocks"].items()},

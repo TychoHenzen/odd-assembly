@@ -47,6 +47,7 @@ from quest_data import check, command, fluid, gate, item, quest, reward  # noqa:
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_parts import HvPartsTest  # noqa: E402, F401
 from test_fixture_placement import FixturePlacementTest  # noqa: E402, F401
+from test_field_orientation import FieldOrientationTest  # noqa: E402, F401
 from test_ev_controllers import EvControllersTest  # noqa: E402, F401
 from test_ev_parts import EvPartsTest  # noqa: E402, F401
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
