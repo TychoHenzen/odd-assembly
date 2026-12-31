@@ -35,7 +35,8 @@ global.oddEvDiagnostic = (() => {
   function nativeMatch(mRecipe, mHandler, mStage) {
     var mCraft = craft(), mMismatch = []
     var ingredients = mCraft.call(mRecipe, ['getIngredients', 'm_7527_'], [])
-    mCraft.require(ingredients.size() === 49, 'Live recipe input count is not 49')
+    mCraft.require(ingredients.size() === 49,
+      'Live recipe input count is not 49')
     for (var mi = 0; mi < 49; ++mi) {
       if (!ingredients.get(mi).test(mHandler.getStackInSlot(mi))) {
         mMismatch.push(mi)
