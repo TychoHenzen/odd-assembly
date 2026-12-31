@@ -61,3 +61,15 @@ class HvPartsTest(unittest.TestCase):
         self.assertIn("mechanism('hv', 'stainless_steel', 'steel', 'gold', 3)", create)
         self.assertNotIn("gtceu:hv_machine_hull", "\n".join(
             line for line in (botania + create).splitlines() if "event.remove" in line))
+
+    def test_ev_emitters_and_sensors_require_terrasteel(self):
+        with open(os.path.join(os.path.dirname(HERE), "kubejs", "server_scripts", "botania_ev.js"),
+                  encoding="utf-8") as file:
+            script = file.read()
+        for part in ("emitter", "sensor"):
+            output = f"gtceu:ev_{part}"
+            self.assertIn(f"event.remove({{ output: '{output}' }})", script)
+            recipe_start = script.index(f"gtceu.assembler('odd:ev_{part}')")
+            recipe_end = script.index(".itemOutputs", recipe_start)
+            recipe = script[recipe_start:recipe_end]
+            self.assertIn("'botania:terrasteel_ingot'", recipe)

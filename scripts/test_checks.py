@@ -35,6 +35,8 @@ from checks.adapter import Context  # noqa: E402
 from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
 from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
 from checks import stations, waits  # noqa: E402
+from checks import pack as pack_checks  # noqa: E402
+from checks import pack_display  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -44,6 +46,7 @@ from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_parts import HvPartsTest  # noqa: E402, F401
+from test_ev_parts import EvPartsTest  # noqa: E402, F401
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_plastic_etching import PlasticEtchingTest  # noqa: E402, F401
@@ -1166,6 +1169,29 @@ PIECES_WITHOUT_MESH = ("the quest 1. One / Iron Pieces cannot be done without a:
                        "asks for, and it does not come after that quest")
 
 
+def gate_test_recipe(recipe_id, input_item, output_item):
+    return {
+        "id": recipe_id,
+        "json": {
+            "inputs": {"item": [{"content": {"ingredient": {"item": input_item}}}]},
+            "outputs": {"item": [{"content": {"ingredient": {"item": output_item}}}]}
+        }
+    }
+
+
+def gate_test_pack():
+    recipes = [
+        gate_test_recipe("gtceu:chemical_reactor/plastic_printed_circuit_board",
+                         "gtceu:plastic_circuit_board", "gtceu:plastic_printed_circuit_board"),
+        gate_test_recipe("gtceu:assembler/epoxy_board", "bloodmagic:infusedslate", "gtceu:epoxy_circuit_board"),
+        gate_test_recipe("gtceu:chemical_reactor/epoxy_printed_circuit_board",
+                         "gtceu:epoxy_circuit_board", "gtceu:epoxy_printed_circuit_board")
+    ]
+    recipes.extend(gate_test_recipe(f"gtceu:assembler/ev_{part}", "botania:terrasteel_ingot",
+                                    f"gtceu:ev_{part}") for part in ("emitter", "sensor"))
+    return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)
+
+
 class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
@@ -1547,25 +1573,18 @@ class GateTest(unittest.TestCase):
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
         forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
-        pack = types.SimpleNamespace(
-            items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
-            recipes=[{
-                "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
-                "json": {
-                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_circuit_board"}}}]},
-                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
-                }
-            }])
+        pack = gate_test_pack()
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "field_core_problems": mock.Mock(return_value=[]),
-                 "station_findings": mock.Mock(return_value=({}, list(forms))),
-                 "machine_gate_items": mock.Mock(return_value=machine_gates or {}),
-                 "read_allowlist": mock.Mock(return_value={})}
+                 "field_core_problems": mock.Mock(return_value=[])}
         printed = io.StringIO()
-        with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
+        with mock.patch.multiple(pack_checks, **stubs), \
+                mock.patch.object(pack_display, "machine_gate_items", return_value=machine_gates or {}), \
+                mock.patch.multiple(check_pack, station_findings=mock.Mock(return_value=({}, list(forms))),
+                                    read_allowlist=mock.Mock(return_value={})), \
+                mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
                 return check_pack.check(pack, reach), printed.getvalue()
 
@@ -1897,9 +1916,9 @@ class ShopTest(unittest.TestCase):
         modules, _, _ = self.real_shop()
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
-        self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
-                         [True, True, True, True, True, True])
-        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], [])
+        self.assertEqual(sum(shown for _, _, shown in layout.same_chapter_lines("ev", chapter)), 7)
+        self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]],
+                         ["epoxy_board", "printed_epoxy_board", "emitters_and_sensors"])
         self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):

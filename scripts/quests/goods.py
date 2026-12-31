@@ -51,6 +51,8 @@ KEPT_OUT = [(re.compile(pattern), reason) for pattern, reason in (
      "it is feedstock for the EV chemical process, so selling it would bypass the void miner"),
     (r"gtceu:ev_electric_motor",
      "it is a bulk gate part for the EV void miner, so the shop must not replace its production"),
+    (r"gtceu:ev_(?:emitter|sensor)",
+     "it takes Terrasteel and an epoxy printed board, so buying it would skip EV progression crafts"),
 )]
 
 
