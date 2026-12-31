@@ -2,7 +2,7 @@
 from test_checks_shared import ENDLESS, Rule, Slot, Solver, need, unittest
 
 
-class SolverTestPart1(unittest.TestCase):
+class SolverTest(unittest.TestCase):
     def test_finite_supply_limits_what_it_can_make(self):
         rules = [
             Rule("wall", [Slot(("rock",), 4, True)], [("wall", 1)]),

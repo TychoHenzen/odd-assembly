@@ -58,7 +58,7 @@ class FormQuestTest(unittest.TestCase):
     def test_only_proven_hidden_targets_and_visible_ae2_storage_progression(self):
         mv = importlib.import_module("chapters.mv")
         hidden = {entry["key"] for entry in mv.QUESTS if entry["hide_lines"]}
-        self.assertEqual(hidden, {"gasket", "mv_chem", "mv_power", "plunger"})
+        self.assertEqual(hidden, {"mv_chem", "mv_power", "pyrolyse_oven"})
         for key in ("cell_1k", "cell_4k", "cell_16k"):
             self.assertFalse(self.quest_of("ae2", key)["hide_lines"], key)
 

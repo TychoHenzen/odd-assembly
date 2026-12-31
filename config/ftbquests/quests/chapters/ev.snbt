@@ -18,7 +18,7 @@
 			tasks: [{ id: "5A21D4686C28934C", item: "gtceu:ev_machine_hull", type: "item" }]
 			title: "EV Machine Hull"
 			x: 0.0d
-			y: 1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["516C151CB81E4F57"]
@@ -27,8 +27,8 @@
 			rewards: [{ count: 3, id: "360DCD21FE404874", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "343CAE373D0644F5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2E9E5AD2F60B8BD9", item: "gtceu:ev_electric_motor", type: "item" }]
 			title: "EV Electric Motor"
-			x: 1.5d
-			y: 2.75d
+			x: 1.0d
+			y: 7.75d
 		}
 		{
 			dependencies: ["729075698835D43F"]
@@ -39,8 +39,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "32156EF52A68CA97", item: "odd:ev_mechanism", type: "item" }]
 			title: "EV Mechanism"
-			x: 3.0d
-			y: 4.5d
+			x: 2.5d
+			y: 4.75d
 		}
 		{
 			dependencies: ["156BEEF18DB127EA" "4C2591E6F904E16D" "12CBFD035B785BA3" "53F9B1F2A490070D" "1C3EEF27B35FBA08" "00823EB9D6991B7F" "3E5AB71FA5DB5760"]
@@ -52,7 +52,7 @@
 			tasks: [{ count: 4L, id: "16308F3BC040C3E4", item: "gtceu:ev_machine_casing", type: "item" }]
 			title: "EV Machine Casing"
 			x: -1.75d
-			y: 1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "729075698835D43F"]
@@ -63,8 +63,8 @@
 			size: 1.5d
 			tasks: [{ id: "16688D614966CA10", item: "gtceu:raw_tungstate", type: "item" } { id: "50E70581683DF1D4", item: "gtceu:platinum_group_sludge_dust", type: "item" }]
 			title: "Tier-One Void Miner"
-			x: 3.0d
-			y: 1.5d
+			x: 1.75d
+			y: 2.0d
 		}
 		{
 			dependencies: ["72838FBE14CE6AC0"]
@@ -73,8 +73,63 @@
 			rewards: [{ id: "14DFFE98B316F728", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "0E2D13C74BBDE10B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "006DD9C0BEEB9F73", item: "gtceu:raw_platinum", type: "item" } { count: 2L, id: "1F1CBE1A757887E9", item: "gtceu:iridium_dust", type: "item" } { count: 2L, id: "7948938EB8C41427", item: "gtceu:osmium_dust", type: "item" }]
 			title: "Platinum-Group Sludge"
-			x: 4.75d
+			x: 3.25d
+			y: 2.75d
+		}
+		{
+			dependencies: ["516C151CB81E4F57" "2EEDF4E48BE441BF" "6130F0CE0D0BD231"]
+			description: ["The Terrestrial Agglomeration Plate makes Terrasteel with mana. Stage the ingredients shown by the recipe viewer on the plate and drop them with an Open Crate. Keep a buffer pool beside the plate's dedicated spreader, and aim another spreader from the flower line at the pool so it refills while ingredients are staged." "" "A Hopperhock beside the plate collects the finished ingots. The plate's spreader keeps delivering mana while the Hopperhock handles collection."]
+			id: "3C1A32E7099CA5A2"
+			rewards: [{ count: 5, id: "14C733C15C76395A", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "720BC92EEBA0EAE6", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 2L, id: "0C1B2AB35AC6C353", item: "botania:terrasteel_ingot", type: "item" }]
+			title: "Terrasteel for the EV Line"
+			x: 4.5d
 			y: 1.5d
+		}
+		{
+			dependencies: ["62144FA904A77786" "4AB09AF0704A9802"]
+			description: ["A tier-three blood altar makes imbued slates. The Well of Suffering supplies life essence while you work, so keep its ritual running and the altar supplied with stone." "" "Use a hopper or filtered item pipes to feed one stone at a time, then filter imbued slates from the altar into a chest. Keep the input and output routes separate so finished slates do not cycle back into the altar."]
+			id: "5A8E8EF129ECC5D6"
+			optional: true
+			rewards: [{ count: 3, id: "59344F7F7270A7B5", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			tasks: [{ count: 4L, id: "502499DFEEDBCAF9", item: "bloodmagic:infusedslate", type: "item" }]
+			title: "Supply the Tier-Three Altar"
+			x: 4.5d
+			y: 3.25d
+		}
+		{
+			dependencies: ["3C1A32E7099CA5A2" "5A8E8EF129ECC5D6" "1C3EEF27B35FBA08" "729075698835D43F" "6D2A0AE2964DCF93"]
+			description: ["One imbued slate presses two bare epoxy boards in the assembler. Etching each bare board into a printed board takes silver foil, glass wool and etchant, but no second slate."]
+			id: "206D513E2C9FF645"
+			rewards: [{ count: 7, id: "0D258064E2FA0A77", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "1A6B900454A37530", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "2CAF8E80847651BC", item: "gtceu:epoxy_circuit_board", type: "item" }]
+			title: "Epoxy Circuit Board"
+			x: 6.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["206D513E2C9FF645"]
+			description: ["Etch the slate-fed bare boards with silver foil, glass wool and etchant. This step makes the printed boards needed for EV emitters and sensors and does not use another slate."]
+			id: "1894DACF9AE0D9CA"
+			rewards: [{ count: 8, id: "27898D9D74C81ACF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "02618D01A0619009", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "04B874BC4C536DB1", item: "gtceu:epoxy_printed_circuit_board", type: "item" }]
+			title: "Print the Epoxy Boards"
+			x: 7.75d
+			y: 2.75d
+		}
+		{
+			dependencies: ["516C151CB81E4F57" "729075698835D43F" "3C1A32E7099CA5A2" "1894DACF9AE0D9CA"]
+			description: ["Every EV emitter and sensor takes Terrasteel from the Terrestrial Agglomeration Plate. Make the epoxy printed boards from the slate-fed bare boards first, then use the recipe viewer to build both parts. Keep the plate's buffered mana supply and the altar's slate line running for batches."]
+			id: "20CD1240A27C0108"
+			rewards: [{ id: "6522D1AF8038BB32", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 2, id: "0102499653F56312", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
+			tasks: [{ id: "42536F190CDD8AD2", item: "gtceu:ev_emitter", type: "item" } { id: "47B76438608635C5", item: "gtceu:ev_sensor", type: "item" }]
+			title: "EV Emitters and Sensors"
+			x: 12.25d
+			y: 2.0d
 		}
 	]
 	title: "8. Extreme Voltage"

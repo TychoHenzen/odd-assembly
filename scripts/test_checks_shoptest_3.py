@@ -88,7 +88,8 @@ class ShopTestPart3(ShopTestFixture, unittest.TestCase):
         modules, _, _ = self.real_shop()
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
-        self.assertEqual([shown for _, _, shown in layout.same_chapter_lines("ev", chapter)],
-                         [True, True, True, True, True, True])
+        lines = layout.same_chapter_lines("ev", chapter)
+        self.assertEqual(len(lines), 16)
+        self.assertTrue(all(shown for _, _, shown in lines))
         self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]], [])
-        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
+        self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS) - min(entry["x"] for entry in chapter.QUESTS), 14)

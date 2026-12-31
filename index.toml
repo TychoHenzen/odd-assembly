@@ -42,7 +42,7 @@ hash = "1fee90c49df8f94c4cc214f5bdc9c7d7a8476033a7c5b96b911539bc48d8d96f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
-hash = "1745164dcd8df4fc2ea0e0c4d74dd04dc164f47435eb0f1cac197fb06320ef21"
+hash = "6e6f063864586beb1eacdc246d49dac62ea1e4bedd6d1abf6aaa349e8f2db893"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -78,7 +78,7 @@ hash = "f9eb36e8562638fb5410ad5b003996676115806b32a9b26cd3b490d941bed072"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "8531d5f6a285f25a403793c581d61821806c559905532de3f3ba00a37f4783a6"
+hash = "b8bef3f726fb8ca8337d281629db8be6be9f8f3bb2be6b941dd8c4070c1747b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -481,8 +481,16 @@ file = "kubejs/server_scripts/blood_magic.js"
 hash = "23e9625fbf80797a01f27213b727dbd7b3ad2c98c8bbe79a8c976d6142d6921e"
 
 [[files]]
+file = "kubejs/server_scripts/blood_magic_ev.js"
+hash = "e15dfd35453541a88b123593af8254b5f906ce551c395ce3e30368e9d4af3ec5"
+
+[[files]]
 file = "kubejs/server_scripts/botania.js"
 hash = "fbb21da2a3114bcc0e9050b0188962c9ab1aeea97608b4f3863ec279ec1eb2e6"
+
+[[files]]
+file = "kubejs/server_scripts/botania_ev.js"
+hash = "0643d22c78dd26558da73d1325232024458f3af57a6ce98f3b8dd5001fc15e3d"
 
 [[files]]
 file = "kubejs/server_scripts/chisel.js"

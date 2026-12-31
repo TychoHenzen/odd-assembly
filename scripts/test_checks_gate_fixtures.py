@@ -1,0 +1,25 @@
+"""Fixtures for pack gate smoke tests."""
+import types
+
+
+def gate_test_recipe(recipe_id, input_item, output_item):
+    return {
+        "id": recipe_id,
+        "json": {
+            "inputs": {"item": [{"content": {"ingredient": {"item": input_item}}}]},
+            "outputs": {"item": [{"content": {"ingredient": {"item": output_item}}}]}
+        }
+    }
+
+
+def gate_test_pack():
+    recipes = [
+        gate_test_recipe("gtceu:chemical_reactor/plastic_printed_circuit_board",
+                         "gtceu:plastic_circuit_board", "gtceu:plastic_printed_circuit_board"),
+        gate_test_recipe("gtceu:assembler/epoxy_board", "bloodmagic:infusedslate", "gtceu:epoxy_circuit_board"),
+        gate_test_recipe("gtceu:chemical_reactor/epoxy_printed_circuit_board",
+                         "gtceu:epoxy_circuit_board", "gtceu:epoxy_printed_circuit_board")
+    ]
+    recipes.extend(gate_test_recipe(f"gtceu:assembler/ev_{part}", "botania:terrasteel_ingot",
+                                    f"gtceu:ev_{part}") for part in ("emitter", "sensor"))
+    return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)

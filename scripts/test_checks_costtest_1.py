@@ -2,7 +2,7 @@
 from test_checks_shared import costs, exports, json, need, unittest
 
 
-class CostTestPart1(unittest.TestCase):
+class CostTest(unittest.TestCase):
     def test_takes_the_cheapest_recipe(self):
         priced = [
             ("dear", 0, [need("a:ore", amount=3)], "a:plate", 1),

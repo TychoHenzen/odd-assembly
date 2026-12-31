@@ -6,7 +6,7 @@ from test_checks_shared import COINS, HERE, Prices, mock, types, unittest
 from test_checks_support_pricetest import PriceTestFixture
 
 
-class PriceTestPart1(PriceTestFixture, unittest.TestCase):
+class PriceTest(PriceTestFixture, unittest.TestCase):
     def test_a_price_is_one_and_a_half_times_the_value_rounded_up(self):
         self.assertEqual(self.prices.price("a:gem", 1), [("a:middle", 1), ("a:small", 1)])
         self.assertEqual(self.prices.price("a:hull", 1), [("a:big", 1), ("a:middle", 6)])

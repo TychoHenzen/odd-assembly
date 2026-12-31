@@ -2,6 +2,8 @@
 from test_checks_shared import ENDLESS, HERE, Solver, book, book_entry, check_pack, collections, contextlib
 from test_checks_shared import io, mock, needs, os, quest, questbook, re, read_quests, rule, server_scripts
 from test_checks_shared import shop, types
+from checks import pack as pack_checks, pack_display
+from test_checks_gate_fixtures import gate_test_pack
 
 
 class GateTestFixture:
@@ -35,25 +37,18 @@ class GateTestFixture:
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
         forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
-        pack = types.SimpleNamespace(
-            items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
-            recipes=[{
-                "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
-                "json": {
-                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_circuit_board"}}}]},
-                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
-                }
-            }])
+        pack = gate_test_pack()
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "field_core_problems": mock.Mock(return_value=[]),
-                 "station_findings": mock.Mock(return_value=({}, list(forms))),
-                 "machine_gate_items": mock.Mock(return_value=machine_gates or {}),
-                 "read_allowlist": mock.Mock(return_value={})}
+                 "field_core_problems": mock.Mock(return_value=[])}
         printed = io.StringIO()
-        with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
+        with mock.patch.multiple(pack_checks, **stubs), \
+                mock.patch.object(pack_display, "machine_gate_items", return_value=machine_gates or {}), \
+                mock.patch.multiple(check_pack, station_findings=mock.Mock(return_value=({}, list(forms))),
+                                    read_allowlist=mock.Mock(return_value={})), \
+                mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
                 return check_pack.check(pack, reach), printed.getvalue()
 
