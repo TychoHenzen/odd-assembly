@@ -132,7 +132,7 @@ def chisel_site(sites, x, z):
 
 
 def fields(sites):
-    placement.clear(sites, 4032, FIELDS_LAST_X, 96, 106, 97)
+    placement.clear(sites, (4032, FIELDS_LAST_X), (96, 106, 97))
     for index, name in enumerate(FIELD_NAMES):
         field_site(sites, 4040 + 16 * index, 4008, name, batches={"ev_motor_core": 2}.get(name, 1))
 
@@ -222,7 +222,7 @@ def ae2_sites(sites, x, z):
 
 
 def world(sites):
-    placement.clear(sites, 4032, 4095, 98, 112, 99)
+    placement.clear(sites, (4032, 4095), (98, 112, 99))
     sites.add("gamerule randomTickSpeed 200",
               "gamerule doDaylightCycle false", "time set midnight", "weather clear")
     fire = "minecraft:campfire[lit=true]"

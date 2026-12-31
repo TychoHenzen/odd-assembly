@@ -65,13 +65,17 @@ class FixturePlacementTest(unittest.TestCase):
         for line in actual_lines(files):
             coordinates = points(line)
             self.assertTrue(all(map(starter, coordinates)), line)
-            if line.startswith("fill "):
-                self.assertEqual(len(coordinates), 2, line)
-                volume = math.prod(abs(a - b) + 1 for a, b in zip(*coordinates))
-                self.assertLessEqual(volume, 32768, line)
+            self.check_fill(line, coordinates)
         for entry in evidence["chests"] + evidence["ground"]:
             if not entry.get("inside"):
                 self.assertTrue(starter(tuple(map(float, entry["at"].split()))), entry)
+
+    def check_fill(self, line, coordinates):
+        if not line.startswith("fill "):
+            return
+        self.assertEqual(len(coordinates), 2, line)
+        volume = math.prod(abs(a - b) + 1 for a, b in zip(*coordinates))
+        self.assertLessEqual(volume, 32768, line)
 
     def test_fields_projectors_and_linked_proxies_share_each_center(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -79,14 +83,18 @@ class FixturePlacementTest(unittest.TestCase):
         self.assertEqual(len(evidence["turtles"]), 9)
         proxies = [line for line in files["build"].splitlines() if "with compactcrafting:match_proxy" in line]
         for index, name in enumerate(sites.FIELD_NAMES):
-            y = 101 + 12 * index
-            radius = len(sites.FIELDS[name]["layers"]) + 1
-            for x, z in ((8 - radius, 8), (8 + radius, 8), (8, 8 - radius), (8, 8 + radius)):
-                self.assertIn(f"setblock {x} {y} {z} compactcrafting:field_projector", files["build"])
-            self.assertIn(f"X:8,Y:{y},Z:8", proxies[index])
-            self.assertIn(f"setblock 8 {y + radius // 2 + 1} 8 computercraft:turtle_", files["build"])
+            self.check_field(files["build"], proxies[index], (index, name))
         self.assertIn({"item": "odd:ev_motor_core", "count": 4},
                       [want for chest in evidence["chests"] for want in chest["wants"]])
+
+    def check_field(self, build, proxy, index_and_name):
+        index, name = index_and_name
+        y = 101 + 12 * index
+        radius = len(sites.FIELDS[name]["layers"]) + 1
+        for x, z in ((8 - radius, 8), (8 + radius, 8), (8, 8 - radius), (8, 8 + radius)):
+            self.assertIn(f"setblock {x} {y} {z} compactcrafting:field_projector", build)
+        self.assertIn(f"X:8,Y:{y},Z:8", proxy)
+        self.assertIn(f"setblock 8 {y + radius // 2 + 1} 8 computercraft:turtle_", build)
 
     def test_cross_story_commands_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "crosses stories"):

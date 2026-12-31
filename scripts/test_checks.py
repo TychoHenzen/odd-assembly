@@ -99,10 +99,11 @@ def require_ev_field_batches(test, sites, built):
     test.assertIn(f"setblock {x} {y} {z - 6} compactcrafting:field_projector", commands)
     active = f"setblock {x + 6} {y} {z} compactcrafting:field_projector[facing=west,field=medium]"
     test.assertIn(active, commands)
-    turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
+    turtle = built.turtles[index]
+    test.assertEqual(turtle["jobs"], ["field ev_motor_core 2"])
     test.assertEqual(turtle["done"], "end field ev_motor_core 2")
-    chests = [sites.placement.chest("fields", chest) for chest in built.chests]
-    product = next(chest for chest in chests if chest["at"] == f"{x} {y + 4} {z - 1}")
+    product = sites.placement.chest("fields", built.chests[index])
+    test.assertEqual(product["at"], f"{x} {y + 4} {z - 1}")
     test.assertIn({"item": "odd:ev_motor_core", "count": 4}, product["wants"])
 
 

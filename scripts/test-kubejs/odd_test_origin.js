@@ -4,15 +4,18 @@ ServerEvents.commandRegistry(event => {
   const command = event.commands.literal('odd_test_origin')
     .requires(source => source.hasPermission(2)).executes(context => {
       const server = context.source.server, data = server.persistentData
-      const xKey = 'odd_spawn_boundary_center_x', zKey = 'odd_spawn_boundary_center_z'
-      if (data.contains(xKey) !== data.contains(zKey)) return 0
+      const xKey = 'odd_spawn_boundary_center_x'
+      const zKey = 'odd_spawn_boundary_center_z'
+      if (!!data.contains(xKey) !== !!data.contains(zKey)) return 0
       let x, z
       if (data.contains(xKey)) {
         x = data.getInt(xKey)
         z = data.getInt(zKey)
       } else {
-        const sky = Java.loadClass('de.melanx.skyblockbuilder.data.SkyblockSavedData')
-        const center = sky.get(server.overworld()).getSpawn().getIsland().getCenter()
+        const sky = Java.loadClass(
+          'de.melanx.skyblockbuilder.data.SkyblockSavedData')
+        const spawn = sky.get(server.overworld()).getSpawn()
+        const center = spawn.getIsland().getCenter()
         x = Math.floor(center.x / 16)
         z = Math.floor(center.z / 16)
       }

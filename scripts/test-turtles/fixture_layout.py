@@ -18,8 +18,9 @@ def story(group, x):
     return index
 
 
-def point(group, x, y, z):
+def point(group, coords):
     """Keep the relative position within a logical chunk; use its own Y story."""
+    x, y, z = coords
     start, _, offset, spacing = STORIES[group]
     index = story(group, x)
     at = float(x) - start - 16 * index, float(y) + offset + spacing * index, float(z) - 4000
@@ -35,8 +36,8 @@ def command(group, line):
     stories = {story(group, match[1]) for match in POINT.finditer(line)}
     if len(stories) > 1:
         raise ValueError(f"{group} fixture crosses stories: {line}")
-    line = POINT.sub(lambda match: " ".join(point(group, *match.groups())), line)
-    return PROXY.sub(lambda match: "X:{},Y:{},Z:{}".format(*point(group, *match.groups())), line)
+    line = POINT.sub(lambda match: " ".join(point(group, match.groups())), line)
+    return PROXY.sub(lambda match: "X:{},Y:{},Z:{}".format(*point(group, match.groups())), line)
 
 
 def commands(group, lines):
@@ -46,15 +47,17 @@ def commands(group, lines):
 def chest(group, entry):
     if entry["inside"]:
         return entry
-    return dict(entry, at=" ".join(point(group, *entry["at"].split())))
+    return dict(entry, at=" ".join(point(group, entry["at"].split())))
 
 
 def ground(group, entry):
-    return dict(entry, at=" ".join(point(group, *entry["at"].split())))
+    return dict(entry, at=" ".join(point(group, entry["at"].split())))
 
 
-def clear(sites, first, last, bottom, top, floor):
+def clear(sites, span, heights):
     """Clear each 16x16 story independently (also stays under vanilla fill limit)."""
+    first, last = span
+    bottom, top, floor = heights
     for x in range(first, last + 1, 16):
         sites.add(f"fill {x} {bottom} 4000 {x + 15} {top} 4015 minecraft:air",
                   f"fill {x} {floor} 4000 {x + 15} {floor} 4015 minecraft:stone")
@@ -66,6 +69,8 @@ def auxiliary(path):
     result = []
     for line in path.read_text().splitlines():
         match = POINT.search(line)
-        group = "world" if match and int(float(match[1])) >= 4032 else "basic"
+        group = "basic"
+        if match and int(float(match[1])) >= 4032:
+            group = "world"
         result.append(command(group, line))
     return "\n".join(result) + "\n"
