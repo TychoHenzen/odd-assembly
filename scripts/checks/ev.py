@@ -77,61 +77,6 @@ def ev_motor_core_problems(exports):
             for recipe in recipes if core not in recipe_item_names(recipe_data(recipe).get("inputs", {}))]
 
 
-def ev_network_recipe_problems(exports):
-    """Checks the four ME port crafts and the item/fluid titanium batch taught by the EV book."""
-    problems = []
-    ports = {
-        "gtceu:me_input_bus": ("gtceu:ev_input_bus", "gtceu:assembler/me_import_bus"),
-        "gtceu:me_output_bus": ("gtceu:ev_output_bus", "gtceu:assembler/me_export_bus"),
-        "gtceu:me_input_hatch": ("gtceu:ev_input_hatch", "gtceu:assembler/me_import_hatch"),
-        "gtceu:me_output_hatch": ("gtceu:ev_output_hatch", "gtceu:assembler/me_export_hatch"),
-    }
-    for output, (ev_port, recipe_id) in ports.items():
-        recipes = [recipe for recipe in exports.recipes if recipe["id"] == recipe_id]
-        if not recipes:
-            problems.append(f"no recipe makes {output} from its EV port")
-            continue
-        recipe = recipes[0]
-        inputs = recipe_item_names(recipe_data(recipe).get("inputs", {}).get("item", {}))
-        if output not in recipe_item_names(recipe_data(recipe).get("outputs", {})):
-            problems.append(f"the ME port recipe {recipe_id} does not make {output}")
-        if ev_port not in inputs:
-            problems.append(f"the ME port recipe {recipe_id} does not take {ev_port}")
-
-    recipes = [recipe for recipe in exports.recipes
-               if recipe["id"] == "gtceu:electric_blast_furnace/titanium_trifluoride_separation"]
-    if not recipes:
-        return problems + ["no titanium trifluoride recipe is available for the EV network batch"]
-    data = recipe_data(recipes[0])
-    item_inputs = recipe_item_names(data.get("inputs", {}).get("item", {}))
-    fluid_inputs = recipe_fluid_names(data.get("inputs", {}).get("fluid", {}))
-    item_outputs = recipe_item_names(data.get("outputs", {}).get("item", {}))
-    fluid_outputs = recipe_fluid_names(data.get("outputs", {}).get("fluid", {}))
-    if "forge:dusts/titanium_trifluoride" not in item_inputs:
-        problems.append("the titanium batch does not take titanium trifluoride dust")
-    if "forge:hydrogen" not in fluid_inputs:
-        problems.append("the titanium batch does not take hydrogen")
-    if "gtceu:hot_titanium_ingot" not in item_outputs:
-        problems.append("the titanium batch does not return a hot titanium ingot")
-    if "gtceu:hydrofluoric_acid" not in fluid_outputs:
-        problems.append("the titanium batch does not return hydrofluoric acid")
-    return problems
-
-
-def recipe_fluid_names(value):
-    """Returns the fluid IDs and tags named in an exported fluid slot."""
-    names = set()
-    pending = [value]
-    while pending:
-        current = pending.pop()
-        if isinstance(current, dict):
-            names.update(current[key] for key in ("fluid", "tag") if isinstance(current.get(key), str))
-            pending.extend(current.values())
-        elif isinstance(current, list):
-            pending.extend(current)
-    return names
-
-
 def plastic_etching_recipe_problems(recipe, bare_board):
     recipe_json = recipe_data(recipe)
     inputs = recipe_item_names(recipe_json.get("inputs", {}))

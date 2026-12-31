@@ -5,7 +5,7 @@ import types
 import unittest
 from pathlib import Path
 
-from checks.ev import ev_network_recipe_problems
+from checks.ev_network import ev_network_recipe_problems
 
 sys.path.insert(0, str(Path(__file__).parent / "quests"))
 
@@ -22,8 +22,7 @@ def item_tag_slot(tag):
     return {"content": {"ingredient": {"tag": tag}}}
 
 
-def fluid_slot(fluid_or_tag, is_tag=False):
-    key = "tag" if is_tag else "fluid"
+def fluid_slot(fluid_or_tag, key="fluid"):
     return {"content": {"value": [{key: fluid_or_tag}]}}
 
 
@@ -43,7 +42,7 @@ def network_recipes():
     recipes.append(exported_recipe(
         "gtceu:electric_blast_furnace/titanium_trifluoride_separation",
         {"item": [item_tag_slot("forge:dusts/titanium_trifluoride")],
-         "fluid": [fluid_slot("forge:hydrogen", is_tag=True)]},
+         "fluid": [fluid_slot("forge:hydrogen", "tag")]},
         {"item": [item_slot("gtceu:hot_titanium_ingot")],
          "fluid": [fluid_slot("gtceu:hydrofluoric_acid")]}))
     return recipes

@@ -54,7 +54,7 @@ hash = "bd030253ba9caa867811d7938cb466b0f6cd996ec49dfe5629b3c3bef2abacdd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_network.snbt"
-hash = "e4e1ad5d03e8edf5325a97ef08742a1d11f9ed4360ed14b08f3373b8cdae8db9"
+hash = "a73e7f65723b5add0b84df65843eb6974d14e5fb6f342738851dac425bfc6402"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
