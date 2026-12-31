@@ -1,0 +1,54 @@
+// Explicit hosted World canary. Wait for normal GT formation, never set formed.
+(() => {
+  const targets = ['gtceu:assembly_line', 'gtceu:cleanroom']
+  let pending = [], ticks = 0
+  const craft = () => global.oddEvCraft
+  const formation = () => global.oddEvFormation
+  function read(name) {
+    return JSON.parse(String(JsonIO.readString(`kubejs/exported/${name}.json`)))
+  }
+  function run(server) {
+    const Pos = Java.loadClass('net.minecraft.core.BlockPos')
+    const recipes = read('recipes').recipes, tags = read('item_tags').tags
+    pending = []
+    for (let i = 0; i < targets.length; ++i) {
+      const target = targets[i], fake = formation().player(server)
+      const actual = craft().craft(server, fake, {
+        at: new Pos(2 + 2 * i, 72, 2), target, recipes, tags
+      })
+      const machine = formation().place(server, fake, {
+        at: new Pos(8, 78 + 12 * i, 8), target, actual
+      })
+      pending.push(formation().build(machine, fake, target))
+    }
+    ticks = 0
+  }
+  ServerEvents.commandRegistry(event => {
+    const command = event.commands.literal('odd_test_ev_controllers')
+      .requires(source => source.hasPermission(2)).executes(context => {
+        try {
+          console.info('ODD_EV_CONTROLLERS BEGIN')
+          run(context.source.server)
+          return 1
+        } catch (error) {
+          pending = []
+          console.error(`ODD_EV_CONTROLLERS FAIL ${error}`)
+          return 0
+        }
+      })
+    event.register(command)
+  })
+  ServerEvents.tick(event => {
+    if (pending.length === 0) return
+    if (pending.length === 2 && pending.every(machine => machine.isFormed())) {
+      targets.forEach(target =>
+        console.info(`ODD_EV_CONTROLLERS FORMED ${target}`))
+      console.info('ODD_EV_CONTROLLERS DONE')
+      pending = []
+    } else if (++ticks >= 400) {
+      const state = pending.map(m => m.isFormed())
+      console.error(`ODD_EV_CONTROLLERS FAIL formed=${state}`)
+      pending = []
+    }
+  })
+})()
