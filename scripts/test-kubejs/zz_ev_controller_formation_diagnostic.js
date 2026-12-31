@@ -1,5 +1,5 @@
 // Optional observations are isolated from real craft/placement/formation gates.
-global.oddEvFormationDiag = (function() {
+global.oddEvFormationDiag = (() => {
   var contexts = []
   function safe(ctx, phase, kind) {
     var snapshot = global.oddEvFormationSnapshot

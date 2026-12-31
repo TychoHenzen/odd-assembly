@@ -1,5 +1,5 @@
 // Read-only game snapshots; never change controller state or supply materials.
-global.oddEvFormationSnapshot = (function() {
+global.oddEvFormationSnapshot = (() => {
   function log(ctx, phase, detail) {
     console.info(`ODD_EV_FORM_DIAG ${ctx.target} ${phase} ${detail}`)
   }
@@ -56,8 +56,8 @@ global.oddEvFormationSnapshot = (function() {
     var ids = [], count = 0
     for (var sx = x0; sx <= x0 + 8; ++sx) {
       var block = String(level.getBlock(sx, yz[0], yz[1]).id)
-      if (block === 'minecraft:air') { ids.push('.') }
-      else { ids.push(block); ++count }
+      if (block === 'minecraft:air') { ids.push('.'); continue }
+      ids.push(block); ++count
     }
     return { ids: ids, count: count }
   }
