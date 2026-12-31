@@ -36,6 +36,7 @@ from checks import coil, essentials, exports, factory, gates, graph  # noqa: E40
 from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
 from checks import stations, waits  # noqa: E402
 from checks import pack as pack_checks  # noqa: E402
+from checks import pack_display  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -1577,10 +1578,10 @@ class GateTest(unittest.TestCase):
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
-                 "field_core_problems": mock.Mock(return_value=[]),
-                 "machine_gate_items": mock.Mock(return_value=machine_gates or {})}
+                 "field_core_problems": mock.Mock(return_value=[])}
         printed = io.StringIO()
         with mock.patch.multiple(pack_checks, **stubs), \
+                mock.patch.object(pack_display, "machine_gate_items", return_value=machine_gates or {}), \
                 mock.patch.multiple(check_pack, station_findings=mock.Mock(return_value=({}, list(forms))),
                                     read_allowlist=mock.Mock(return_value={})), \
                 mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):

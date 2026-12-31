@@ -1,4 +1,4 @@
-// EV emitters and sensors use Terrasteel from the Terrestrial Agglomeration Plate.
+// EV emitters and sensors use Terrasteel from Botania's plate.
 ServerEvents.recipes(event => {
   event.remove({ output: 'gtceu:ev_emitter' })
   event.recipes.gtceu.assembler('odd:ev_emitter')

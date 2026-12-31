@@ -45,7 +45,8 @@ from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import quest_tasks, read_quests  # noqa: E402
 from checks.solver import Solver  # noqa: E402
 from checks.stations import pack_without, station_gates, station_problems  # noqa: E402
-from checks.pack import PackCheckContext, check as run_pack_check, print_missing  # noqa: E402
+from checks.pack import PackCheckContext, check as run_pack_check  # noqa: E402
+from checks.pack_display import print_missing  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
