@@ -206,7 +206,10 @@ if state.x == 0 and state.y == 0 and state.z == 0 then
   if not there or block.name ~= PROXY then error("Put a Match Field Proxy on top of me.", 0) end
 end
 
-limit = tonumber(limit)
+if limit ~= nil then
+  limit = tonumber(limit)
+  if not limit or limit <= 0 or limit % 1 ~= 0 then error("Field count must be a positive integer.", 0) end
+end
 local done = 0
 while not limit or done < limit do
   if state.step == "supply" then
