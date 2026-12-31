@@ -3,42 +3,24 @@ import os
 import types
 import unittest
 
-import check_pack
+from checks.ev import epoxy_board_problems, plastic_etching_problems
+from test_recipe_data import item_recipe
 from test_hv import HERE
 
 
 class PlasticEtchingTest(unittest.TestCase):
     def recipe(self, items):
-        return {
-            "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
-            "json": {
-                "inputs": {"item": [
-                    {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
-                    for item in items]},
-                "outputs": {"item": [
-                    {"content": {"type": "gtceu:sized", "count": 1,
-                                 "ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
-            }
-        }
+        return item_recipe("gtceu:chemical_reactor/plastic_printed_circuit_board",
+                           "gtceu:plastic_printed_circuit_board", items)
 
     def problems(self, recipes):
-        return check_pack.plastic_etching_problems(types.SimpleNamespace(recipes=recipes))
+        return plastic_etching_problems(types.SimpleNamespace(recipes=recipes))
 
     def epoxy_recipe(self, output, items):
-        return {
-            "id": "gtceu:assembler/epoxy_board",
-            "json": {
-                "inputs": {"item": [
-                    {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
-                    for item in items]},
-                "outputs": {"item": [
-                    {"content": {"type": "gtceu:sized", "count": 1,
-                                 "ingredient": {"item": output}}}]}
-            }
-        }
+        return item_recipe("gtceu:assembler/epoxy_board", output, items)
 
     def epoxy_problems(self, recipes):
-        return check_pack.epoxy_board_problems(types.SimpleNamespace(recipes=recipes))
+        return epoxy_board_problems(types.SimpleNamespace(recipes=recipes))
 
     def test_every_final_plastic_etching_recipe_takes_a_bare_board_and_no_slate(self):
         recipe = self.recipe(("gtceu:plastic_circuit_board", "gtceu:silver_foil", "odd:glass_wool"))

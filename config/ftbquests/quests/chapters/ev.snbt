@@ -90,6 +90,7 @@
 			dependencies: ["62144FA904A77786" "4AB09AF0704A9802"]
 			description: ["A tier-three blood altar makes imbued slates. The Well of Suffering supplies life essence while you work, so keep its ritual running and the altar supplied with stone." "" "Use a hopper or filtered item pipes to feed one stone at a time, then filter imbued slates from the altar into a chest. Keep the input and output routes separate so finished slates do not cycle back into the altar."]
 			id: "5A8E8EF129ECC5D6"
+			optional: true
 			rewards: [{ count: 3, id: "59344F7F7270A7B5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "502499DFEEDBCAF9", item: "bloodmagic:infusedslate", type: "item" }]
 			title: "Supply the Tier-Three Altar"
@@ -97,11 +98,11 @@
 			y: 6.5d
 		}
 		{
-			dependencies: ["3C1A32E7099CA5A2" "5A8E8EF129ECC5D6" "1C3EEF27B35FBA08"]
+			dependencies: ["3C1A32E7099CA5A2" "5A8E8EF129ECC5D6" "1C3EEF27B35FBA08" "729075698835D43F" "6D2A0AE2964DCF93"]
 			description: ["One imbued slate presses two bare epoxy boards in the assembler. Etching each bare board into a printed board takes silver foil, glass wool and etchant, but no second slate."]
 			hide_dependency_lines: true
 			id: "206D513E2C9FF645"
-			rewards: [{ count: 4, id: "0D258064E2FA0A77", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "1A6B900454A37530", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			rewards: [{ count: 7, id: "0D258064E2FA0A77", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "1A6B900454A37530", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{ count: 2L, id: "2CAF8E80847651BC", item: "gtceu:epoxy_circuit_board", type: "item" }]
@@ -110,15 +111,28 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["516C151CB81E4F57" "729075698835D43F" "3C1A32E7099CA5A2" "206D513E2C9FF645"]
+			dependencies: ["206D513E2C9FF645"]
+			description: ["Etch the slate-fed bare boards with silver foil, glass wool and etchant. This step makes the printed boards needed for EV emitters and sensors and does not use another slate."]
+			hide_dependency_lines: true
+			id: "1894DACF9AE0D9CA"
+			rewards: [{ count: 8, id: "27898D9D74C81ACF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "02618D01A0619009", item: "odd:bronze_coin", team_reward: true, type: "item" }]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{ count: 2L, id: "04B874BC4C536DB1", item: "gtceu:epoxy_printed_circuit_board", type: "item" }]
+			title: "Print the Epoxy Boards"
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			dependencies: ["516C151CB81E4F57" "729075698835D43F" "3C1A32E7099CA5A2" "1894DACF9AE0D9CA"]
 			description: ["Every EV emitter and sensor takes Terrasteel from the Terrestrial Agglomeration Plate. Make the epoxy printed boards from the slate-fed bare boards first, then use the recipe viewer to build both parts. Keep the plate's buffered mana supply and the altar's slate line running for batches."]
 			hide_dependency_lines: true
 			id: "20CD1240A27C0108"
-			rewards: [{ count: 9, id: "6522D1AF8038BB32", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "0102499653F56312", item: "odd:steel_coin", team_reward: true, type: "item" }]
+			rewards: [{ id: "6522D1AF8038BB32", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 2, id: "0102499653F56312", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "42536F190CDD8AD2", item: "gtceu:ev_emitter", type: "item" } { id: "47B76438608635C5", item: "gtceu:ev_sensor", type: "item" }]
 			title: "EV Emitters and Sensors"
 			x: 5.5d
-			y: 7.5d
+			y: 10.5d
 		}
 	]
 	title: "8. Extreme Voltage"

@@ -35,6 +35,7 @@ from checks.adapter import Context  # noqa: E402
 from checks import coil, essentials, exports, factory, gates, graph  # noqa: E402
 from checks import insulator, lychee, needs, questbook, rechiseled  # noqa: E402
 from checks import stations, waits  # noqa: E402
+from checks import pack as pack_checks  # noqa: E402
 from checks.gregtech import GregTech  # noqa: E402
 from checks.recipes import ADAPTERS  # noqa: E402
 from checks.references import References, quest_problems, read_quests  # noqa: E402
@@ -44,6 +45,7 @@ from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_parts import HvPartsTest  # noqa: E402, F401
+from test_ev_parts import EvPartsTest  # noqa: E402, F401
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_field_core import FieldCoreTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_plastic_etching import PlasticEtchingTest  # noqa: E402, F401
@@ -1579,11 +1581,12 @@ class GateTest(unittest.TestCase):
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
                  "quest_problems": mock.Mock(return_value=[]), "coil_problems": mock.Mock(return_value=[]),
                  "field_core_problems": mock.Mock(return_value=[]),
-                 "station_findings": mock.Mock(return_value=({}, list(forms))),
-                 "machine_gate_items": mock.Mock(return_value=machine_gates or {}),
-                 "read_allowlist": mock.Mock(return_value={})}
+                 "machine_gate_items": mock.Mock(return_value=machine_gates or {})}
         printed = io.StringIO()
-        with mock.patch.multiple(check_pack, **stubs), mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
+        with mock.patch.multiple(pack_checks, **stubs), \
+                mock.patch.object(check_pack, "station_findings", return_value=({}, list(forms))), \
+                mock.patch.object(check_pack, "read_allowlist", return_value={}), \
+                mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
                 return check_pack.check(pack, reach), printed.getvalue()
 
@@ -1917,7 +1920,7 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
         self.assertEqual(sum(shown for _, _, shown in layout.same_chapter_lines("ev", chapter)), 7)
         self.assertEqual([entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]],
-                         ["epoxy_board", "emitters_and_sensors"])
+                         ["epoxy_board", "printed_epoxy_board", "emitters_and_sensors"])
         self.assertLessEqual(max(entry["x"] for entry in chapter.QUESTS), 6)
 
     def test_the_generator_asks_for_a_part_that_no_shop_sells(self):

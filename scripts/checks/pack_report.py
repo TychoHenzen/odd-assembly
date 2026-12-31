@@ -1,0 +1,21 @@
+"""Prints the problems found by the pack checks."""
+
+
+def report_problems(problems, allowed):
+    used = set()
+    open_problems = []
+    for text, name in problems:
+        words = {name} if name else {word.strip(",") for word in text.split()}
+        matches = words & allowed.keys()
+        used.update(matches)
+        if not matches:
+            open_problems.append(text)
+    open_problems.extend(f"allowlist.txt line {allowed[name]}: {name} matches no problem, so delete it"
+                         for name in allowed.keys() - used)
+    if open_problems:
+        print("Problems:")
+        print("\n".join(f"  {text}" for text in open_problems))
+        print(f"FAIL: {len(open_problems)} problems, {len(used)} accepted exceptions")
+        return 1
+    print(f"PASS: no problems, {len(used)} accepted exceptions")
+    return 0
