@@ -76,6 +76,7 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 Remove-Item -Recurse -Force $pack
 
 $log = Get-Content (Join-Path $RepoRoot '.run\server\logs\latest.log')
+if (-not ($log -match 'ODD_TURTLE_ORIGIN verified starter chunk 0,0')) { throw 'Starter origin was not verified' }
 foreach ($turtle in $plan.turtles) {
     Write-Host "Turtle $($turtle.id):"
     Get-Content (Join-Path $computers "$($turtle.id)\log.txt") -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $_" }

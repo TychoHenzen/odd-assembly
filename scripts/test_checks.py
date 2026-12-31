@@ -46,6 +46,7 @@ from prices import Prices  # noqa: E402
 from quest_data import check, command, fluid, gate, item, quest, reward  # noqa: E402
 from test_hv import COIN_CHAIN, HighVoltageTest  # noqa: E402, F401  (unittest.main runs it from here)
 from test_hv_parts import HvPartsTest  # noqa: E402, F401
+from test_fixture_placement import FixturePlacementTest  # noqa: E402, F401
 from test_ev_controllers import EvControllersTest  # noqa: E402, F401
 from test_ev_parts import EvPartsTest  # noqa: E402, F401
 from test_forms_ae2 import Ae2FormsTest  # noqa: E402, F401  (unittest.main runs it from here)
@@ -91,25 +92,17 @@ def field_sites():
     return sites, built
 
 
-def field_sites_fit(chests, last):
-    return all(
-        4032 <= int(chest["at"].split()[0]) - 6
-        and int(chest["at"].split()[0]) + 6 <= last
-        for chest in chests
-    )
-
-
 def require_ev_field_batches(test, sites, built):
     index = sites.FIELD_NAMES.index("ev_motor_core")
-    x = 4040 + 16 * index
-    z = 4008
-    commands = "\n".join(built.commands)
-    test.assertIn(f"setblock {x} 101 {z - 6} compactcrafting:field_projector", commands)
-    active = f"setblock {x + 6} 101 {z} compactcrafting:field_projector[facing=west,field=medium]"
-    test.assertIn(active, built.commands)
+    x, y, z = 8, 101 + 12 * index, 8
+    commands = sites.placement.commands("fields", built.commands)
+    test.assertIn(f"setblock {x} {y} {z - 6} compactcrafting:field_projector", commands)
+    active = f"setblock {x + 6} {y} {z} compactcrafting:field_projector[facing=west,field=medium]"
+    test.assertIn(active, commands)
     turtle = next(entry for entry in built.turtles if entry["jobs"] == ["field ev_motor_core 2"])
     test.assertEqual(turtle["done"], "end field ev_motor_core 2")
-    product = next(chest for chest in built.chests if chest["at"] == f"{x} 105 {z - 1}")
+    chests = [sites.placement.chest("fields", chest) for chest in built.chests]
+    product = next(chest for chest in chests if chest["at"] == f"{x} {y + 4} {z - 1}")
     test.assertIn({"item": "odd:ev_motor_core", "count": 4}, product["wants"])
 
 
@@ -1361,14 +1354,15 @@ class GateTest(unittest.TestCase):
 
     def test_every_field_site_lies_in_the_floor_that_the_fields_group_clears(self):
         sites, built = field_sites()
-        floor = next(command for command in built.commands if command.endswith("97 4015 minecraft:stone"))
-        last = int(floor.split()[4])
+        commands = sites.placement.commands("fields", built.commands)
         self.assertIn("field_core", sites.FIELD_NAMES)
         self.assertIn("ev_motor_core", sites.FIELD_NAMES)
         self.assertIn("machine_tiny", sites.FIELD_NAMES)
         self.assertEqual(len(built.turtles), len(sites.FIELD_NAMES))
-        self.assertTrue(field_sites_fit(built.chests, last))
-        self.assertIn(f"4032 4000 {last} 4015", sites.GROUPS["fields"][1])
+        clears = [line for line in commands.splitlines()
+                  if line.startswith("fill 0 ") and line.endswith("minecraft:air")]
+        self.assertEqual(len(clears), len(sites.FIELD_NAMES))
+        self.assertEqual(sites.placement.AREA, "0 0 15 15")
 
     def test_the_ev_motor_field_site_runs_two_batches_with_five_projector_spacing(self):
         sites, built = field_sites()

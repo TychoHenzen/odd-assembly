@@ -9,9 +9,11 @@ from the tables below, so that a new field gets its test for free.
 import json
 import os
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import fixture_layout as placement  # noqa: E402
 from gen_fields import FIELDS  # noqa: E402
 
 CHUNKY = 'LeftUpgrade:"advancedperipherals:chunky_turtle"'
@@ -130,8 +132,7 @@ def chisel_site(sites, x, z):
 
 
 def fields(sites):
-    sites.add(f"fill 4032 96 4000 {FIELDS_LAST_X} 110 4015 minecraft:air", "kill @e[type=minecraft:item]",
-              f"fill 4032 97 4000 {FIELDS_LAST_X} 97 4015 minecraft:stone")
+    placement.clear(sites, 4032, FIELDS_LAST_X, 96, 106, 97)
     for index, name in enumerate(FIELD_NAMES):
         field_site(sites, 4040 + 16 * index, 4008, name, batches={"ev_motor_core": 2}.get(name, 1))
 
@@ -221,8 +222,8 @@ def ae2_sites(sites, x, z):
 
 
 def world(sites):
-    sites.add("fill 4032 98 4000 4095 112 4015 minecraft:air", "kill @e[type=minecraft:item]",
-              "fill 4032 99 4000 4095 99 4015 minecraft:stone", "gamerule randomTickSpeed 200",
+    placement.clear(sites, 4032, 4095, 98, 112, 99)
+    sites.add("gamerule randomTickSpeed 200",
               "gamerule doDaylightCycle false", "time set midnight", "weather clear")
     fire = "minecraft:campfire[lit=true]"
     row_site(sites, 4034, 4002, "coke", "odd:unfired_coke_bricks", [("gtceu:coke_oven_bricks", 4)], under=fire)
@@ -253,12 +254,13 @@ def world(sites):
     sites.add("fill 4075 100 4002 4077 102 4004 minecraft:stone", "setblock 4076 101 4003 minecraft:water",
               'summon minecraft:item 4076.5 101.5 4003.5 {Item:{id:"odd:resist_wafer",Count:8b},NoGravity:1b}')
     # A hot ingot cools in water.
-    sites.add("fill 4079 100 4002 4081 101 4004 minecraft:stone", "setblock 4080 101 4003 minecraft:water", "setblock 4080 102 4003 minecraft:glass",
-              'summon minecraft:item 4080.5 101.5 4003.5 {Item:{id:"gtceu:hot_kanthal_ingot",Count:2b},NoGravity:1b}')
+    sites.add("fill 4077 100 4009 4079 101 4011 minecraft:stone", "setblock 4078 101 4010 minecraft:water",
+              "setblock 4078 102 4010 minecraft:glass",
+              'summon minecraft:item 4078.5 101.5 4010.5 {Item:{id:"gtceu:hot_kanthal_ingot",Count:2b},NoGravity:1b}')
     # Anvils flatten a block and crack another.
     for x, block in ((4084, "gtceu:steel_block"), (4088, "odd:compressed_crushed_diorite")):
-        sites.add(f"setblock {x} 100 4003 {block}",
-                  f'summon minecraft:falling_block {x}.5 104 4003.5 {{BlockState:{{Name:"minecraft:anvil"}},Time:1}}')
+        sites.add(f"setblock {x} 100 4006 {block}",
+                  f'summon minecraft:falling_block {x}.5 104 4006.5 {{BlockState:{{Name:"minecraft:anvil"}},Time:1}}')
     # An anvil flattens a coal block into the carbon sheets of an MV casing.
     sites.add("setblock 4082 100 4013 minecraft:coal_block",
               'summon minecraft:falling_block 4082.5 104 4013.5 {BlockState:{Name:"minecraft:anvil"},Time:1}')
@@ -312,13 +314,12 @@ def basic(sites):
 ANVIL = {"reach": 6}
 GROUND = {
     "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
-    "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4080 101 4003"],
-              ["gtceu:steel_plate", "4084 100 4003", ANVIL], ["gtceu:crushed_\\w+_ore", "4088 100 4003", ANVIL],
+    "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4078 101 4010"],
+              ["gtceu:steel_plate", "4084 100 4006", ANVIL], ["gtceu:crushed_\\w+_ore", "4088 100 4006", ANVIL],
               ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
               ["odd:stone_insulator", "4092 101 4011", {"total": 8, "only": True}]],
 }
-GROUPS = {"basic": (basic, "4000 4000 4031 4015"), "fields": (fields, f"4032 4000 {FIELDS_LAST_X} 4015"),
-          "world": (world, "4032 4000 4095 4015")}
+GROUPS = {"basic": basic, "fields": fields, "world": world}
 
 
 def ground_entry(item, at, *rules):
@@ -331,26 +332,31 @@ def ground_entry(item, at, *rules):
 
 
 def main(group, folder):
-    build, area = GROUPS[group]
+    build = GROUPS[group]
     sites = Sites()
     build(sites)
-    x0, z0, x1, _ = area.split()
-    loaded = " ".join(f"if loaded {x} 100 {z0}" for x in range(int(x0), int(x1), 16))
     written = {
-        "build": "\n".join(sites.commands),
-        "feed": "\n".join(sites.later),
-        "load": f"forceload add {area}\n{ROOMS}forceload add 0 -1024\nfunction odd_test:wait",
+        "build": placement.commands(group, sites.commands),
+        "feed": placement.commands(group, sites.later),
+        "load": "scoreboard objectives add odd_test dummy\n"
+                "execute store success score origin odd_test run odd_test_origin\n"
+                f"execute if score origin odd_test matches 1 run forceload add {placement.AREA}\n"
+                f"execute if score origin odd_test matches 1 run {ROOMS}forceload add 0 -1024\n"
+                "execute if score origin odd_test matches 1 run function odd_test:wait",
         # A new world has to generate the chunks first, and a block cannot be placed before that.
-        "wait": "scoreboard objectives add odd_test dummy\nscoreboard players set ready odd_test 0\n"
-                f"execute {loaded} in compactmachines:compact_world if loaded 0 2 -1024 run scoreboard players set ready odd_test 1\n"
+        "wait": "scoreboard players set ready odd_test 0\n"
+                "execute if loaded 0 100 0 in compactmachines:compact_world if loaded 0 2 -1024 "
+                "run scoreboard players set ready odd_test 1\n"
                 "execute if score ready odd_test matches 1 run function odd_test:build\n"
                 "execute if score ready odd_test matches 0 run schedule function odd_test:wait 1s",
     }
+    for name in ("anvil", "refill", "storm"):
+        written[name] = placement.auxiliary(Path(folder) / (name + ".mcfunction"))
     for name, text in written.items():
         with open(os.path.join(folder, name + ".mcfunction"), "w", newline="\n") as file:
             file.write(text + "\n")
-    print(json.dumps({"turtles": sites.turtles, "chests": sites.chests,
-                      "ground": [ground_entry(*row) for row in GROUND[group]]}))
+    print(json.dumps({"turtles": sites.turtles, "chests": [placement.chest(group, c) for c in sites.chests],
+                      "ground": [placement.ground(group, ground_entry(*row)) for row in GROUND[group]]}))
 
 
 if __name__ == "__main__":

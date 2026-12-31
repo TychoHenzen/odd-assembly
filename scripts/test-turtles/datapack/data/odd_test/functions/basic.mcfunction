@@ -1,7 +1,9 @@
 # Builds one site per turtle program.
-fill 4000 98 4000 4031 110 4015 minecraft:air
+fill 4000 98 4000 4015 110 4015 minecraft:air
+fill 4016 98 4000 4031 110 4015 minecraft:air
 kill @e[type=minecraft:item]
-fill 4000 99 4000 4031 99 4015 minecraft:stone
+fill 4000 99 4000 4015 99 4015 minecraft:stone
+fill 4016 99 4000 4031 99 4015 minecraft:stone
 
 # frames: the field stands on y=99, and its middle is 4008 101 4008.
 setblock 4008 101 4004 compactcrafting:field_projector[facing=south,field=inactive]

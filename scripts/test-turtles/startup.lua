@@ -12,7 +12,8 @@ _G.printError = function(...) write("ERROR", ...) return showError(...) end
 -- A Match Field Proxy only learns its field from the item, so the turtle places it.
 if turtle.getItemDetail(16) then
   turtle.select(16)
-  print("placed the proxy: " .. tostring(turtle.placeUp()))
+  local placed, reason = turtle.placeUp()
+  print("placed the proxy: " .. tostring(placed) .. " " .. tostring(reason or ""))
 end
 
 -- The test writes one job on each line.
