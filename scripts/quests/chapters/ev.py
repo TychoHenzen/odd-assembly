@@ -10,7 +10,9 @@ QUESTS = [
     gate("ev_hull", "EV Machine Hull", 0, 1.5, item("gtceu:ev_machine_hull"),
          after=["hv/ore_factory", "hv/hv_field_generator", "hv/hv_emitter", "hv/stainless_coin", "ev_casing"],
          text=["Extreme Voltage starts with an EV machine hull. Make it after the HV ore factory and EV casing "
-               "line so the tungsten supply is ready for the machines ahead."]),
+               "line so the tungsten supply is ready for the machines ahead.",
+               "Before the cleanroom, make the first EV workstation in a circuit assembler with molten tin. "
+               "It runs without a cleanroom and supplies the circuit for the vacuum freezer that cools titanium."]),
     gate("ev_motor_core", "Miniaturized EV Motor Cores", 1.5, 1.5, item("odd:ev_motor_core", 2),
          after=["ev_hull", "hv/field_catalyst"],
          hide_lines=True,
@@ -26,8 +28,8 @@ QUESTS = [
           after=["ev_hull", "ev_motor_core"],
           hide_lines=True,
           text=["Every EV electric motor recipe takes an EV motor core made in the 5x5x5 field, along with an "
-                "EV circuit, titanium rod and platinum cable. The assembler makes the motor. Build a pair before "
-                "you assemble the void miner."]),
+                "EV circuit, titanium rod and platinum cable. The HV assembler makes the motor at 480 EU/t. "
+                "Build a pair before you assemble the void miner."]),
     gate("ev_mechanism", "EV Mechanism", 3, 4.5, item("odd:ev_mechanism", 4),
          after=["ev_motor"],
          text=["Every EV robot arm and conveyor module takes an EV mechanism. Start with a titanium plate: "
@@ -78,7 +80,8 @@ QUESTS = [
     gate("epoxy_board", "Epoxy Circuit Board", 3.5, 7.5, item("gtceu:epoxy_circuit_board", 2),
          after=["terrasteel", "imbued_slates", "hv/plastic_board", "ev_motor", "ev_mechanism"],
          hide_lines=True,
-         text=["One imbued slate presses two bare epoxy boards in the assembler. Etching each bare board into a "
+         text=["Two epoxy plates, eight gold foils and one imbued slate make two bare boards in the assembler. "
+               "Etching each bare board into a "
                "printed board takes silver foil, glass wool and etchant, but no second slate."]),
     gate("printed_epoxy_board", "Print the Epoxy Boards", 4.5, 9,
          item("gtceu:epoxy_printed_circuit_board", 2),

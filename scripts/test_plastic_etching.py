@@ -73,6 +73,7 @@ class PlasticEtchingTest(unittest.TestCase):
         recipe_start = script.index("gtceu.assembler('odd:epoxy_board')")
         bare_board = script[recipe_start:script.index(".itemOutputs", recipe_start)]
         self.assertIn("'bloodmagic:infusedslate'", bare_board)
+        self.assertIn("'2x #forge:plates/epoxy', '8x #forge:foils/gold'", " ".join(bare_board.split()))
         self.assertIn(".itemOutputs('2x gtceu:epoxy_circuit_board')", script)
         etching_start = script.index("event.remove({ output: 'gtceu:epoxy_printed_circuit_board' })")
         etching = script[etching_start:]

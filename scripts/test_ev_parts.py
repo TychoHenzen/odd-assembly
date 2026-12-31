@@ -61,6 +61,10 @@ class EvPartsTest(unittest.TestCase):
         self.assertIn("event.remove({ output: 'gtceu:ev_electric_motor' })", script)
         self.assertIn(".itemInputs('odd:ev_motor_core'", script)
         self.assertIn("4x gtceu:platinum_single_cable", script)
+        self.assertIn(".EUt(480)", script)
+        self.assertIn("{ id: 'gtceu:circuit_assembler/workstation_ev' }", script)
+        self.assertIn("recipe.json.remove('recipeConditions')", script)
+        self.assertNotIn("workstation_ev_soldering_alloy", script)
         self.assertIn("#gtceu:circuits/ev", script)
         self.assertIn(".itemOutputs('gtceu:ev_electric_motor')", script)
 

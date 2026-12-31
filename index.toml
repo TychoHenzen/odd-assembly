@@ -518,7 +518,7 @@ hash = "23e9625fbf80797a01f27213b727dbd7b3ad2c98c8bbe79a8c976d6142d6921e"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic_ev.js"
-hash = "e15dfd35453541a88b123593af8254b5f906ce551c395ce3e30368e9d4af3ec5"
+hash = "6f394316da7d2e58d567ea86ae4647b8be4ab74f927101f2db04cbab422baeeb"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"
@@ -554,7 +554,7 @@ hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/ev_motor.js"
-hash = "278469738924c1844b2a801a944851891abfa0a8dca38314a42db7e1952fb104"
+hash = "f2eddc224ec9c12c0335389a4adc24aa17e6ebf2558547f74d66cb95ef0ea9aa"
 
 [[files]]
 file = "kubejs/server_scripts/extended_crafting.js"
