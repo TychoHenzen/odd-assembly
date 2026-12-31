@@ -4,12 +4,9 @@ def row_site(sites, x, z, kind, raw, products, under=None, over=()):
     """A row of four blocks that the program "tend" looks after."""
     sites.chest(x, 102, z, [("minecraft:coal", 8), (raw, 16)])
     sites.chest(x, 100, z, [])
-    if under:
-        sites.add(f"fill {x} 100 {z + 1} {x} 100 {z + 4} {under}")
-        height = 101
-    else:
-        height = 101
-        sites.add(f"fill {x} 100 {z + 1} {x} 100 {z + 4} minecraft:stone")
+    height = 101
+    base = under or "minecraft:stone"
+    sites.add(f"fill {x} 100 {z + 1} {x} 100 {z + 4} {base}")
     for block, up in over:
         sites.add(f"fill {x} {height + up} {z + 1} {x} {height + up} {z + 4} {block}")
     # The turtle stands one block higher than the row, so its chests move up with it.
