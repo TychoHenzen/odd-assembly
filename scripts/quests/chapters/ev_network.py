@@ -10,8 +10,8 @@ QUESTS = [
            item("gtceu:me_input_hatch"), item("gtceu:me_output_hatch")],
           after=["ev/ev_hull", "ev/ev_motor", "ev/ev_mechanism"],
           text=["GregTech's ME input and output buses carry items; its ME input and output hatches carry fluids. "
-                "Make all four from the matching EV port, an AE2 cable interface "
-                "and speed cards, then install them in the matching input and output "
+                "Make each from one matching EV port, one AE2 cable interface "
+                "and two speed cards, then install them in the matching input and output "
                 "positions of a multiblock.",
                 "For a recipe with item and fluid inputs and outputs, connect the multiblock to the ME network. "
                 "The input bus and input hatch pull the ingredients, while the output bus "

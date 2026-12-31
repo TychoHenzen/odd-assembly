@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["6597345445F9FDE8" "516C151CB81E4F57" "0D89839D5E3B5440" "729075698835D43F" "6D2A0AE2964DCF93"]
-			description: ["An EV assembler makes the 64k component from three 16k components, a calculation processor and an EV circuit. Put it in an item cell housing to make the largest cell available at EV."]
+			description: ["An EV assembler makes the 64k component from three 16k components, a calculation processor and an EV circuit plus 144 mB soldering alloy. Put it in an item cell housing to make the largest cell at EV."]
 			id: "792DF5348148C778"
 			rewards: [{ count: 18, id: "5AD6B2154D65C8F5", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "41A65D149B04A091", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "098AF4E93024CA31", item: "ae2:item_storage_cell_64k", type: "item" }]
@@ -20,7 +20,7 @@
 		}
 		{
 			dependencies: ["792DF5348148C778" "496AA7496B4B78C6" "27160E01BD1F4846" "2CDA6836B7FFDFFB" "6AECC9F818F1B475"]
-			description: ["Build and form the assembler matrix with its wall, pattern, speed and crafter blocks. Connect it to the network and encode a processing pattern for a 5x5 recipe to confirm the matrix can craft it."]
+			description: ["Build and form the assembler matrix with its wall, pattern, speed and crafter blocks. Connect it to the network and use a supported crafting pattern. Use a separate pattern provider for 5x5 processing."]
 			id: "70357C5BCED9816E"
 			rewards: [{ count: 46, id: "7AE79AC9C55D85EB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "3413A48E2B70E5AE", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 26L, id: "45B301E5989E4FBC", item: "expatternprovider:assembler_matrix_wall", type: "item" } { id: "4964534BAD91EB2F", item: "expatternprovider:assembler_matrix_pattern", type: "item" } { id: "073698B8A3DA21F6", item: "expatternprovider:assembler_matrix_speed", type: "item" } { id: "223F5F52509E5748", item: "expatternprovider:assembler_matrix_crafter", type: "item" } { id: "2CC71136799C782B", type: "checkmark" }]
@@ -30,7 +30,7 @@
 		}
 		{
 			dependencies: ["792DF5348148C778"]
-			description: ["Put the 64k component in the matter condenser. It needs that much storage to turn 256,000 cobblestone into enough matter balls for a singularity."]
+			description: ["Put the 64k component in the matter condenser. It needs that much storage to turn 256,000 cobblestone into a singularity in singularity mode."]
 			id: "6AECC9F818F1B475"
 			rewards: [{ count: 6, id: "1B395ED815B05F43", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "576F81DF3EB0AFF4", item: "ae2:condenser", type: "item" }]
@@ -40,7 +40,7 @@
 		}
 		{
 			dependencies: ["6AECC9F818F1B475"]
-			description: ["Feed 256,000 cobblestone into the condenser and collect the matter balls. Keep the 64k component installed until the condenser has made enough for the AE2 singularity."]
+			description: ["Select singularity output mode and feed 256,000 cobblestone into the condenser. Keep the 64k component installed until the condenser produces the singularity."]
 			id: "0D4C9F42C0DF7C8F"
 			rewards: [{ count: 15, id: "719F618C325545E8", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3563DC1822B5EB91", item: "ae2:singularity", type: "item" }]

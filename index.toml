@@ -30,7 +30,7 @@ hash = "6dce270ffb33731cba6dedd58c29ed04b7ce8037b201a22d6efeeb7c324b47e5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2_ev.snbt"
-hash = "7d0007d22e895b6a29233cf250a8ebdd616aa6f0a0c9879f4a97f002c42c10b4"
+hash = "34d7a5f9326be816e0e12f4edc429d4f70a63582115d9bac67c44053311c5687"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -50,11 +50,11 @@ hash = "f6b509c9e1af5a191bef84809dc752121313bdb733ccd32b37b4956557bd6d0f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_factory.snbt"
-hash = "bd030253ba9caa867811d7938cb466b0f6cd996ec49dfe5629b3c3bef2abacdd"
+hash = "13ed268d1c4591d5b1c8defa29bb68af6c4fb43f591d1e28138b2ba227d7288b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_network.snbt"
-hash = "a73e7f65723b5add0b84df65843eb6974d14e5fb6f342738851dac425bfc6402"
+hash = "1d2168db4e3816216674e5a4e6dba21aec9f104209aa888a40c999b9cb977e5c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -575,6 +575,10 @@ hash = "bbaa42e3961069280aba5b2d896525b40ef0531513651aa29228c9f018159089"
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
 hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory.js"
+hash = "586c8dfa29857077616a654820a25659e068a964bdd8916184873e1a57315e5f"
 
 [[files]]
 file = "kubejs/server_scripts/ev_motor.js"

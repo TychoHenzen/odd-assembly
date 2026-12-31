@@ -86,7 +86,8 @@ class EvNetworkTest(unittest.TestCase):
             "ev_network/me_ports", "ae2_ev/cell_64k", "ae2_ev/assembler_matrix", "ae2_ev/singularity",
             "shop_ev/buy_gtceu_raw_tungstate",
         } <= dependencies)
-        self.assertEqual(milestone["tasks"][0]["type"], "checkmark")
+        self.assertEqual(milestone["tasks"], [{"type": "custom"}])
+        self.assertEqual(len(dependencies), 20)
 
     def test_network_ports_and_titanium_recipe_support_both_item_and_fluid_directions(self):
         exports = types.SimpleNamespace(recipes=network_recipes())
