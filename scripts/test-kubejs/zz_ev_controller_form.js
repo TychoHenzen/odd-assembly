@@ -47,9 +47,9 @@ global.oddEvFormation = (() => {
     return machineClass.getMachine(level, at)
   }
   function smallShape(definition) {
-    const shapes = definition.getMatchingShapes()
-    for (let i = 0; i < shapes.size(); ++i) {
-      const blocks = shapes.get(i).getBlocks()
+    var shapes = definition.getMatchingShapes()
+    for (var shapeIndex = 0; shapeIndex < shapes.size(); ++shapeIndex) {
+      var blocks = shapes.get(shapeIndex).getBlocks()
       if (blocks.length <= 5 && blocks[0].length <= 5 &&
           blocks[0][0].length <= 5) {
         return blocks

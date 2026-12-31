@@ -50,17 +50,18 @@
     const recipes = controllerRecipes(), tags = read('item_tags').tags
     pending = []
     preflight(server)
-    for (let i = 0; i < targets.length; ++i) {
-      const target = targets[i], fake = formation().player(server)
-      const table = sites[i].table, c = sites[i].center
-      const actual = craft().craft(server, fake, {
-        at: new Pos(table[0], table[1], table[2]), target: target,
+    for (var siteIndex = 0; siteIndex < targets.length; ++siteIndex) {
+      var siteTarget = targets[siteIndex], fake = formation().player(server)
+      var table = sites[siteIndex].table, center = sites[siteIndex].center
+      var actual = craft().craft(server, fake, {
+        at: new Pos(table[0], table[1], table[2]), target: siteTarget,
         recipes: recipes, tags: tags
       })
-      const machine = formation().place(server, fake, {
-        at: new Pos(c[0], c[1], c[2]), target: target, actual: actual
+      var machine = formation().place(server, fake, {
+        at: new Pos(center[0], center[1], center[2]),
+        target: siteTarget, actual: actual
       })
-      pending.push(formation().build(machine, fake, target))
+      pending.push(formation().build(machine, fake, siteTarget))
     }
     ticks = 0
   }
