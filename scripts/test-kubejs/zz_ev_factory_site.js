@@ -78,7 +78,8 @@ global.oddEvFactorySite = (() => {
   }
 
   function completeGrid(server) {
-    place(server, [7, 242, 8], 'ae2:drive')
+    // Drive fronts exclude networking; expose north toward the existing drive's south.
+    place(server, [7, 242, 8], 'ae2:drive[facing=south]')
   }
 
   function machine(server) {

@@ -27,6 +27,9 @@ const run = build([])
 run.site.shell(run.server)
 assert.equal(run.blocks.get('7 242 8'), undefined, 'fourth drive must be absent for disconnect negative')
 run.site.completeGrid(run.server)
+// The last drive's FRONT must not face its north-side neighbor.
+assert.equal(run.commands.at(-1)[4], 'ae2:drive[facing=south]')
+assert.equal(run.commands.find(command => command.slice(1,4).join(' ') === '7 242 7')[4], 'ae2:drive')
 const counts = Object.fromEntries([...new Set(run.blocks.values())].map(id =>
   [id, [...run.blocks.values()].filter(x => x === id).length]))
 assert.equal(counts['gtceu:heatproof_machine_casing'], 10)
