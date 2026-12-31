@@ -40,6 +40,19 @@ function TailContains([string]$Path, [string]$Needle) {
     return (Test-Path $Path) -and (Select-String -LiteralPath $Path -SimpleMatch $Needle -Quiet)
 }
 
+function Hold-WhenHealthy([string]$Needle) {
+    # The runner can see Done before the slow loaded-event tick releases
+    # queued console commands. Start the hold only after the actual command
+    # marker appears in the live server log, not when it was sent.
+    if (-not (TailContains $log $Needle)) { return $false }
+    $start = Get-Date -Format o
+    Start-Sleep -Seconds 420
+    $finish = Get-Date -Format o
+    "Healthy marker observed at $start; hold finished at $finish" |
+        Set-Content (Join-Path $Evidence 'healthy-hold.txt')
+    return $true
+}
+
 function Snapshot-WhenMarker([string]$Name, [string]$Needle) {
     if (-not (TailContains $log $Needle)) { return $false }
     # Called by the actual server runner's last scriptblock, before it stops its
@@ -68,8 +81,8 @@ function Snapshot([string]$Name) {
     }
     $crashes = @(Get-ChildItem (Join-Path $server 'crash-reports') -File -ErrorAction SilentlyContinue)
     if ($crashes.Count) { Copy-Item $crashes.FullName -Destination $out; throw "$Name had crash reports" }
-    foreach ($name in @('item_ids','block_ids','fluid_ids','item_tags','block_tags','fluid_tags','recipe_type_ids','recipes','removed_recipe_ids','gt_machines')) {
-        $file = Join-Path $out "exported/$name.json"
+    foreach ($exportName in @('item_ids','block_ids','fluid_ids','item_tags','block_tags','fluid_tags','recipe_type_ids','recipes','removed_recipe_ids','gt_machines')) {
+        $file = Join-Path $out "exported/$exportName.json"
         if (-not (Test-Path $file) -or (Get-Item $file).Length -lt 10) { throw "$Name missing actual export $file" }
     }
     $props = Get-Content (Join-Path $out 'server.properties')
@@ -83,11 +96,11 @@ if ($Mode -eq 'owner') {
     # GitHub restores only libraries/mods, never world data. Keep those downloads
     # rather than making a fresh world depend on an unnecessary Forge re-download.
     if (Test-Path (Join-Path $server 'world')) { throw 'Fresh canary world unexpectedly exists before first boot' }
-    & $runner -MaxMemoryMB 5120 -TimeoutSeconds 900 -WaitSeconds 450 -CommandSeconds 1 -Commands @(
+    & $runner -MaxMemoryMB 5120 -TimeoutSeconds 900 -WaitSeconds 540 -CommandSeconds 1 -Commands @(
         'scoreboard objectives add oddproof dummy',
         "scoreboard players set $Marker oddproof 1777",
         "say ODD_LOCK_HEALTHY_START_$Marker",
-        { Start-Sleep -Seconds 420; $true },
+        { Hold-WhenHealthy "ODD_LOCK_HEALTHY_START_$Marker" },
         "say ODD_LOCK_HEALTHY_END_$Marker",
         'save-all flush',
         { Snapshot-WhenMarker 'fresh' "ODD_LOCK_HEALTHY_END_$Marker" })
