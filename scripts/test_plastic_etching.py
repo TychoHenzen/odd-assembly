@@ -67,7 +67,7 @@ class PlasticEtchingTest(unittest.TestCase):
 
     def test_epoxy_uses_one_imbued_slate_for_two_bare_boards(self):
         root = os.path.dirname(HERE)
-        with open(os.path.join(root, "kubejs", "server_scripts", "blood_magic.js"), encoding="utf-8") as file:
+        with open(os.path.join(root, "kubejs", "server_scripts", "blood_magic_ev.js"), encoding="utf-8") as file:
             script = file.read()
         self.assertIn("event.remove({ output: 'gtceu:epoxy_circuit_board' })", script)
         recipe_start = script.index("gtceu.assembler('odd:epoxy_board')")

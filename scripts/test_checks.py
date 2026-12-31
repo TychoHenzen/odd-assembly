@@ -1168,6 +1168,29 @@ PIECES_WITHOUT_MESH = ("the quest 1. One / Iron Pieces cannot be done without a:
                        "asks for, and it does not come after that quest")
 
 
+def gate_test_recipe(recipe_id, input_item, output_item):
+    return {
+        "id": recipe_id,
+        "json": {
+            "inputs": {"item": [{"content": {"ingredient": {"item": input_item}}}]},
+            "outputs": {"item": [{"content": {"ingredient": {"item": output_item}}}]}
+        }
+    }
+
+
+def gate_test_pack():
+    recipes = [
+        gate_test_recipe("gtceu:chemical_reactor/plastic_printed_circuit_board",
+                         "gtceu:plastic_circuit_board", "gtceu:plastic_printed_circuit_board"),
+        gate_test_recipe("gtceu:assembler/epoxy_board", "bloodmagic:infusedslate", "gtceu:epoxy_circuit_board"),
+        gate_test_recipe("gtceu:chemical_reactor/epoxy_printed_circuit_board",
+                         "gtceu:epoxy_circuit_board", "gtceu:epoxy_printed_circuit_board")
+    ]
+    recipes.extend(gate_test_recipe(f"gtceu:assembler/ev_{part}", "botania:terrasteel_ingot",
+                                    f"gtceu:ev_{part}") for part in ("emitter", "sensor"))
+    return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)
+
+
 class GateTest(unittest.TestCase):
     def test_finds_the_recipe_that_goes_around_a_gate(self):
         rules = [rule("part", ["a:dirt"], "odd:part"), rule("good", ["odd:part"], "a:machine"),
@@ -1549,33 +1572,7 @@ class GateTest(unittest.TestCase):
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
         forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
-        pack = types.SimpleNamespace(
-            items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
-            recipes=[{
-                "id": "gtceu:chemical_reactor/plastic_printed_circuit_board",
-                "json": {
-                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_circuit_board"}}}]},
-                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:plastic_printed_circuit_board"}}}]}
-                }
-            }, {
-                "id": "gtceu:assembler/epoxy_board",
-                "json": {
-                    "inputs": {"item": [{"content": {"ingredient": {"item": "bloodmagic:infusedslate"}}}]},
-                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:epoxy_circuit_board"}}}]}
-                }
-            }, {
-                "id": "gtceu:chemical_reactor/epoxy_printed_circuit_board",
-                "json": {
-                    "inputs": {"item": [{"content": {"ingredient": {"item": "gtceu:epoxy_circuit_board"}}}]},
-                    "outputs": {"item": [{"content": {"ingredient": {"item": "gtceu:epoxy_printed_circuit_board"}}}]}
-                }
-            }, *[{
-                "id": f"gtceu:assembler/ev_{part}",
-                "json": {
-                    "inputs": {"item": [{"content": {"ingredient": {"item": "botania:terrasteel_ingot"}}}]},
-                    "outputs": {"item": [{"content": {"ingredient": {"item": f"gtceu:ev_{part}"}}}]}
-                }
-            } for part in ("emitter", "sensor")]])
+        pack = gate_test_pack()
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)
         stubs = {"References": mock.Mock(return_value=references), "read_quests": mock.Mock(return_value=files),
@@ -1584,8 +1581,8 @@ class GateTest(unittest.TestCase):
                  "machine_gate_items": mock.Mock(return_value=machine_gates or {})}
         printed = io.StringIO()
         with mock.patch.multiple(pack_checks, **stubs), \
-                mock.patch.object(check_pack, "station_findings", return_value=({}, list(forms))), \
-                mock.patch.object(check_pack, "read_allowlist", return_value={}), \
+                mock.patch.multiple(check_pack, station_findings=mock.Mock(return_value=({}, list(forms))),
+                                    read_allowlist=mock.Mock(return_value={})), \
                 mock.patch.object(check_pack.world, "START", {"a:log": ENDLESS}):
             with contextlib.redirect_stdout(printed):
                 return check_pack.check(pack, reach), printed.getvalue()

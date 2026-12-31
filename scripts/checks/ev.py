@@ -39,15 +39,18 @@ def bare_epoxy_board_problems(recipes):
 def printed_epoxy_board_problems(recipes):
     bare_board = "gtceu:epoxy_circuit_board"
     printed_recipes = recipes_with_output(recipes, "gtceu:epoxy_printed_circuit_board")
-    problems = []
     if not printed_recipes:
-        problems.append("no recipe etches an epoxy board into a printed epoxy board")
-    for recipe in printed_recipes:
-        inputs = recipe_item_names(recipe_data(recipe).get("inputs", {}))
-        if bare_board not in inputs:
-            problems.append(f"the printed epoxy board recipe {recipe['id']} does not take a bare epoxy board")
-        if any("slate" in name for name in inputs):
-            problems.append(f"the printed epoxy board recipe {recipe['id']} takes a slate")
+        return ["no recipe etches an epoxy board into a printed epoxy board"]
+    return list(chain.from_iterable(printed_epoxy_recipe_problems(recipe, bare_board) for recipe in printed_recipes))
+
+
+def printed_epoxy_recipe_problems(recipe, bare_board):
+    inputs = recipe_item_names(recipe_data(recipe).get("inputs", {}))
+    problems = []
+    if bare_board not in inputs:
+        problems.append(f"the printed epoxy board recipe {recipe['id']} does not take a bare epoxy board")
+    if any("slate" in name for name in inputs):
+        problems.append(f"the printed epoxy board recipe {recipe['id']} takes a slate")
     return problems
 
 

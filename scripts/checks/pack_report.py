@@ -2,6 +2,17 @@
 
 
 def report_problems(problems, allowed):
+    open_problems, used = classify_problems(problems, allowed)
+    if not open_problems:
+        print(f"PASS: no problems, {len(used)} accepted exceptions")
+        return 0
+    print("Problems:")
+    print("\n".join(f"  {text}" for text in open_problems))
+    print(f"FAIL: {len(open_problems)} problems")
+    return 1
+
+
+def classify_problems(problems, allowed):
     used = set()
     open_problems = []
     for text, name in problems:
@@ -12,10 +23,4 @@ def report_problems(problems, allowed):
             open_problems.append(text)
     open_problems.extend(f"allowlist.txt line {allowed[name]}: {name} matches no problem, so delete it"
                          for name in allowed.keys() - used)
-    if open_problems:
-        print("Problems:")
-        print("\n".join(f"  {text}" for text in open_problems))
-        print(f"FAIL: {len(open_problems)} problems, {len(used)} accepted exceptions")
-        return 1
-    print(f"PASS: no problems, {len(used)} accepted exceptions")
-    return 0
+    return open_problems, used

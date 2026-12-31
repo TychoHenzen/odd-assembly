@@ -45,7 +45,7 @@ from checks.reach import Reach, describe, print_chain  # noqa: E402
 from checks.references import quest_tasks, read_quests  # noqa: E402
 from checks.solver import Solver  # noqa: E402
 from checks.stations import pack_without, station_gates, station_problems  # noqa: E402
-from checks.pack import check as run_pack_check  # noqa: E402
+from checks.pack import PackCheckContext, check as run_pack_check, print_missing  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWLIST = os.path.join(ROOT, "scripts", "checks", "allowlist.txt")
@@ -75,16 +75,6 @@ def find_key(name, exports):
     sys.exit(f"FAIL: there is no item or fluid {name}")
 
 
-def print_missing(solver, key):
-    nearest, roots = solver.missing_for(key)
-    if nearest:
-        print(f"      nearest missing: {', '.join(map(describe, nearest))}")
-    else:
-        print("      no recipe makes it")
-    if set(roots) - set(nearest) - {key}:
-        print(f"      behind those: {', '.join(map(describe, roots))}")
-
-
 def stale_sources(exports):
     """Files that changed after the last boot, so the exports may not match them."""
     for folder in ("kubejs", "mods"):
@@ -107,7 +97,8 @@ def station_findings(exports, reach, quest_keys):
 
 
 def check(exports, reach):
-    return run_pack_check(exports, reach, ROOT, read_allowlist, solve, station_findings)
+    context = PackCheckContext(exports, reach, ROOT, read_allowlist, solve, station_findings)
+    return run_pack_check(context)
 
 
 def why(reach, key):
