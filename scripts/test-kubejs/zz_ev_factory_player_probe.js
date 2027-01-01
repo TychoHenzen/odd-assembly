@@ -18,64 +18,29 @@
     state = null
     player.sendData('odd_ev_player', {stage: 'failed'})
   }
-  function ownerStart(player, selected) {
-    require(site().name(player) === 'OddTester', 'Wrong owner identity')
-    var initial = quests().stage(player, selected)
-    player.server.persistentData.putString('odd_ev_test_owner_team', initial.team)
-    site().setup(player)
-    state = {player: player, stage: 'placing', age: 0, selected: selected}
-    marker('OWNER_SETUP team=' + initial.team + ' fixture-only')
-  }
-  function visitorStart(player) {
-    require(site().name(player) === 'OddVisitor', 'Wrong visitor identity')
-    var measured = quests().measure(player)
-    require(measured.progress === 0 && measured.team !== String(player.server.persistentData.getString('odd_ev_test_owner_team')),
-      'Visitor initial progress or team mismatch')
-    site().visitor(player)
-    state = {player: player, stage: 'visitor_interact', age: 0}
-  }
-  function restartStart(player, selected) {
-    require(site().name(player) === 'OddTester', 'Wrong restart owner')
-    require(quests().measure(player).team === String(player.server.persistentData.getString('odd_ev_test_owner_team')),
-      'Restart native team mismatch')
-    if (selected === 'restart_pending') {
-      quests().unlockPending(player)
-      state = {player: player, stage: 'restart_pending', age: 0}
-      return
-    }
-    var measured = quests().measure(player)
-    require(measured.progress === 1 && measured.complete, 'Completed native target not persisted')
-    complete(player, 'RESTART_PERSISTED')
-  }
   function hello(player) {
-    var selected = mode()
     require(!state, 'Probe already running')
-    if (selected === 'complete' || selected === 'pending') return ownerStart(player, selected)
-    if (selected === 'visitor') return visitorStart(player)
-    if (selected === 'restart_complete' || selected === 'restart_pending') return restartStart(player, selected)
-    throw 'Unknown fixture mode'
+    state = global.oddEvPlayerStart.start(player, mode())
+    if (state.label) return complete(player, state.label)
+  }
+
+  function next(stage) {
+    state.stage = stage
+    state.age = 0
+  }
+  function ownerClicked(player) {
+    require(site().verifyOwner(player), 'Owner interaction before formation')
+    global.oddEvFactoryNativeProbe.beginOwned()
+    next('batch')
   }
   function handle(player, stage) {
     if (stage === 'hello') return hello(player)
     require(state && site().uuid(state.player).equals(site().uuid(player)), 'Unexpected player stage')
-    if (state.stage === 'placing' && stage === 'placed') {
-      state.stage = 'formed'
-      state.age = 0
-      return
-    }
-    if (state.stage === 'interacting' && stage === 'clicked') {
-      require(site().verifyOwner(player), 'Owner interaction before formation')
-      global.oddEvFactoryNativeProbe.beginOwned()
-      state.stage = 'batch'
-      state.age = 0
-      return
-    }
-    if (state.stage === 'visitor_interact' && stage === 'clicked') {
-      state.stage = 'visitor_wait'
-      state.age = 0
-      return
-    }
-    throw 'Unexpected probe stage ' + stage
+    var transitions = {'placing:placed': () => next('formed'),
+      'interacting:clicked': () => ownerClicked(player), 'visitor_interact:clicked': () => next('visitor_wait')}
+    var action = transitions[state.stage + ':' + stage]
+    require(action, 'Unexpected probe stage ' + stage)
+    action()
   }
   function formed(player) {
     if (!site().verifyOwner(player)) return
@@ -84,31 +49,36 @@
     state.age = 0
     player.sendData('odd_ev_player', {stage: 'interact'})
   }
+  function pendingResult(player, measured) {
+    require(measured.progress === 0 && !measured.eligible && !measured.complete, 'Premature locked task completion')
+    return complete(player, 'PENDING_NATIVE_BANK_NO_CREDIT')
+  }
   function batch(player) {
     var result = global.oddEvFactoryNativeProbe.result()
     require(result !== 'failed', 'Native infrastructure probe failed')
     if (result !== 'done') return
     var measured = quests().measure(player)
-    if (state.selected === 'pending') {
-      require(measured.progress === 0 && !measured.eligible && !measured.complete, 'Premature locked task completion')
-      return complete(player, 'PENDING_NATIVE_BANK_NO_CREDIT')
-    }
+    if (state.selected === 'pending') return pendingResult(player, measured)
     if (measured.progress !== 1) return
     require(measured.complete && measured.eligible, 'Native target completed with wrong prerequisites')
     complete(player, 'ACTUAL_OWNER_CREDIT')
   }
+  function visitorWait(player) {
+    if (state.age < 80) return
+    require(quests().measure(player).progress === 0, 'Visitor received wrong-team credit')
+    return complete(player, 'VISITOR_ZERO')
+  }
+  function pendingRestart(player) {
+    if (quests().measure(player).progress !== 1) return
+    require(quests().measure(player).complete, 'Pending witness did not complete native quest')
+    return complete(player, 'PENDING_EARNED_RESTART_CREDIT')
+  }
   function tick(player) {
-    require(++state.age < (state.stage === 'batch' ? 6000 : 240), 'Player probe timed out ' + state.stage)
-    if (state.stage === 'formed') return formed(player)
-    if (state.stage === 'batch') return batch(player)
-    if (state.stage === 'visitor_wait' && state.age >= 80) {
-      require(quests().measure(player).progress === 0, 'Visitor received wrong-team credit')
-      return complete(player, 'VISITOR_ZERO')
-    }
-    if (state.stage === 'restart_pending' && quests().measure(player).progress === 1) {
-      require(quests().measure(player).complete, 'Pending witness did not complete native quest')
-      return complete(player, 'PENDING_EARNED_RESTART_CREDIT')
-    }
+    var limit = state.stage === 'batch' ? 6000 : 240
+    require(++state.age < limit, 'Player probe timed out ' + state.stage)
+    var actions = {formed: formed, batch: batch, visitor_wait: visitorWait, restart_pending: pendingRestart}
+    var action = actions[state.stage]
+    if (action) action(player)
   }
   NetworkEvents.dataReceived('odd_ev_player', event => {
     var player = event.player

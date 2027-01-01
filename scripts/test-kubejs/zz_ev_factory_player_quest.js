@@ -23,9 +23,7 @@ global.oddEvPlayerQuest = (() => {
       eligible: team.canStartTasks(objects.quest), complete: team.isCompleted(objects.quest)}
   }
 
-  function stage(player, mode) {
-    var objects = lookup(), list = objects.quest.streamDependencies().toArray()
-    require(list.length === 20, 'Factory prerequisite count changed')
+  function seedOtherTasks(player, list, mode) {
     var seenLast = false
     for (var index = 0; index < list.length; ++index) {
       var id = String(list[index].getCodeString())
@@ -35,6 +33,12 @@ global.oddEvPlayerQuest = (() => {
       player.server.runCommandSilent('ftbquests change_progress OddTester complete ' + id)
     }
     require(seenLast, 'Exact last prerequisite missing')
+  }
+
+  function stage(player, mode) {
+    var objects = lookup(), list = objects.quest.streamDependencies().toArray()
+    require(list.length === 20, 'Factory prerequisite count changed')
+    seedOtherTasks(player, list, mode)
     var measured = measure(player)
     require(measured.progress === 0 && measured.eligible === (mode !== 'pending'), 'Fixture eligibility mismatch')
     console.info('ODD_EV_PLAYER_PRECONDITION seeded other tasks only mode=' + mode)

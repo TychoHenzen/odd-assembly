@@ -1,0 +1,41 @@
+// Test-only starting conditions; actual controller placement and FTB target are never seeded.
+global.oddEvPlayerStart = (() => {
+  function site() { return global.oddEvPlayerSite }
+  function quests() { return global.oddEvPlayerQuest }
+  function require(ok, message) { global.oddEvFactorySite.require(ok, message) }
+  function ownerTeam(player) { return String(player.server.persistentData.getString('odd_ev_test_owner_team')) }
+  function ownerStart(player, selected) {
+    require(site().name(player) === 'OddTester', 'Wrong owner identity')
+    var initial = quests().stage(player, selected)
+    player.server.persistentData.putString('odd_ev_test_owner_team', initial.team)
+    site().setup(player)
+    console.info('ODD_EV_PLAYER OWNER_SETUP fixture-only')
+    return {player: player, stage: 'placing', age: 0, selected: selected}
+  }
+  function visitorStart(player) {
+    require(site().name(player) === 'OddVisitor', 'Wrong visitor identity')
+    var measured = quests().measure(player)
+    require(measured.progress === 0 && measured.team !== ownerTeam(player), 'Visitor progress or team mismatch')
+    site().visitor(player)
+    return {player: player, stage: 'visitor_interact', age: 0}
+  }
+  function restartStart(player, selected) {
+    require(site().name(player) === 'OddTester', 'Wrong restart owner')
+    require(quests().measure(player).team === ownerTeam(player), 'Restart native team mismatch')
+    if (selected === 'restart_pending') {
+      quests().unlockPending(player)
+      return {player: player, stage: 'restart_pending', age: 0}
+    }
+    var measured = quests().measure(player)
+    require(measured.progress === 1 && measured.complete, 'Completed native target not persisted')
+    return {label: 'RESTART_PERSISTED'}
+  }
+  function start(player, selected) {
+    var starts = {complete: ownerStart, pending: ownerStart, visitor: visitorStart,
+      restart_complete: restartStart, restart_pending: restartStart}
+    var handler = starts[selected]
+    require(handler, 'Unknown fixture mode')
+    return handler(player, selected)
+  }
+  return {start: start}
+})()

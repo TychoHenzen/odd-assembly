@@ -77,13 +77,6 @@ global.oddEvFactorySite = (() => {
     place(server, [9, 242, 8], 'ae2:creative_energy_cell')
   }
 
-  function ownedShell(server) {
-    requireEmpty(server.overworld(), [8, 237, 5])
-    shell(server, true)
-    place(server, [8, 237, 7], "minecraft:stone")
-    place(server, [8, 237, 5], "minecraft:stone")
-  }
-
   function completeGrid(server) {
     // Drive fronts exclude networking; expose north toward the existing drive's south.
     place(server, [7, 242, 8], 'ae2:drive[facing=south]')
@@ -102,5 +95,5 @@ global.oddEvFactorySite = (() => {
   }
 
   return {require: require, shell: shell, completeGrid: completeGrid,
-    machine: machine, energyHatch: energyHatch, drive: drive, ownedShell: ownedShell}
+    machine: machine, energyHatch: energyHatch, drive: drive}
 })()
