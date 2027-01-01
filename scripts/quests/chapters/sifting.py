@@ -3,6 +3,7 @@ from quest_data import item, quest
 TITLE = "2. Sifting for Metal"
 ICON = "exnihilosequentia:iron_pieces"
 GROUP = "milestone1"
+COMPACT_LAYOUT = True
 
 QUESTS = [
     quest("iron", "Iron Pieces", 0, 2.25, item("exnihilosequentia:iron_pieces", 16),

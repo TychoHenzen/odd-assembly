@@ -3,6 +3,7 @@ from quest_data import challenge, check, gate, item, quest, reward
 TITLE = "Botania"
 ICON = "botania:pure_daisy"
 GROUP = "magic"
+COMPACT_LAYOUT = True
 
 QUESTS = [
     quest("fertilizer", "Floral Fertilizer", 0, 3, item("botania:fertilizer", 4),

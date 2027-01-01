@@ -3,6 +3,7 @@ from quest_data import check, item, quest
 TITLE = "Blood Magic"
 ICON = "bloodmagic:altar"
 GROUP = "magic"
+COMPACT_LAYOUT = True
 
 QUESTS = [
     quest("altar", "Blood Altar", 0, 1.5, [item("bloodmagic:altar"), item("bloodmagic:sacrificialdagger")],

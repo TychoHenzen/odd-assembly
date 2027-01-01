@@ -37,6 +37,13 @@ def roomy(quests, edges, forward):
         for a, b in combinations(quests, 2)
     )
 
+def clearance_penalty(quests):
+    return sum(
+        max(0, (drawn_size(a) + drawn_size(b)) / 2 + 0.25
+            - max(abs(a["x"] - b["x"]), abs(a["y"] - b["y"])))
+        for a, b in combinations(quests, 2)
+    )
+
 def angle_penalty(a, b):
     dx, dy = abs(a["x"] - b["x"]), abs(a["y"] - b["y"])
     if min(dx, dy) < EPSILON:

@@ -25,6 +25,7 @@ import prices  # noqa: E402
 import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from layout import layout_problems  # noqa: E402
+from relax_layout import apply_compact_layouts  # noqa: E402
 from quest_data import SHAPES  # noqa: E402
 
 
@@ -240,6 +241,7 @@ def find_problems(modules, exports):
 def main(root):
     exports = load_exports(root)
     modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
+    apply_compact_layouts(modules)
     money = prices.Prices(prices.item_costs(exports), prices.coin_chain(root, "odd:titanium_coin"))
     stalls, problems = shop.build(modules, money)
     problems += shop.unsold_problems(modules)

@@ -13,11 +13,11 @@ from relax_report import report_metrics
 class RelaxLayoutTests(unittest.TestCase):
     def test_report_metrics_include_lengths_angles_components_and_spacing(self):
         quests = [
-            {"key": "a", "x": 0, "y": 0},
-            {"key": "b", "x": 4, "y": 0},
-            {"key": "c", "x": 6, "y": 2},
-            {"key": "d", "x": 9, "y": 3},
-            {"key": "island", "x": 20, "y": 20},
+            {"key": "a", "x": 0, "y": 0, "size": 1},
+            {"key": "b", "x": 4, "y": 0, "size": 1},
+            {"key": "c", "x": 6, "y": 2, "size": 1},
+            {"key": "d", "x": 9, "y": 3, "size": 1},
+            {"key": "island", "x": 20, "y": 20, "size": 1},
         ]
         edges = [(quests[0], quests[1], True), (quests[1], quests[2], True),
                  (quests[2], quests[3], True)]
@@ -34,6 +34,12 @@ class RelaxLayoutTests(unittest.TestCase):
         })
         self.assertIn("minimum", report["nearest_neighbor_spacing"])
         self.assertIn("median", report["nearest_neighbor_spacing"])
+        self.assertEqual(report["component_memberships"], [["a", "b", "c", "d"], ["island"]])
+        self.assertEqual(report["edge_lengths"]["longest"], 4)
+        self.assertEqual(report["within_10_degree_share"], 2 / 3)
+        self.assertEqual(report["median_angular_deviation_degrees"], 0)
+        self.assertEqual(report["minimum_icon_clearance"], 1)
+        self.assertEqual(report["hidden_line_count"], 0)
 
     def test_cross_chapter_dependency_report_counts_external_groups(self):
         source = SimpleNamespace(QUESTS=[

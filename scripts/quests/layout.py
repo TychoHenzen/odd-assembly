@@ -59,7 +59,7 @@ def qualified(key, problems):
 
 
 def soft_direction(module):
-    return getattr(module, "SOFT_DIRECTION", False)
+    return getattr(module, "SOFT_DIRECTION", False) or getattr(module, "COMPACT_LAYOUT", False)
 
 
 def drawing_problems(key, module, lines):

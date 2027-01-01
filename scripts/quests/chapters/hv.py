@@ -4,8 +4,8 @@ from quest_data import gate, item, quest
 TITLE = "7. High Voltage"
 ICON = "gtceu:hv_machine_hull"
 GROUP = "milestone2"
-# The rewards of this chapter may use the stainless steel coin, which no earlier chapter pays.
-COIN = "odd:stainless_steel_coin"
+COIN = "odd:stainless_steel_coin"  # No earlier chapter pays it.
+COMPACT_LAYOUT = True
 QUESTS = [
     gate("hv_hull", "HV Machine Hull", 4.0, 0.0, item("gtceu:hv_machine_hull"),
          after=["stainless", "hv_casing", "mv/milestone"],
