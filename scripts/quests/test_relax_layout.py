@@ -5,8 +5,9 @@ from types import SimpleNamespace
 
 from chapters import blood, mv, steam
 from layout import chapter_problems, same_chapter_lines
-from relax_geometry import report_metrics, roomy
+from relax_geometry import roomy
 from relax_layout import angle_penalty, cross_chapter_dependencies, propose, shared_rays
+from relax_report import report_metrics
 
 
 class RelaxLayoutTests(unittest.TestCase):

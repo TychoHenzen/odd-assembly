@@ -9,7 +9,8 @@ from relax_setup import start as start
 from relax_setup import verify_embedding as verify_embedding
 from relax_geometry import angle_penalty as angle_penalty
 from relax_geometry import cost as cost
-from relax_geometry import metrics, report_metrics, roomy, shared_rays as shared_rays
+from relax_geometry import metrics, roomy, shared_rays as shared_rays
+from relax_report import report_metrics
 
 def trailing(quests, axis, cut):
     return [q for q in quests if q[axis] >= cut]
@@ -74,8 +75,8 @@ def cross_chapter_dependencies(key, source):
     counts = {}
     for quest in source.QUESTS:
         for dependency in quest["after"]:
-            chapter = dependency.split("/", 1)[0] if "/" in dependency else key
-            if chapter != key:
+            chapter, separator, _ = dependency.partition("/")
+            if separator and chapter != key:
                 counts[chapter] = counts.get(chapter, 0) + 1
     return counts
 
