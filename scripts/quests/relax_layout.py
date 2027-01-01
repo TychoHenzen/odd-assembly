@@ -5,8 +5,8 @@ import json
 
 from geometry import EPSILON
 from layout import chapter_problems, drawing_problems
-from relax_setup import start, verify_embedding
-from relax_geometry import angle_penalty, cost, metrics, roomy, shared_rays
+from relax_setup import start as start, verify_embedding as verify_embedding
+from relax_geometry import angle_penalty as angle_penalty, cost as cost, metrics, roomy, shared_rays as shared_rays
 from relax_report import report_metrics
 
 
