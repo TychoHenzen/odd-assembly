@@ -2,6 +2,7 @@ import importlib
 import json
 import unittest
 from form_fixtures import CORE_GATES, GATES, MACHINE_GATES, STATION_GATES
+from layout import chapter_problems
 
 class FormQuestTest(unittest.TestCase):
     def quest_of(self, chapter, key):
@@ -57,8 +58,7 @@ class FormQuestTest(unittest.TestCase):
 
     def test_only_proven_hidden_targets_and_visible_ae2_storage_progression(self):
         mv = importlib.import_module("chapters.mv")
-        hidden = {entry["key"] for entry in mv.QUESTS if entry["hide_lines"]}
-        self.assertEqual(hidden, {"mv_chem", "mv_power", "pyrolyse_oven"})
+        self.assertEqual(list(chapter_problems("mv", mv)), [])
         for key in ("cell_1k", "cell_4k", "cell_16k"):
             self.assertFalse(self.quest_of("ae2", key)["hide_lines"], key)
 

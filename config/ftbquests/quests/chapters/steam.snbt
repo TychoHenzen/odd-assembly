@@ -15,8 +15,8 @@
 			rewards: [{ count: 5, id: "39CF342E2E973D20", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5624F0D02CACB58C", item: "gtceu:iron_hammer", type: "item" }]
 			title: "GregTech Tools"
-			x: 0.0d
-			y: 20.25d
+			x: 0.25d
+			y: 16.25d
 		}
 		{
 			dependencies: ["55CCC34ED781E6A4"]
@@ -25,8 +25,8 @@
 			rewards: [{ count: 4, id: "0E8ABDFB6C6C64CB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "71041DCA7E5294EF", item: "gtceu:bronze_wrench", type: "item" }]
 			title: "Wrench"
-			x: 9.5d
-			y: 3.5d
+			x: 4.75d
+			y: 2.0d
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "38C32FC95160558F"]
@@ -37,8 +37,8 @@
 			size: 1.5d
 			tasks: [{ id: "1EBB009B6D51D8DE", item: "gtceu:coke_oven", type: "item" }]
 			title: "Coke Oven"
-			x: 6.5d
-			y: 0.75d
+			x: 3.25d
+			y: 1.25d
 		}
 		{
 			dependencies: ["19B1FEC87F8466DC" "6EDE6E1AF8E53AD8"]
@@ -47,8 +47,8 @@
 			rewards: [{ count: 4, id: "01DDB78F10AAFA1E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "63B4232E7ABA03A0", item: "gtceu:primitive_blast_furnace", type: "item" }]
 			title: "Primitive Blast Furnace"
-			x: 8.5d
-			y: 7.75d
+			x: 3.75d
+			y: 5.75d
 		}
 		{
 			dependencies: ["1D6BBF4E789C2DC9"]
@@ -59,8 +59,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "14C94FB28A591085", item: "gtceu:steel_ingot", type: "item" }]
 			title: "Steel"
-			x: 9.75d
-			y: 5.0d
+			x: 5.5d
+			y: 4.0d
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "4BD03139D2942ABB"]
@@ -69,8 +69,8 @@
 			rewards: [{ count: 9, id: "2FCE9471898CDAEC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "20B3697653C81F14", item: "gtceu:lp_steam_solid_boiler", type: "item" }]
 			title: "Steam Power"
-			x: 28.25d
-			y: 19.5d
+			x: 16.75d
+			y: 16.25d
 		}
 		{
 			dependencies: ["55CCC34ED781E6A4"]
@@ -79,8 +79,8 @@
 			rewards: [{ count: 5, id: "495297B234705965", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "4E66B72E8DBB65C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0E22415570E63A98", item: "gtceu:lp_steam_macerator", type: "item" }]
 			title: "Steam Macerator"
-			x: 17.25d
-			y: 14.0d
+			x: 10.0d
+			y: 11.25d
 		}
 		{
 			dependencies: ["55CCC34ED781E6A4"]
@@ -89,8 +89,8 @@
 			rewards: [{ id: "621EA44CDCA60324", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "08A68391BF76AD15", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "05C523C19F73A93F", item: "gtceu:lp_steam_alloy_smelter", type: "item" }]
 			title: "Steam Alloy Smelter"
-			x: 4.5d
-			y: 16.25d
+			x: 2.5d
+			y: 8.75d
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1" "671EB110CF0DC168" "66A17F27DEF397F7"]
@@ -101,8 +101,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "51918B70A6A0AF71", item: "odd:crushed_rock", type: "item" }]
 			title: "Steam Rock Crusher"
-			x: 31.25d
-			y: 5.5d
+			x: 20.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["19B1FEC87F8466DC" "5DC37CEA86CB5E40" "05FCCF8A0957FDD0" "66A17F27DEF397F7"]
@@ -113,7 +113,7 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "4172CB5FB290D588", item: "odd:forged_steel_plate", type: "item" }]
 			title: "Steam Forge Hammer"
-			x: 32.5d
+			x: 19.5d
 			y: 0.0d
 		}
 		{
@@ -123,8 +123,8 @@
 			rewards: [{ id: "3D7DD7BC110B0E11", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6328B22E2DD07403", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "25BD28DDC7DD4CB2", item: "gtceu:lp_steam_compressor", type: "item" }]
 			title: "Steam Compressor"
-			x: 30.5d
-			y: 17.75d
+			x: 18.0d
+			y: 15.0d
 		}
 		{
 			dependencies: ["1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
@@ -133,8 +133,8 @@
 			rewards: [{ id: "50FB2F6C54433E21", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "554831DD935663BB", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "794C81F4B56BA7CB", item: "gtceu:lp_steam_extractor", type: "item" }]
 			title: "Steam Extractor"
-			x: 10.0d
-			y: 11.5d
+			x: 3.75d
+			y: 8.75d
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "45B7DBB79C7E801D"]
@@ -143,8 +143,8 @@
 			rewards: [{ count: 4, id: "6C3430C61E1506FA", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "797827F9451BC92F", item: "treetap:tap", type: "item" }]
 			title: "Tree Tap"
-			x: 1.25d
-			y: 19.5d
+			x: 1.5d
+			y: 15.0d
 		}
 		{
 			dependencies: ["303CE45D9E91E17F"]
@@ -153,8 +153,8 @@
 			rewards: [{ count: 3, id: "355DED00CEE6859F", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "645EBD105722EE0F", item: "odd:latex_bucket", type: "item" }]
 			title: "Latex"
-			x: 4.5d
-			y: 19.0d
+			x: 2.5d
+			y: 13.75d
 		}
 		{
 			dependencies: ["19372318AE35A161"]
@@ -163,8 +163,8 @@
 			rewards: [{ count: 2, id: "4F0D8CDC9F1CF491", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "72F9464CC61D12CB", item: "odd:latex_block", type: "item" }]
 			title: "Setting the Latex"
-			x: 8.5d
-			y: 14.25d
+			x: 4.25d
+			y: 12.0d
 		}
 		{
 			dependencies: ["5213A6DA0C1CC557" "6DEFC3380299BBEE"]
@@ -173,8 +173,8 @@
 			rewards: [{ count: 4, id: "7DB0A3E41B1F2E4C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "3FBF4E7450FDC630", item: "gtceu:sticky_resin", type: "item" } { count: 2L, id: "6F039247CD2641CF", item: "gtceu:rubber_plate", type: "item" }]
 			title: "Rubber"
-			x: 24.5d
-			y: 18.5d
+			x: 15.5d
+			y: 15.25d
 		}
 		{
 			dependencies: ["6DEFC3380299BBEE" "7CEE3C7926847FDA"]
@@ -182,8 +182,8 @@
 			id: "605FF8D8BF982DE4"
 			tasks: [{ id: "598350E3C011CC28", type: "checkmark" }]
 			title: "Automate the Latex"
-			x: 9.5d
-			y: 16.0d
+			x: 4.25d
+			y: 13.25d
 		}
 		{
 			dependencies: ["697D232F3FF618E6" "204B0FC72B052CA8"]
@@ -193,7 +193,7 @@
 			rewards: [{ count: 6, id: "38CCD62DABFA634E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "48B429E1E743A836", item: "create:andesite_alloy", type: "item" }]
 			title: "Andesite Alloy"
-			x: 13.25d
+			x: 9.75d
 			y: 5.5d
 		}
 		{
@@ -203,8 +203,8 @@
 			rewards: [{ id: "690F262BF3D9B207", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "34C2E24B15CB07DF", item: "create:water_wheel", type: "item" }]
 			title: "Water Wheel"
-			x: 16.25d
-			y: 7.75d
+			x: 10.0d
+			y: 6.75d
 		}
 		{
 			dependencies: ["062B6EADDBCF3508" "55CCC34ED781E6A4"]
@@ -213,8 +213,8 @@
 			rewards: [{ id: "6DE0003146718931", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "66DB755489248841", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4F7D4A082DF7AEA3", item: "create:mechanical_press", type: "item" } { id: "259551DF2A8D2004", item: "create:mechanical_mixer", type: "item" } { id: "4F940E31D9B1C171", item: "create:basin", type: "item" }]
 			title: "Press and Mixer"
-			x: 17.5d
-			y: 7.5d
+			x: 11.25d
+			y: 5.5d
 		}
 		{
 			dependencies: ["21C950BFB3BE1AF5" "1D6BBF4E789C2DC9" "6EDE6E1AF8E53AD8"]
@@ -225,8 +225,8 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "1DEAEE3DFD1E8591", item: "create:crushing_wheel", type: "item" } { id: "372D2F2135E16139", item: "create:millstone", type: "item" } { id: "2F9A92758000C6BA", item: "odd:mv_grit", type: "item" }]
 			title: "Crushing Wheels and Millstone"
-			x: 23.25d
-			y: 16.5d
+			x: 14.75d
+			y: 13.5d
 		}
 		{
 			dependencies: ["5669960207733C0A"]
@@ -237,8 +237,8 @@
 			size: 1.5d
 			tasks: [{ id: "5580546D85D0586D", item: "create:mechanical_press", type: "item" } { id: "4C5E4C6DD12CDB26", item: "create:basin", type: "item" } { id: "5049CB1CD82A655E", item: "odd:mv_pressed_core", type: "item" }]
 			title: "Press and Basin Compaction"
-			x: 24.75d
-			y: 12.5d
+			x: 15.75d
+			y: 8.5d
 		}
 		{
 			dependencies: ["60A0CF29808E31FC"]
@@ -249,8 +249,8 @@
 			size: 1.5d
 			tasks: [{ id: "5149E28B06D03014", item: "create:mechanical_mixer", type: "item" } { id: "52762E31FCDC8DB4", item: "odd:mv_blended_core", type: "item" }]
 			title: "Mechanical Mixer"
-			x: 25.75d
-			y: 8.25d
+			x: 15.75d
+			y: 6.75d
 		}
 		{
 			dependencies: ["062B6EADDBCF3508"]
@@ -259,8 +259,8 @@
 			rewards: [{ count: 5, id: "0EA627E421F6B974", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "73B39545654B7067", item: "create:encased_fan", type: "item" }]
 			title: "Encased Fan"
-			x: 17.5d
-			y: 9.25d
+			x: 11.5d
+			y: 8.25d
 		}
 		{
 			dependencies: ["285A323A450307BC" "55CCC34ED781E6A4"]
@@ -269,8 +269,8 @@
 			rewards: [{ id: "32223FD0BC471F53", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "64B175EDF1148FBD", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "2A14BF83613BD58E", item: "create:item_vault", type: "item" }]
 			title: "Item Vault"
-			x: 14.5d
-			y: 5.25d
+			x: 9.75d
+			y: 4.25d
 		}
 		{
 			dependencies: ["2BD2E154F53FAA1B"]
@@ -279,8 +279,8 @@
 			rewards: [{ count: 3, id: "0052ACDE9E6D4438", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2C7335DB04C1F819", item: "create:blaze_burner", type: "item" }]
 			title: "Catch a Blaze"
-			x: 18.5d
-			y: 5.25d
+			x: 11.25d
+			y: 4.25d
 		}
 		{
 			dependencies: ["2BD2E154F53FAA1B"]
@@ -289,8 +289,8 @@
 			rewards: [{ id: "7B24262D6C945B40", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 5, id: "6AFFA01E2552D40E", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "2653784523F4553E", item: "create:brass_casing", type: "item" } { count: 3L, id: "297853960D2A10F2", item: "create:mechanical_crafter", type: "item" }]
 			title: "Mechanical Crafters"
-			x: 19.75d
-			y: 8.5d
+			x: 12.25d
+			y: 7.0d
 		}
 		{
 			dependencies: ["2BD2E154F53FAA1B"]
@@ -299,8 +299,8 @@
 			rewards: [{ count: 2, id: "37FD5164E458A4FB", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "1DA6DAD170049F51", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47DE14217BF0EB24", item: "create:mechanical_saw", type: "item" } { id: "7693F535D99986E1", item: "create:deployer", type: "item" }]
 			title: "Saw and Deployer"
-			x: 20.75d
-			y: 6.75d
+			x: 13.25d
+			y: 4.75d
 		}
 		{
 			dependencies: ["21C950BFB3BE1AF5" "05FCCF8A0957FDD0" "3D0EDC49A85EE8B4" "156BA1F98D74D2F3"]
@@ -311,8 +311,8 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "45A68FAEC3AFF3C6", item: "gtceu:lv_machine_casing", type: "item" }]
 			title: "LV Machine Casing"
-			x: 20.5d
-			y: 13.25d
+			x: 12.25d
+			y: 10.25d
 		}
 		{
 			dependencies: ["01B7796DA39E541F"]
@@ -321,8 +321,8 @@
 			rewards: [{ count: 5, id: "1F905EE8E47BE701", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "015EBCFD3B93B2FD", item: "create:precision_mechanism", type: "item" }]
 			title: "Precision Mechanism"
-			x: 26.25d
-			y: 5.5d
+			x: 15.75d
+			y: 3.75d
 		}
 		{
 			dependencies: ["2C5D1E14708A6D76" "411D97FC69A9C887" "05FCCF8A0957FDD0" "3206B628780B582C"]
@@ -331,8 +331,8 @@
 			rewards: [{ id: "696D58F1D55055B1", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "3EE11CC284276AC7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "49FC67376ED33CF2", item: "odd:lv_mechanism", type: "item" }]
 			title: "LV Mechanism"
-			x: 28.75d
-			y: 3.0d
+			x: 18.0d
+			y: 2.75d
 		}
 		{
 			dependencies: ["7EBF0F45DD8AC3F1" "05FCCF8A0957FDD0"]
@@ -341,8 +341,8 @@
 			rewards: [{ id: "7100F8038F931ADA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "34F3F2C37E03DA4A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "164EEB62557AAC3F", item: "gtceu:hp_steam_solid_boiler", type: "item" }]
 			title: "High Pressure Steam"
-			x: 30.0d
-			y: 2.0d
+			x: 19.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7B8ABA058CF1AABF"]
@@ -351,8 +351,8 @@
 			rewards: [{ count: 2, id: "32B647DA14BCDF52", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "4CA97E141B639787", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "179731559256C519", item: "functionalstorage:copper_upgrade", type: "item" } { id: "2D2D76439BE14059", item: "functionalstorage:gold_upgrade", type: "item" }]
 			title: "Bigger Drawers"
-			x: 11.75d
-			y: 2.5d
+			x: 6.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["05FCCF8A0957FDD0" "7E0E624A0673A35B"]
@@ -361,8 +361,8 @@
 			rewards: [{ count: 3, id: "039876FD16A13506", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "42734A7E5EC8BC4D", item: "functionalstorage:diamond_upgrade", type: "item" }]
 			title: "Steel Drawers"
-			x: 18.0d
-			y: 1.25d
+			x: 7.5d
+			y: 2.0d
 		}
 	]
 	title: "3. Steam Age"

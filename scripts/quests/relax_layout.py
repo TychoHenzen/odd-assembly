@@ -2,16 +2,14 @@
 import argparse
 import importlib
 import json
-from types import SimpleNamespace
 
 from geometry import EPSILON
-from layout import chapter_problems, direction_of, same_chapter_lines
+from layout import chapter_problems, drawing_problems
+from relax_setup import start as start
+from relax_setup import verify_embedding as verify_embedding
+from relax_geometry import angle_penalty as angle_penalty
+from relax_geometry import cost as cost
 from relax_geometry import metrics, roomy, shared_rays as shared_rays
-
-def cost(quests, edges):
-    width, height, longest, total = metrics(quests, edges)
-    jog = sum(min(abs(a["x"] - b["x"]), abs(a["y"] - b["y"])) for a, b, _ in edges)
-    return 3 * (width + height) + 2 * longest + total + jog / 2
 
 def trailing(quests, axis, cut):
     return [q for q in quests if q[axis] >= cut]
@@ -30,6 +28,8 @@ def moves(quests, step):
 def admissible(layout):
     if not roomy(layout.module.QUESTS, layout.edges, layout.forward):
         return False
+    if layout.soft_axis:
+        return not next(drawing_problems(layout.key, layout.module, layout.edges), None)
     return not next(chapter_problems(layout.key, layout.module), None) and not next(shared_rays(layout.edges), None)
 
 def set_axis(group, axis, values):
@@ -40,7 +40,7 @@ def score_move(layout, move, best):
     axis, group, shift = move
     old = [q[axis] for q in group]
     set_axis(group, axis, (value + shift for value in old))
-    score = cost(layout.module.QUESTS, layout.edges)
+    score = cost(layout.module.QUESTS, layout.edges, layout.soft_axis)
     if score < best - EPSILON and admissible(layout):
         return score
     set_axis(group, axis, old)
@@ -48,25 +48,10 @@ def score_move(layout, move, best):
 
 def improve(layout, step):
     quests, edges = layout.module.QUESTS, layout.edges
-    initial = best = cost(quests, edges)
+    initial = best = cost(quests, edges, layout.soft_axis)
     for move in moves(quests, step):
         best = score_move(layout, move, best)
     return best < initial - EPSILON
-
-def verify_embedding(layout):
-    problems = [*chapter_problems(layout.key, layout.module), *shared_rays(layout.edges)]
-    if problems:
-        raise ValueError("start from a valid embedding: " + "; ".join(problems))
-
-def start(key, source):
-    quests = [dict(q) for q in source.QUESTS]
-    if not quests or any(q["hide_lines"] for q in quests):
-        raise ValueError("start from a nonempty chapter with every prerequisite visible")
-    chapter = SimpleNamespace(QUESTS=quests, DIRECTION=direction_of(source))
-    forward = {"right": "x", "down": "y"}.get(chapter.DIRECTION)
-    layout = SimpleNamespace(key=key, module=chapter, edges=same_chapter_lines(key, chapter), forward=forward)
-    verify_embedding(layout)
-    return layout
 
 def settle(layout):
     for step in (1, 0.5, 0.25):
