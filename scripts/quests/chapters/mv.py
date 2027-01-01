@@ -8,5 +8,6 @@ from mv_quests_precision import PRECISION_QUESTS
 TITLE = "5. Medium Voltage"
 ICON = "gtceu:mv_machine_hull"
 GROUP = "milestone1"
+SOFT_DIRECTION = True
 
 QUESTS = EARLY_QUESTS + FACTORY_QUESTS + PHENOLIC_QUESTS + MACHINE_QUESTS + LATE_QUESTS + PRECISION_QUESTS

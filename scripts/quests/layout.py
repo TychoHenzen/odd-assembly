@@ -3,8 +3,13 @@
 from itertools import combinations
 
 from geometry import EPSILON, covers, cross, passes_under
+from global_visibility import global_visibility_problems
+from relax_geometry import shared_rays
+from quest_graph import chapter_and_name as chapter_and_name
+from quest_graph import needed_quests as needed_quests
+from quest_graph import same_chapter_lines
 from visibility import visibility_problems
-from visibility_proofs import PROOFS
+from visibility_proofs import GLOBAL_PROOFS, PROOFS
 
 # The axis a chapter reads along, and how the book words a quest that stands before its prerequisite.
 READING = {"right": ("x", "left of"), "down": ("y", "above")}
@@ -12,24 +17,6 @@ READING = {"right": ("x", "left of"), "down": ("y", "above")}
 
 def direction_of(module):
     return getattr(module, "DIRECTION", "right")
-
-
-def chapter_and_name(key, entry):
-    """Turns an entry of `after`, "name" or "chapter/name", into (chapter, name), as gen_quests.dependency does."""
-    return tuple(([key] + entry.split("/", 1))[-2:])
-
-
-def needed_quests(key, quest, quests):
-    """The quests of this chapter that the quest lists in `after`. `quests` maps (chapter, key) to a quest."""
-    wanted = (chapter_and_name(key, entry) for entry in quest["after"])
-    return [quests[name] for name in wanted if name in quests]
-
-
-def same_chapter_lines(key, module):
-    """Returns [(needed, quest, shown)] with one entry per line of the chapter."""
-    quests = {(key, quest["key"]): quest for quest in module.QUESTS}
-    return [(needed, quest, not quest["hide_lines"])
-            for quest in module.QUESTS for needed in needed_quests(key, quest, quests)]
 
 
 def overlap_problems(key, quests):
@@ -71,18 +58,36 @@ def qualified(key, problems):
     return (f"{key}/{text}" for text in problems)
 
 
+def soft_direction(module):
+    return getattr(module, "SOFT_DIRECTION", False)
+
+
+def drawing_problems(key, module, lines):
+    yield from overlap_problems(key, module.QUESTS)
+    yield from under_problems(key, module.QUESTS, lines)
+    yield from crossing_problems(key, lines)
+    if soft_direction(module):
+        yield from qualified(key, shared_rays([line for line in lines if line[2]]))
+        return
+    yield from qualified(key, order_problems(lines, direction_of(module)))
+
+
+def hidden_line_problems(key, module, lines):
+    hidden = {quest["key"] for quest in module.QUESTS if quest["hide_lines"]}
+    if soft_direction(module):
+        yield from qualified(key, global_visibility_problems(lines, hidden, GLOBAL_PROOFS.get(key, {})))
+        return
+    yield from qualified(key, visibility_problems(lines, hidden, PROOFS.get(key, {})))
+
+
 def chapter_problems(key, module):
     direction = direction_of(module)
     if direction not in READING:
         yield f"{key}: unknown reading direction {direction}"
         return
     lines = same_chapter_lines(key, module)
-    hidden = {quest["key"] for quest in module.QUESTS if quest["hide_lines"]}
-    yield from qualified(key, visibility_problems(lines, hidden, PROOFS.get(key, {})))
-    yield from overlap_problems(key, module.QUESTS)
-    yield from under_problems(key, module.QUESTS, lines)
-    yield from crossing_problems(key, lines)
-    yield from qualified(key, order_problems(lines, direction))
+    yield from hidden_line_problems(key, module, lines)
+    yield from drawing_problems(key, module, lines)
 
 
 def layout_problems(modules):
