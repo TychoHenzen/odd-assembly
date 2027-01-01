@@ -78,7 +78,7 @@ hash = "f9eb36e8562638fb5410ad5b003996676115806b32a9b26cd3b490d941bed072"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
-hash = "409bc7dd9c704024c86176ba27974abf9e6e31eb286d2fd95fb88ff1e9a221c1"
+hash = "2e9b0b4e3f150fc2dc17557389714aadbaf24f879f0e6d0a848b40ff71aeac86"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/odd2.snbt"
@@ -114,7 +114,7 @@ hash = "187a90c3e3465017e0a3b0201bc163206a890e51c5cf8fb27b2ac534402e72b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/steam.snbt"
-hash = "2e742a0c86b816d5ddd47d79db07f48f85f4d105fd1410444d791fa6889f9caa"
+hash = "394fea449a481b7184b2f4994a12bc505d1f562255119c608023fe0d4adf3af4"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"

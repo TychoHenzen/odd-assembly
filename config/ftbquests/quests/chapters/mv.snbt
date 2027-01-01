@@ -16,8 +16,8 @@
 			shape: "gear"
 			tasks: [{ count: 16L, id: "43ABA807F442B725", item: "gtceu:aluminium_ingot", type: "item" }]
 			title: "Aluminium"
-			x: 1.75d
-			y: 12.1875d
+			x: 2.375d
+			y: 14.765625d
 		}
 		{
 			dependencies: ["29C19571C60D932E" "05FCCF8A0957FDD0" "240396A5FEBC867D" "2DEC5088A9E3E903"]
@@ -28,8 +28,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "46ED85AE9D2FE46C", item: "odd:glass_wool", type: "item" }]
 			title: "Glass Wool"
-			x: 9.21875d
-			y: 12.53125d
+			x: 11.953125d
+			y: 7.46875d
 		}
 		{
 			dependencies: ["156BA1F98D74D2F3" "411D97FC69A9C887"]
@@ -39,8 +39,8 @@
 			size: 1.5d
 			tasks: [{ amount: 1000L, fluid: "odd:molten_resin", id: "6DD9D34B7753C36D", type: "fluid" }]
 			title: "Molten Resin"
-			x: 6.8125d
-			y: 10.25d
+			x: 6.546875d
+			y: 11.234375d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -51,8 +51,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "1A55EB5969F8D998", item: "odd:smoked_sawdust", type: "item" }]
 			title: "Smoked Sawdust"
-			x: 5.0625d
-			y: 11.46875d
+			x: 4.671875d
+			y: 12.46875d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -63,8 +63,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "2134D9F6C38A28E4", item: "odd:tempered_rod", type: "item" }]
 			title: "Tempered Rod"
-			x: 1.75d
-			y: 23.6875d
+			x: 2.375d
+			y: 27.0d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -76,8 +76,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "2D4907DAA81B41B8", item: "odd:forged_plunger", type: "item" }]
 			title: "Forged Plunger"
-			x: 9.84375d
-			y: 18.9375d
+			x: 11.953125d
+			y: 21.0625d
 		}
 		{
 			dependencies: ["01B7796DA39E541F"]
@@ -88,8 +88,8 @@
 			size: 1.5d
 			tasks: [{ id: "78F811276771BD92", item: "create:mechanical_saw", type: "item" }]
 			title: "Sawn Motor Rod"
-			x: 3.5d
-			y: 0.25d
+			x: 4.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["01B7796DA39E541F"]
@@ -100,8 +100,8 @@
 			size: 1.5d
 			tasks: [{ id: "0914AF8FA4EC87AA", item: "create:deployer", type: "item" }]
 			title: "Deployed Circuit Board"
-			x: 1.75d
-			y: 2.0d
+			x: 2.125d
+			y: 2.125d
 		}
 		{
 			dependencies: ["01B7796DA39E541F" "3D0EDC49A85EE8B4"]
@@ -112,8 +112,8 @@
 			size: 1.5d
 			tasks: [{ id: "0C87CF325C8ECD38", item: "create:item_drain", type: "item" }]
 			title: "Glue Bead"
-			x: 10.75d
-			y: 9.28125d
+			x: 13.578125d
+			y: 9.828125d
 		}
 		{
 			dependencies: ["3D0EDC49A85EE8B4"]
@@ -124,8 +124,8 @@
 			size: 1.5d
 			tasks: [{ id: "407FDC4F4A35D49E", item: "create:encased_fan", type: "item" }]
 			title: "Haunted Silica"
-			x: 3.5d
-			y: 2.0d
+			x: 4.0d
+			y: 2.625d
 		}
 		{
 			dependencies: ["29E2387F2DD13C30" "4D04E53CBEF0EF61" "17716B4C4DF926BC" "5A8165C499D82609" "2A8D1402954997E2" "63AFCE61852946C7" "4010C6916AF87441" "510F7AF3BE23A246" "4AA1017DBEE1AD8A" "538CDBA22BED9903" "619AC4C655615683" "7B662775DB9F6CF4"]
@@ -134,8 +134,8 @@
 			rewards: [{ count: 6, id: "4DED3C7E11A10075", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 8, id: "21EEB97B71057B09", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "4FB7A82103D88787", item: "gtceu:good_electronic_circuit", type: "item" }]
 			title: "Good Circuit"
-			x: 10.0625d
-			y: 10.78125d
+			x: 11.953125d
+			y: 11.453125d
 		}
 		{
 			dependencies: ["671EB110CF0DC168"]
@@ -146,8 +146,8 @@
 			size: 1.5d
 			tasks: [{ count: 8L, id: "08E045EBC0AE90C2", item: "odd:carbon_sheet", type: "item" }]
 			title: "Carbon Sheet"
-			x: 4.59375d
-			y: 13.4375d
+			x: 5.484375d
+			y: 16.0d
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "4D8DEA072823E281" "69DDB88F74A9B1A0" "5DC37CEA86CB5E40" "0E587362AC194314"]
@@ -158,8 +158,8 @@
 			size: 1.5d
 			tasks: [{ count: 3L, id: "7F2F757839B8149A", item: "gtceu:mv_machine_casing", type: "item" } { id: "6FF911472A2DE4F1", item: "gtceu:lv_extruder", type: "item" }]
 			title: "MV Machine Casing"
-			x: 4.59375d
-			y: 15.1875d
+			x: 5.484375d
+			y: 17.875d
 		}
 		{
 			dependencies: ["4850463FB4AC2292" "6DB9A388B4EFF235" "2AE84A42B88363D9"]
@@ -170,8 +170,8 @@
 			size: 1.5d
 			tasks: [{ id: "20442AFCEC3C6F8F", item: "gtceu:mv_machine_hull", type: "item" }]
 			title: "MV Machine Hull"
-			x: 8.09375d
-			y: 15.25d
+			x: 7.953125d
+			y: 17.875d
 		}
 		{
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB"]
@@ -180,8 +180,8 @@
 			rewards: [{ count: 7, id: "7D12A3974A9699BF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "09F4D25B89D90959", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "65FDD7B03D7EDCDE", item: "gtceu:mv_emitter", type: "item" }]
 			title: "MV Emitter"
-			x: 11.3125d
-			y: 10.78125d
+			x: 13.328125d
+			y: 11.453125d
 		}
 		{
 			dependencies: ["086B9B6785323501" "6CED13200B9D3FDB" "6D61973EBE95925A"]
@@ -190,8 +190,8 @@
 			rewards: [{ count: 8, id: "77330ED93666C95A", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "17FD598FC045255C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "0523B90BD56ED505", item: "gtceu:mv_sensor", type: "item" }]
 			title: "MV Sensor"
-			x: 7.34375d
-			y: 0.0d
+			x: 8.921875d
+			y: 0.5d
 		}
 		{
 			dependencies: ["445AA35D082E50A5" "3142E144DBAF3E30" "4B4E73C318DF5EA1" "77E30711E5FD55D7"]
@@ -200,8 +200,8 @@
 			rewards: [{ count: 3, id: "7479DEF9AE80CB19", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "6CC5AFF44BB0ECD8", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "24FCEB84FB977264", item: "gtceu:mv_electric_motor", type: "item" }]
 			title: "MV Motor"
-			x: 11.4375d
-			y: 20.6875d
+			x: 18.328125d
+			y: 24.25d
 		}
 		{
 			dependencies: ["20D4326910F82EF8" "204B0FC72B052CA8"]
@@ -212,8 +212,8 @@
 			size: 1.5d
 			tasks: [{ count: 8L, id: "23579DCD53FC97AE", item: "odd:plant_fibre", type: "item" }]
 			title: "Plant Fibre"
-			x: 4.71875d
-			y: 20.6875d
+			x: 7.078125d
+			y: 24.25d
 		}
 		{
 			dependencies: ["029E2A0CE0A24B69" "0E67B987D39A1C7C" "4CA04A59F2ABC5AD" "07E5CE02952608EF" "21C8E8AE21BE9310"]
@@ -222,8 +222,8 @@
 			rewards: [{ count: 3, id: "720DF55C5140F309", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "184784BC3973DA52", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3B4A5DF148FFAB24", item: "gtceu:mv_electric_pump", type: "item" }]
 			title: "MV Pump"
-			x: 6.59375d
-			y: 20.6875d
+			x: 8.8125d
+			y: 24.25d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF" "68DB62E81BBE6685"]
@@ -233,8 +233,8 @@
 			size: 1.5d
 			tasks: [{ amount: 1000L, fluid: "odd:brewery_mash", id: "44D903CAB03F0615", type: "fluid" }]
 			title: "Brewery Mash"
-			x: 6.125d
-			y: 6.75d
+			x: 7.984375d
+			y: 7.484375d
 		}
 		{
 			dependencies: ["4AA1017DBEE1AD8A"]
@@ -244,8 +244,8 @@
 			size: 1.5d
 			tasks: [{ amount: 1000L, fluid: "odd:fermented_mash", id: "3C584B203BA22601", type: "fluid" }]
 			title: "Fermented Mash"
-			x: 6.125d
-			y: 8.5d
+			x: 7.984375d
+			y: 9.359375d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF" "68DB62E81BBE6685" "4D5D35534587B254"]
@@ -255,8 +255,8 @@
 			size: 1.5d
 			tasks: [{ amount: 1000L, fluid: "odd:collected_air", id: "0996FAD0D6BB824E", type: "fluid" }]
 			title: "Collected Air"
-			x: 6.59375d
-			y: 5.0d
+			x: 8.234375d
+			y: 5.609375d
 		}
 		{
 			dependencies: ["619AC4C655615683" "4D5D35534587B254"]
@@ -266,8 +266,8 @@
 			size: 1.5d
 			tasks: [{ amount: 1000L, fluid: "odd:scrubbed_air", id: "5C86D37429E1AF24", type: "fluid" }]
 			title: "Scrubbed Air"
-			x: 7.09375d
-			y: 3.25d
+			x: 8.6875d
+			y: 3.734375d
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2AC4DDDCB5524931" "008042C53A23E80F" "33AB2F16A9D911C1" "3F2174D42A9FDB15" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
@@ -278,8 +278,8 @@
 			size: 1.5d
 			tasks: [{ id: "2A28F39882A46748", item: "gtceu:mv_assembler", type: "item" }]
 			title: "MV Assembler"
-			x: 10.125d
-			y: 16.09375d
+			x: 11.953125d
+			y: 17.875d
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "029E2A0CE0A24B69" "2B0B6EFF8B0B9EA1" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
@@ -289,8 +289,8 @@
 			rewards: [{ count: 2, id: "5B7947C7E2C15AF2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 5, id: "1E4FA6C0EE6B14AB", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "24718ED370C2CF4F", item: "gtceu:mv_steam_turbine", type: "item" }]
 			title: "MV Power"
-			x: 8.34375d
-			y: 18.4375d
+			x: 10.328125d
+			y: 20.875d
 		}
 		{
 			dependencies: ["0B2EED99251D0B43" "2B4259BC6FA98434" "4E04E8E9E5E420F4"]
@@ -299,8 +299,8 @@
 			rewards: [{ count: 2, id: "5F81D03DAA851E4F", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "0D3D68F21F84C8BD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "7FE1828F893AF395", item: "gtceu:mv_energy_input_hatch", type: "item" }]
 			title: "A Stronger Furnace"
-			x: 8.34375d
-			y: 17.1875d
+			x: 10.328125d
+			y: 19.5d
 		}
 		{
 			dependencies: ["50B9FBFE10B36CAA" "491586A3CF023D93" "77371A35CCF7E4D3"]
@@ -311,8 +311,8 @@
 			size: 1.25d
 			tasks: [{ id: "7D3E1F3FFD4F4F48", item: "gtceu:mv_circuit_assembler", type: "item" }]
 			title: "MV Circuit Assembler"
-			x: 12.6875d
-			y: 10.78125d
+			x: 15.328125d
+			y: 11.453125d
 		}
 		{
 			dependencies: ["73AF8118DCB8E5A4"]
@@ -321,8 +321,8 @@
 			rewards: [{ id: "72F93E86AC50E1C6", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "38D185E265177548", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "7385F4D7A4481F92", item: "gtceu:basic_integrated_circuit", type: "item" } { id: "5C81B84517F0748A", item: "gtceu:lv_circuit_assembler", type: "item" }]
 			title: "Integrated Circuit"
-			x: 14.0625d
-			y: 8.96875d
+			x: 15.328125d
+			y: 9.90625d
 		}
 		{
 			dependencies: ["491586A3CF023D93" "7D6CC6AA4B84784F"]
@@ -334,8 +334,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "73303435E87451A9", type: "checkmark" } { count: 16L, id: "24D7E19D6F6AB0BF", item: "gtceu:good_integrated_circuit", type: "item" }]
 			title: "The Circuit Plant"
-			x: 15.3125d
-			y: 9.59375d
+			x: 15.328125d
+			y: 8.53125d
 		}
 		{
 			dependencies: ["4361E93458372BDB" "6CED13200B9D3FDB" "41D659A53020B9E7" "6D274176DE8899D8" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
@@ -345,8 +345,8 @@
 			rewards: [{ count: 2, id: "70FF9ACF4E24BAEB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "2EDCA291F9B6BE21", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "02CD53747BF08B08", item: "gtceu:mv_chemical_reactor", type: "item" }]
 			title: "MV Chemical Reactor"
-			x: 15.3125d
-			y: 10.96875d
+			x: 13.578125d
+			y: 14.65625d
 		}
 		{
 			dependencies: ["56CAAC1CF43609E3" "6CED13200B9D3FDB"]
@@ -355,8 +355,8 @@
 			rewards: [{ id: "7339410F5F564FAF", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 2, id: "4F8126CCDC65F90B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "707D479BCFBD18CD", item: "gtceu:polyethylene_plate", type: "item" }]
 			title: "Polyethylene"
-			x: 11.3125d
-			y: 12.03125d
+			x: 13.328125d
+			y: 12.828125d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "491586A3CF023D93" "734ED3DF5668075F" "029E2A0CE0A24B69" "139D07D96365D992" "1682F88C6E864AEF" "7DAB33A04FA2BCE3"]
@@ -366,8 +366,8 @@
 			size: 2.0d
 			tasks: [{ id: "2272D1BDC8848400", type: "checkmark" }]
 			title: "Milestone 1 Complete"
-			x: 17.3125d
-			y: 8.96875d
+			x: 18.328125d
+			y: 9.90625d
 		}
 		{
 			dependencies: ["734ED3DF5668075F" "4E04E8E9E5E420F4" "4F4711C46E82811F" "20A9E12A218A41C7" "0358DE3394FFBA5B"]
@@ -376,8 +376,8 @@
 			rewards: [{ count: 6, id: "43E0CC1572D3B7CB", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "36265713584BD1CD", item: "gtceu:mv_fluid_drilling_rig", type: "item" }]
 			title: "Oil from the Void"
-			x: 14.0625d
-			y: 10.96875d
+			x: 13.578125d
+			y: 17.875d
 		}
 		{
 			dependencies: ["6C18B08476F5D493"]
@@ -386,8 +386,8 @@
 			rewards: [{ count: 4, id: "5BE3180863466652", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "6160BBA6D7AC503B", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "47ECC03DCC6CE28C", item: "gtceu:raw_cobaltite", type: "item" } { count: 4L, id: "725298B1B3383C10", item: "gtceu:raw_vanadium_magnetite", type: "item" }]
 			title: "Ores for MV"
-			x: 0.0d
-			y: 0.25d
+			x: 0.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["32F02DF7150F7504" "7B7C08CB8F181D94" "27B19F2890AF9F74"]
@@ -396,8 +396,8 @@
 			rewards: [{ id: "5BB8E1373240766D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "7F3B2D847B7F69AD", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "510A995FA7FA66C0", item: "gtceu:raw_platinum", type: "item" }]
 			title: "Platinum"
-			x: 1.75d
-			y: 0.25d
+			x: 1.875d
+			y: 0.5d
 		}
 		{
 			dependencies: ["0B2EED99251D0B43" "029E2A0CE0A24B69" "41D659A53020B9E7" "2B0B6EFF8B0B9EA1" "33AB2F16A9D911C1" "3F2174D42A9FDB15"]
@@ -406,8 +406,8 @@
 			rewards: [{ count: 3, id: "693BFEEE616CFD8A", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "02EB0C03306DD78E", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "73442B5BC36470E4", item: "gtceu:pyrolyse_oven", type: "item" }]
 			title: "Pyrolyse Oven"
-			x: 6.59375d
-			y: 19.4375d
+			x: 8.8125d
+			y: 22.390625d
 		}
 		{
 			dependencies: ["399B07250D33EB3A" "3F2174D42A9FDB15"]
@@ -418,8 +418,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "7F4C02BC4074CA98", item: "odd:pyrolyse_oven_liner", type: "item" }]
 			title: "Pyrolyse Oven Liner"
-			x: 6.59375d
-			y: 17.6875d
+			x: 8.8125d
+			y: 20.65625d
 		}
 		{
 			dependencies: ["6CED13200B9D3FDB" "6D61973EBE95925A" "629D418B0CB05AB5" "5BDDA830E972FF55"]
@@ -429,8 +429,8 @@
 			rewards: [{ id: "581CF18878C729BF", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "132109DE08AB609D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "54655B210863EFBE", item: "functionalstorage:netherite_upgrade", type: "item" } { id: "1643739D02035FD7", item: "toms_storage:ts.adv_wireless_terminal", type: "item" }]
 			title: "Advanced Storage"
-			x: 6.75d
-			y: 12.46875d
+			x: 8.640625d
+			y: 14.765625d
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "29E2387F2DD13C30" "4D9D7B1574914D11"]
@@ -441,8 +441,8 @@
 			size: 1.5d
 			tasks: [{ id: "4F2EDFE61AB9990B", item: "bloodmagic:alchemytable", type: "item" } { count: 8L, id: "22827EBACD8CFC7E", item: "odd:oiled_bearing", type: "item" }]
 			title: "Oiled Bearings"
-			x: 2.96875d
-			y: 21.9375d
+			x: 5.203125d
+			y: 25.375d
 		}
 		{
 			dependencies: ["4B4E73C318DF5EA1" "2D38B53B1AB0153C"]
@@ -453,8 +453,8 @@
 			size: 1.5d
 			tasks: [{ id: "7B22473394022DE8", item: "bloodmagic:alchemicalreactionchamber", type: "item" } { count: 4L, id: "174AF0654016C6BA", item: "odd:cut_gasket", type: "item" }]
 			title: "Cut Gaskets"
-			x: 4.1875d
-			y: 18.6875d
+			x: 6.578125d
+			y: 22.015625d
 		}
 		{
 			dependencies: ["07E5CE02952608EF"]
@@ -465,8 +465,8 @@
 			size: 1.5d
 			tasks: [{ id: "05CD645E5EFBD121", item: "bloodmagic:arcaneashes", type: "item" } { count: 8L, id: "0321723D357DA665", item: "odd:etched_rod", type: "item" }]
 			title: "Etched Rods"
-			x: 4.1875d
-			y: 16.9375d
+			x: 6.578125d
+			y: 20.15625d
 		}
 		{
 			dependencies: ["086B9B6785323501" "1D8F0FF0D4514BE9"]
@@ -477,8 +477,8 @@
 			size: 1.0d
 			tasks: [{ id: "4CDAAB8F4EEC2C90", item: "botania:marimorphosis", type: "item" } { id: "24B5A6B40A41A05C", type: "checkmark" }]
 			title: "Metamorphic Stone"
-			x: 6.59375d
-			y: 13.75d
+			x: 9.609375d
+			y: 16.21875d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -489,8 +489,8 @@
 			size: 1.5d
 			tasks: [{ id: "1DC1EAB4C80E4AB6", item: "gtceu:lv_electrolyzer", type: "item" } { count: 8L, id: "052176ABF1A5ECDE", item: "odd:electrolyzed_silicon", type: "item" }]
 			title: "Electrolyzer"
-			x: 5.25d
-			y: 0.25d
+			x: 6.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF" "4D5D35534587B254"]
@@ -501,8 +501,8 @@
 			size: 1.5d
 			tasks: [{ id: "67DC59541F5EC9E6", item: "gtceu:lv_electromagnetic_separator", type: "item" } { count: 16L, id: "05ED4DDCBF5660FC", item: "odd:separated_magnetite", type: "item" }]
 			title: "Electromagnetic Separator"
-			x: 12.9375d
-			y: 20.6875d
+			x: 18.328125d
+			y: 25.875d
 		}
 		{
 			dependencies: ["63AAA4E5929974CF"]
@@ -513,8 +513,8 @@
 			size: 1.5d
 			tasks: [{ id: "4896134885C28299", item: "gtceu:lv_thermal_centrifuge", type: "item" } { count: 16L, id: "5B429591801254C6", item: "gtceu:refined_lapis_ore", type: "item" }]
 			title: "Thermal Centrifuge"
-			x: 0.25d
-			y: 12.1875d
+			x: 0.75d
+			y: 14.765625d
 		}
 	]
 	title: "5. Medium Voltage"

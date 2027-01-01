@@ -8,7 +8,7 @@ from layout import chapter_problems, drawing_problems
 from relax_setup import start as start, verify_embedding as verify_embedding
 from relax_geometry import angle_penalty as angle_penalty, cost as cost, metrics, roomy, shared_rays as shared_rays
 from relax_report import report_metrics
-
+from relax_octilinear import snap
 
 def trailing(quests, axis, cut):
     return [q for q in quests if q[axis] >= cut]
@@ -53,6 +53,9 @@ def improve(layout, step):
     return best < initial - EPSILON
 
 def settle(layout):
+    if layout.soft_axis:
+        snap(layout, admissible)
+        return
     for step in (1, 0.5, 0.25):
         for _ in range(24):
             if not improve(layout, step):
@@ -68,7 +71,6 @@ def propose(key, source):
             "measurements": {"before": before_report, "after": report_metrics(quests, edges)},
             "positions": {q["key"]: [q["x"], q["y"]] for q in quests}}
 
-
 def cross_chapter_dependencies(key, source):
     counts = {}
     for quest in source.QUESTS:
@@ -77,7 +79,6 @@ def cross_chapter_dependencies(key, source):
             if separator and chapter != key:
                 counts[chapter] = counts.get(chapter, 0) + 1
     return counts
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
