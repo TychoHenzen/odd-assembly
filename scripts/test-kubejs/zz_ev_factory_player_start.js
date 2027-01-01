@@ -3,7 +3,10 @@ global.oddEvPlayerStart = (() => {
   function site() { return global.oddEvPlayerSite }
   function quests() { return global.oddEvPlayerQuest }
   function require(ok, message) { global.oddEvFactorySite.require(ok, message) }
-  function ownerTeam(player) { return String(player.server.persistentData.getString('odd_ev_test_owner_team')) }
+  function ownerTeam(player) {
+    var value = player.server.persistentData.getString('odd_ev_test_owner_team')
+    return String(value)
+  }
   function ownerStart(player, selected) {
     require(site().name(player) === 'OddTester', 'Wrong owner identity')
     var initial = quests().stage(player, selected)

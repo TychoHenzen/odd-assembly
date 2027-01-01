@@ -23,14 +23,18 @@ global.oddEvPlayerQuest = (() => {
       eligible: team.canStartTasks(objects.quest), complete: team.isCompleted(objects.quest)}
   }
 
+  function seedOne(player, id, mode) {
+    require(id !== FACTORY && id !== TASK, 'Fixture must never mark factory or target')
+    if (mode === 'pending' && id === LAST) return
+    player.server.runCommandSilent('ftbquests change_progress OddTester complete ' + id)
+  }
+
   function seedOtherTasks(player, list, mode) {
     var seenLast = false
     for (var index = 0; index < list.length; ++index) {
       var id = String(list[index].getCodeString())
-      require(id !== FACTORY && id !== TASK, 'Fixture must never mark factory or target')
       if (id === LAST) seenLast = true
-      if (mode === 'pending' && id === LAST) continue
-      player.server.runCommandSilent('ftbquests change_progress OddTester complete ' + id)
+      seedOne(player, id, mode)
     }
     require(seenLast, 'Exact last prerequisite missing')
   }
