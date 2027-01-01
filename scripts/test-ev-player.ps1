@@ -45,28 +45,29 @@ function Invoke-EvClient([string]$Phase,[string]$Name,[string]$Expected) {
     } finally { Remove-Item -LiteralPath $marker -ErrorAction SilentlyContinue }
 }
 
+$phaseState = @{ok=$false;error=""}
 $initial = {
     try {
         $expected = if ($Mode -eq 'pending') { 'PENDING_NATIVE_BANK_NO_CREDIT' } else { 'ACTUAL_OWNER_CREDIT' }
         Invoke-EvClient $Mode 'OddTester' $expected
         Invoke-EvClient 'visitor' 'OddVisitor' 'VISITOR_ZERO'
-        $script:phaseOk = $true
-    } catch { $script:phaseError = $_.Exception.Message }
+        $phaseState.ok = $true
+    } catch { $phaseState.error = $_.Exception.Message }
     return $true
 }
 $restart = {
     try {
         $expected = if ($Mode -eq 'pending') { 'PENDING_EARNED_RESTART_CREDIT' } else { 'RESTART_PERSISTED' }
         Invoke-EvClient "restart_$Mode" 'OddTester' $expected
-        $script:phaseOk = $true
-    } catch { $script:phaseError = $_.Exception.Message }
+        $phaseState.ok = $true
+    } catch { $phaseState.error = $_.Exception.Message }
     return $true
 }
 foreach ($phase in @($initial,$restart)) {
-    $script:phaseOk = $false
-    $script:phaseError = ''
+    $phaseState.ok = $false
+    $phaseState.error = ''
     # Fresh disposable world supplied by supervisor. Never -Clean here: keep loopback properties and same-world restart.
     & $serverRunner -Commands @($phase) -TimeoutSeconds 500 -MaxMemoryMB $ServerMemoryMB
-    if ($LASTEXITCODE -ne 0 -or !$script:phaseOk) { throw "EV player integration failed: $script:phaseError" }
+    if ($LASTEXITCODE -ne 0 -or !$phaseState.ok) { throw "EV player integration failed: $($phaseState.error)" }
 }
 Write-Host "PASS: actual non-op owner/visitor and same-world $Mode restart"
