@@ -42,12 +42,18 @@ def component_sizes(quests, edges):
 
 
 def nearest_neighbor_spacing(quests):
-    nearest = [
-        min(hypot(quest["x"] - other["x"], quest["y"] - other["y"])
-            for other in quests if other is not quest)
-        for quest in quests if len(quests) > 1
-    ]
-    return {"minimum": min(nearest, default=0), "median": median(nearest) if nearest else 0}
+    if len(quests) < 2:
+        return {"minimum": 0, "median": 0}
+
+    nearest = []
+    for quest in quests:
+        distances = (
+            hypot(quest["x"] - other["x"], quest["y"] - other["y"])
+            for other in quests
+            if other is not quest
+        )
+        nearest.append(min(distances))
+    return {"minimum": min(nearest), "median": median(nearest)}
 
 
 def report_metrics(quests, edges):
@@ -60,7 +66,7 @@ def report_metrics(quests, edges):
         "component_sizes": component_sizes(quests, edges),
         "edge_angle_counts": counts,
         "edge_angle_shares": {
-            angle: count / total_edges if total_edges else 0
+            angle: count / max(1, total_edges)
             for angle, count in counts.items()
         },
         "nearest_neighbor_spacing": nearest_neighbor_spacing(quests),

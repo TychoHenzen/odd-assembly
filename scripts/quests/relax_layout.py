@@ -5,12 +5,10 @@ import json
 
 from geometry import EPSILON
 from layout import chapter_problems, drawing_problems
-from relax_setup import start as start
-from relax_setup import verify_embedding as verify_embedding
-from relax_geometry import angle_penalty as angle_penalty
-from relax_geometry import cost as cost
-from relax_geometry import metrics, roomy, shared_rays as shared_rays
+from relax_setup import start, verify_embedding
+from relax_geometry import angle_penalty, cost, metrics, roomy, shared_rays
 from relax_report import report_metrics
+
 
 def trailing(quests, axis, cut):
     return [q for q in quests if q[axis] >= cut]
