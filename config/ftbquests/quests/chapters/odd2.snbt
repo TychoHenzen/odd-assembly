@@ -17,8 +17,8 @@
 			subtitle: "No table, no machine"
 			tasks: [{ id: "6F59CB7732F08861", item: "allthecompressed:gravel_1x", type: "item" }]
 			title: "Crafting in the World"
-			x: -2.25d
-			y: 1.5d
+			x: 0.0d
+			y: -1.25d
 		}
 		{
 			dependencies: ["55CCC34ED781E6A4"]
@@ -28,8 +28,8 @@
 			subtitle: "Gravity is free"
 			tasks: [{ id: "21E98819938411C8", item: "minecraft:anvil", type: "item" } { count: 4L, id: "5BA1D4B0E4199776", item: "gtceu:crushed_iron_ore", type: "item" }]
 			title: "Cracking Stones"
-			x: 2.75d
-			y: 2.0d
+			x: 2.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["5408D9ED68E91279" "240396A5FEBC867D"]
@@ -38,8 +38,8 @@
 			rewards: [{ count: 2, id: "5CB82375B4AE27AA", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "0F0063F893359F2A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "12D1199E092DFC37", item: "gtceu:bronze_block", type: "item" } { count: 16L, id: "2C0F3DE47E8E046D", item: "gtceu:bronze_plate", type: "item" }]
 			title: "Eight Plates at a Blow"
-			x: -0.75d
-			y: 2.0d
+			x: 1.25d
+			y: 0.0d
 		}
 		{
 			dependencies: ["2BD2E154F53FAA1B"]
@@ -62,8 +62,8 @@
 			subtitle: "Smoke, not fire"
 			tasks: [{ count: 4L, id: "6DF6C5441A27D5AE", item: "minecraft:campfire", type: "item" } { count: 4L, id: "3B187424842C0DD5", item: "odd:unfired_coke_bricks", type: "item" }]
 			title: "The Clamp Kiln"
-			x: 6.25d
-			y: -0.5d
+			x: 1.25d
+			y: -2.5d
 		}
 		{
 			dependencies: ["0F192517B4FD370E"]
@@ -74,8 +74,8 @@
 			size: 1.5d
 			tasks: [{ count: 26L, id: "2B7F093AE9EA06A9", item: "gtceu:coke_oven_bricks", type: "item" }]
 			title: "Coke Oven Bricks"
-			x: 7.75d
-			y: -3.0d
+			x: 2.75d
+			y: -4.0d
 		}
 		{
 			dependencies: ["0F192517B4FD370E" "55CCC34ED781E6A4"]
@@ -84,8 +84,8 @@
 			rewards: [{ count: 6, id: "19821E3060C78734", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "69E614C36F0320C9", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 32L, id: "319C3930176C5E24", item: "gtceu:firebricks", type: "item" }]
 			title: "Firebricks"
-			x: 7.75d
-			y: 0.0d
+			x: 2.5d
+			y: -1.25d
 		}
 		{
 			dependencies: ["7CEE3C7926847FDA"]
@@ -108,7 +108,7 @@
 			rewards: [{ id: "146BA9801A624823", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 3, id: "5F834F126FBC2F95", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "5D5971E971656C84", item: "minecraft:mud", type: "item" } { count: 32L, id: "58912D3CEABB641F", item: "minecraft:clay_ball", type: "item" }]
 			title: "Clay from Dirt"
-			x: 7.75d
+			x: 1.25d
 			y: -1.25d
 		}
 		{
@@ -133,8 +133,8 @@
 			shape: "diamond"
 			tasks: [{ count: 16L, id: "02EC0945FBFC59B2", item: "gtceu:tin_single_cable", type: "item" }]
 			title: "Dipped Cables"
-			x: 9.75d
-			y: 7.75d
+			x: 8.375d
+			y: 7.125d
 		}
 		{
 			dependencies: ["411D97FC69A9C887"]
@@ -145,8 +145,8 @@
 			shape: "diamond"
 			tasks: [{ count: 16L, id: "0B7E732CB9083180", item: "gtceu:rubber_plate", type: "item" } { count: 16L, id: "42685F792A096E2D", item: "gtceu:tin_single_cable", type: "item" }]
 			title: "Pressed Cables"
-			x: 9.75d
-			y: 9.0d
+			x: 9.625d
+			y: 8.375d
 		}
 		{
 			dependencies: ["6400F76CA79325BD" "638E20EBD364205A"]
@@ -156,8 +156,8 @@
 			rewards: [{ count: 2, id: "38F7BB6A88C0CA68", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "0C53D30B5991B70C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "14D345D7F8A66D4D", item: "gtceu:red_alloy_single_cable", type: "item" }]
 			title: "Wired Up"
-			x: 11.25d
-			y: 8.5d
+			x: 9.625d
+			y: 7.125d
 		}
 		{
 			dependencies: ["4C48A9006289BA2F" "7CEE3C7926847FDA"]
@@ -170,7 +170,7 @@
 			tasks: [{ id: "17A11EFCD69A8332", type: "checkmark" } { count: 32L, id: "34DA7A4DECCD2337", item: "gtceu:resin_circuit_board", type: "item" }]
 			title: "Keep the Pool Full"
 			x: 8.25d
-			y: 4.25d
+			y: 4.0d
 		}
 		{
 			dependencies: ["4C48A9006289BA2F" "19B1FEC87F8466DC"]
@@ -191,8 +191,8 @@
 			subtitle: "Stand back"
 			tasks: [{ count: 4L, id: "5A921E2D43607AB1", item: "minecraft:diamond", type: "item" } { id: "73D94737B1F2EDA0", item: "gtceu:powderbarrel", type: "item" }]
 			title: "Industrial Diamonds"
-			x: 5.25d
-			y: 3.25d
+			x: 4.0d
+			y: 2.75d
 		}
 		{
 			dependencies: ["6D61973EBE95925A"]
@@ -227,7 +227,7 @@
 			tasks: [{ id: "1A5AF704AB439F19", type: "checkmark" } { count: 32L, id: "657BC4E4E7334953", item: "odd:clad_steel", type: "item" }]
 			title: "Blasting on Schedule"
 			x: 11.25d
-			y: 3.5d
+			y: 2.75d
 		}
 		{
 			dependencies: ["5408D9ED68E91279" "105C91D7A815046F"]
@@ -237,8 +237,8 @@
 			subtitle: "A storm first, then a coil"
 			tasks: [{ id: "3A47B41298F6F34C", item: "minecraft:lightning_rod", type: "item" }]
 			title: "Steel That Points North"
-			x: -0.75d
-			y: 6.5d
+			x: 0.0d
+			y: 4.75d
 		}
 		{
 			dependencies: ["4579AB2E12C9ABB5"]
@@ -249,7 +249,7 @@
 			shape: "diamond"
 			tasks: [{ count: 16L, id: "61FCA5EC75BF6195", item: "gtceu:magnetic_steel_rod", type: "item" }]
 			title: "Wait for the Storm"
-			x: 0.75d
+			x: 0.0d
 			y: 11.25d
 		}
 		{
@@ -261,8 +261,8 @@
 			shape: "diamond"
 			tasks: [{ id: "439A90591B2D5460", item: "createaddition:tesla_coil", type: "item" } { count: 4L, id: "0D54CD821178F77D", item: "gtceu:magnetic_steel_rod", type: "item" }]
 			title: "Bring Your Own Lightning"
-			x: 2.75d
-			y: 9.5d
+			x: 1.625d
+			y: 9.625d
 		}
 		{
 			dependencies: ["51BCA23914951914" "55468A6C4BC4DB3E"]
@@ -274,8 +274,8 @@
 			size: 1.5d
 			tasks: [{ count: 32L, id: "6EB0E47E818B2681", item: "gtceu:magnetic_steel_rod", type: "item" }]
 			title: "A Supply of Magnets"
-			x: 4.75d
-			y: 9.5d
+			x: 3.625d
+			y: 9.625d
 		}
 		{
 			dependencies: ["51BCA23914951914" "67991DCD4EBCEEE2"]
@@ -286,7 +286,7 @@
 			shape: "hexagon"
 			tasks: [{ id: "6C0836FEF0ED4DF0", type: "checkmark" }]
 			title: "Harvest a Thunderstorm"
-			x: 2.75d
+			x: 2.0d
 			y: 11.25d
 		}
 		{
@@ -306,7 +306,7 @@
 			rewards: [{ id: "33799BF68C15D089", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "05BDD06EBAD9CDF4", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "69C8A5CF7A037211", item: "extendedcrafting:basic_auto_table", type: "item" }]
 			title: "Basic Auto Table"
-			x: 2.75d
+			x: 1.25d
 			y: 8.25d
 		}
 		{
@@ -327,7 +327,7 @@
 			tasks: [{ id: "5C3121D1CBABDB1B", item: "extendedcrafting:advanced_auto_table", type: "item" }]
 			title: "Advanced Auto Table"
 			x: 4.75d
-			y: 7.75d
+			y: 7.0d
 		}
 		{
 			dependencies: ["62E8EA65021B70F1" "2AC4DDDCB5524931"]
@@ -339,7 +339,7 @@
 			tasks: [{ count: 2L, id: "7F5CD4B3D3CECF01", item: "odd:wiring_harness", type: "item" }]
 			title: "Wiring Harness"
 			x: 4.75d
-			y: 6.25d
+			y: 5.5d
 		}
 		{
 			dependencies: ["45CD048570B7E035" "03E24B4F2DB96491"]
@@ -362,7 +362,7 @@
 			tasks: [{ count: 4L, id: "6193EAA368FA9C6E", item: "odd:mv_mechanism", type: "item" }]
 			title: "MV Mechanism"
 			x: 3.25d
-			y: 5.75d
+			y: 5.5d
 		}
 	]
 	title: "Crafting in the World"

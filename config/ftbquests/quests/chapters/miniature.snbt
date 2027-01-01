@@ -18,7 +18,7 @@
 			tasks: [{ count: 4L, id: "528CEFA9FB50B782", item: "compactcrafting:field_projector", type: "item" }]
 			title: "Field Projectors"
 			x: 0.0d
-			y: 5.25d
+			y: 3.5d
 		}
 		{
 			dependencies: ["3B941812265610CB" "5F74C76CE6970F25"]
@@ -30,7 +30,7 @@
 			tasks: [{ count: 12L, id: "5C55351C95EE3EE9", item: "odd:cupronickel_winding", type: "item" } { count: 6L, id: "62C36998EFCF439D", item: "gtceu:cupronickel_coil_block", type: "item" }]
 			title: "Shrinking a Coil"
 			x: 3.0d
-			y: 6.25d
+			y: 6.5d
 		}
 		{
 			dependencies: ["3B941812265610CB" "05FCCF8A0957FDD0"]
@@ -39,8 +39,8 @@
 			rewards: [{ id: "44C1AD3D5EFB740A", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "1BE7F7279450B0D2", item: "odd:miniaturized_frame", type: "item" }]
 			title: "Miniaturized Frame"
-			x: 1.5d
-			y: 3.25d
+			x: 1.25d
+			y: 3.5d
 		}
 		{
 			dependencies: ["2C5D1E14708A6D76" "1D6BBF4E789C2DC9" "2DEC5088A9E3E903"]
@@ -50,8 +50,8 @@
 			size: 1.25d
 			tasks: [{ id: "2974001D4C49A236", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Turtle"
-			x: 6.0d
-			y: 0.5d
+			x: 6.25d
+			y: -0.25d
 		}
 		{
 			dependencies: ["7CEE3C7926847FDA"]
@@ -60,8 +60,8 @@
 			rewards: [{ id: "330F3D6E7677594C", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "5CC05DF256F260E5", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "639639F43C82BCC4", item: "advancedperipherals:chunk_controller", type: "item" }]
 			title: "Chunk Controller"
-			x: 7.5d
-			y: 0.0d
+			x: 7.75d
+			y: -0.25d
 		}
 		{
 			dependencies: ["7CEE3C7926847FDA" "6DB9A388B4EFF235"]
@@ -97,7 +97,7 @@
 			subtitle: "Not every machine is alike"
 			tasks: [{ id: "54B13854EEF37999", type: "checkmark" }]
 			title: "Machine Cores"
-			x: 3.0d
+			x: 3.25d
 			y: 4.0d
 		}
 		{
@@ -117,7 +117,7 @@
 			rewards: [{ count: 7, id: "5CF185F2BF03A71D", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "249347D80665C44C", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "3DDD8DDFE5361739", item: "odd:thermal_core", type: "item" }]
 			title: "Thermal Core"
-			x: 4.5d
+			x: 4.75d
 			y: 5.5d
 		}
 		{
