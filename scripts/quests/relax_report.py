@@ -62,7 +62,7 @@ def report_metrics(quests, edges):
     counts = edge_angle_counts(edges)
     total_edges = len(edges)
     return {
-        "median_visible_edge_length": median(lengths) if lengths else 0,
+        "median_visible_edge_length": median(lengths or [0]),
         "component_sizes": component_sizes(quests, edges),
         "edge_angle_counts": counts,
         "edge_angle_shares": {
