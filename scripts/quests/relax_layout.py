@@ -9,7 +9,7 @@ from relax_setup import start as start
 from relax_setup import verify_embedding as verify_embedding
 from relax_geometry import angle_penalty as angle_penalty
 from relax_geometry import cost as cost
-from relax_geometry import metrics, roomy, shared_rays as shared_rays
+from relax_geometry import metrics, report_metrics, roomy, shared_rays as shared_rays
 
 def trailing(quests, axis, cut):
     return [q for q in quests if q[axis] >= cut]
@@ -63,9 +63,22 @@ def propose(key, source):
     layout = start(key, source)
     quests, edges = layout.module.QUESTS, layout.edges
     before = metrics(quests, edges)
+    before_report = report_metrics(quests, edges)
     settle(layout)
     return {"before": before, "after": metrics(quests, edges),
+            "measurements": {"before": before_report, "after": report_metrics(quests, edges)},
             "positions": {q["key"]: [q["x"], q["y"]] for q in quests}}
+
+
+def cross_chapter_dependencies(key, source):
+    counts = {}
+    for quest in source.QUESTS:
+        for dependency in quest["after"]:
+            chapter = dependency.split("/", 1)[0] if "/" in dependency else key
+            if chapter != key:
+                counts[chapter] = counts.get(chapter, 0) + 1
+    return counts
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -76,7 +89,11 @@ def main():
         result = propose(args.chapter, source)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps({"units": ["width", "height", "longest_edge", "total_edges"], **result}, indent=2))
+    print(json.dumps({
+        "units": ["width", "height", "longest_edge", "total_edge_length"],
+        "cross_chapter_dependencies": cross_chapter_dependencies(args.chapter, source),
+        **result,
+    }, indent=2))
 
 
 if __name__ == "__main__":

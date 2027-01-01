@@ -5,11 +5,43 @@ from types import SimpleNamespace
 
 from chapters import blood, mv, steam
 from layout import chapter_problems, same_chapter_lines
-from relax_geometry import roomy
-from relax_layout import angle_penalty, propose, shared_rays
+from relax_geometry import report_metrics, roomy
+from relax_layout import angle_penalty, cross_chapter_dependencies, propose, shared_rays
 
 
 class RelaxLayoutTests(unittest.TestCase):
+    def test_report_metrics_include_lengths_angles_components_and_spacing(self):
+        quests = [
+            {"key": "a", "x": 0, "y": 0},
+            {"key": "b", "x": 4, "y": 0},
+            {"key": "c", "x": 6, "y": 2},
+            {"key": "d", "x": 9, "y": 3},
+            {"key": "island", "x": 20, "y": 20},
+        ]
+        edges = [(quests[0], quests[1], True), (quests[1], quests[2], True),
+                 (quests[2], quests[3], True)]
+
+        report = report_metrics(quests, edges)
+
+        self.assertAlmostEqual(report["median_visible_edge_length"], 10**0.5)
+        self.assertEqual(report["component_sizes"], [4, 1])
+        self.assertEqual(report["edge_angle_counts"], {
+            "axis_aligned": 1, "diagonal_45_degree": 1, "arbitrary": 1,
+        })
+        self.assertEqual(report["edge_angle_shares"], {
+            "axis_aligned": 1 / 3, "diagonal_45_degree": 1 / 3, "arbitrary": 1 / 3,
+        })
+        self.assertIn("minimum", report["nearest_neighbor_spacing"])
+        self.assertIn("median", report["nearest_neighbor_spacing"])
+
+    def test_cross_chapter_dependency_report_counts_external_groups(self):
+        source = SimpleNamespace(QUESTS=[
+            {"after": ["steam/one", "mv/two", "local"]},
+            {"after": ["steam/three"]},
+        ])
+
+        self.assertEqual(cross_chapter_dependencies("mv", source), {"steam": 2})
+
     def test_blood_proposal_is_deterministic_and_leaves_valid_visible_layout(self):
         spread = SimpleNamespace(QUESTS=[dict(q, x=3 * q["x"], y=3 * q["y"]) for q in blood.QUESTS])
         original = copy.deepcopy(spread.QUESTS)
