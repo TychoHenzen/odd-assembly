@@ -63,18 +63,25 @@ global.oddEvFactorySite = (() => {
     }
   }
 
-  function shell(server) {
+  function shell(server, playerPlacesController) {
     preflight(server.overworld())
     // Install controller last so native pattern evaluation can see its shell.
     for (var zIndex = 0; zIndex < aisles.length; zIndex++) {
       for (var yIndex = 0; yIndex < 4; yIndex++) placeRow(server, zIndex, yIndex)
     }
-    place(server, center, ids.S)
+    if (!playerPlacesController) place(server, center, ids.S)
     // Directly adjacent AE2 full blocks connect exposed UP sides, no cable NBT.
     place(server, [7, 242, 7], 'ae2:drive')
     place(server, [8, 242, 7], 'ae2:drive')
     place(server, [9, 242, 7], 'ae2:drive')
     place(server, [9, 242, 8], 'ae2:creative_energy_cell')
+  }
+
+  function ownedShell(server) {
+    requireEmpty(server.overworld(), [8, 237, 5])
+    shell(server, true)
+    place(server, [8, 237, 7], "minecraft:stone")
+    place(server, [8, 237, 5], "minecraft:stone")
   }
 
   function completeGrid(server) {
@@ -95,5 +102,5 @@ global.oddEvFactorySite = (() => {
   }
 
   return {require: require, shell: shell, completeGrid: completeGrid,
-    machine: machine, energyHatch: energyHatch, drive: drive}
+    machine: machine, energyHatch: energyHatch, drive: drive, ownedShell: ownedShell}
 })()

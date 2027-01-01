@@ -19,6 +19,8 @@ param(
     [switch]$SkipLock,
     [switch]$SpawnBoundary,
     [switch]$SpawnBoundaryRestart,
+    [switch]$EvFactory,
+    [ValidateSet("OddTester","OddVisitor")][string]$OfflinePlayerName = "OddTester",
     [string[]]$JvmArgs = @(),
     # The run fails when the client log has not grown for this long while the game still runs. A
     # slow load keeps writing lines, and a hung client does not.
@@ -117,6 +119,14 @@ $frameScripts = Join-Path $clientDir 'kubejs\client_scripts'
 $frameSources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'quest_*.js')
 $spawnBoundarySources = @(Get-ChildItem (Join-Path $PSScriptRoot 'test-client') -Filter 'spawn_boundary*.js')
 $frameLog = Join-Path $clientDir 'logs\kubejs\client.log'
+$evSources = @(Get-ChildItem (Join-Path $PSScriptRoot "test-client") -Filter "ev_factory*.js")
+if ($EvFactory) {
+    if (!$MultiplayerAddress -or $QuestFrames -or $SpawnBoundary) { throw "EV factory requires exclusive dedicated mode" }
+    New-Item -ItemType Directory -Force $frameScripts | Out-Null
+    $evSources | Copy-Item -Destination $frameScripts
+    if (Test-Path $frameLog) { Remove-Item $frameLog -Force }
+    $goal = "ODD_EV_PLAYER DONE"
+}
 if ($SpawnBoundary) {
     New-Item -ItemType Directory -Force $frameScripts | Out-Null
     $spawnBoundarySources | Copy-Item -Destination $frameScripts
@@ -144,7 +154,7 @@ if ($QuestFrames) {
 
 $gameArgs = $forge.minecraftArguments
 $values = @{
-    auth_player_name = 'OddTester'; version_name = $versions.Minecraft; game_directory = "`"$clientDir`""
+    auth_player_name = $OfflinePlayerName; version_name = $versions.Minecraft; game_directory = "`"$clientDir`""
     assets_root = "`"$(Join-Path $PrismDir 'assets')`""; assets_index_name = $minecraft.assetIndex.id
     auth_uuid = '00000000000000000000000000000000'; auth_access_token = '0'; user_type = 'legacy'; version_type = 'release'
 }
@@ -180,11 +190,11 @@ try {
         Start-Sleep -Seconds 2
         if ($proc.HasExited) { $result = "FAIL: the game closed with exit code $($proc.ExitCode)"; break }
         if (@(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore) { $result = 'FAIL: the game crashed'; break }
-        if (($QuestFrames -or $SpawnBoundary) -and (Test-Path $frameLog) -and
-            (Select-String -Path $frameLog -Pattern 'ODD_QUEST_FRAMES FAILED|ODD_SPAWN_BOUNDARY FAILED|\[ERROR\]' -Quiet)) {
+        if (($QuestFrames -or $SpawnBoundary -or $EvFactory) -and (Test-Path $frameLog) -and
+            (Select-String -Path $frameLog -Pattern 'ODD_QUEST_FRAMES FAILED|ODD_SPAWN_BOUNDARY FAILED|ODD_EV_PLAYER FAILED|\[ERROR\]' -Quiet)) {
             $result = "FAIL: the frame script failed, see $frameLog"; break
         }
-        $goalLog = if ($QuestFrames -or $SpawnBoundary) { $frameLog } else { $logPath }
+        $goalLog = if ($QuestFrames -or $SpawnBoundary -or $EvFactory) { $frameLog } else { $logPath }
         if ((Test-Path $goalLog) -and (Select-String -Path $goalLog -SimpleMatch $goal -Quiet)) {
             Start-Sleep -Seconds 10
             $crashed = $proc.HasExited -or @(Get-ChildItem $crashDir -ErrorAction SilentlyContinue).Count -gt $crashesBefore
@@ -201,6 +211,7 @@ try {
 finally {
     if (-not $proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
     $frameSources | ForEach-Object { Remove-Item (Join-Path $frameScripts $_.Name) -Force -ErrorAction SilentlyContinue }
+    if ($EvFactory) { $evSources | ForEach-Object { Remove-Item (Join-Path $frameScripts $_.Name) -Force -ErrorAction SilentlyContinue } }
     if ($SpawnBoundary) {
         foreach ($source in $spawnBoundarySources) {
             Remove-Item (Join-Path $frameScripts $source.Name) -Force -ErrorAction SilentlyContinue

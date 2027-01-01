@@ -1,6 +1,6 @@
 // Hosted World fixture: infrastructure E2 only. No FTB task or team progress is granted.
 (() => {
-  var state = null
+  var state = null, result = "idle"
   function site() { return global.oddEvFactorySite }
   function io() { return global.oddEvFactoryFixtureIO }
   function probe() { return global.oddEvFactoryTelemetry }
@@ -8,8 +8,14 @@
 
   function begin(server) {
     site().shell(server)
-    state = {phase: 'form', ticks: 0, age: 0, keys: io().keys()}
-    console.info('ODD_EV_FACTORY_TEST BEGIN')
+    beginState()
+  }
+
+  function beginState() {
+    require(state === null, "EV factory test already running")
+    result = "running"
+    state = {phase: "form", ticks: 0, age: 0, keys: io().keys()}
+    console.info("ODD_EV_FACTORY_TEST BEGIN")
   }
 
   function next(phase) {
@@ -26,7 +32,7 @@
     return logic.isWorking() && id === 'gtceu:electric_blast_furnace/titanium_trifluoride_separation'
   }
 
-  function finish() { state = null }
+  function finish() { state = null; result = "done" }
 
   function checkCounts(values, expected, message) {
     Object.keys(expected).forEach(key => require(values[key] === expected[key], message + ': ' + key))
@@ -60,6 +66,9 @@
     return dispatch(context(server, machine, connection))
   }
 
+  // Test-only client integration calls this after verified actual player ownership.
+  global.oddEvFactoryNativeProbe = {beginOwned: beginState, result: () => result}
+
   ServerEvents.commandRegistry(event => {
     event.register(event.commands.literal('odd_test_ev_factory')
       .requires(source => source.hasPermission(2)).executes(context => {
@@ -69,6 +78,7 @@
           return 1
         } catch (error) {
           state = null
+          result = "failed"
           console.error('ODD_EV_FACTORY_TEST FAIL ' + error)
           return 0
         }
@@ -78,6 +88,7 @@
     if (!state) return
     try { tick(event.server) } catch (error) {
       state = null
+      result = "failed"
       console.error('ODD_EV_FACTORY_TEST FAIL ' + error)
     }
   })
