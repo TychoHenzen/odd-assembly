@@ -5,20 +5,21 @@ const test = require('node:test')
 const vm = require('node:vm')
 const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_binding.js'), 'utf8')
 class Quest {
-  getCodeString() { return '529792CC39198886' }
-  canBeRepeated() { return true }
+  constructor() { this.id = '529792CC39198886'; this.repeatable = true }
+  getCodeString() { return this.id }
+  canBeRepeated() { return this.repeatable }
 }
 class CustomTask {
   constructor(id) { this.id = id }
   getCodeString() { return this.id }
-  setEnableButton(value) { assert.equal(value, false) }
-  setMaxProgress(value) { assert.equal(value, 1) }
-  setCheckTimer(value) { assert.equal(value, 20) }
+  setEnableButton(value) { this.enabled = value }
+  setMaxProgress(value) { this.maximum = value }
+  setCheckTimer(value) { this.timer = value }
   setCheck(callback) { this.callback = callback }
 }
-class IdentityMap extends Map {
-  containsKey(key) { return this.has(key) }
-  put(key, value) { this.set(key, value) }
+function IdentityMap() {
+  const map = new Map()
+  return {containsKey: key => map.has(key), put: (key, value) => map.set(key, value), clear: () => map.clear()}
 }
 function iterator(items) {
   let index = 0
@@ -44,6 +45,7 @@ function data(shop, count) {
 }
 test('Native receipt uses only the exact claimed repeatable purchase history for each team', () => {
   const f = setup(); f.bind()
+  assert.deepEqual([f.receipt.enabled, f.receipt.maximum, f.receipt.timer], [false, 1, 20])
   const count = {value: 0}, owner = data(f.shop, count), visitor = data(f.shop, {value: 0})
   f.receipt.callback.check(owner); assert.equal(owner.getProgress(), 0)
   count.value = 1

@@ -41,6 +41,13 @@ global.oddEvPlayerStart = (() => {
     require(measured.progress === 1 && measured.complete, 'Completed native target not persisted')
     return {label: 'RESTART_PERSISTED'}
   }
+  function afterReceipt(player, action) {
+    var measured = quests().measure(player)
+    require(measured.progress === 0 && !measured.complete, 'Purchase alone granted factory target')
+    if (!measured.eligible) return false
+    action(player)
+    return true
+  }
   function start(player, selected) {
     var shop = global.oddEvPlayerShopProbe
     var starts = {complete: ownerStart, pending: ownerStart, locked: ownerStart, visitor: visitorStart,
@@ -50,5 +57,5 @@ global.oddEvPlayerStart = (() => {
     require(handler, 'Unknown fixture mode')
     return handler(player, selected)
   }
-  return {start: start, place: place}
+  return {start: start, place: place, afterReceipt: afterReceipt}
 })()

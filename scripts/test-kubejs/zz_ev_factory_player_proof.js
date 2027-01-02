@@ -29,5 +29,26 @@ global.oddEvPlayerProof = (() => {
     global.oddEvPlayerShop.purchase(player)
     need(measure(player).progress === 0, 'Purchase alone granted factory target')
   }
-  return {heldStart: heldStart, heldTick: heldTick, beforeBank: beforeBank, unlockByPurchase: unlockByPurchase}
+  function pendingResult(measured) {
+    need(measured.progress === 0 && !measured.eligible && !measured.complete, 'Premature locked task completion')
+    return 'PENDING_NATIVE_BANK_NO_CREDIT'
+  }
+  function credited(measured) {
+    if (measured.progress !== 1) return null
+    need(measured.complete && measured.eligible, 'Native target completed with wrong prerequisites')
+    return 'ACTUAL_OWNER_CREDIT'
+  }
+  function visitorResult(measured, age) {
+    if (age < 80) return null
+    need(measured.eligible && measured.progress === 0 && !measured.complete,
+      'Eligible visitor received wrong-team credit')
+    return 'VISITOR_ZERO'
+  }
+  function restartResult(measured) {
+    if (measured.progress !== 1) return null
+    need(measured.complete, 'Pending witness did not complete native quest')
+    return 'PENDING_EARNED_RESTART_CREDIT'
+  }
+  return {heldStart: heldStart, heldTick: heldTick, beforeBank: beforeBank, unlockByPurchase: unlockByPurchase,
+    pendingResult: pendingResult, credited: credited, visitorResult: visitorResult, restartResult: restartResult}
 })()

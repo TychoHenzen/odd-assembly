@@ -34,16 +34,21 @@ global.oddEvFactoryBinding = (() => {
     if (data.getProgress() < 1 && data.teamData().getCompletionCount(shop) > 0) data.setProgress(1)
   }
 
+  function tasks(file) {
+    var factory = find(file, FACTORY, CustomTask), receipt = find(file, RECEIPT, CustomTask)
+    var shop = find(file, SHOP, Quest)
+    if (!factory || !receipt || !shop || !shop.canBeRepeated()) return null
+    return {factory: factory, receipt: receipt, shop: shop}
+  }
+
   function bind(credit) {
     var file = QuestFile.INSTANCE
     if (!file || file.isLoading()) return
-    var factory = find(file, FACTORY, CustomTask), receipt = find(file, RECEIPT, CustomTask)
-    var shop = find(file, SHOP, Quest)
-    if (!factory || !receipt || !shop || !shop.canBeRepeated()) return
-    if (bound.containsKey(factory) && bound.containsKey(receipt)) return
+    var objects = tasks(file)
+    if (!objects || (bound.containsKey(objects.factory) && bound.containsKey(objects.receipt))) return
     bound.clear()
-    attach(factory, credit)
-    attach(receipt, data => purchaseReceipt(data, shop))
+    attach(objects.factory, credit)
+    attach(objects.receipt, data => purchaseReceipt(data, objects.shop))
   }
 
   return {bind: bind}
