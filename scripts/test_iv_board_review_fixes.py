@@ -2,12 +2,27 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from checks.blood_magic import ACTIONS, MAGICIAN_ORB_CAPACITY, SIMPLE_DUNGEON_LP, SIMPLE_DUNGEON_LP_FACT
+from checks.blood_magic import ACTIONS
+from checks.blood_magic_dungeon import MAGICIAN_ORB_CAPACITY, SIMPLE_DUNGEON_LP, SIMPLE_DUNGEON_LP_FACT
 from checks.iv import BARE, BARE_ROUTES, SLATE
 from checks.rules import Reader
 from checks.solver import Solver
 from checks.world import ENDLESS
 from test_iv_boards import dungeon_rule, problems, stock
+
+
+def lp_fill_rule():
+    action = next(action for action in ACTIONS if action[0].startswith("filling a magician blood orb"))
+    return Reader(SimpleNamespace()).world_rule(*action)
+
+
+def lp_fact_requires_every_input(rule):
+    starts = {slot.options[0]: ENDLESS for slot in rule.slots}
+    solver = Solver([rule], starts)
+    if not solver.reaches(SIMPLE_DUNGEON_LP_FACT):
+        return False
+    return all(not Solver([rule], {item: value for item, value in starts.items() if item != key})
+               .reaches(SIMPLE_DUNGEON_LP_FACT) for key in starts)
 
 
 class IVBoardReviewFixTest(unittest.TestCase):
@@ -19,13 +34,7 @@ class IVBoardReviewFixTest(unittest.TestCase):
 
     def test_80000_lp_fact_requires_orb_dagger_and_tier_three_altar(self):
         self.assertGreaterEqual(MAGICIAN_ORB_CAPACITY, SIMPLE_DUNGEON_LP)
-        action = next(action for action in ACTIONS if action[0].startswith("filling a magician blood orb"))
-        rule = Reader(SimpleNamespace()).world_rule(*action)
-        starts = {slot.options[0]: ENDLESS for slot in rule.slots}
-        self.assertTrue(Solver([rule], starts).reaches(SIMPLE_DUNGEON_LP_FACT))
-        for key in starts:
-            without = {item: value for item, value in starts.items() if item != key}
-            self.assertFalse(Solver([rule], without).reaches(SIMPLE_DUNGEON_LP_FACT), key)
+        self.assertTrue(lp_fact_requires_every_input(lp_fill_rule()))
 
     def test_runtime_board_gate_fails_when_an_expected_recipe_is_missing(self):
         script = Path("kubejs/server_scripts/blood_magic_iv.js").read_text(encoding="utf-8")

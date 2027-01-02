@@ -1,11 +1,8 @@
 """Adapters for Blood Magic. The fact "@altar:N" means a blood altar of the tier that a
 recipe calls upgradeLevel N, with a knife to fill it. "@will" is demon will to spend."""
 from .adapter import entries
+from .blood_magic_dungeon import DUNGEON_ACTIONS
 from .rules import BLOOD_ORBS, Slot, need
-
-SIMPLE_DUNGEON_LP = 80_000
-MAGICIAN_ORB_CAPACITY = 150_000
-SIMPLE_DUNGEON_LP_FACT = f"@bloodmagic:lp:{SIMPLE_DUNGEON_LP}"
 
 # The altar's blocks for each tier, from AltarTier in the mod's jar. Any block can be a
 # pillar, so only the runes and the caps count.
@@ -17,17 +14,7 @@ ACTIONS = [
     ("a tier 5 altar", ["!@altar:3", "!108 bloodmagic:blankrune", "!4 minecraft:beacon"], ["@altar:4"]),
     ("weakening a mob with a soul snare", ["bloodmagic:soulsnare"], ["bloodmagic:basemonstersoul"]),
     ("spending a demon soul", ["bloodmagic:basemonstersoul"], ["@will"]),
-    # Native Edge of the Hidden Realm: 36 ritual stones, weak crystal, 80,000 LP.
-    # The magician orb holds 150,000 LP; this fact means its tier-3 altar can fill it to the ritual cost.
-    # ASSUMPTION: explore enough rooms (keys and Tau are randomized loot).
-    ("exploring the Blood Magic simple dungeon",
-     ["!bloodmagic:masterritualstone", "!36 bloodmagic:ritualstone", "!bloodmagic:ritualdiviner",
-      "!bloodmagic:activationcrystalweak", "!bloodmagic:magicianbloodorb", f"!{SIMPLE_DUNGEON_LP_FACT}",
-      "!@altar:2"],
-     ["bloodmagic:weak_tau", "bloodmagic:strong_tau"]),
-    (f"filling a magician blood orb with {SIMPLE_DUNGEON_LP:,} LP",
-     ["!bloodmagic:magicianbloodorb", "!bloodmagic:sacrificialdagger", "!@altar:2"],
-     [SIMPLE_DUNGEON_LP_FACT]),
+    *DUNGEON_ACTIONS,
 ]
 
 # How much will each gem holds, from BloodMagicItems in the mod's jar. The forge takes its
