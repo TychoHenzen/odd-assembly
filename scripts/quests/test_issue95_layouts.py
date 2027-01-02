@@ -14,6 +14,10 @@ from visibility_proofs import GLOBAL_PROOFS
 
 
 CASES = (("ae2", ae2, 32, 28, 11.35, 145), ("ev", ev, 24, 17, 9.0, 120))
+BASELINE_EDGE_LENGTHS = {
+    "ae2": {"longest": 16.225, "median": 3.743},
+    "ev": {"longest": 12.176, "median": 4.809},
+}
 
 
 def proposed_module(source, positions):
@@ -33,6 +37,9 @@ class Issue95LayoutTests(unittest.TestCase):
                 self.assertEqual(len(lines), count)
                 self.assertTrue(roomy(chapter.QUESTS, lines, None))
                 measured = result["measurements"]["after"]
+                baseline = BASELINE_EDGE_LENGTHS[name]
+                self.assertLess(measured["edge_lengths"]["longest"], baseline["longest"])
+                self.assertLess(measured["edge_lengths"]["median"], baseline["median"])
                 angles = measured["edge_angle_counts"]
                 self.assertGreaterEqual(angles["axis_aligned"] + angles["diagonal_45_degree"], preferred)
                 self.assertLessEqual(measured["edge_lengths"]["longest"], longest)

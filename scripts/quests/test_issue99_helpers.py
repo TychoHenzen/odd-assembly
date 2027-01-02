@@ -3,6 +3,7 @@ import copy
 import re
 from types import SimpleNamespace
 
+from quest_chapters import quest_snbt
 from relax_layout import apply_compact_layouts, propose
 from quest_ids import qid
 
@@ -16,6 +17,17 @@ def assert_generated_coordinates(test, generated, chapter):
         matching = [block for block in blocks if f'id: "{quest_id}"' in block]
         test.assertEqual(len(matching), 1)
         position = result["positions"][quest["key"]]
+        positioned_quest = dict(quest, x=position[0], y=position[1])
+        expected_record = "\n".join(quest_snbt(key, positioned_quest))
+        for expected_line in expected_record.splitlines()[1:-1]:
+            field, value = expected_line.strip().split(": ", 1)
+            if field == "rewards":
+                actual_rewards = re.search(r"(?m)^\s*rewards: (\[.*\])$", matching[0])
+                test.assertIsNotNone(actual_rewards)
+                for reward in re.findall(r"\{[^{}]*\}", value):
+                    test.assertIn(reward, actual_rewards[1])
+            else:
+                test.assertIn(expected_line, matching[0])
         for axis, coordinate in zip(("x", "y"), position, strict=True):
             expected = f"{float(coordinate)}d"
             test.assertRegex(matching[0], rf"(?m)^\s*{axis}: {re.escape(expected)}$")
