@@ -6,7 +6,6 @@ import unittest
 from pathlib import Path
 
 from checks.ev_network import ev_network_recipe_problems
-
 sys.path.insert(0, str(Path(__file__).parent / "quests"))
 
 
@@ -64,9 +63,12 @@ class EvNetworkTest(unittest.TestCase):
                                            "ae2/ex_provider", "condenser"])
         self.assertEqual(condenser["after"], ["cell_64k"])
         self.assertEqual(singularity["after"], ["condenser"])
-        self.assertIn("expatternprovider:assembler_matrix_wall",
-                      {task.get("item") for task in matrix["tasks"]})
+        counts = {task["item"].removeprefix("expatternprovider:assembler_matrix_"): task["count"]
+                  for task in matrix["tasks"] if task["type"] == "item"}
+        self.assertEqual(counts, {"frame": 8 + 4 * (3 + 1 + 1), "wall": 2 * (3 + 3 + 1),
+                                  "pattern": 1, "crafter": 1, "speed": 1})
         self.assertTrue(any(task["type"] == "checkmark" for task in matrix["tasks"]))
+        self.assertIn("5x3x3", " ".join(matrix["text"]))
 
     def test_me_ports_teach_item_and_fluid_inputs_and_outputs(self):
         ports = self.quest("ev_network", "me_ports")

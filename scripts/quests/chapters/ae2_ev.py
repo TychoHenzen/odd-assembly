@@ -11,14 +11,17 @@ QUESTS = [
                 "EV circuit plus 144 mB soldering alloy. Put it in an item cell housing to make the largest cell "
                 "at EV."]),
     quest("assembler_matrix", "Assembler Matrix", 6, 0,
-          [item("expatternprovider:assembler_matrix_wall", 26),
+          [item("expatternprovider:assembler_matrix_wall", 14),
            item("expatternprovider:assembler_matrix_pattern"),
            item("expatternprovider:assembler_matrix_speed"),
-           item("expatternprovider:assembler_matrix_crafter"), check()],
+           item("expatternprovider:assembler_matrix_crafter"), check(),
+           item("expatternprovider:assembler_matrix_frame", 28)],
           after=["cell_64k", "ae2/autocraft", "ae2/assembler", "ae2/ex_provider", "condenser"],
-          text=["Build and form the assembler matrix with its wall, pattern, speed and crafter blocks. Connect it to "
-                "the network and use a supported crafting pattern. Use a separate pattern provider for 5x5 "
-                "processing."]),
+          text=["Build a solid 5x3x3 matrix: 28 frames on the edges, 14 walls on the faces, and one each "
+                "of the pattern, crafter and speed cores in the three interior spaces. The speed core increases "
+                "crafting speed but is not needed to form a matrix with pattern and crafter cores. "
+                "Connect a formed matrix to the network and use a supported crafting pattern. "
+                "Use a separate pattern provider for 5x5 processing."]),
     quest("condenser", "64k Matter Condenser", 3, 3, item("ae2:condenser"),
           after=["cell_64k"],
           text=["Put the 64k component in the matter condenser. It needs that much storage to turn "
