@@ -14,7 +14,7 @@ $script:attempts = 0; $script:status = 0; $script:downloadData = 'verified'
 function Invoke-WebRequest {
     [CmdletBinding()]param([string]$Uri,[string]$OutFile)
     $script:attempts++
-    if ($script:status -eq 404 -or ($script:status -eq 502 -and $script:attempts -eq 1)) {
+    if ($script:status -in @(404,503) -or ($script:status -eq 502 -and $script:attempts -eq 1)) {
         throw [System.Net.Http.HttpRequestException]::new('synthetic status', $null, [System.Net.HttpStatusCode]$script:status)
     }
     Set-Content -LiteralPath $OutFile -Value $script:downloadData -NoNewline
@@ -39,6 +39,9 @@ try {
     $script:attempts = 0; $script:status = 502
     Save-Download $artifact $out 'transient 502'
     if ($script:attempts -ne 2) { throw 'Transient download did not retry once' }
+    $script:attempts = 0; $script:status = 503
+    Expect-Failure { Save-Download $artifact $out 'repeated transient 503' } 'three-attempt limit'
+    if ($script:attempts -ne 3) { throw "Transient download made $script:attempts attempts instead of three" }
     $script:attempts = 0; $script:status = 404
     Expect-Failure { Save-Download $artifact $out 'not found' } '404'
     if ($script:attempts -ne 1) { throw 'Deterministic 404 was retried' }
