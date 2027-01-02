@@ -534,7 +534,7 @@ hash = "6f394316da7d2e58d567ea86ae4647b8be4ab74f927101f2db04cbab422baeeb"
 
 [[files]]
 file = "kubejs/server_scripts/blood_magic_iv.js"
-hash = "905734d4a23169f4aaef0394868605c6779d55292d6ef30c3527d1de5bb8c593"
+hash = "ca5c032a58466c41cf40e8d327418e8cf9fcc254727451f157a7a4d234bc82bd"
 
 [[files]]
 file = "kubejs/server_scripts/botania.js"

@@ -28,14 +28,28 @@ def producers(recipes, item):
 def mandatory_count(slots, item):
     count = 0
     for slot in slots:
-        content = slot.get("content", {})
-        if (slot.get("chance", 10000) == 10000 and content.get("type") == "gtceu:sized"
-                and content.get("ingredient") == {"item": item}):
-            slot_count = content.get("count")
-            if type(slot_count) is not int:
-                return None
-            count += slot_count
+        if not is_mandatory_item_slot(slot, item):
+            continue
+        slot_count = slot["content"].get("count")
+        if type(slot_count) is not int:
+            return None
+        count += slot_count
     return count
+
+
+def is_mandatory_item_slot(slot, item):
+    content = slot.get("content", {})
+    return (slot.get("chance", 10000) == 10000 and content.get("type") == "gtceu:sized"
+            and content.get("ingredient") == {"item": item})
+
+
+def count_problem(name, slots, item, description, action):
+    count = mandatory_count(slots, item)
+    if count is None:
+        return f"IV board recipe {name} has an invalid sized count for {description}{item}"
+    if count != 1:
+        return f"IV board recipe {name} must {action} exactly one {item}"
+    return None
 
 
 def item_slots(data, field):
@@ -59,16 +73,12 @@ def route_problems(exports, route):
 def material_problems(exports, route, recipe):
     name, data = recipe["id"], recipe_data(recipe)
     slots = item_slots(data, "inputs")
-    input_count = mandatory_count(slots, route.required)
-    if input_count is None:
-        yield f"IV board recipe {name} has an invalid sized count for {route.required}"
-    elif input_count != 1:
-        yield f"IV board recipe {name} must consume exactly one {route.required}"
-    output_count = mandatory_count(item_slots(data, "outputs"), route.target)
-    if output_count is None:
-        yield f"IV board recipe {name} has an invalid sized count for output {route.target}"
-    elif output_count != 1:
-        yield f"IV board recipe {name} must produce exactly one {route.target}"
+    input_problem = count_problem(name, slots, route.required, "", "consume")
+    if input_problem:
+        yield input_problem
+    output_problem = count_problem(name, item_slots(data, "outputs"), route.target, "output ", "produce")
+    if output_problem:
+        yield output_problem
     if route.target == PRINTED and uses_slate(slots, exports.item_tags):
         yield f"IV etching recipe {name} must not consume a second slate"
 
