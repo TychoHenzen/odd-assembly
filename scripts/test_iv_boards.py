@@ -3,9 +3,11 @@ from types import SimpleNamespace
 
 from checks.blood_magic import ACTIONS
 from checks.iv import BARE, BARE_ROUTES, PRINTED, PRINTED_ROUTES, SLATE, fiber_board_problems
+from checks.pack import recipe_problems
 from checks.rules import Reader
 from checks.solver import Solver
 from checks.world import ENDLESS
+from test_checks_gate_fixtures import gate_test_pack
 
 
 def slot(item, count=1):
@@ -28,6 +30,13 @@ def problems(recipes, tags=None):
 class IVBoardTest(unittest.TestCase):
     def test_exact_native_routes(self):
         self.assertEqual(problems(stock()), [])
+
+    def test_pack_recipe_check_rejects_a_missing_native_iv_route(self):
+        exports = gate_test_pack()
+        self.assertEqual(recipe_problems(exports), [])
+        missing = "gtceu:large_chemical_reactor/fiber_board"
+        exports.recipes = [recipe for recipe in exports.recipes if recipe["id"] != missing]
+        self.assertEqual(recipe_problems(exports), [(f"missing IV board recipe {missing}", None)])
 
     def test_every_bare_route_consumes_one_slate(self):
         for required in ([], [slot(SLATE, 2)], [{**slot(SLATE), "chance": 0}],
