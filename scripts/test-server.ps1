@@ -9,6 +9,7 @@
 
 param(
     [switch]$Clean,
+    [switch]$KeepDownloads,
     [object[]]$Commands = @(),
     [int]$WaitSeconds = 330,
     [int]$CommandSeconds = 5,
@@ -17,11 +18,13 @@ param(
 )
 
 . (Join-Path $PSScriptRoot 'common.ps1')
+. (Join-Path $PSScriptRoot 'test-server-clean.ps1')
 
 $serverDir = Join-Path $RepoRoot '.run\server'
-if ($Clean -and (Test-Path $serverDir)) { Remove-Item -Recurse -Force $serverDir }
-New-Item -ItemType Directory -Force $serverDir | Out-Null
+if ($KeepDownloads -and -not $Clean) { throw 'Keeping downloads requires a fresh server cleanup' }
 Enter-GameLock
+if ($Clean) { Reset-TestServer $RepoRoot -KeepDownloads:$KeepDownloads }
+New-Item -ItemType Directory -Force $serverDir | Out-Null
 Copy-MainDownloads $serverDir
 
 Update-PackIndex
@@ -40,8 +43,14 @@ if (-not (Test-Path $argsFile)) {
     }
     Push-Location $serverDir
     try {
-        & $java -Xmx1G -jar $installer --installServer | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw 'Forge server install failed' }
+        $installLog = Join-Path $serverDir 'logs/forge-install.log'
+        New-Item -ItemType Directory -Force (Split-Path -Parent $installLog) | Out-Null
+        & $java -Xmx1G -jar $installer --installServer 2>&1 | Tee-Object -FilePath $installLog | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            $code = $LASTEXITCODE
+            Get-Content -LiteralPath $installLog -Tail 35 | Out-Host
+            throw "Forge server install failed (exit $code); see logs/forge-install.log"
+        }
     }
     finally { Pop-Location }
 }

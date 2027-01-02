@@ -47,6 +47,10 @@ jobs:
         shell: pwsh
         run: scripts/test-iv-storage-ci-contract.ps1
 
+      - name: Test fresh server download retention
+        shell: pwsh
+        run: scripts/test-server-clean-contract.ps1
+
       - name: Check the syntax of the KubeJS scripts
         run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' | xargs -0 -n1 node --check
 
@@ -197,7 +201,7 @@ jobs:
         run: |
           pwsh -File scripts/install-test-client.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          pwsh -File scripts/test-spawn-boundary.ps1
+          pwsh -File scripts/test-spawn-boundary.ps1 -KeepDownloads
 
       - name: Upload dedicated spawn boundary evidence
         if: always() && hashFiles('kubejs/server_scripts/spawn_boundary.js') != ''
