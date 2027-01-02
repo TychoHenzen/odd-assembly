@@ -16,13 +16,19 @@ def lp_fill_rule():
     return Reader(SimpleNamespace()).world_rule(*action)
 
 
+def each_missing_input_blocks_lp_fact(rule, starts):
+    for key in starts:
+        without = {item: value for item, value in starts.items() if item != key}
+        if Solver([rule], without).reaches(SIMPLE_DUNGEON_LP_FACT):
+            return False
+    return True
+
+
 def lp_fact_requires_every_input(rule):
     starts = {slot.options[0]: ENDLESS for slot in rule.slots}
-    solver = Solver([rule], starts)
-    if not solver.reaches(SIMPLE_DUNGEON_LP_FACT):
+    if not Solver([rule], starts).reaches(SIMPLE_DUNGEON_LP_FACT):
         return False
-    return all(not Solver([rule], {item: value for item, value in starts.items() if item != key})
-               .reaches(SIMPLE_DUNGEON_LP_FACT) for key in starts)
+    return each_missing_input_blocks_lp_fact(rule, starts)
 
 
 class IVBoardReviewFixTest(unittest.TestCase):
