@@ -1,6 +1,8 @@
 // Attempt is scoped to the same controller and port/grid identities.
 global.oddEvFactoryAttempt = (() => {
+  // check_pack: recipes
   var RECIPE = 'gtceu:electric_blast_furnace/titanium_trifluoride_separation'
+  // check_pack: end
 
   function cleanInputs(values) {
     return values.dust >= 4 && values.hydrogen >= 3000 &&
