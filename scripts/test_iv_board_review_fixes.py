@@ -1,16 +1,31 @@
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
+from checks.blood_magic import ACTIONS, MAGICIAN_ORB_CAPACITY, SIMPLE_DUNGEON_LP, SIMPLE_DUNGEON_LP_FACT
 from checks.iv import BARE, BARE_ROUTES, SLATE
+from checks.rules import Reader
+from checks.solver import Solver
+from checks.world import ENDLESS
 from test_iv_boards import dungeon_rule, problems, stock
 
 
 class IVBoardReviewFixTest(unittest.TestCase):
-    def test_dungeon_requires_an_orb_with_capacity_for_80000_lp(self):
+    def test_dungeon_requires_magician_orb_and_80000_lp_fact(self):
         rule = dungeon_rule()
         options = [slot.options for slot in rule.slots]
-        self.assertIn(("bloodmagic:masterbloodorb",), options)
-        self.assertNotIn(("bloodmagic:magicianbloodorb",), options)
+        self.assertIn(("bloodmagic:magicianbloodorb",), options)
+        self.assertIn((SIMPLE_DUNGEON_LP_FACT,), options)
+
+    def test_80000_lp_fact_requires_orb_dagger_and_tier_three_altar(self):
+        self.assertGreaterEqual(MAGICIAN_ORB_CAPACITY, SIMPLE_DUNGEON_LP)
+        action = next(action for action in ACTIONS if action[0].startswith("filling a magician blood orb"))
+        rule = Reader(SimpleNamespace()).world_rule(*action)
+        starts = {slot.options[0]: ENDLESS for slot in rule.slots}
+        self.assertTrue(Solver([rule], starts).reaches(SIMPLE_DUNGEON_LP_FACT))
+        for key in starts:
+            without = {item: value for item, value in starts.items() if item != key}
+            self.assertFalse(Solver([rule], without).reaches(SIMPLE_DUNGEON_LP_FACT), key)
 
     def test_runtime_board_gate_fails_when_an_expected_recipe_is_missing(self):
         script = Path("kubejs/server_scripts/blood_magic_iv.js").read_text(encoding="utf-8")
