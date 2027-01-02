@@ -33,7 +33,8 @@ global.oddEvHeadlessMatrixSite = (() => {
     preflight(server, positions)
     for (var i = 0; i < positions.length; i++) {
       var at = positions[i], id = at[3].split('[')[0]
-      need(server.runCommandSilent('setblock ' + at.slice(0, 3).join(' ') + ' ' + at[3]) > 0, 'Matrix block rejected: ' + at.join(' '))
+      need(server.runCommandSilent('setblock ' + at.slice(0, 3).join(' ') + ' ' + at[3]) > 0,
+        'Matrix block rejected: ' + at.join(' '))
       need(String(server.overworld().getBlock(at[0], at[1], at[2]).id) === id, 'Matrix block mismatch: ' + at.join(' '))
     }
   }
