@@ -24,6 +24,13 @@ class GateTestPart5(GateTestFixture, unittest.TestCase):
         self.assertIn("$reach = if ($spot.reach) { $spot.reach } else { 3 }", script)
         self.assertIn("distance=..$reach]", script)
 
+    def test_the_basic_anvil_uses_the_same_measured_reach(self):
+        sites, _ = world_sites()
+        entry = sites.ground_entry(*sites.GROUND["basic"][0])
+        self.assertEqual(len(sites.GROUND["basic"]), 1)
+        self.assertEqual(entry, {"item": "gtceu:crushed_\\w+_ore", "at": "4021 100 4011", "reach": 6})
+        self.assertEqual(sites.placement.ground("basic", entry)["at"], "5 226 11")
+
     def test_the_world_test_forges_four_plungers_on_an_ae2_network(self):
         sites, built = world_sites()
         commands = "\n".join(built.commands)

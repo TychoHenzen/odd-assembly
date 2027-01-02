@@ -46,7 +46,7 @@ def basic(sites):
 # so the anvils take 6.
 ANVIL = {"reach": 6}
 GROUND = {
-    "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011"]], "fields": [],
+    "basic": [["gtceu:crushed_\\w+_ore", "4021 100 4011", ANVIL]], "fields": [],
     "world": [["odd:developed_wafer", "4072 101 4003"], ["gtceu:kanthal_ingot", "4078 101 4010"],
               ["gtceu:steel_plate", "4084 100 4006", ANVIL], ["gtceu:crushed_\\w+_ore", "4088 100 4006", ANVIL],
               ["odd:resist_wafer", "4076 101 4003"], ["odd:carbon_sheet", "4082 100 4013", {"total": 8, **ANVIL}],
