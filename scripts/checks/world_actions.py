@@ -1,0 +1,136 @@
+"""Renewable and one-off actions available in the starting world."""
+
+from checks.world_action_sources import (
+    fluid_container_actions as fluid_container_actions,
+    ore_rules as ore_rules,
+)
+from checks.world_action_variants import color_actions, tree_actions
+
+ANY_BARREL = "!#check_pack:barrels"
+SHEARS = "!minecraft:shears"
+PICKAXE = "!#minecraft:pickaxes"
+GROWTH = "minecraft:bone_meal"
+
+ACTIONS = [
+    # Mobs that spawn at night on a dark platform in the Overworld.
+    ("zombie drops", [], ["minecraft:rotten_flesh", "minecraft:iron_ingot", "minecraft:carrot", "minecraft:potato"]),
+    ("skeleton drops", [], ["minecraft:bone", "minecraft:arrow"]),
+    # Ex Nihilo 5.0.0-build.9 WitchWaterBlock turns a normal skeleton into a
+    # Wither Skeleton. Vanilla player kills have a 2.5% skull drop chance.
+    ("witch water converts skeletons", ["!1000 fluid:exnihilosequentia:witch_water"],
+     ["minecraft:wither_skeleton_skull"]),
+    # Summon the native boss on the island; defeating it drops one star.
+    ("summoning and defeating a Wither", ["3 minecraft:wither_skeleton_skull", "4 minecraft:soul_sand"],
+     ["minecraft:nether_star"]),
+    ("spider drops", [], ["minecraft:string", "minecraft:spider_eye"]),
+    ("creeper drops", [], ["minecraft:gunpowder"]),
+    ("enderman drops", [], ["minecraft:ender_pearl"]),
+    ("witch drops", [], ["minecraft:redstone", "minecraft:glowstone_dust", "minecraft:sugar",
+                         "minecraft:glass_bottle", "minecraft:stick"]),
+    # ASSUMPTION: animals spawn on the island's grass in daylight, because the island's
+    # biome is a normal Overworld one. Nobody has waited for a cow in the game yet.
+    ("cow drops", ["!minecraft:grass_block"], ["minecraft:beef", "minecraft:leather"]),
+    ("pig drops", ["!minecraft:grass_block"], ["minecraft:porkchop"]),
+    ("sheep drops", ["!minecraft:grass_block"], ["minecraft:mutton", "minecraft:white_wool"]),
+    ("chicken drops", ["!minecraft:grass_block"], ["minecraft:chicken", "minecraft:feather", "minecraft:egg"]),
+    ("milking a cow", ["!minecraft:grass_block", "minecraft:bucket"], ["minecraft:milk_bucket"]),
+
+    # Ex Nihilo dolls, added to a barrel of the fluid in the doll's tooltip.
+    ("blaze doll", [ANY_BARREL, "exnihilosequentia:blaze_doll", "1000 fluid:minecraft:lava"], ["minecraft:blaze_rod"]),
+    ("enderman doll", [ANY_BARREL, "exnihilosequentia:enderman_doll", "1000 fluid:exnihilosequentia:witch_water"],
+     ["minecraft:ender_pearl"]),
+    ("guardian doll", [ANY_BARREL, "exnihilosequentia:guardian_doll", "1000 fluid:exnihilosequentia:sea_water"],
+     ["minecraft:prismarine_shard", "minecraft:prismarine_crystals", "minecraft:cod"]),
+    ("shulker doll", [ANY_BARREL, "exnihilosequentia:shulker_doll", "1000 fluid:exnihilosequentia:witch_water"],
+     ["minecraft:shulker_shell"]),
+    ("bee doll", [ANY_BARREL, "exnihilosequentia:bee_doll", "1000 fluid:exnihilosequentia:witch_water"], ["@bees"]),
+    ("shearing a hive", ["!@bees", "!minecraft:beehive", "!#minecraft:small_flowers", SHEARS],
+     ["minecraft:honeycomb"]),
+    ("bottling honey", ["!@bees", "!minecraft:beehive", "!#minecraft:small_flowers", "minecraft:glass_bottle"],
+     ["minecraft:honey_bottle"]),
+
+    # Water and lava.
+    ("rain fills a barrel", [ANY_BARREL], ["1000 fluid:minecraft:water"]),
+    ("melting ice", ["minecraft:ice"], ["1000 fluid:minecraft:water"]),
+    ("lava over flowing water", ["!1000 fluid:minecraft:lava", "!1000 fluid:minecraft:water", PICKAXE],
+     ["minecraft:cobblestone"]),
+    ("lava poured on water", ["1000 fluid:minecraft:lava", "!1000 fluid:minecraft:water",
+                              "!minecraft:diamond_pickaxe"], ["minecraft:obsidian"]),
+
+    # Farming.
+    ("farming wheat", ["minecraft:wheat_seeds"], ["minecraft:wheat", "2 minecraft:wheat_seeds"]),
+    ("farming beetroot", ["minecraft:beetroot_seeds"], ["minecraft:beetroot", "2 minecraft:beetroot_seeds"]),
+    ("farming carrots", ["minecraft:carrot"], ["2 minecraft:carrot"]),
+    ("farming potatoes", ["minecraft:potato"], ["2 minecraft:potato", "minecraft:poisonous_potato"]),
+    ("farming melons", ["!minecraft:melon_seeds"], ["minecraft:melon_slice"]),
+    ("farming pumpkins", ["!minecraft:pumpkin_seeds"], ["minecraft:pumpkin"]),
+    ("carving a pumpkin", ["minecraft:pumpkin", SHEARS], ["minecraft:carved_pumpkin", "4 minecraft:pumpkin_seeds"]),
+    ("growing sugar cane", ["minecraft:sugar_cane", "!1000 fluid:minecraft:water"], ["2 minecraft:sugar_cane"]),
+    ("growing cactus", ["minecraft:cactus", "!#minecraft:sand"], ["2 minecraft:cactus"]),
+    ("growing bamboo", ["minecraft:bamboo"], ["2 minecraft:bamboo"]),
+    ("growing cocoa", ["minecraft:cocoa_beans", "!minecraft:jungle_log"], ["2 minecraft:cocoa_beans"]),
+    ("growing nether wart", ["minecraft:nether_wart", "!minecraft:soul_sand"], ["2 minecraft:nether_wart"]),
+    ("growing sweet berries", ["minecraft:sweet_berries"], ["2 minecraft:sweet_berries"]),
+    ("growing kelp", ["minecraft:kelp", "!1000 fluid:minecraft:water"], ["2 minecraft:kelp"]),
+    ("growing chorus", ["minecraft:chorus_flower", "!minecraft:end_stone"],
+     ["minecraft:chorus_fruit", "2 minecraft:chorus_flower"]),
+    # ASSUMPTION: the island's biome grows the two flowers that most biomes have.
+    ("bone meal on grass", ["!minecraft:grass_block", GROWTH],
+     ["minecraft:poppy", "minecraft:dandelion", "minecraft:wheat_seeds"]),
+    ("shearing grass", ["!minecraft:grass_block", GROWTH, SHEARS], ["minecraft:grass"]),
+
+    # Ground that spreads or changes.
+    ("sowing grass", ["exnihilosequentia:grass_seeds", "minecraft:dirt"], ["minecraft:grass_block"]),
+    ("sowing mycelium", ["exnihilosequentia:mycelium_spores", "minecraft:dirt"], ["minecraft:mycelium"]),
+    ("sowing crimson nylium", ["exnihilosequentia:crimson_nylium_spores", "minecraft:netherrack"],
+     ["minecraft:crimson_nylium"]),
+    ("sowing warped nylium", ["exnihilosequentia:warped_nylium_spores", "minecraft:netherrack"],
+     ["minecraft:warped_nylium"]),
+    ("bone meal on crimson nylium", ["!minecraft:crimson_nylium", GROWTH],
+     ["minecraft:crimson_fungus", "minecraft:crimson_roots"]),
+    ("bone meal on warped nylium", ["!minecraft:warped_nylium", GROWTH],
+     ["minecraft:warped_fungus", "minecraft:warped_roots", "minecraft:nether_sprouts"]),
+    ("growing a crimson fungus", ["minecraft:crimson_fungus", "!minecraft:crimson_nylium", GROWTH],
+     ["minecraft:crimson_stem", "minecraft:nether_wart_block", "minecraft:shroomlight"]),
+    ("growing a warped fungus", ["minecraft:warped_fungus", "!minecraft:warped_nylium", GROWTH],
+     ["minecraft:warped_stem", "minecraft:warped_wart_block", "minecraft:shroomlight"]),
+    ("silkworms on leaves", ["exnihilosequentia:silkworm", "#minecraft:leaves"],
+     ["exnihilosequentia:infested_leaves"]),
+    ("bottling water", ["minecraft:glass_bottle", "250 fluid:minecraft:water"], ["minecraft:potion"]),
+    ("wetting dirt", ["minecraft:dirt", "!minecraft:glass_bottle", "!1000 fluid:minecraft:water"], ["minecraft:mud"]),
+
+    # Blocks that break into something else.
+    ("mining stone", ["minecraft:stone", PICKAXE], ["minecraft:cobblestone"]),
+    ("mining deepslate", ["minecraft:deepslate", PICKAXE], ["minecraft:cobbled_deepslate"]),
+    ("digging gravel", ["minecraft:gravel"], ["minecraft:flint"]),
+    ("digging clay", ["minecraft:clay"], ["4 minecraft:clay_ball"]),
+    ("breaking glowstone", ["minecraft:glowstone"], ["2 minecraft:glowstone_dust"]),
+    ("mining a grown crystal bed", ["odd:crystal_cluster", PICKAXE], ["2 odd:silicon_seed", "odd:crystal_bed"]),
+    ("breaking a melon", ["minecraft:melon"], ["3 minecraft:melon_slice"]),
+
+    # Fishing.
+    ("fishing", ["!minecraft:fishing_rod", "!1000 fluid:minecraft:water"],
+     ["minecraft:cod", "minecraft:salmon", "minecraft:pufferfish", "minecraft:tropical_fish", "minecraft:ink_sac",
+      "minecraft:lily_pad", "minecraft:name_tag", "minecraft:saddle", "minecraft:nautilus_shell"]),
+
+    # Crafting recipes that have their logic in code, so their JSON says nothing.
+    ("crafting a firework rocket", ["minecraft:paper", "minecraft:gunpowder"], ["3 minecraft:firework_rocket"]),
+    ("crafting a firework star", ["minecraft:gunpowder", "#forge:dyes"], ["minecraft:firework_star"]),
+    ("crafting a decorated pot", ["4 minecraft:brick"], ["minecraft:decorated_pot"]),
+    ("crafting a floppy disk", ["minecraft:paper", "#forge:dusts/redstone"], ["computercraft:disk"]),
+]
+
+ACTIONS.extend(tree_actions())
+ACTIONS += [
+    # An iron plate and a block in a crafting grid, with no recipe in the data. The craft takes any
+    # block, so one stands for all of them. ASSUMPTION: cobblestone, which every skyblock player has.
+    ("making GregTech facade covers", ["#forge:plates/iron", "minecraft:cobblestone"], ["6 gtceu:facade_cover"]),
+    ("oak leaves decay", ["minecraft:oak_sapling", "!minecraft:dirt"], ["minecraft:apple"]),
+    ("mangrove roots", ["minecraft:mangrove_propagule", "!minecraft:dirt"], ["minecraft:mangrove_roots"]),
+]
+for stem in ("crimson", "warped"):
+    ACTIONS.append((f"stripping {stem} stems", [f"minecraft:{stem}_stem", "!#minecraft:axes"],
+                    [f"minecraft:stripped_{stem}_stem"]))
+ACTIONS.extend(color_actions())
+
+

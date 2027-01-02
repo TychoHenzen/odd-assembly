@@ -9,7 +9,7 @@ import os
 from texture_primitives import canvas
 from texture_blocks import bricks, clad, harness, insulator, winding
 from texture_fields import SYMBOLS, core, crystal_bed
-from texture_electronics import anchor, catalyst, ev_motor_core, junction, seed, valve, wafer
+from texture_electronics import anchor, catalyst, ev_motor_core, iv_storage_substrate, junction, seed, valve, wafer
 from texture_materials import casing_plate, crust, fibre, sawdust, sheet, slug, wool
 from texture_mechanisms import bearing, deployed_board, etched_rod, gasket, glue_bead, haunted_silica, plunger
 from texture_mechanisms import rivets, sawn_rod, tempered_rod
@@ -24,7 +24,7 @@ def save_images(folder, images):
         image.save(os.path.join(OUT, folder, name + ".png"))
 
 
-def main():
+def block_textures():
     block = {
         "unfired_coke_bricks": bricks((142, 108, 84), (104, 78, 62), 11),
         "unfired_firebricks": bricks((186, 176, 160), (150, 140, 126), 12),
@@ -36,7 +36,11 @@ def main():
         block[f"{metal}_winding"], block[f"{metal}_winding_top"] = winding(color)
     for name, (accent, symbol) in SYMBOLS.items():
         block[f"{name}_core"] = core(accent, symbol)
-    item = {
+    return block
+
+
+def item_textures():
+    return {
         "silicon_seed": seed(), "resist_wafer": wafer((150, 74, 60), False),
         "developed_wafer": wafer((88, 96, 134), True),
         "doped_junction": junction(), "heart_valve": valve(), "pocket_anchor": anchor(),
@@ -48,12 +52,16 @@ def main():
         "sawn_aluminium_rod": sawn_rod(), "deployed_board": deployed_board(),
         "glue_bead": glue_bead(), "haunted_silica": haunted_silica(),
         "tempered_rivets": rivets(), "field_catalyst": catalyst(), "ev_motor_core": ev_motor_core(),
+        "iv_storage_substrate": iv_storage_substrate(),
         "carbon_slug": slug(), "smoked_sawdust": sawdust(), "tempered_rod": tempered_rod(), "forged_plunger": plunger(),
         "oiled_bearing": bearing(), "etched_rod": etched_rod(), "cut_gasket": gasket(),
         "electrolyzed_silicon": seed(), "separated_magnetite": canvas((76, 80, 90), 10, 47)[0],
     }
-    save_images("block", block)
-    save_images("item", item)
+
+
+def main():
+    save_images("block", block_textures())
+    save_images("item", item_textures())
 
 
 if __name__ == "__main__":

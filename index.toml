@@ -313,6 +313,10 @@ file = "kubejs/assets/odd/textures/item/heated_mv_casing_plate.png"
 hash = "7eac7937912cc53b8189237e8483e8eb0e0c28df9737597c88cacb1ba3132117"
 
 [[files]]
+file = "kubejs/assets/odd/textures/item/iv_storage_substrate.png"
+hash = "57a0e93a660a5536487df4856abcf4fb8833e5a6e4f7c4ca44d0442109d8d3f5"
+
+[[files]]
 file = "kubejs/assets/odd/textures/item/mv_blended_core.png"
 hash = "3cd8eea4cf5b1f4793c85aafd717cb8a8d931ebac82895a9b8586c0852ecc3df"
 
@@ -514,11 +518,19 @@ hash = "024a5243dac7b7fd689d13c907f6c0807c7b0d2487d0cb5cdb7926910832e0fb"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "e1cd66c8dad44621b684bd99f1600e0e1a0a850956f96333e0f713e31ed4ab4a"
+hash = "93b654bd69116c51213339e33951682e320543d4916c3032fb7696c182fb5003"
+
+[[files]]
+file = "kubejs/server_scripts/ae2_cells.js"
+hash = "d6fc0a8bbed0864e580e752918d5e86c69c1e06c475616ec36cdf2f85f7eb9cf"
 
 [[files]]
 file = "kubejs/server_scripts/ae2_forms.js"
 hash = "882baea6e44e66d13708a67dd83c752b91ab3e6f942700d93057d63a7399373c"
+
+[[files]]
+file = "kubejs/server_scripts/ae2_iv.js"
+hash = "eb283cfe6aca55b82a8ddec3da09d807d203aab7a266db05e17968d896a38373"
 
 [[files]]
 file = "kubejs/server_scripts/alchemy.js"
@@ -687,6 +699,10 @@ hash = "fd15256d72b63f387f5a6a102129e5652819e45945760b669532e69f19dacdb0"
 [[files]]
 file = "kubejs/startup_scripts/field_parts.js"
 hash = "8a934df581186268e8dd9964e01f8c49f78045a8d6d1b2e5f618712c676e20c6"
+
+[[files]]
+file = "kubejs/startup_scripts/iv_storage.js"
+hash = "4eb2576cf63aa4d7561471190e7b9296e2f59b24562118b764cda9d604d79d8f"
 
 [[files]]
 file = "kubejs/startup_scripts/latex.js"

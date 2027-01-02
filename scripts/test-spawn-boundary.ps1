@@ -1,3 +1,4 @@
+param([switch]$KeepDownloads)
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $runRoot = Join-Path $repoRoot '.run'
@@ -95,7 +96,7 @@ $play = {
 }
 
 try {
-    & (Join-Path $PSScriptRoot 'test-server.ps1') -Clean -Commands @($play) -TimeoutSeconds 500 -MaxMemoryMB 5120
+    & (Join-Path $PSScriptRoot 'test-server.ps1') -Clean -KeepDownloads:$KeepDownloads -Commands @($play) -TimeoutSeconds 500 -MaxMemoryMB 5120
     $serverExit = $LASTEXITCODE
     Assert-Result 'DEDICATED_SERVER_READY' $probe.ran 'fresh dedicated server reached Done before starting the client'
 

@@ -1,6 +1,8 @@
 """Fixtures for pack gate smoke tests."""
 import types
 
+from checks.iv_storage import (ASSEMBLER_ID, ENDER_ID, FINAL, LARGER, LARGER_ID, LOWER, SUBSTRATE, sized)
+
 
 def gate_test_slot(item):
     return {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
@@ -14,6 +16,23 @@ def gate_test_recipe(recipe_id, input_item, output_item):
             "outputs": {"item": [gate_test_slot(output_item)]}
         }
     }
+
+
+def recipe(name, data):
+    return {"id": name, "json": data}
+
+
+def storage_recipes():
+    return [recipe(ASSEMBLER_ID, {"type": "gtceu:assembler", "duration": 400,
+                   "tickInputs": {"eu": [{"content": 7680}]},
+                   "inputs": {"item": [sized("item", "ae2:calculation_processor"), sized("tag", "gtceu:circuits/iv")],
+                              "fluid": [{"content": {"amount": 144, "value": [{"fluid": "gtceu:soldering_alloy"}]}}]},
+                   "outputs": {"item": [sized("item", SUBSTRATE)]}}),
+            recipe(ENDER_ID, {"type": "extendedcrafting:shaped_ender_crafter", "craftingTime": 60,
+                              "pattern": [" C ", "CSC"], "key": {"C": {"item": LOWER}, "S": {"item": SUBSTRATE}},
+                              "result": {"item": FINAL}}),
+            recipe(LARGER_ID, {"inputs": {"item": [sized("item", FINAL, 3)]},
+                               "outputs": {"item": [sized("item", LARGER)]}})]
 
 
 def gate_test_pack():
@@ -35,5 +54,6 @@ def gate_test_pack():
                                         "gtceu:fiber_reinforced_circuit_board",
                                         "gtceu:fiber_reinforced_printed_circuit_board")
                        for fluid in ("iron3", "persulfate"))
+    recipes.extend(storage_recipes())
     return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
                                  recipes=recipes, item_tags={})
