@@ -3,9 +3,10 @@ from itertools import combinations
 from math import hypot
 from statistics import median
 
-from geometry import cross, drawn_size
+from geometry import cross, drawn_size, on_line
 from relax_angles import angle_metrics
 from relax_components import components
+from relax_geometry import shared_rays
 
 
 def planar_drawing(edges):
@@ -16,6 +17,23 @@ def planar_drawing(edges):
         for second in visible[index + 1:]
     )
 
+
+def vertex_on_another_edge(quests, edges):
+    return any(
+        on_line((first, second), quest)
+        for first, second, _ in edges for quest in quests
+        if quest["key"] not in (first["key"], second["key"])
+    )
+
+
+def full_graph_planarity(quests, edges):
+    """A complete straight-line embedding proves planarity; a bad drawing does not disprove it."""
+    if any(not visible for _, _, visible in edges) or any(q.get("hide_lines", False) for q in quests):
+        return None
+    if not planar_drawing(edges) or any(shared_rays(edges)):
+        return None
+    distinct = len({(q["x"], q["y"]) for q in quests}) == len(quests)
+    return True if distinct and not vertex_on_another_edge(quests, edges) else None
 
 def nearest_neighbor_spacing(quests):
     if len(quests) < 2:
@@ -80,7 +98,8 @@ def report_metrics(quests, edges):
         "bounds": layout_bounds(quests),
         "edge_lengths": lengths,
         "median_visible_edge_length": lengths["median"],
-        "planar": planar_drawing(edges),
+        "planar": full_graph_planarity(quests, edges),
+        "visible_crossing_free": planar_drawing(edges),
         **component_metrics(quests, edges),
         **angle_metrics(edges),
         **spacing_metrics(quests),

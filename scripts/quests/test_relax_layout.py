@@ -7,7 +7,7 @@ from chapters import blood
 from layout import chapter_problems, same_chapter_lines
 from relax_layout import angle_penalty, propose, shared_rays
 from relax_chapters import cross_chapter_dependencies
-from relax_report import planar_drawing, report_metrics
+from relax_report import full_graph_planarity, planar_drawing, report_metrics
 
 
 class RelaxLayoutTests(unittest.TestCase):
@@ -52,6 +52,10 @@ class RelaxLayoutTests(unittest.TestCase):
         edges = [(quests[0], quests[1], True), (quests[2], quests[3], True)]
         self.assertFalse(planar_drawing(edges))
         self.assertTrue(planar_drawing([edges[0], (*edges[1][:2], False)]))
+        self.assertIsNone(full_graph_planarity(quests, edges))
+        self.assertIsNone(full_graph_planarity(quests, [edges[0], (*edges[1][:2], False)]))
+        clear = [(quests[0], quests[2], True), (quests[1], quests[3], True)]
+        self.assertTrue(full_graph_planarity(quests, clear))
 
     def test_cross_chapter_dependency_report_counts_external_groups(self):
         source = SimpleNamespace(QUESTS=[
