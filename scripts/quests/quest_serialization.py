@@ -1,7 +1,7 @@
 """Serialize quest data into the SNBT files read by FTB Quests."""
 import json
 
-from quest_ids import dependency, part_id, qid
+from quest_ids import part_id
 
 
 def text_snbt(value):
@@ -53,44 +53,3 @@ def choice_snbt(chapter, quest):
         "table_id": "-1L",
         "table_data": table,
     })
-
-
-def quest_snbt(chapter, quest):
-    fields = {
-        "id": text_snbt(qid(chapter, quest["key"])),
-        "tasks": "[" + " ".join(task_snbt(chapter, quest, i) for i in range(len(quest["tasks"]))) + "]",
-        "title": text_snbt(quest["title"]),
-        "x": f"{float(quest['x'])}d",
-        "y": f"{float(quest['y'])}d",
-    }
-    if quest["after"]:
-        ids = [text_snbt(qid(*dependency(chapter, name))) for name in quest["after"]]
-        fields["dependencies"] = "[" + " ".join(ids) + "]"
-    if quest["text"]:
-        fields["description"] = "[" + ' "" '.join(text_snbt(line) for line in quest["text"]) + "]"
-    rewards = [reward_snbt(chapter, quest, i) for i in range(len(quest["rewards"]))]
-    if quest["choice"]:
-        rewards.append(choice_snbt(chapter, quest))
-    if rewards:
-        fields["rewards"] = "[" + " ".join(rewards) + "]"
-    if quest["icon"]:
-        fields["icon"] = text_snbt(quest["icon"])
-    if quest["repeat"]:
-        fields["can_repeat"] = "true"
-    if quest["cooldown"]:
-        fields["repeat_cooldown"] = str(quest["cooldown"])
-    if quest["any_of"]:
-        fields["dependency_requirement"] = text_snbt("one_completed")
-    if quest["subtitle"]:
-        fields["subtitle"] = text_snbt(quest["subtitle"])
-    if quest["shape"]:
-        fields["shape"] = text_snbt(quest["shape"])
-    if quest["size"]:
-        fields["size"] = f"{float(quest['size'])}d"
-    if quest["hide_lines"]:
-        fields["hide_dependency_lines"] = "true"
-    if quest["optional"]:
-        fields["optional"] = "true"
-    if quest["hidden"]:
-        fields["hide_until_deps_complete"] = "true"
-    return ["\t\t{"] + [f"\t\t\t{name}: {value}" for name, value in sorted(fields.items())] + ["\t\t}"]
