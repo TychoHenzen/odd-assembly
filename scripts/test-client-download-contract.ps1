@@ -4,7 +4,7 @@ $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile(
     (Join-Path $PSScriptRoot 'install-test-client.ps1'), [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw 'Invalid installer syntax' }
-foreach ($name in 'Get-ClientCachePath','Invoke-ClientArtifactDownload','Save-Download') {
+foreach ($name in 'Get-ClientCachePath','Get-ClientRuntimeDependencies','Invoke-ClientArtifactDownload','Save-Download') {
     $function = $ast.Find({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name}, $true)
     if (-not $function) { throw "Missing downloader function $name" }
     . ([scriptblock]::Create($function.Extent.Text))
@@ -26,6 +26,17 @@ function Expect-Failure([scriptblock]$Action, [string]$Reason) {
     if (-not $failed) { throw "Expected failure: $Reason" }
 }
 try {
+    $runtimeDependencies = Get-ClientRuntimeDependencies `
+        @{libraries=@(@{name='org.lwjgl:lwjgl:3.3.1'})} `
+        @{libraries=@();mainJar=@{name='net.minecraft:client:1.20.1'}} `
+        @{libraries=@(@{name='net.minecraftforge:forge:1.20.1-47.4.32:library'});mavenFiles=@(
+            @{name='net.minecraftforge:forge:1.20.1-47.4.32:installer'},
+            @{name='net.minecraftforge:forge:1.20.1-47.4.32:universal'}
+        )}
+    if (@($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:installer').Count -ne 0 -or
+        @($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:universal').Count -ne 1) {
+        throw 'Runtime dependency selection must omit the installer and retain Forge universal'
+    }
     $cached = Join-Path $RepoRoot '.run/server/libraries/example/lib.jar'
     New-Item -ItemType Directory -Force (Split-Path -Parent $cached) | Out-Null
     Set-Content -LiteralPath $cached -Value 'verified' -NoNewline

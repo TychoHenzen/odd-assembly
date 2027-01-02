@@ -22,6 +22,12 @@ function Get-ClientCachePath($Artifact) {
     return $candidate
 }
 
+function Get-ClientRuntimeDependencies($Lwjgl, $Minecraft, $Forge) {
+    @($Lwjgl.libraries) + @($Minecraft.libraries) + @($Forge.libraries) +
+        @($Forge.mavenFiles | Where-Object { $_.name -notmatch ':installer$' }) +
+        @($Minecraft.mainJar)
+}
+
 function Invoke-ClientArtifactDownload([string]$Url, [string]$Path) {
     for ($attempt = 1; $attempt -le 3; $attempt++) {
         try {
@@ -62,7 +68,7 @@ $versions = Get-PackVersions
 $minecraft = Get-Component 'net.minecraft' $versions.Minecraft
 $forge = Get-Component 'net.minecraftforge' $versions.Forge
 $lwjgl = Get-Component 'org.lwjgl3' $minecraft.requires[0].suggests
-$dependencies = $lwjgl.libraries + $minecraft.libraries + $forge.libraries + $forge.mavenFiles + $minecraft.mainJar
+$dependencies = Get-ClientRuntimeDependencies $lwjgl $minecraft $forge
 foreach ($library in $dependencies) {
     if (Test-LibraryAllowed $library) {
         Save-Download $library.downloads.artifact (Get-LibraryPath $library.name) $library.name
