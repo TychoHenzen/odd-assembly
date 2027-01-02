@@ -11,6 +11,8 @@ class SpawnFrameDistinct {
     private static final int GRID = 20;
     private static final int MIN_COLOR_CHANGE = 20;
     private static final double MIN_CHANGED_FRACTION = 0.15;
+    private static final int SAMPLE_COLUMNS = 15;
+    private static final int SAMPLE_ROWS = 15;
 
     private static BufferedImage read(Path path) throws IOException {
         var image = ImageIO.read(path.toFile());
@@ -24,9 +26,9 @@ class SpawnFrameDistinct {
     private static int[] samples(Path path) throws IOException {
         var image = read(path);
         // Avoid corner notifications, chat, hotbar and central crosshair.
-        int[] values = new int[164];
+        int[] values = new int[SAMPLE_COLUMNS * SAMPLE_ROWS - 1];
         int index = 0;
-        for (int y = 3; y < 14; y++) {
+        for (int y = 3; y < 18; y++) {
             for (int x = 3; x < 18; x++) {
                 if (x != 10 || y != 10) {
                     values[index++] = image.getRGB(image.getWidth() * x / GRID,
