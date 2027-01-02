@@ -25,7 +25,7 @@ class IVBoardReviewFixTest(unittest.TestCase):
         recipes = stock()
         recipes[0]["json"]["inputs"]["item"][0]["content"].pop("count")
         self.assertEqual(problems(recipes), [
-            f"IV board recipe {sorted(BARE_ROUTES)[0]} has an invalid sized count for {SLATE}"
+            f"IV board recipe {sorted(BARE_ROUTES)[0]} has an invalid sized count for input {SLATE}"
         ])
         recipes = stock()
         recipes[0]["json"]["outputs"]["item"][0]["content"]["count"] = "one"

@@ -43,12 +43,12 @@ def is_mandatory_item_slot(slot, item):
             and content.get("ingredient") == {"item": item})
 
 
-def count_problem(name, slots, item, description, action):
+def count_problem(slots, item, description):
     count = mandatory_count(slots, item)
     if count is None:
-        return f"IV board recipe {name} has an invalid sized count for {description}{item}"
+        return f"has an invalid sized count for {description}{item}"
     if count != 1:
-        return f"IV board recipe {name} must {action} exactly one {item}"
+        return f"must contain exactly one {description}{item}"
     return None
 
 
@@ -73,12 +73,12 @@ def route_problems(exports, route):
 def material_problems(exports, route, recipe):
     name, data = recipe["id"], recipe_data(recipe)
     slots = item_slots(data, "inputs")
-    input_problem = count_problem(name, slots, route.required, "", "consume")
+    input_problem = count_problem(slots, route.required, "input ")
     if input_problem:
-        yield input_problem
-    output_problem = count_problem(name, item_slots(data, "outputs"), route.target, "output ", "produce")
+        yield f"IV board recipe {name} {input_problem}"
+    output_problem = count_problem(item_slots(data, "outputs"), route.target, "output ")
     if output_problem:
-        yield output_problem
+        yield f"IV board recipe {name} {output_problem}"
     if route.target == PRINTED and uses_slate(slots, exports.item_tags):
         yield f"IV etching recipe {name} must not consume a second slate"
 
