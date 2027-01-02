@@ -24,12 +24,12 @@ def nearest_neighbor_spacing(quests):
 
 
 def minimum_icon_clearance(quests):
-    clearances = (
-        max(abs(first["x"] - second["x"]), abs(first["y"] - second["y"]))
-        - (drawn_size(first) + drawn_size(second)) / 2
-        for first, second in combinations(quests, 2)
-    )
-    return min(clearances, default=0)
+    return min((icon_clearance(first, second) for first, second in combinations(quests, 2)), default=0)
+
+
+def icon_clearance(first, second):
+    distance = max(abs(first["x"] - second["x"]), abs(first["y"] - second["y"]))
+    return distance - (drawn_size(first) + drawn_size(second)) / 2
 
 
 def coordinate_edge(quest, axis, sign):
@@ -53,17 +53,26 @@ def edge_length_metrics(edges):
     }
 
 
+def component_metrics(quests, edges):
+    groups = components(quests, edges)
+    return {"component_sizes": [len(group) for group in groups], "component_memberships": groups}
+
+
+def spacing_metrics(quests):
+    return {
+        "nearest_neighbor_spacing": nearest_neighbor_spacing(quests),
+        "minimum_icon_clearance": minimum_icon_clearance(quests),
+    }
+
+
 def report_metrics(quests, edges):
     lengths = edge_length_metrics(edges)
-    groups = components(quests, edges)
     return {
         "bounds": layout_bounds(quests),
         "edge_lengths": lengths,
         "median_visible_edge_length": lengths["median"],
-        "component_sizes": [len(group) for group in groups],
-        "component_memberships": groups,
+        **component_metrics(quests, edges),
         **angle_metrics(edges),
-        "nearest_neighbor_spacing": nearest_neighbor_spacing(quests),
-        "minimum_icon_clearance": minimum_icon_clearance(quests),
+        **spacing_metrics(quests),
         "hidden_line_count": sum(bool(quest.get("hide_lines", False)) for quest in quests),
     }
