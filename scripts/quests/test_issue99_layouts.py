@@ -32,6 +32,9 @@ class Issue99LayoutTests(unittest.TestCase):
                 self.assertEqual(list(chapter_problems(key, chapter)), [])
                 self.assertTrue(roomy(quests, edges, None))
                 self.assertEqual(measurements["hidden_line_count"], 0)
+                self.assertIs(result["measurements"]["before"]["planar"], True)
+                self.assertIs(measurements["planar"], True)
+                self.assertTrue(measurements["visible_crossing_free"])
                 self.assertGreaterEqual(
                     measurements["edge_angle_counts"]["axis_aligned"]
                     + measurements["edge_angle_counts"]["diagonal_45_degree"],
