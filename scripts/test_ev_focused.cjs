@@ -30,6 +30,27 @@ function verifyMatrixGeometry() {
   assert.equal(tiles.length, 45)
 }
 test('native matrix geometry matches minimum 45 blocks and leaves the EBF story untouched', verifyMatrixGeometry)
+function matrixPlacement(blocked = null) {
+  const ids = new Set(['expatternprovider:assembler_matrix_frame','expatternprovider:assembler_matrix_wall',
+    'expatternprovider:assembler_matrix_pattern','expatternprovider:assembler_matrix_crafter',
+    'expatternprovider:assembler_matrix_speed','ae2:drive','ae2:1k_crafting_storage','ae2:creative_energy_cell'])
+  const placed = new Map(), g = {oddEvFactorySite: {require: (ok, message) => {if (!ok) throw Error(message)}}}
+  load('zz_ev_headless_matrix_site.js', g)
+  const server = {overworld: () => ({getBlock: (x, y, z) => ({id: placed.get(`${x} ${y} ${z}`) || 'minecraft:air'})}),
+    runCommandSilent: command => {
+      const [verb, x, y, z, state] = command.split(' '), id = state.split('[')[0]
+      assert.equal(verb, 'setblock')
+      if (!ids.has(id) || id === blocked) return 0
+      placed.set(`${x} ${y} ${z}`, id); return 1
+    }}
+  return {placed, setup: () => g.oddEvHeadlessMatrixSite.setup(server)}
+}
+test('native matrix setup uses the registered 1k CPU ID and reports rejected position', () => {
+  const f = matrixPlacement(); f.setup()
+  assert.equal(f.placed.size, 48); assert.equal(f.placed.get('3 230 11'), 'ae2:1k_crafting_storage')
+  const blocked = matrixPlacement('ae2:1k_crafting_storage')
+  assert.throws(blocked.setup, /Matrix block rejected: 3 230 11 ae2:1k_crafting_storage/)
+})
 function fixture() {
   const model = {progress: 0, eligible: true, phase: 'form', held: 0, began: false, purchased: false}
   const player = {server: {runCommandSilent: command => { model.held = command.startsWith('give') ? 1 : 0 }}}

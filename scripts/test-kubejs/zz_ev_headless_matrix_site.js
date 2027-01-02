@@ -33,12 +33,12 @@ global.oddEvHeadlessMatrixSite = (() => {
     preflight(server, positions)
     for (var i = 0; i < positions.length; i++) {
       var at = positions[i], id = at[3].split('[')[0]
-      need(server.runCommandSilent('setblock ' + at.slice(0, 3).join(' ') + ' ' + at[3]) > 0, 'Matrix block rejected')
-      need(String(server.overworld().getBlock(at[0], at[1], at[2]).id) === id, 'Matrix block mismatch')
+      need(server.runCommandSilent('setblock ' + at.slice(0, 3).join(' ') + ' ' + at[3]) > 0, 'Matrix block rejected: ' + at.join(' '))
+      need(String(server.overworld().getBlock(at[0], at[1], at[2]).id) === id, 'Matrix block mismatch: ' + at.join(' '))
     }
   }
   function setup(server) {
-    var network = [[2,230,11,'ae2:drive[facing=west]'], [3,230,11,'ae2:crafting_storage_1k'],
+    var network = [[2,230,11,'ae2:drive[facing=west]'], [3,230,11,'ae2:1k_crafting_storage'],
       [2,230,12,'ae2:creative_energy_cell']]
     place(server, tiles().concat(network))
   }
