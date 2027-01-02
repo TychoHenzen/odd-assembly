@@ -1,0 +1,57 @@
+{
+  "": [
+    "emitters_and_sensors ev_motor",
+    "emitters_and_sensors printed_epoxy_board",
+    "emitters_and_sensors terrasteel",
+    "epoxy_board ev_motor",
+    "epoxy_board printed_epoxy_board",
+    "epoxy_board terrasteel",
+    "ev_hull elite_table printed_epoxy_board",
+    "ev_hull terrasteel",
+    "ev_hull void_miner ev_motor"
+  ],
+  "ev_mechanism,printed_epoxy_board,terrasteel": [
+    "assembly_line elite_table",
+    "assembly_line emitters_and_sensors",
+    "assembly_line ev_mechanism epoxy_board",
+    "elite_table ev_motor",
+    "elite_table printed_epoxy_board cleanroom terrasteel",
+    "emitters_and_sensors ev_motor",
+    "emitters_and_sensors terrasteel",
+    "epoxy_board ev_motor",
+    "epoxy_board terrasteel"
+  ],
+  "printed_epoxy_board": [
+    "elite_table ev_hull",
+    "elite_table ev_motor",
+    "elite_table printed_epoxy_board",
+    "emitters_and_sensors ev_hull",
+    "emitters_and_sensors ev_motor",
+    "emitters_and_sensors printed_epoxy_board",
+    "ev_hull terrasteel",
+    "ev_motor epoxy_board terrasteel",
+    "printed_epoxy_board cleanroom terrasteel"
+  ],
+  "printed_epoxy_board,terrasteel": [
+    "assembly_line elite_table",
+    "assembly_line emitters_and_sensors",
+    "assembly_line ev_mechanism",
+    "elite_table ev_motor",
+    "elite_table printed_epoxy_board cleanroom terrasteel",
+    "emitters_and_sensors ev_motor",
+    "emitters_and_sensors terrasteel",
+    "ev_mechanism epoxy_board terrasteel",
+    "ev_mechanism ev_motor"
+  ],
+  "terrasteel": [
+    "elite_table cleanroom terrasteel",
+    "elite_table ev_motor",
+    "elite_table printed_epoxy_board",
+    "emitters_and_sensors ev_motor",
+    "emitters_and_sensors printed_epoxy_board",
+    "emitters_and_sensors terrasteel",
+    "epoxy_board ev_motor",
+    "epoxy_board printed_epoxy_board",
+    "epoxy_board terrasteel"
+  ]
+}

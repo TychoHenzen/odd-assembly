@@ -15,8 +15,8 @@
 			rewards: [{ count: 3, id: "01EC27EF4A27E887", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 4, id: "11CBDCA18A720B95", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 32L, id: "62F81206C5E2A9E4", item: "gtceu:certus_quartz_gem", type: "item" }]
 			title: "Certus Quartz"
-			x: 0.0d
-			y: 4.5d
+			x: 0.5d
+			y: 1.84375d
 		}
 		{
 			dependencies: ["0C6D97BDC072028A" "4579AB2E12C9ABB5"]
@@ -25,8 +25,8 @@
 			rewards: [{ id: "67C241BD46AD30CD", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "3DFA72B25DFFE9AE", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 16L, id: "1660BED780E76113", item: "ae2:charged_certus_quartz_crystal", type: "item" }]
 			title: "Charged by Lightning"
-			x: 2.0d
-			y: 3.75d
+			x: 1.75d
+			y: 1.84375d
 		}
 		{
 			dependencies: ["58C98B926297F2C6" "7CEE3C7926847FDA"]
@@ -35,8 +35,8 @@
 			rewards: [{ id: "0B268CAF89F1DDA8", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 7, id: "4C9FC8DAA66E03B7", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "67D2F285A800C377", item: "minecraft:lightning_rod", type: "item" } { id: "13A3202C246007A9", item: "computercraft:turtle_normal", type: "item" }]
 			title: "Automate the Lightning"
-			x: 4.0d
-			y: 1.5d
+			x: 1.75d
+			y: 0.59375d
 		}
 		{
 			dependencies: ["58C98B926297F2C6"]
@@ -47,8 +47,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "7520BF951891038E", item: "ae2:fluix_crystal", type: "item" }]
 			title: "Fluix Crystals"
-			x: 6.0d
-			y: 3.75d
+			x: 1.75d
+			y: 3.34375d
 		}
 		{
 			dependencies: ["6CED13200B9D3FDB" "41D659A53020B9E7" "56CAAC1CF43609E3"]
@@ -57,8 +57,8 @@
 			rewards: [{ count: 5, id: "7251EE26AC0A19D2", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 8L, id: "0AF1E47AB440CC91", item: "ae2:sky_dust", type: "item" } { count: 8L, id: "74CA5A104E5111DC", item: "ae2:sky_stone_block", type: "item" }]
 			title: "Sky Stone"
-			x: 6.0d
-			y: 0.0d
+			x: 0.25d
+			y: 5.09375d
 		}
 		{
 			dependencies: ["701AB3F6E90B720E" "671364ED4F8BFB2B" "1E8BF1C1E27E19CA"]
@@ -69,8 +69,8 @@
 			size: 1.5d
 			tasks: [{ count: 12L, id: "41B00D559751C9ED", item: "ae2:smooth_sky_stone_block", type: "item" }]
 			title: "Smooth Sky Stone"
-			x: 8.0d
-			y: 3.75d
+			x: 1.75d
+			y: 5.09375d
 		}
 		{
 			dependencies: ["77371A35CCF7E4D3"]
@@ -79,8 +79,8 @@
 			rewards: [{ count: 3, id: "23DE9EFE3DF1255E", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "62BC54EF29060A83", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "61F6C72F20C093A4", item: "gtceu:mv_forming_press", type: "item" } { id: "26A0EA3F4BA91EC9", item: "ae2:silicon_press", type: "item" } { id: "5DB44A3ED3436735", item: "ae2:logic_processor_press", type: "item" } { id: "492D982A0D274A1B", item: "ae2:engineering_processor_press", type: "item" } { id: "6EFF8807DD428B6C", item: "ae2:calculation_processor_press", type: "item" }]
 			title: "Processor Presses"
-			x: 4.0d
-			y: 6.0d
+			x: 0.5d
+			y: 6.59375d
 		}
 		{
 			dependencies: ["07289247BC1D35B6"]
@@ -91,8 +91,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "739473FD0D468553", item: "odd:salt_crust", type: "item" }]
 			title: "Salt Crust"
-			x: 2.0d
-			y: 6.75d
+			x: 1.75d
+			y: 8.09375d
 		}
 		{
 			dependencies: ["4361E93458372BDB"]
@@ -103,8 +103,8 @@
 			size: 1.5d
 			tasks: [{ count: 16L, id: "3ACBB3D3D1AD4A13", item: "appflux:charged_redstone", type: "item" }]
 			title: "Charged Redstone"
-			x: 4.0d
-			y: 7.75d
+			x: 3.5d
+			y: 6.59375d
 		}
 		{
 			dependencies: ["37D7A6C9639EC6FC" "200CA562ED210424" "683A6FF0DB3E2CF6"]
@@ -113,8 +113,8 @@
 			rewards: [{ count: 3, id: "2A656A2E888E1AD7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "0667E4B3D4F3DAED", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "40CB61A56D404B75", item: "ae2:logic_processor", type: "item" } { count: 4L, id: "0BD7B92002A318A8", item: "ae2:engineering_processor", type: "item" } { count: 4L, id: "2382AD10729BF54A", item: "ae2:calculation_processor", type: "item" }]
 			title: "Processors"
-			x: 6.0d
-			y: 6.75d
+			x: 1.75d
+			y: 6.59375d
 		}
 		{
 			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
@@ -123,8 +123,8 @@
 			rewards: [{ count: 3, id: "79626CF56B7E9CE3", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "5FE05236E10E3AB6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7DF6D1226E74028E", item: "ae2:controller", type: "item" }]
 			title: "ME Controller"
-			x: 10.0d
-			y: 2.25d
+			x: 3.71875d
+			y: 5.09375d
 		}
 		{
 			dependencies: ["5D71F66A9595721A" "62E8EA65021B70F1"]
@@ -133,8 +133,8 @@
 			rewards: [{ count: 2, id: "1DED548275C939C4", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "1F4275802310C8E9", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "650B8BD221CEF20C", item: "ae2:drive", type: "item" }]
 			title: "ME Drive"
-			x: 10.0d
-			y: 6.0d
+			x: 5.15625d
+			y: 1.6875d
 		}
 		{
 			dependencies: ["66523B4931953826"]
@@ -143,8 +143,8 @@
 			rewards: [{ id: "4B336E4025BC7987", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "365A6E5B0D45FA2A", item: "ae2:energy_acceptor", type: "item" }]
 			title: "Power the Network"
-			x: 12.0d
-			y: 1.5d
+			x: 5.21875d
+			y: 6.59375d
 		}
 		{
 			dependencies: ["6F93BA517F8DC049"]
@@ -153,8 +153,8 @@
 			rewards: [{ count: 7, id: "4C2489F60FE1E1E6", item: "odd:steel_coin", team_reward: true, type: "item" } { id: "42EB42BF44A539EC", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "44C6E0A021FD5415", item: "ae2:item_storage_cell_1k", type: "item" }]
 			title: "1k Storage Cell"
-			x: 12.0d
-			y: 9.75d
+			x: 5.15625d
+			y: 0.0d
 		}
 		{
 			dependencies: ["3439BC1DB8C2B61F"]
@@ -163,8 +163,8 @@
 			rewards: [{ count: 2, id: "26B99AFA9A4DF553", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "4A64632BB97E226A", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "416A6EAFEAAB2350", item: "ae2:item_storage_cell_4k", type: "item" }]
 			title: "4k Storage Cell"
-			x: 14.0d
-			y: 12.0d
+			x: 3.90625d
+			y: 0.0d
 		}
 		{
 			dependencies: ["66523B4931953826" "6F93BA517F8DC049"]
@@ -173,8 +173,8 @@
 			rewards: [{ id: "67AA6FF012593985", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "075F990CD08824F6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "1994917E715E2CDA", item: "ae2:crafting_terminal", type: "item" } { id: "579C3714AC365449", item: "ae2:storage_bus", type: "item" }]
 			title: "ME Terminal"
-			x: 12.0d
-			y: 3.75d
+			x: 5.15625d
+			y: 3.65625d
 		}
 		{
 			dependencies: ["6123BD32F7492BE4" "00823EB9D6991B7F"]
@@ -183,8 +183,8 @@
 			rewards: [{ count: 5, id: "380D3C128069F9D7", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 9, id: "0B4474AD67882B14", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "10FBCD4E8AA581D5", item: "ae2:item_storage_cell_16k", type: "item" }]
 			title: "16k Storage Cell"
-			x: 17.0d
-			y: 13.5d
+			x: 3.90625d
+			y: 1.25d
 		}
 		{
 			dependencies: ["79E69FC3F80DD517" "3439BC1DB8C2B61F"]
@@ -193,8 +193,8 @@
 			rewards: [{ count: 2, id: "079C73D53FED1ECB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "4FE941478CBE302D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5C154A61B421CBDF", item: "ae2:1k_crafting_storage", type: "item" } { id: "53A222216DDD8ECA", item: "ae2:crafting_accelerator", type: "item" }]
 			title: "Crafting CPU"
-			x: 17.0d
-			y: 12.0d
+			x: 7.125d
+			y: 0.0d
 		}
 		{
 			dependencies: ["79E69FC3F80DD517"]
@@ -203,8 +203,8 @@
 			rewards: [{ id: "6668777C09C07B18", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 8, id: "00C070911C947CEF", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "383977F5DA666369", item: "ae2:pattern_encoding_terminal", type: "item" } { count: 8L, id: "2CB54C2B0F982A17", item: "ae2:blank_pattern", type: "item" }]
 			title: "Patterns"
-			x: 14.0d
-			y: 1.5d
+			x: 5.15625d
+			y: 5.12890625d
 		}
 		{
 			dependencies: ["212B26EBD72DC407"]
@@ -215,8 +215,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "0EFFC88513CEC7C0", item: "ae2:facade", type: "item" }]
 			title: "Facades"
-			x: 20.0d
-			y: 2.25d
+			x: 9.09375d
+			y: 5.12890625d
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919"]
@@ -225,8 +225,8 @@
 			rewards: [{ count: 6, id: "65FB8C273E409012", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 9, id: "0B36CE774650E59C", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3BE6326DD16C8867", item: "ae2:pattern_provider", type: "item" } { id: "40D1E9B46D9CDC95", item: "ae2:molecular_assembler", type: "item" }]
 			title: "Molecular Assembler"
-			x: 21.0d
-			y: 3.75d
+			x: 7.125d
+			y: 3.16015625d
 		}
 		{
 			dependencies: ["212B26EBD72DC407" "02929D693AD66F09" "2D19E967095BD57F" "25EFC33FF8735919"]
@@ -235,8 +235,8 @@
 			rewards: [{ id: "46CD7107D5D55497", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 3, id: "2AC3CFF2B0015AC8", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "6E64B6CA6FF5DF10", item: "ae2:pattern_provider", type: "item" }]
 			title: "Autocraft with GregTech"
-			x: 26.0d
-			y: -1.5d
+			x: 12.390625d
+			y: 7.3125d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "03E24B4F2DB96491"]
@@ -245,8 +245,8 @@
 			rewards: [{ count: 4, id: "2D4FB08CC93CAB31", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "5CC846C49449A1EC", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "4CB090C0969C8782", item: "applied_extended_crafting:table_advanced_pattern_provider", type: "item" }]
 			title: "Autocraft in the Big Table"
-			x: 37.0d
-			y: 6.0d
+			x: 12.390625d
+			y: 5.8125d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "1682F88C6E864AEF"]
@@ -257,8 +257,8 @@
 			shape: "hexagon"
 			tasks: [{ id: "3E71D92F7D48121C", type: "checkmark" } { count: 2L, id: "40A1A59468A7B610", item: "ae2:level_emitter", type: "item" }]
 			title: "Teach the Network Patience"
-			x: 35.0d
-			y: 11.25d
+			x: 12.390625d
+			y: 8.5625d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6" "170AAE7D05D29AB9"]
@@ -267,8 +267,8 @@
 			rewards: [{ count: 9, id: "7AF1FA5FBFF27D49", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "3A59C940A71F861A", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "47C79A2A8E6983BE", item: "expatternprovider:ex_pattern_provider", type: "item" }]
 			title: "Extended Pattern Provider"
-			x: 28.0d
-			y: -1.5d
+			x: 9.640625d
+			y: 7.3125d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]
@@ -277,8 +277,8 @@
 			rewards: [{ count: 3, id: "43731C05C94B27D2", item: "odd:aluminium_coin", team_reward: true, type: "item" } { id: "2B5ADE5540A0BB2D", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "7B7F2091201B7700", item: "merequester:requester", type: "item" }]
 			title: "ME Requester"
-			x: 27.0d
-			y: 10.5d
+			x: 13.640625d
+			y: 7.3125d
 		}
 		{
 			dependencies: ["496AA7496B4B78C6"]
@@ -287,8 +287,8 @@
 			rewards: [{ count: 3, id: "592360C97619E5BE", item: "odd:steel_coin", team_reward: true, type: "item" } { count: 6, id: "6D62954C2FFD3FC3", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "5FCFF9ECAC51DCBB", item: "ae2netanalyser:network_analyser", type: "item" }]
 			title: "Find the Bottleneck"
-			x: 27.0d
-			y: 2.25d
+			x: 13.640625d
+			y: 8.5625d
 		}
 	]
 	title: "6. ME Network"

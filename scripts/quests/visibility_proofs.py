@@ -27,9 +27,9 @@ def proof_key(key):
     return tuple(key.split(","))
 
 
-def mv_global_proofs():
-    data = json.loads(Path(__file__).with_name("mv_global_proofs.json").read_text(encoding="utf-8"))
+def global_proofs(chapter):
+    data = json.loads(Path(__file__).with_name(f"{chapter}_global_proofs.json").read_text(encoding="utf-8"))
     return {proof_key(key): paths for key, paths in data.items()}
 
 
-GLOBAL_PROOFS = {"steam": {(): _STEAM}, "mv": mv_global_proofs()}
+GLOBAL_PROOFS = {"steam": {(): _STEAM}, "mv": global_proofs("mv"), "ev": global_proofs("ev")}

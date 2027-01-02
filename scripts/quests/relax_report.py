@@ -6,7 +6,7 @@ from statistics import median
 from geometry import drawn_size
 from relax_angles import angle_metrics
 from relax_components import components
-from relax_planarity import full_graph_planarity, planar_drawing
+from relax_planarity import certified_planarity, planar_drawing
 
 
 def nearest_neighbor_spacing(quests):
@@ -66,16 +66,25 @@ def spacing_metrics(quests):
     }
 
 
-def report_metrics(quests, edges):
-    lengths = edge_length_metrics(edges)
+def hidden_counts(edges):
+    hidden = [line for line in edges if not line[2]]
+    return {
+        "hidden_line_count": len(hidden),
+        "hidden_target_count": len({second["key"] for _, second, _ in hidden}),
+    }
+
+
+def report_metrics(quests, edges, proof=()):
+    shown = [line for line in edges if line[2]]
+    lengths = edge_length_metrics(shown)
     return {
         "bounds": layout_bounds(quests),
         "edge_lengths": lengths,
         "median_visible_edge_length": lengths["median"],
-        "planar": full_graph_planarity(quests, edges),
+        "planar": certified_planarity(quests, edges, proof),
         "visible_crossing_free": planar_drawing(edges),
-        **component_metrics(quests, edges),
-        **angle_metrics(edges),
+        **component_metrics(quests, shown),
+        **angle_metrics(shown),
         **spacing_metrics(quests),
-        "hidden_line_count": sum(bool(quest.get("hide_lines", False)) for quest in quests),
+        **hidden_counts(edges),
     }

@@ -26,7 +26,7 @@ hash = "88ba7a71af7acbd4fc9cad934c09781d01f19db3d2c0c6d9560959265a10409c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ae2.snbt"
-hash = "6dce270ffb33731cba6dedd58c29ed04b7ce8037b201a22d6efeeb7c324b47e5"
+hash = "7b7fc74212262e8c1a3d405a8696d24717b8635bb234dd1aadf58c2e8c679122"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
@@ -42,7 +42,7 @@ hash = "3b4bd421eec8ea8c9b31074c43245a4ef3af953ff6d6c90439b56c3da972fdd3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev.snbt"
-hash = "f6b509c9e1af5a191bef84809dc752121313bdb733ccd32b37b4956557bd6d0f"
+hash = "4ff15bafee7382a8ba236a67cf034f7ba5ae7009f7f8c514c9cb725caa0a951e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"

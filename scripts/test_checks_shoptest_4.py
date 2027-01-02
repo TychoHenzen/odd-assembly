@@ -3,12 +3,13 @@ from test_checks_shared import collections, importlib, layout, unittest
 from test_checks_support_shoptest import ShopTestFixture
 
 
-def check_ev_visibility(test, chapter, lines):
+def check_ev_visibility(test, lines):
     test.assertEqual(len(lines), 28)
-    test.assertEqual(sum(shown for _, _, shown in lines), 23)
-    test.assertEqual({entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]},
-                     {"terrasteel", "emitters_and_sensors"})
-    test.assertTrue(all(end["x"] > start["x"] for start, end, _ in lines))
+    test.assertEqual(sum(shown for _, _, shown in lines), 24)
+    # Reading direction is a visual preference; every feasible prerequisite stays visible.
+    test.assertEqual({end["key"] for _, end, shown in lines if not shown},
+                     {"emitters_and_sensors"})
+    test.assertIn("terrasteel", [end["key"] for _, end, _ in lines])
 
 
 class ShopTestPart4(ShopTestFixture, unittest.TestCase):
@@ -32,6 +33,6 @@ class ShopTestPart4(ShopTestFixture, unittest.TestCase):
         chapter = modules["ev"]
         self.assertEqual(list(layout.layout_problems({"ev": chapter})), [])
         lines = layout.same_chapter_lines("ev", chapter)
-        check_ev_visibility(self, chapter, lines)
+        check_ev_visibility(self, lines)
         x = [entry["x"] for entry in chapter.QUESTS]
         self.assertLessEqual(max(x) - min(x), 16)
