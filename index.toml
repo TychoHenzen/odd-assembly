@@ -29,6 +29,10 @@ file = "config/ftbquests/quests/chapters/ae2.snbt"
 hash = "7b7fc74212262e8c1a3d405a8696d24717b8635bb234dd1aadf58c2e8c679122"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/ae2_ev.snbt"
+hash = "928e29ec21f5cd9d9c32d20d1649696ccece553563b0068000b69d3cb6ed4f2b"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/blood.snbt"
 hash = "eed231396063c4883e562438cf05ac8c06eef46606e50a67c4234ee03fb707b2"
 
@@ -45,16 +49,24 @@ file = "config/ftbquests/quests/chapters/ev.snbt"
 hash = "4ff15bafee7382a8ba236a67cf034f7ba5ae7009f7f8c514c9cb725caa0a951e"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/ev_factory.snbt"
+hash = "8d390aa5eaf14a3f4858ac22c337e99cedac61886d4af2e69b60eb2147842a46"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ev_network.snbt"
+hash = "fa6dda5936e815a2ec962276f7c0f17efadabd6b7735d2aea0dbaacbb8fe3c51"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
-hash = "2ee6010fc55876221670da63fb8b56c11eb00808a28a786a14dd93e6b6600a0e"
+hash = "4b37d0c2c2a56c9d707ae0351062188622785cb27f5c97a24d0c68657724b68e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_storage.snbt"
-hash = "bf0f276a2d6aad72d6f0bdceada3eec88e77fde2b79fedd73f03fa5fd1250462"
+hash = "363107eedbc4f1fb26b9d064a3199af1b428b2d13984a3cf0a5ca22cf5e75707"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_turtles.snbt"
-hash = "0477102a70e9710c603c9392549abff11fe3b0855d555ae36d3c71564622d163"
+hash = "76b48f9be76b6492d50f0730bdb611658b224c48cc0b4f7480d3e9a40383724e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
@@ -90,23 +102,23 @@ hash = "f6990a9a16de70a3cec412ccade15ce574369d61a29729c1e5dd07eb0e25d540"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_ev.snbt"
-hash = "c3e8fc017bef1bf1ec652ae563af1d24ddbd68015603596a6c58f43a1f0bf665"
+hash = "5283a8dcf24e0bd94a10d598478e707bc8c2d042d8497be1c070442504af8104"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_hv.snbt"
-hash = "b962e206cf90ce9db359a5665d95ba7b4d7934c10ec3f3a51f27ef81e9688b97"
+hash = "f56d7c2056e66d339b4e76fb1782e68c6efa5ec38d19ce7e40b93ff9780f5469"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_lv.snbt"
-hash = "eeed1de18a5e8ae9cd87d28eb4ece850c7f87c9eeea8d8a8a192ab8360b3afa3"
+hash = "801dd1a2d3280559050f46faa21bb650a7b6ad6bf94d6efa713dcc30c29c09e5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_mv.snbt"
-hash = "1703d56e788adaac87a8f89298ea99cb3e2d2d4a87a231991c229352f2bbfd85"
+hash = "389dd484ad57ca0a72538a2e39654704a683b115e73c21d713f35a8b259d960f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop_steam.snbt"
-hash = "0e3983d06992bdc1e98943a74124f091a17d203ed1baefe5d30b0910181a0c20"
+hash = "29ba69de52d14c90b2769798b99c7f86ae493264cff98c90226e5a81801ed736"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/sifting.snbt"
@@ -567,6 +579,42 @@ hash = "bbaa42e3961069280aba5b2d896525b40ef0531513651aa29228c9f018159089"
 [[files]]
 file = "kubejs/server_scripts/electronics.js"
 hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory.js"
+hash = "6392607a9ff7b7093f029b00e69fa3804e0c85c788c7383573b915ca5eb04250"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_attempt.js"
+hash = "3f6c1e7d4c3829ca7f5e206d1bd417ea5f2a3d7715c806f9d092dd0e7a4f99d8"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_binding.js"
+hash = "f9652d7e17b8c18672733db76ffa42bc0f0a58a09aa93d3492bf4c056540cbf9"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_contract.js"
+hash = "a2b679ab31d310be2b256e9d7a24b7e54c8a0f813c518dd4478ddff5bd8ce6e6"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_measure.js"
+hash = "2cbafd3171be85ce6dcf5a9828c499c14fb560f32b6a95a2a9f9e73389a846c9"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_measure_buffer.js"
+hash = "9eda9176c8cefd1e0808d6d3e854b58f3452aa791c99ea49bef9fa780466031b"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_owner.js"
+hash = "72a71e9f9b05d86955f7b57a2739d47b9f97f64078f6ba7bb0a8d682fe4bc174"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_ports.js"
+hash = "da88ca67f816e836fa5d8b66789ee39bb6fe824a41bf2c3074649e7a4b1dd070"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_proof.js"
+hash = "d121191b0d9c5339219bc011aa05f1042d86e327d8e4806771e6b7918ff1d7be"
 
 [[files]]
 file = "kubejs/server_scripts/ev_motor.js"

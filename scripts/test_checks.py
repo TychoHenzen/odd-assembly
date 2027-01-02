@@ -21,6 +21,9 @@ from test_ev_parts import EvPartsTest
 from test_iv_boards import IVBoardTest
 from test_iv_board_review_fixes import IVBoardReviewFixTest
 from test_ev_controllers import EvControllersTest
+from test_ev_network import EvNetworkTest
+from test_ev_network_reach import EvNetworkReachTest
+from test_ev_receipt import EvReceiptTest
 from test_fixture_placement import FixturePlacementTest
 from test_boundary_fixture_order import BoundaryFixtureOrderTest
 from test_forms_ae2 import Ae2FormsTest
