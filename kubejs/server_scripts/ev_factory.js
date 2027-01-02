@@ -1,7 +1,7 @@
 // EV factory credits only the team possessing native stock and bank receipt evidence.
 (() => {
   var tracked = new Map()
-  var earned = Object.create(null)
+  var banked = null
   var bindTicks = 0
 
   function sameLocation(a, b) {
@@ -14,11 +14,13 @@
     tracked.set(found.team, found.machine)
   }
 
+  function key(team) { return "odd_ev_factory_banked_" + team }
+
   function credit(data) {
     var team = String(data.teamData().getTeamId())
-    if (!earned[team] || data.getProgress() >= 1) return
+    if (!banked || !banked.getBoolean(key(team)) || data.getProgress() >= 1) return
     data.setProgress(1)
-    delete earned[team]
+    banked.remove(key(team))
     console.info('ODD_EV_FACTORY CREDIT ' + team)
   }
 
@@ -47,12 +49,12 @@
       controller: controller, connected: connected, values: values,
     })
     recordCompletion(team, attempt)
-    machine.attempt = earned[team] ? null : attempt
+    machine.attempt = banked.getBoolean(key(team)) ? null : attempt
   }
 
   function recordCompletion(team, attempt) {
     if (!attempt || !attempt.completed) return
-    earned[team] = true
+    banked.putBoolean(key(team), true)
     tracked.delete(team)
     console.info('ODD_EV_FACTORY BANKED item=1 fluid=3000')
   }
@@ -68,6 +70,7 @@
   BlockEvents.placed(event => discover(event.level, event.block.pos, event.player))
   BlockEvents.rightClicked(event => discover(event.level, event.block.pos, event.player))
   ServerEvents.tick(event => {
+    banked = event.server.persistentData
     if (!global.oddEvFactoryMeasure.initialize()) return
     if (++bindTicks % 20 === 0) global.oddEvFactoryBinding.bind(credit)
     tracked.forEach((value, team) => observe(event.server, team, value))

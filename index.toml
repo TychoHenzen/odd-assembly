@@ -50,7 +50,7 @@ hash = "4ff15bafee7382a8ba236a67cf034f7ba5ae7009f7f8c514c9cb725caa0a951e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_factory.snbt"
-hash = "13ed268d1c4591d5b1c8defa29bb68af6c4fb43f591d1e28138b2ba227d7288b"
+hash = "864f4d37e821ceff6f62bd7900b2ca5424a06bd1f65aa343a15d299b14151f5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_network.snbt"
@@ -578,7 +578,7 @@ hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory.js"
-hash = "8bdff045d649efb260d5dbd72429eced0504b2f809cf1690c000182b8ddb9663"
+hash = "be4817f5f20b78c338250d907fe1dba4a6aa6e76c35b3dd75fbcd85e6504d067"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_attempt.js"
@@ -586,7 +586,7 @@ hash = "4fab5048a195f75117e2fc8e16996237486c3b08428c254537216ca1be09dec1"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_binding.js"
-hash = "514ef80cf6e777ea28fb68303d99a652812d4513e84c751f17824a8b480567c3"
+hash = "deeb478bd996b7debe0ac376cd402a15cce9b0e46bb3a897227003069a3cdb9d"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_measure.js"

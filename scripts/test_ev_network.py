@@ -1,5 +1,6 @@
 """Quest and recipe checks for the EV AE2 network route."""
 import importlib
+import subprocess
 import sys
 import types
 import unittest
@@ -86,10 +87,20 @@ class EvNetworkTest(unittest.TestCase):
             "ev/void_miner", "ev/ev_mechanism", "ev/ev_casing", "ev/terrasteel",
             "ev/imbued_slates", "ev/ev_motor_core", "ev/assembly_line", "ev/cleanroom",
             "ev_network/me_ports", "ae2_ev/cell_64k", "ae2_ev/assembler_matrix", "ae2_ev/singularity",
-            "shop_ev/buy_gtceu_raw_tungstate",
+            "titanium_exchange",
         } <= dependencies)
         self.assertEqual(milestone["tasks"], [{"type": "custom"}])
         self.assertEqual(len(dependencies), 20)
+        receipt = self.quest("ev_factory", "titanium_exchange")
+        self.assertEqual(receipt["after"], ["ev/void_miner"])
+        self.assertEqual(receipt["tasks"], [{"type": "custom"}])
+        self.assertFalse(receipt["repeat"])
+        self.assertIn("claim", " ".join(receipt["text"]))
+        self.assertTrue(importlib.import_module("chapters.ev_factory").LINEAR)
+
+    def test_native_receipt_and_focused_fixture_contracts(self):
+        for name in ("test_ev_factory_binding.cjs", "test_ev_focused.cjs"):
+            subprocess.run(["node", "--test", str(Path(__file__).with_name(name))], check=True)
 
     def test_network_ports_and_titanium_recipe_support_both_item_and_fluid_directions(self):
         exports = types.SimpleNamespace(recipes=network_recipes())

@@ -2,7 +2,7 @@
 global.oddEvPlayerQuest = (() => {
   var File = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
   var TeamData = Java.loadClass('dev.ftb.mods.ftbquests.quest.TeamData')
-  var FACTORY = '0DB11647E32E6279', TASK = '27A216D3E970F6C3', LAST = '529792CC39198886'
+  var FACTORY = '0DB11647E32E6279', TASK = '27A216D3E970F6C3', LAST = '12121838E823EEEF'
 
   function require(ok, message) { global.oddEvFactorySite.require(ok, message) }
   function lookup() {
@@ -23,20 +23,20 @@ global.oddEvPlayerQuest = (() => {
       eligible: team.canStartTasks(objects.quest), complete: team.isCompleted(objects.quest)}
   }
 
-  function seedOne(player, id, mode) {
+  function seedOne(player, id) {
     require(id !== FACTORY && id !== TASK, 'Fixture must never mark factory or target')
-    if (mode === 'pending' && id === LAST) return
+    require(id !== LAST, 'Fixture must never mark purchase receipt')
     var actor = global.oddEvPlayerSite.name(player)
     require(actor === 'OddTester' || actor === 'OddVisitor', 'Unexpected fixture team identity')
     player.server.runCommandSilent('ftbquests change_progress ' + actor + ' complete ' + id)
   }
 
-  function seedOtherTasks(player, list, mode) {
+  function seedOtherTasks(player, list) {
     var seenLast = false
     for (var index = 0; index < list.length; ++index) {
       var id = String(list[index].getCodeString())
-      if (id === LAST) seenLast = true
-      seedOne(player, id, mode)
+      if (id === LAST) { seenLast = true; continue }
+      seedOne(player, id)
     }
     require(seenLast, 'Exact last prerequisite missing')
   }
@@ -44,17 +44,17 @@ global.oddEvPlayerQuest = (() => {
   function stage(player, mode) {
     var objects = lookup(), list = objects.quest.streamDependencies().toArray()
     require(list.length === 20, 'Factory prerequisite count changed')
-    seedOtherTasks(player, list, mode)
+    seedOtherTasks(player, list)
     var measured = measure(player)
-    require(measured.progress === 0 && measured.eligible === (mode !== 'pending'), 'Fixture eligibility mismatch')
+    require(measured.progress === 0 && !measured.eligible && !measured.complete,
+      'Fixture eligibility mismatch progress=' + measured.progress + ' eligible=' + measured.eligible)
     console.info('ODD_EV_PLAYER_PRECONDITION seeded other tasks only mode=' + mode)
     return measured
   }
 
   function unlockPending(player) {
     require(!measure(player).eligible && measure(player).progress === 0, 'Pending restart precondition mismatch')
-    player.server.runCommandSilent('ftbquests change_progress OddTester complete ' + LAST)
-    require(measure(player).eligible, 'Final unrelated prerequisite not completed')
+    global.oddEvPlayerShop.purchase(player)
   }
 
   return {measure: measure, stage: stage, unlockPending: unlockPending}

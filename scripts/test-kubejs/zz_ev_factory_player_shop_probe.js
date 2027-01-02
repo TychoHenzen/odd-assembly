@@ -8,9 +8,24 @@ global.oddEvPlayerShopProbe = (() => {
     var initial = quests().stage(player, 'pending')
     need(!initial.eligible && initial.progress === 0, 'Factory eligible before real shop')
     player.server.persistentData.putString('odd_ev_test_shop_team', initial.team)
-    shop().purchase(player)
-    need(quests().measure(player).eligible && quests().measure(player).progress === 0, 'Purchase alone granted target')
-    return {label: 'SHOP_PAID_AND_FACTORY_ELIGIBLE'}
+    var context = shop().begin(player)
+    return {player: player, context: context, stage: 'shop_paid', age: 0}
+  }
+  function paid(state) {
+    var player = state.player, measured = quests().measure(player)
+    need(!measured.eligible && measured.progress === 0 && shop().history(player) === 0,
+      'Unclaimed purchase unlocked factory during native ticks')
+    if (state.age < 40) return false
+    shop().observe(player, 'paid_unclaimed_40_ticks')
+    shop().claim(state.context)
+    return true
+  }
+  function unlocked(player) {
+    var measured = quests().measure(player)
+    need(measured.progress === 0 && shop().history(player) === 1, 'Purchase alone granted target')
+    if (!measured.eligible) return false
+    shop().observe(player, 'claimed_unlocked')
+    return true
   }
   function visitor(player) {
     var measured = quests().measure(player)
@@ -29,5 +44,5 @@ global.oddEvPlayerShopProbe = (() => {
       shop().inventoryCount(player, 'odd:titanium_coin') === 0, 'Claimed goods/coin state not persisted')
     return {label: 'SHOP_RESTART_PERSISTED'}
   }
-  return {owner: owner, visitor: visitor, restart: restart}
+  return {owner: owner, paid: paid, unlocked: unlocked, visitor: visitor, restart: restart}
 })()

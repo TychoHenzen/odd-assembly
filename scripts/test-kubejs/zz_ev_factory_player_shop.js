@@ -13,6 +13,11 @@ global.oddEvPlayerShop = (() => {
     }
     need(found, 'Missing native shop object ' + id); return found
   }
+  function actor(player) {
+    var name = global.oddEvPlayerSite.name(player)
+    need(name === 'OddTester' || name === 'OddVisitor', 'Unexpected shop fixture identity')
+    return name
+  }
   function objects(player) {
     var team = cls('dev.ftb.mods.ftbquests.quest.TeamData').get(player), file = team.getFile()
     var shop = obj(file, SHOP), task = obj(file, PAYMENT), reward = obj(file, REWARD)
@@ -44,7 +49,7 @@ global.oddEvPlayerShop = (() => {
       var dependencies = ctx.shop.streamDependencies().toArray()
       need(dependencies.length === 1 && String(dependencies[0].getCodeString()) === PREREQ,
         'Unexpected shop prerequisite')
-      ctx.player.server.runCommandSilent('ftbquests change_progress OddTester complete ' + PREREQ)
+      ctx.player.server.runCommandSilent('ftbquests change_progress ' + actor(ctx.player) + ' complete ' + PREREQ)
     }
     need(!ctx.team.isLocked() && ctx.team.canStartTasks(ctx.shop) && !ctx.team.isCompleted(ctx.shop),
       'Shop unavailable')
@@ -56,7 +61,7 @@ global.oddEvPlayerShop = (() => {
     // Same native gate and submit path as SubmitTaskMessage.handle; no mock or task progress setter.
     ctx.file.withPlayerContext(ctx.player, () => ctx.task.submitTask(ctx.team, ctx.player))
     need(!ctx.team.isCompleted(ctx.shop), 'Zero coin completed purchase')
-    ctx.player.server.runCommandSilent('give OddTester odd:titanium_coin 1')
+    ctx.player.server.runCommandSilent('give ' + actor(ctx.player) + ' odd:titanium_coin 1')
     need(invCount(ctx.player, 'odd:titanium_coin') === 1, 'Coin fixture failed')
     need(ctx.team.canStartTasks(ctx.shop) && !ctx.team.isLocked(), 'Shop gate lost')
     ctx.file.withPlayerContext(ctx.player, () => ctx.task.submitTask(ctx.team, ctx.player))
@@ -78,15 +83,18 @@ global.oddEvPlayerShop = (() => {
       ctx.team.isCompleted(ctx.shop) + ' factory_eligible=' + eligible)
     sample(ctx, 'claimed_reset')
     need(count === 1 && !ctx.team.isCompleted(ctx.shop), 'Repeatable shop history/reset mismatch')
-    need(eligible, 'Actual paid and claimed repeatable shop reset removed factory eligibility')
+    need(global.oddEvPlayerQuest.measure(ctx.player).progress === 0, 'Claim granted factory target')
   }
-  function purchase(player) {
-    need(global.oddEvPlayerSite.name(player) === 'OddTester', 'Unexpected shop fixture identity')
+  function begin(player) {
+    actor(player)
     var ctx = objects(player); prepare(ctx); sample(ctx, 'before_purchase')
-    var paid = pay(ctx); claim(ctx)
-    need(!paid.eligible && paid.progress === 0, 'Unclaimed purchase unlocked factory')
+    var paid = pay(ctx)
+    need(!paid.eligible && paid.progress === 0 && Number(ctx.team.getCompletionCount(ctx.shop)) === 0,
+      'Unclaimed purchase unlocked factory')
+    return ctx
   }
+  function purchase(player) { claim(begin(player)) }
   function history(player) { var ctx = objects(player); return Number(ctx.team.getCompletionCount(ctx.shop)) }
-  return {purchase: purchase, history: history, inventoryCount: invCount,
+  return {purchase: purchase, begin: begin, claim: claim, history: history, inventoryCount: invCount,
     observe: (player, label) => sample(objects(player), label)}
 })()

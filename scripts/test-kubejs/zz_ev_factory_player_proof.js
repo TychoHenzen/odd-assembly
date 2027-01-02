@@ -27,7 +27,7 @@ global.oddEvPlayerProof = (() => {
     need(!measured.eligible && measured.progress === 0 && !measured.complete, 'Locked gate credited on native receipt')
     console.info('ODD_EV_PLAYER NATIVE_BANKED_LOCKED_GATE_ZERO')
     global.oddEvPlayerShop.purchase(player)
-    need(measure(player).eligible, 'Actual paid shop did not unlock factory')
+    need(measure(player).progress === 0, 'Purchase alone granted factory target')
   }
   return {heldStart: heldStart, heldTick: heldTick, beforeBank: beforeBank, unlockByPurchase: unlockByPurchase}
 })()
