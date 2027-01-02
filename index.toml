@@ -58,7 +58,7 @@ hash = "0477102a70e9710c603c9392549abff11fe3b0855d555ae36d3c71564622d163"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hv.snbt"
-hash = "e1e906459ea5d00e486f60a2ca7a05f1cdab8f85da517526c740e8d79b35a7cf"
+hash = "4c18f1c7af53f899dfc7de1db75011c0039e1133270f43c662fbec7528b0fad3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/island.snbt"
@@ -66,7 +66,7 @@ hash = "f1366809a84c8af323b770f5f6808ff65984ddc6ecf847392f763f2e3b870549"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/lv.snbt"
-hash = "a8e97d3bd2d826eaae784f5012e9689adbb0cb235f6acbf703f334c0842905b4"
+hash = "f93acfda68d76a79edaa4f1f88830f64ee971aec8146156bd9f8275c6808a853"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/machine_gates.snbt"
@@ -74,7 +74,7 @@ hash = "b7d4fbc3785756af801818b03731706b8abf45bc8e7499e1050f84a0773ed65d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/miniature.snbt"
-hash = "24ea9797d546e2706659bdce7bd34a2684ef108dac20deef0c5b004fafa983a9"
+hash = "04c0315745b113954066c6939d4fd267ac932133cd2771804cbd5942f2ff0df6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mv.snbt"
