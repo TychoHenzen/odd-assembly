@@ -1,5 +1,10 @@
 """Renewable and one-off actions available in the starting world."""
 
+from checks.world_action_sources import (
+    fluid_container_actions as fluid_container_actions,
+    ore_rules as ore_rules,
+)
+
 ANY_BARREL = "!#check_pack:barrels"
 SHEARS = "!minecraft:shears"
 PICKAXE = "!#minecraft:pickaxes"
@@ -147,16 +152,3 @@ for color in COLORS:
                     [f"minecraft:{color}_concrete"]))
 
 
-def ore_rules(read):
-    """Mining a GregTech ore block that an orechid grew. Other ore blocks have no source."""
-    for ore in read.items_like(r"gtceu:(?!crushed_|purified_|refined_).*_ore"):
-        raw = ore.replace("gtceu:", "gtceu:raw_").removesuffix("_ore")
-        if raw in read.exports.items:
-            yield read.world_rule(f"mining {ore}", [ore, PICKAXE], [raw])
-
-
-def fluid_container_actions(buckets):
-    """Filling and emptying a bucket, for each fluid that has a bucket item."""
-    for fluid, bucket in buckets.items():
-        yield f"filling a bucket with {fluid}", ["minecraft:bucket", f"1000 fluid:{fluid}"], [bucket]
-        yield f"emptying a bucket of {fluid}", [bucket], [f"1000 fluid:{fluid}", "minecraft:bucket"]

@@ -115,7 +115,8 @@ ServerEvents.recipes(event => {
     .EUt(EU_PER_TICK.iv)
   press('megacells:accumulation_processor_press', 'luv', 'ae2:singularity')
   print('megacells:printed_accumulation_processor', 'luv', 'megacells:accumulation_processor_press', '#forge:ingots/sky_steel')
-  processor('megacells:accumulation_processor', 'luv', 'megacells:printed_accumulation_processor', '#gtceu:circuits/luv')
+  processor('megacells:accumulation_processor', 'luv',
+    'megacells:printed_accumulation_processor', '#gtceu:circuits/luv')
 
   // The heart of the first network is made in the 5x5 table of Extended Crafting.
   // check_pack: recipes
