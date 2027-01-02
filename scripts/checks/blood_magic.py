@@ -13,6 +13,13 @@ ACTIONS = [
     ("a tier 5 altar", ["!@altar:3", "!108 bloodmagic:blankrune", "!4 minecraft:beacon"], ["@altar:4"]),
     ("weakening a mob with a soul snare", ["bloodmagic:soulsnare"], ["bloodmagic:basemonstersoul"]),
     ("spending a demon soul", ["bloodmagic:basemonstersoul"], ["@will"]),
+    # Native Edge of the Hidden Realm: 36 ritual stones, weak crystal, 80,000 LP.
+    # Magician orb holds that LP; native non-creative ritual unlocks farm loot, including saturated Tau.
+    # ASSUMPTION: explore enough rooms (keys and Tau are randomized loot).
+    ("exploring the Blood Magic simple dungeon",
+     ["!bloodmagic:masterritualstone", "!36 bloodmagic:ritualstone", "!bloodmagic:ritualdiviner",
+      "!bloodmagic:activationcrystalweak", "!bloodmagic:magicianbloodorb", "!@altar:2"],
+     ["bloodmagic:weak_tau", "bloodmagic:strong_tau"]),
 ]
 
 # How much will each gem holds, from BloodMagicItems in the mod's jar. The forge takes its
@@ -46,11 +53,17 @@ def alchemy_table(recipe, context):
     yield slots + [context.read.slot(entry) for entry in recipe["input"]], [context.read.output(recipe["output"])]
 
 
+def reaction_input(recipe):
+    ingredient = recipe["input"]
+    if isinstance(ingredient, dict):
+        return {**ingredient, "count": recipe.get("inputsize", 1)}
+    return ingredient
+
+
 def reaction_chamber(recipe, context):
     read = context.read
     slots = [need("bloodmagic:alchemicalreactionchamber"), read.slot(recipe["tool"], consumed=False),
-             read.slot({**recipe["input"], "count": recipe.get("inputsize", 1)}
-                       if isinstance(recipe["input"], dict) else recipe["input"])]
+             read.slot(reaction_input(recipe))]
     slots += [read.slot(recipe[field]) for field in ("inputFluid",) if field in recipe]
     made = [read.output(recipe["output"])] + [read.output(entry["type"]) for entry in entries(recipe.get("addedoutput"))
                                               if entry["chance"] > 0 or entry["mainchance"] > 0]
