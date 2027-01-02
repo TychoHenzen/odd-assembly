@@ -40,6 +40,16 @@ class Issue99LayoutTests(unittest.TestCase):
                 self.assertGreaterEqual(measurements["minimum_icon_clearance"], 0.25 - 1e-9)
                 self.assertEqual(result, propose(key, source))
 
+    def test_hv_and_miniature_keep_shorter_aligned_visible_routes(self):
+        cases = (("hv", hv, 18, 7.2, 110), ("miniature", miniature, 16, 3.94, 85))
+        for key, source, preferred, longest, area in cases:
+            with self.subTest(chapter=key):
+                measured = propose(key, source)["measurements"]["after"]
+                counts = measured["edge_angle_counts"]
+                self.assertGreaterEqual(counts["axis_aligned"] + counts["diagonal_45_degree"], preferred)
+                self.assertLessEqual(measured["edge_lengths"]["longest"], longest)
+                self.assertLessEqual(measured["bounds"]["x"] * measured["bounds"]["y"], area)
+
     def test_blood_magic_keeps_its_compact_longest_edge(self):
         result = propose("blood", blood)
         self.assertLessEqual(result["measurements"]["after"]["edge_lengths"]["longest"], 3.02)
