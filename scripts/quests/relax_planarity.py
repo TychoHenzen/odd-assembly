@@ -26,11 +26,15 @@ def distinct_positions(quests):
     return len({(q["x"], q["y"]) for q in quests}) == len(quests)
 
 
+def non_intersecting_edges(edges):
+    return planar_drawing(edges) and not any(shared_rays(edges))
+
+
 def full_graph_planarity(quests, edges):
     """A complete straight-line embedding proves planarity; a bad drawing does not disprove it."""
     if not all_edges_shown(quests, edges):
         return None
-    if not planar_drawing(edges) or any(shared_rays(edges)):
+    if not non_intersecting_edges(edges):
         return None
     if not distinct_positions(quests) or vertex_on_another_edge(quests, edges):
         return None
