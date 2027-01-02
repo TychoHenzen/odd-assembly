@@ -84,7 +84,6 @@ class IVBoardTest(unittest.TestCase):
         rule = dungeon_rule()
         self.assertEqual(next(slot.amount for slot in rule.slots if "bloodmagic:ritualstone" in slot.options), 36)
 
-
 def dungeon_rule():
     action = next(action for action in ACTIONS if action[0] == "exploring the Blood Magic simple dungeon")
     return Reader(SimpleNamespace()).world_rule(*action)

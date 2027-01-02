@@ -10,10 +10,18 @@ ServerEvents.recipes(event => {
   }))
   // check_pack: end
   ;['chemical_reactor', 'large_chemical_reactor'].forEach(machine => {
-    event.forEachRecipe({ id: `gtceu:${machine}/fiber_board` }, recipe => {
-      const items = recipe.json.getAsJsonObject('inputs').getAsJsonArray('item')
+    const recipeId = `gtceu:${machine}/fiber_board`
+    let matches = 0
+    event.forEachRecipe({ id: recipeId }, recipe => {
+      matches++
+      const inputs = recipe.json.getAsJsonObject('inputs')
+      const items = inputs ? inputs.getAsJsonArray('item') : null
+      if (!items) throw new Error(`IV board slate gate: ${recipeId} has no item inputs`)
       items['add(com.google.gson.JsonElement)'](slate.deepCopy())
       recipe.save()
     })
+    if (matches !== 1) {
+      throw new Error(`IV board slate gate: expected one ${recipeId}, found ${matches}`)
+    }
   })
 })

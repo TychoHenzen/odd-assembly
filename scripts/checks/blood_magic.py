@@ -14,11 +14,11 @@ ACTIONS = [
     ("weakening a mob with a soul snare", ["bloodmagic:soulsnare"], ["bloodmagic:basemonstersoul"]),
     ("spending a demon soul", ["bloodmagic:basemonstersoul"], ["@will"]),
     # Native Edge of the Hidden Realm: 36 ritual stones, weak crystal, 80,000 LP.
-    # Magician orb holds that LP; native non-creative ritual unlocks farm loot, including saturated Tau.
+    # A full master orb holds the ritual's 80,000 LP; native non-creative ritual unlocks farm loot, including saturated Tau.
     # ASSUMPTION: explore enough rooms (keys and Tau are randomized loot).
     ("exploring the Blood Magic simple dungeon",
      ["!bloodmagic:masterritualstone", "!36 bloodmagic:ritualstone", "!bloodmagic:ritualdiviner",
-      "!bloodmagic:activationcrystalweak", "!bloodmagic:magicianbloodorb", "!@altar:2"],
+      "!bloodmagic:activationcrystalweak", "!bloodmagic:masterbloodorb", "!@altar:2"],
      ["bloodmagic:weak_tau", "bloodmagic:strong_tau"]),
 ]
 

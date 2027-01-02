@@ -19,6 +19,7 @@ from test_hv import HighVoltageTest
 from test_hv_parts import HvPartsTest
 from test_ev_parts import EvPartsTest
 from test_iv_boards import IVBoardTest
+from test_iv_board_review_fixes import IVBoardReviewFixTest
 from test_ev_controllers import EvControllersTest
 from test_fixture_placement import FixturePlacementTest
 from test_boundary_fixture_order import BoundaryFixtureOrderTest
