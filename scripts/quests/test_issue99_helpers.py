@@ -1,13 +1,14 @@
 """Per-quest assertions shared by issue 99 layout regression tests."""
-import re
 import copy
+import re
 from types import SimpleNamespace
 
-from relax_layout import apply_compact_layouts, propose
 from gen_quests import qid
+from relax_layout import apply_compact_layouts, propose
 
 
-def assert_generated_coordinates(test, generated, key, source, result):
+def assert_generated_coordinates(test, generated, chapter):
+    key, source, result = chapter
     text = (generated / f"{key}.snbt").read_text(encoding="utf-8")
     blocks = re.split(r"(?=^\t\t\{\n)", text, flags=re.MULTILINE)
     for quest in source.QUESTS:
@@ -20,33 +21,41 @@ def assert_generated_coordinates(test, generated, key, source, result):
             test.assertRegex(matching[0], rf"(?m)^\s*{axis}: {re.escape(expected)}$")
 
 
-def assert_quest_data(test, key, quests, originals, expected, compact_chapters):
-    for quest, original in zip(quests, originals, strict=True):
-        test.assertEqual(
-            {field: value for field, value in quest.items() if field not in {"x", "y"}},
-            {field: value for field, value in original.items() if field not in {"x", "y"}},
-        )
-        if key in compact_chapters:
-            test.assertEqual([quest["x"], quest["y"]], expected[key][quest["key"]])
-        else:
-            test.assertEqual((quest["x"], quest["y"]), (original["x"], original["y"]))
-
-
-def assert_generator_preserves_quest_data(test, chapters, steam, mv):
-    modules = {
+def create_modules(sources):
+    return {
         key: SimpleNamespace(
             QUESTS=copy.deepcopy(source.QUESTS),
             COMPACT_LAYOUT=getattr(source, "COMPACT_LAYOUT", False),
             SOFT_DIRECTION=getattr(source, "SOFT_DIRECTION", False),
         )
-        for key, source in (*chapters, ("steam", steam), ("mv", mv))
+        for key, source in sources
     }
-    before = {key: copy.deepcopy(module.QUESTS) for key, module in modules.items()}
-    expected = {key: propose(key, module)["positions"]
-                for key, module in modules.items() if module.COMPACT_LAYOUT}
 
+
+def module_positions(key, module):
+    if module.COMPACT_LAYOUT:
+        return propose(key, module)["positions"]
+    return {quest["key"]: [quest["x"], quest["y"]] for quest in module.QUESTS}
+
+
+def quest_data(quest):
+    return {field: value for field, value in quest.items() if field not in {"x", "y"}}
+
+
+def assert_quest_data(test, state):
+    for quest, original in zip(state.quests, state.originals, strict=True):
+        test.assertEqual(quest_data(quest), quest_data(original))
+        test.assertEqual([quest["x"], quest["y"]], state.positions[quest["key"]])
+
+
+def assert_generator_preserves_quest_data(test, sources):
+    modules = create_modules(sources)
+    originals = {key: copy.deepcopy(module.QUESTS) for key, module in modules.items()}
+    positions = {key: module_positions(key, module) for key, module in modules.items()}
     apply_compact_layouts(modules)
-
-    compact_chapters = {key for key, _ in chapters}
-    for key, module in modules.items():
-        assert_quest_data(test, key, module.QUESTS, before[key], expected, compact_chapters)
+    states = {
+        key: SimpleNamespace(quests=module.QUESTS, originals=originals[key], positions=positions[key])
+        for key, module in modules.items()
+    }
+    for state in states.values():
+        assert_quest_data(test, state)

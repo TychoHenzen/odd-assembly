@@ -48,7 +48,7 @@ class Issue99LayoutTests(unittest.TestCase):
         generated = Path(__file__).resolve().parents[2] / "config/ftbquests/quests/chapters"
         for key, source in CHAPTERS:
             with self.subTest(chapter=key):
-                assert_generated_coordinates(self, generated, key, source, propose(key, source))
+                assert_generated_coordinates(self, generated, (key, source, propose(key, source)))
 
     def test_generator_applies_only_opted_in_coordinates_and_preserves_quest_data(self):
-        assert_generator_preserves_quest_data(self, CHAPTERS, steam, mv)
+        assert_generator_preserves_quest_data(self, (*CHAPTERS, ("steam", steam), ("mv", mv)))
