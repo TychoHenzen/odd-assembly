@@ -518,7 +518,11 @@ hash = "024a5243dac7b7fd689d13c907f6c0807c7b0d2487d0cb5cdb7926910832e0fb"
 
 [[files]]
 file = "kubejs/server_scripts/ae2.js"
-hash = "ab3d79cfbdd63ac100bd19c35cd21d8f196293b160ce95c18535a84fa3f66e02"
+hash = "2ee98343aa6eb0bbacb0b7c8bc55d52805ce5f1ac1f48cc5573555b49ee0bdb0"
+
+[[files]]
+file = "kubejs/server_scripts/ae2_cells.js"
+hash = "d6fc0a8bbed0864e580e752918d5e86c69c1e06c475616ec36cdf2f85f7eb9cf"
 
 [[files]]
 file = "kubejs/server_scripts/ae2_forms.js"
