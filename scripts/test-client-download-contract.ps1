@@ -1,0 +1,55 @@
+# Exercise the exact downloader functions without making network requests.
+$ErrorActionPreference = 'Stop'
+$tokens = $null; $errors = $null
+$ast = [System.Management.Automation.Language.Parser]::ParseFile(
+    (Join-Path $PSScriptRoot 'install-test-client.ps1'), [ref]$tokens, [ref]$errors)
+if ($errors.Count) { throw 'Invalid installer syntax' }
+foreach ($name in 'Get-ClientCachePath','Invoke-ClientArtifactDownload','Save-Download') {
+    $function = $ast.Find({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name}, $true)
+    if (-not $function) { throw "Missing downloader function $name" }
+    . ([scriptblock]::Create($function.Extent.Text))
+}
+$RepoRoot = Join-Path ([IO.Path]::GetTempPath()) ('odd-client-download-test-' + [Guid]::NewGuid().ToString('N'))
+$script:attempts = 0; $script:status = 0; $script:downloadData = 'verified'
+function Invoke-WebRequest {
+    [CmdletBinding()]param([string]$Uri,[string]$OutFile)
+    $script:attempts++
+    if ($script:status -eq 404 -or ($script:status -eq 502 -and $script:attempts -eq 1)) {
+        throw [System.Net.Http.HttpRequestException]::new('synthetic status', $null, [System.Net.HttpStatusCode]$script:status)
+    }
+    Set-Content -LiteralPath $OutFile -Value $script:downloadData -NoNewline
+}
+function Start-Sleep { param([int]$Seconds) }
+function Expect-Failure([scriptblock]$Action, [string]$Reason) {
+    $failed = $false
+    try { & $Action } catch { $failed = $true }
+    if (-not $failed) { throw "Expected failure: $Reason" }
+}
+try {
+    $cached = Join-Path $RepoRoot '.run/server/libraries/example/lib.jar'
+    New-Item -ItemType Directory -Force (Split-Path -Parent $cached) | Out-Null
+    Set-Content -LiteralPath $cached -Value 'verified' -NoNewline
+    $artifact = @{url='https://example.invalid/lib.jar';path='example/lib.jar';sha1=(Get-FileHash $cached -Algorithm SHA1).Hash}
+    $out = Join-Path $RepoRoot 'client/lib.jar'
+    Save-Download $artifact $out 'matching cache'
+    if ($script:attempts -ne 0 -or (Get-FileHash $out -Algorithm SHA1).Hash -ne $artifact.sha1) { throw 'Verified cache failed' }
+    Set-Content -LiteralPath $cached -Value 'wrong' -NoNewline
+    Save-Download $artifact $out 'mismatched cache'
+    if ($script:attempts -ne 1 -or (Get-FileHash $out -Algorithm SHA1).Hash -ne $artifact.sha1) { throw 'Wrong cache reused' }
+    $script:attempts = 0; $script:status = 502
+    Save-Download $artifact $out 'transient 502'
+    if ($script:attempts -ne 2) { throw 'Transient download did not retry once' }
+    $script:attempts = 0; $script:status = 404
+    Expect-Failure { Save-Download $artifact $out 'not found' } '404'
+    if ($script:attempts -ne 1) { throw 'Deterministic 404 was retried' }
+    $script:status = 0; $script:downloadData = 'unverified'
+    Expect-Failure { Save-Download $artifact $out 'incorrect content' } 'SHA mismatch'
+    $artifact.path = '../escape.jar'
+    Expect-Failure { Save-Download $artifact $out 'path traversal' } 'outside cache'
+    Write-Host 'PASS: SHA-verified existing libraries, wrong cache rejected, bounded transient retry, 404 not retried, bad downloaded hash and traversal rejected'
+} finally {
+    if ((Test-Path -LiteralPath $RepoRoot) -and (Split-Path -Leaf $RepoRoot) -match '^odd-client-download-test-[0-9a-f]{32}$' -and
+        (Resolve-Path -LiteralPath (Split-Path -Parent $RepoRoot)).Path -ceq (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path) {
+        Remove-Item -LiteralPath $RepoRoot -Recurse -Force
+    }
+}
