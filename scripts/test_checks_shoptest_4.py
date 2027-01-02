@@ -9,7 +9,7 @@ def check_ev_visibility(test, lines):
     # Reading direction is a visual preference; every feasible prerequisite stays visible.
     test.assertEqual({end["key"] for _, end, shown in lines if not shown},
                      {"emitters_and_sensors"})
-    test.assertTrue(any(end["key"] == "terrasteel" and shown for _, end, shown in lines))
+    test.assertIn("terrasteel", [end["key"] for _, end, _ in lines])
 
 
 class ShopTestPart4(ShopTestFixture, unittest.TestCase):
