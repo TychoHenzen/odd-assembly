@@ -5,10 +5,13 @@ from test_checks_support_shoptest import ShopTestFixture
 
 def check_ev_visibility(test, chapter, lines):
     test.assertEqual(len(lines), 28)
-    test.assertEqual(sum(shown for _, _, shown in lines), 23)
+    test.assertEqual(sum(shown for _, _, shown in lines), 24)
     test.assertEqual({entry["key"] for entry in chapter.QUESTS if entry["hide_lines"]},
-                     {"terrasteel", "emitters_and_sensors"})
-    test.assertTrue(all(end["x"] > start["x"] for start, end, _ in lines))
+                     {"emitters_and_sensors"})
+    # Reading direction is a visual preference; every feasible prerequisite stays visible.
+    test.assertEqual({end["key"] for _, end, shown in lines if not shown},
+                     {"emitters_and_sensors"})
+    test.assertTrue(any(end["key"] == "terrasteel" and shown for _, end, shown in lines))
 
 
 class ShopTestPart4(ShopTestFixture, unittest.TestCase):

@@ -43,6 +43,7 @@ from test_relax_layout import RelaxLayoutTests
 from test_relax_layout_direction import RelaxLayoutDirectionTests
 from test_relax_octilinear import CoordinatedAlignmentTests
 from test_issue99_layouts import Issue99LayoutTests
+from test_issue95_layouts import Issue95LayoutTests
 from test_storm_fixture import StormFixtureTest
 
 if "--offline" in sys.argv:

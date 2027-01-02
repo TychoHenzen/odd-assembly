@@ -2,6 +2,7 @@
 from itertools import combinations
 
 from geometry import cross, on_line
+from global_visibility import incoming, valid_witness, visible
 from relax_geometry import shared_rays
 
 
@@ -39,3 +40,10 @@ def full_graph_planarity(quests, edges):
     if not distinct_positions(quests) or vertex_on_another_edge(quests, edges):
         return None
     return True
+
+
+def certified_planarity(quests, edges, paths):
+    groups = incoming(edges)
+    if paths and valid_witness(paths, visible(groups, ())):
+        return False
+    return full_graph_planarity(quests, edges)

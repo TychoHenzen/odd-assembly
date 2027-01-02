@@ -1,10 +1,11 @@
 """Propose compact quest coordinates without writing source or generated files."""
 from geometry import EPSILON
-from layout import chapter_problems, drawing_problems
+from layout import chapter_problems, drawing_problems, same_chapter_lines
 from relax_setup import start as start, verify_embedding as verify_embedding
 from relax_geometry import angle_penalty as angle_penalty, cost as cost, metrics, shared_rays as shared_rays
 from relax_report import report_metrics
 from relax_octilinear import snap
+from visibility_proofs import GLOBAL_PROOFS
 
 
 def trailing(quests, axis, cut):
@@ -59,13 +60,15 @@ def propose(key, source):
     layout = start(key, source)
     quests, edges = layout.module.QUESTS, layout.edges
     before = metrics(quests, edges)
-    before_report = report_metrics(quests, edges)
+    lines = same_chapter_lines(key, layout.module)
+    proof = GLOBAL_PROOFS.get(key, {}).get((), ())
+    before_report = report_metrics(quests, lines, proof)
     before_positions = {quest["key"]: [quest["x"], quest["y"]] for quest in quests}
     settle(layout)
     return {
         "before": before,
         "after": metrics(quests, edges),
-        "measurements": {"before": before_report, "after": report_metrics(quests, edges)},
+        "measurements": {"before": before_report, "after": report_metrics(quests, lines, proof)},
         "drawing_valid": admissible(layout),
         "before_positions": before_positions,
         "positions": {q["key"]: [q["x"], q["y"]] for q in quests},
