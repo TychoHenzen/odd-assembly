@@ -3,8 +3,8 @@ import copy
 import re
 from types import SimpleNamespace
 
-from gen_quests import qid
 from relax_layout import apply_compact_layouts, propose
+from quest_ids import qid
 
 
 def assert_generated_coordinates(test, generated, chapter):

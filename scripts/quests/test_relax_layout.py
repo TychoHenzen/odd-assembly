@@ -7,7 +7,7 @@ from chapters import blood
 from layout import chapter_problems, same_chapter_lines
 from relax_layout import angle_penalty, propose, shared_rays
 from relax_chapters import cross_chapter_dependencies
-from relax_report import report_metrics
+from relax_report import planar_drawing, report_metrics
 
 
 class RelaxLayoutTests(unittest.TestCase):
@@ -40,6 +40,18 @@ class RelaxLayoutTests(unittest.TestCase):
         self.assertEqual(report["median_angular_deviation_degrees"], 0)
         self.assertEqual(report["minimum_icon_clearance"], 1)
         self.assertEqual(report["hidden_line_count"], 0)
+        self.assertTrue(report["planar"])
+
+    def test_planarity_reports_crossings_between_visible_edges(self):
+        quests = [
+            {"key": "a", "x": 0, "y": 0},
+            {"key": "b", "x": 2, "y": 2},
+            {"key": "c", "x": 0, "y": 2},
+            {"key": "d", "x": 2, "y": 0},
+        ]
+        edges = [(quests[0], quests[1], True), (quests[2], quests[3], True)]
+        self.assertFalse(planar_drawing(edges))
+        self.assertTrue(planar_drawing([edges[0], (*edges[1][:2], False)]))
 
     def test_cross_chapter_dependency_report_counts_external_groups(self):
         source = SimpleNamespace(QUESTS=[

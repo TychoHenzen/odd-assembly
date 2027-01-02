@@ -3,9 +3,18 @@ from itertools import combinations
 from math import hypot
 from statistics import median
 
-from geometry import drawn_size
+from geometry import cross, drawn_size
 from relax_angles import angle_metrics
 from relax_components import components
+
+
+def planar_drawing(edges):
+    visible = [(first, second) for first, second, is_visible in edges if is_visible]
+    return not any(
+        cross(first, second)
+        for index, first in enumerate(visible)
+        for second in visible[index + 1:]
+    )
 
 
 def nearest_neighbor_spacing(quests):
@@ -71,6 +80,7 @@ def report_metrics(quests, edges):
         "bounds": layout_bounds(quests),
         "edge_lengths": lengths,
         "median_visible_edge_length": lengths["median"],
+        "planar": planar_drawing(edges),
         **component_metrics(quests, edges),
         **angle_metrics(edges),
         **spacing_metrics(quests),
