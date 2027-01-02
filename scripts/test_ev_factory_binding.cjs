@@ -4,11 +4,7 @@ const path = require('node:path')
 const test = require('node:test')
 const vm = require('node:vm')
 const source = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_binding.js'), 'utf8')
-class Quest {
-  constructor() { this.id = '529792CC39198886'; this.repeatable = true }
-  getCodeString() { return this.id }
-  canBeRepeated() { return this.repeatable }
-}
+const Quest = require('./test_ev_binding_quest.cjs')
 class CustomTask {
   constructor(id) { this.id = id }
   getCodeString() { return this.id }
@@ -17,9 +13,9 @@ class CustomTask {
   setCheckTimer(value) { this.timer = value }
   setCheck(callback) { this.callback = callback }
 }
-function IdentityMap() {
-  const map = new Map()
-  return {containsKey: key => map.has(key), put: (key, value) => map.set(key, value), clear: () => map.clear()}
+const IdentityMap = function () {
+  let entries = new WeakSet()
+  return {containsKey: key => entries.has(key), put: key => entries.add(key), clear: () => { entries = new WeakSet() }}
 }
 function iterator(items) {
   let index = 0

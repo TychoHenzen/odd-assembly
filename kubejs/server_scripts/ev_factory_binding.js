@@ -41,14 +41,18 @@ global.oddEvFactoryBinding = (() => {
     return {factory: factory, receipt: receipt, shop: shop}
   }
 
+  function attachBoth(objects, credit) {
+    if (bound.containsKey(objects.factory) && bound.containsKey(objects.receipt)) return
+    bound.clear()
+    attach(objects.factory, credit)
+    attach(objects.receipt, data => purchaseReceipt(data, objects.shop))
+  }
+
   function bind(credit) {
     var file = QuestFile.INSTANCE
     if (!file || file.isLoading()) return
     var objects = tasks(file)
-    if (!objects || (bound.containsKey(objects.factory) && bound.containsKey(objects.receipt))) return
-    bound.clear()
-    attach(objects.factory, credit)
-    attach(objects.receipt, data => purchaseReceipt(data, objects.shop))
+    if (objects) attachBoth(objects, credit)
   }
 
   return {bind: bind}

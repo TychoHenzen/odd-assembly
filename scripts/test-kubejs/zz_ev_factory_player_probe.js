@@ -67,12 +67,11 @@
   function tick(player) {
     var limit = state.stage === 'batch' ? 6000 : 240
     require(++state.age < limit, 'Player probe timed out ' + state.stage)
+    if (global.oddEvPlayerShopProbe.advance(state, next, complete)) return
     var proof = global.oddEvPlayerProof
     var actions = {formed: formed, batch: batch,
       visitor_wait: p => finish(p, proof.visitorResult(quests().measure(p), state.age)),
       restart_pending: p => finish(p, proof.restartResult(quests().measure(p))),
-      shop_paid: () => { if (global.oddEvPlayerShopProbe.paid(state)) next('shop_unlock') },
-      shop_unlock: p => { if (global.oddEvPlayerShopProbe.unlocked(p)) complete(p, 'SHOP_PAID_AND_FACTORY_ELIGIBLE') },
       owner_unlock: p => resume(p, 'placing', global.oddEvPlayerStart.place),
       visitor_unlock: p => resume(p, 'visitor_interact', site().visitor),
       held: p => { if (global.oddEvPlayerProof.heldTick(p, state.age)) next('batch') },

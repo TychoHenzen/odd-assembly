@@ -27,6 +27,15 @@ global.oddEvPlayerShopProbe = (() => {
     shop().observe(player, 'claimed_unlocked')
     return true
   }
+  function advance(state, next, complete) {
+    if (state.stage === 'shop_paid') {
+      if (paid(state)) next('shop_unlock')
+      return true
+    }
+    if (state.stage !== 'shop_unlock') return false
+    if (unlocked(state.player)) complete(state.player, 'SHOP_PAID_AND_FACTORY_ELIGIBLE')
+    return true
+  }
   function visitor(player) {
     var measured = quests().measure(player)
     var team = String(player.server.persistentData.getString('odd_ev_test_shop_team'))
@@ -44,5 +53,5 @@ global.oddEvPlayerShopProbe = (() => {
       shop().inventoryCount(player, 'odd:titanium_coin') === 0, 'Claimed goods/coin state not persisted')
     return {label: 'SHOP_RESTART_PERSISTED'}
   }
-  return {owner: owner, paid: paid, unlocked: unlocked, visitor: visitor, restart: restart}
+  return {owner: owner, advance: advance, visitor: visitor, restart: restart}
 })()
