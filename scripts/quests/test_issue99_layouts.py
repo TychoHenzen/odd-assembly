@@ -40,8 +40,8 @@ class Issue99LayoutTests(unittest.TestCase):
                 self.assertGreaterEqual(measurements["minimum_icon_clearance"], 0.25 - 1e-9)
                 self.assertEqual(result, propose(key, source))
 
-    def test_hv_and_miniature_keep_shorter_aligned_visible_routes(self):
-        cases = (("hv", hv, 18, 7.2, 110), ("miniature", miniature, 16, 3.94, 85))
+    def test_hv_miniature_and_lv_keep_shorter_aligned_visible_routes(self):
+        cases = (("hv", hv, 18, 7.2, 110), ("miniature", miniature, 16, 3.94, 85), ("lv", lv, 25, 5.65, 135))
         for key, source, preferred, longest, area in cases:
             with self.subTest(chapter=key):
                 measured = propose(key, source)["measurements"]["after"]
