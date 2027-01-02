@@ -43,8 +43,8 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "6C5E5223F751F4A3", item: "allthecompressed:dirt_2x", type: "item" }]
 			title: "Two Blocks of Soil"
-			x: 0.75d
-			y: -2.0d
+			x: 0.0d
+			y: -1.25d
 		}
 		{
 			dependencies: ["6D61973EBE95925A" "0D4640EC0F969BB9"]
@@ -55,8 +55,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "687AE7ACA669CC6A", item: "odd:crystal_bed", type: "item" }]
 			title: "Something to Grow On"
-			x: 0.75d
-			y: -0.25d
+			x: 0.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["754850A8A2898560"]
@@ -66,8 +66,8 @@
 			subtitle: "Drip. Drip."
 			tasks: [{ count: 8L, id: "7CB777838823DBD4", item: "odd:silicon_seed", type: "item" }]
 			title: "Silicon Seeds"
-			x: 0.75d
-			y: 1.25d
+			x: 0.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["40443E589CE90B5E" "252F0A1CC0101B8D"]
@@ -80,7 +80,7 @@
 			tasks: [{ id: "5B7878B63504E48F", type: "checkmark" } { count: 16L, id: "55AC573F6C1C6A2F", item: "odd:silicon_seed", type: "item" }]
 			title: "The Crystal Cave"
 			x: 1.25d
-			y: 2.75d
+			y: 2.0d
 		}
 		{
 			dependencies: ["40443E589CE90B5E" "06869B6A9C5A685E" "56CAAC1CF43609E3" "6CED13200B9D3FDB" "41D659A53020B9E7" "3395914A9B6A76D6"]
@@ -99,7 +99,7 @@
 			rewards: [{ count: 7, id: "25183A8E090142E2", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "01E7AF50B96FF46C", item: "odd:photoresist_bucket", type: "item" }]
 			title: "Photoresist"
-			x: 0.75d
+			x: 1.5d
 			y: 6.0d
 		}
 		{
@@ -112,7 +112,7 @@
 			tasks: [{ count: 8L, id: "3AE293919C117E20", item: "odd:resist_wafer", type: "item" }]
 			title: "Dip Them"
 			x: 2.75d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["43F213C9E5C68FA5" "3E8496B43588A048"]
@@ -137,7 +137,7 @@
 			subtitle: "Let there be light"
 			tasks: [{ count: 8L, id: "2763A0DAB00BC056", item: "odd:developed_wafer", type: "item" }]
 			title: "Developed Wafers"
-			x: 0.5d
+			x: 1.5d
 			y: 9.0d
 		}
 		{
@@ -208,7 +208,7 @@
 			tasks: [{ id: "3258331F5C98D51D", type: "checkmark" } { count: 32L, id: "12FE1351D6BA41C3", item: "odd:doped_junction", type: "item" }]
 			title: "Mana on Tap"
 			x: 3.25d
-			y: 4.25d
+			y: 4.0d
 		}
 	]
 	title: "Crystals, Light and Chips"

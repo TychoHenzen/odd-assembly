@@ -5,6 +5,7 @@ from miniature_late_quests import QUESTS as LATE_QUESTS
 TITLE = "Miniaturization"
 ICON = "compactcrafting:field_projector"
 GROUP = "odd"
+COMPACT_LAYOUT = True
 
 QUESTS = FIELDS_QUESTS + CORES_QUESTS
 

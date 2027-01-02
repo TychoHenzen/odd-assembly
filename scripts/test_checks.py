@@ -40,7 +40,9 @@ from test_ore_factory import OreFactoryTest
 from test_spawn_rewards import SpawnRewardParity
 from test_quest_visibility import QuestVisibilityTest
 from test_relax_layout import RelaxLayoutTests
+from test_relax_layout_direction import RelaxLayoutDirectionTests
 from test_relax_octilinear import CoordinatedAlignmentTests
+from test_issue99_layouts import Issue99LayoutTests
 from test_storm_fixture import StormFixtureTest
 
 if "--offline" in sys.argv:

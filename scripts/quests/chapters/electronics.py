@@ -5,5 +5,6 @@ TITLE = "Crystals, Light and Chips"
 ICON = "odd:developed_wafer"
 GROUP = "odd"
 DIRECTION = "down"  # this chapter reads from top to bottom, and the others from left to right
+COMPACT_LAYOUT = True
 
 QUESTS = MATERIALS_QUESTS + LITHOGRAPHY_QUESTS

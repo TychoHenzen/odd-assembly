@@ -32,11 +32,15 @@ def runs_under(needed, quest, other):
 
 def under_problems(key, quests, lines):
     for needed, quest, visible in lines:
-        if not visible:
-            continue
-        for other in quests:
-            if runs_under(needed, quest, other):
-                yield f"{key}/{quest['key']}: the line from {needed['key']} runs under {other['key']}"
+        if visible:
+            yield from edge_under_problems(key, (needed, quest), quests)
+
+
+def edge_under_problems(key, edge, quests):
+    needed, quest = edge
+    for other in quests:
+        if runs_under(needed, quest, other):
+            yield f"{key}/{quest['key']}: the line from {needed['key']} runs under {other['key']}"
 
 
 def crossing_problems(key, lines):
@@ -59,7 +63,7 @@ def qualified(key, problems):
 
 
 def soft_direction(module):
-    return getattr(module, "SOFT_DIRECTION", False)
+    return getattr(module, "SOFT_DIRECTION", False) or getattr(module, "COMPACT_LAYOUT", False)
 
 
 def drawing_problems(key, module, lines):

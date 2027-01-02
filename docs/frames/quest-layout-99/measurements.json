@@ -1,0 +1,1811 @@
+{
+  "protected": "bd1b22b83c04418aa7737bb768a4d8dbfc84d5a3",
+  "candidate": "ed48621c02de168ea2e6fc6e86ad65a2bb234cb6",
+  "scale_px_per_quest_unit": 28,
+  "chapters": [
+    {
+      "key": "island",
+      "before": {
+        "key": "island",
+        "title": "1. The Island",
+        "quests": 12,
+        "local": 12,
+        "visible": 12,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 2,
+        "diagonal": 0,
+        "arbitrary": 10,
+        "within10": 3,
+        "median_angle_deviation": 20.556,
+        "preferred_pct": 16.7,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          12
+        ],
+        "component_counts_visible": [
+          12
+        ],
+        "components_preserved": true,
+        "width": 15.0,
+        "height": 4.0,
+        "longest": 4.07,
+        "median": 2.136,
+        "total": 29.591,
+        "min_gap": 0.5,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 2,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "island",
+        "title": "1. The Island",
+        "quests": 12,
+        "local": 12,
+        "visible": 12,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 8,
+        "diagonal": 4,
+        "arbitrary": 0,
+        "within10": 12,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 100.0,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          12
+        ],
+        "component_counts_visible": [
+          12
+        ],
+        "components_preserved": true,
+        "width": 11.0,
+        "height": 3.5,
+        "longest": 2.5,
+        "median": 1.768,
+        "total": 20.821,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 2,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "02294B5616213114",
+            "Pebbles to Stone"
+          ],
+          [
+            "02F4C586554696AA",
+            "Sieve"
+          ],
+          [
+            "07289247BC1D35B6",
+            "Composting"
+          ],
+          [
+            "156BA1F98D74D2F3",
+            "Crucible"
+          ],
+          [
+            "19BAF22643603DBF",
+            "Coins and the Shop"
+          ],
+          [
+            "204B0FC72B052CA8",
+            "String Mesh"
+          ],
+          [
+            "20D4326910F82EF8",
+            "Crook"
+          ],
+          [
+            "29C19571C60D932E",
+            "Hammer Time"
+          ],
+          [
+            "45B7DBB79C7E801D",
+            "Flint Mesh"
+          ],
+          [
+            "478DC5469F94A757",
+            "Timber"
+          ],
+          [
+            "6E2F5E709C5C3DB4",
+            "Welcome to Odd Assembly"
+          ],
+          [
+            "7C44B2460887BC98",
+            "Wallet and ATM"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "sifting",
+      "before": {
+        "key": "sifting",
+        "title": "2. Sifting for Metal",
+        "quests": 15,
+        "local": 12,
+        "visible": 12,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 1,
+        "diagonal": 0,
+        "arbitrary": 11,
+        "within10": 4,
+        "median_angle_deviation": 18.455,
+        "preferred_pct": 8.3,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "component_counts_visible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "components_preserved": true,
+        "width": 11.0,
+        "height": 8.5,
+        "longest": 6.185,
+        "median": 2.755,
+        "total": 39.399,
+        "min_gap": 0.5,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 7,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "sifting",
+        "title": "2. Sifting for Metal",
+        "quests": 15,
+        "local": 12,
+        "visible": 12,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 8,
+        "diagonal": 3,
+        "arbitrary": 1,
+        "within10": 11,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 91.7,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "component_counts_visible": [
+          8,
+          4,
+          2,
+          1
+        ],
+        "components_preserved": true,
+        "width": 8.75,
+        "height": 6.0,
+        "longest": 6.5,
+        "median": 1.509,
+        "total": 28.067,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 7,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "152D448528E262BF",
+            "Iron Pieces"
+          ],
+          [
+            "18C0521307082B6B",
+            "Precious Sand"
+          ],
+          [
+            "26CBE480BBF08692",
+            "Redstone and Sulfur"
+          ],
+          [
+            "27B19F2890AF9F74",
+            "Three Rocks"
+          ],
+          [
+            "380AE4EF417A48CD",
+            "Compress Everything"
+          ],
+          [
+            "5AE22DA4EEAAD4CF",
+            "Lead and Nickel"
+          ],
+          [
+            "6276BDDE85D1C53B",
+            "Compressed Gravel"
+          ],
+          [
+            "6C18B08476F5D493",
+            "Iron Mesh"
+          ]
+        ],
+        [
+          [
+            "259208427B5DFCE2",
+            "Copper Pieces"
+          ],
+          [
+            "34D3304C9FE42BFC",
+            "Raw Ore"
+          ],
+          [
+            "4BD03139D2942ABB",
+            "Bronze"
+          ],
+          [
+            "64DF2CB346FB445E",
+            "Tin Pieces"
+          ]
+        ],
+        [
+          [
+            "360D6108353546B3",
+            "Drawers"
+          ],
+          [
+            "5BDDA830E972FF55",
+            "Storage Terminal"
+          ]
+        ],
+        [
+          [
+            "7B7C08CB8F181D94",
+            "Diamond Mesh"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "lv",
+      "before": {
+        "key": "lv",
+        "title": "4. Low Voltage",
+        "quests": 24,
+        "local": 26,
+        "visible": 26,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 7,
+        "diagonal": 0,
+        "arbitrary": 19,
+        "within10": 17,
+        "median_angle_deviation": 8.13,
+        "preferred_pct": 26.9,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          24
+        ],
+        "component_counts_visible": [
+          24
+        ],
+        "components_preserved": true,
+        "width": 25.25,
+        "height": 9.75,
+        "longest": 14.08,
+        "median": 3.01,
+        "total": 98.571,
+        "min_gap": 0.0,
+        "pairs_gap_under_quarter": 1,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 10,
+        "missing_prereqs": [],
+        "max_degree": 9,
+        "min_arbitrary_by_degree": 1
+      },
+      "after": {
+        "key": "lv",
+        "title": "4. Low Voltage",
+        "quests": 24,
+        "local": 26,
+        "visible": 26,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 15,
+        "diagonal": 10,
+        "arbitrary": 1,
+        "within10": 25,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 96.2,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          24
+        ],
+        "component_counts_visible": [
+          24
+        ],
+        "components_preserved": true,
+        "width": 17.0,
+        "height": 7.75,
+        "longest": 5.64,
+        "median": 2.121,
+        "total": 60.828,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 10,
+        "missing_prereqs": [],
+        "max_degree": 9,
+        "min_arbitrary_by_degree": 1
+      },
+      "component_memberships": [
+        [
+          [
+            "06869B6A9C5A685E",
+            "Electric Blast Furnace"
+          ],
+          [
+            "105C91D7A815046F",
+            "Electric Motor"
+          ],
+          [
+            "18729FD68EF30A29",
+            "LV Macerator"
+          ],
+          [
+            "1E11603893D736DF",
+            "Gallium and Arsenic"
+          ],
+          [
+            "2AB33D8F7C3AC5F6",
+            "An Island That Feeds Itself"
+          ],
+          [
+            "3206B628780B582C",
+            "Cables"
+          ],
+          [
+            "33D68094B87D322D",
+            "Storage Controller"
+          ],
+          [
+            "3AC68D892CBCAA69",
+            "LV Sifter"
+          ],
+          [
+            "4233330A2A8227C3",
+            "Twice the Metal"
+          ],
+          [
+            "44A67932B8CF3DFD",
+            "Rotation from Electricity"
+          ],
+          [
+            "45383EFE04B63EB0",
+            "Crafting Terminal"
+          ],
+          [
+            "4D04E53CBEF0EF61",
+            "LV Assembler"
+          ],
+          [
+            "4DAC9EF4570A7ED4",
+            "Aluminium Ore"
+          ],
+          [
+            "5700B20E29C3BB0F",
+            "LV Electric Furnace"
+          ],
+          [
+            "5A8165C499D82609",
+            "LV Chemical Reactor"
+          ],
+          [
+            "5AB39FABA381B295",
+            "Mint Your Own Coins"
+          ],
+          [
+            "5F74C76CE6970F25",
+            "LV Wiremill"
+          ],
+          [
+            "63AAA4E5929974CF",
+            "LV Power"
+          ],
+          [
+            "686738D917C90BCD",
+            "Stone Insulator"
+          ],
+          [
+            "68DB62E81BBE6685",
+            "Basic Circuit"
+          ],
+          [
+            "6C9466962BD37912",
+            "Carbon Slug"
+          ],
+          [
+            "6F51146EC0C33085",
+            "Cupronickel Coils"
+          ],
+          [
+            "72ADA77FDE9B23A8",
+            "LV Machine Hull"
+          ],
+          [
+            "79B47D9E517F7BBE",
+            "LV Bender"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "hv",
+      "before": {
+        "key": "hv",
+        "title": "7. High Voltage",
+        "quests": 17,
+        "local": 21,
+        "visible": 21,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 3,
+        "diagonal": 0,
+        "arbitrary": 18,
+        "within10": 10,
+        "median_angle_deviation": 11.31,
+        "preferred_pct": 14.3,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          16,
+          1
+        ],
+        "component_counts_visible": [
+          16,
+          1
+        ],
+        "components_preserved": true,
+        "width": 12.0,
+        "height": 10.75,
+        "longest": 10.404,
+        "median": 2.693,
+        "total": 75.737,
+        "min_gap": 0.0,
+        "pairs_gap_under_quarter": 9,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 17,
+        "missing_prereqs": [],
+        "max_degree": 7,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "hv",
+        "title": "7. High Voltage",
+        "quests": 17,
+        "local": 21,
+        "visible": 21,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 13,
+        "diagonal": 5,
+        "arbitrary": 3,
+        "within10": 18,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 85.7,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          16,
+          1
+        ],
+        "component_counts_visible": [
+          16,
+          1
+        ],
+        "components_preserved": true,
+        "width": 10.0,
+        "height": 10.75,
+        "longest": 7.198,
+        "median": 2.828,
+        "total": 73.233,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 17,
+        "missing_prereqs": [],
+        "max_degree": 7,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "00823EB9D6991B7F",
+            "HV Assembler"
+          ],
+          [
+            "031786B2D085A0D3",
+            "HV Field Generator"
+          ],
+          [
+            "04BC84CB14DC9B8C",
+            "HV Emitter"
+          ],
+          [
+            "156BEEF18DB127EA",
+            "Ore Factory"
+          ],
+          [
+            "170AAE7D05D29AB9",
+            "HV Machine Hull"
+          ],
+          [
+            "1AB24F5430D0B5AB",
+            "Tempered Rivets"
+          ],
+          [
+            "1C3EEF27B35FBA08",
+            "Plastic Circuit Board"
+          ],
+          [
+            "2750D57A24EE2710",
+            "Field Core"
+          ],
+          [
+            "3E5AB71FA5DB5760",
+            "HV Mechanism"
+          ],
+          [
+            "3F918AC981225C81",
+            "HV Polarizer"
+          ],
+          [
+            "4C4CB97483A98CC7",
+            "Stainless Steel"
+          ],
+          [
+            "4D8FE9AB7EA02656",
+            "HV Forming Press"
+          ],
+          [
+            "710B7921E3B55A6B",
+            "HV Motor"
+          ],
+          [
+            "735F961825C32F87",
+            "Stainless Steel Coin"
+          ],
+          [
+            "76F76CA9FFCCC137",
+            "HV Machine Casing"
+          ],
+          [
+            "7D93912F8DDBB904",
+            "Field Catalyst"
+          ]
+        ],
+        [
+          [
+            "7C0E7B59E9389CBD",
+            "Gold Cable"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "odd2",
+      "before": {
+        "key": "odd2",
+        "title": "Crafting in the World",
+        "quests": 31,
+        "local": 31,
+        "visible": 31,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 5,
+        "diagonal": 0,
+        "arbitrary": 26,
+        "within10": 9,
+        "median_angle_deviation": 14.036,
+        "preferred_pct": 16.1,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          29,
+          1,
+          1
+        ],
+        "component_counts_visible": [
+          29,
+          1,
+          1
+        ],
+        "components_preserved": true,
+        "width": 14.5,
+        "height": 15.5,
+        "longest": 8.732,
+        "median": 2.0,
+        "total": 94.671,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 20,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "odd2",
+        "title": "Crafting in the World",
+        "quests": 31,
+        "local": 31,
+        "visible": 31,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 17,
+        "diagonal": 13,
+        "arbitrary": 1,
+        "within10": 30,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 96.8,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          29,
+          1,
+          1
+        ],
+        "component_counts_visible": [
+          29,
+          1,
+          1
+        ],
+        "components_preserved": true,
+        "width": 12.25,
+        "height": 16.5,
+        "longest": 7.0,
+        "median": 2.0,
+        "total": 79.025,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 20,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "03E24B4F2DB96491",
+            "Advanced Auto Table"
+          ],
+          [
+            "063CDEC138B988A2",
+            "Clay from Dirt"
+          ],
+          [
+            "0F192517B4FD370E",
+            "The Clamp Kiln"
+          ],
+          [
+            "2216B51EB321870A",
+            "Harvest a Thunderstorm"
+          ],
+          [
+            "2AC4DDDCB5524931",
+            "MV Mechanism"
+          ],
+          [
+            "2E75A03CB17F27D4",
+            "Keep the Pool Full"
+          ],
+          [
+            "309CB17051C8F7F3",
+            "Blasting on Schedule"
+          ],
+          [
+            "30D715116DC4C3D3",
+            "Automate the Diamonds"
+          ],
+          [
+            "38C32FC95160558F",
+            "Coke Oven Bricks"
+          ],
+          [
+            "3B6B2029DD99D49A",
+            "Pickled Planks"
+          ],
+          [
+            "3F631616230EA548",
+            "Explosion-Clad Steel"
+          ],
+          [
+            "445AA35D082E50A5",
+            "A Supply of Magnets"
+          ],
+          [
+            "4579AB2E12C9ABB5",
+            "Steel That Points North"
+          ],
+          [
+            "45CD048570B7E035",
+            "Wiring Harness"
+          ],
+          [
+            "4C48A9006289BA2F",
+            "Pools"
+          ],
+          [
+            "51BCA23914951914",
+            "Wait for the Storm"
+          ],
+          [
+            "5408D9ED68E91279",
+            "Crafting in the World"
+          ],
+          [
+            "55468A6C4BC4DB3E",
+            "Bring Your Own Lightning"
+          ],
+          [
+            "55CCC34ED781E6A4",
+            "Eight Plates at a Blow"
+          ],
+          [
+            "5DC4FBA39A858FBB",
+            "Bigger Crafting Tables"
+          ],
+          [
+            "5F57267CE0B0C5A7",
+            "Wired Up"
+          ],
+          [
+            "62E8EA65021B70F1",
+            "Advanced Crafting Table"
+          ],
+          [
+            "638E20EBD364205A",
+            "Pressed Cables"
+          ],
+          [
+            "6400F76CA79325BD",
+            "Dipped Cables"
+          ],
+          [
+            "66A17F27DEF397F7",
+            "Industrial Diamonds"
+          ],
+          [
+            "671EB110CF0DC168",
+            "Cracking Stones"
+          ],
+          [
+            "6B5BBAA1F59538F1",
+            "Basic Auto Table"
+          ],
+          [
+            "6EDE6E1AF8E53AD8",
+            "Firebricks"
+          ],
+          [
+            "7627A5ECC854A162",
+            "Feed Twenty-Five Cells"
+          ]
+        ],
+        [
+          [
+            "2FE036C5DF6B3166",
+            "A Kiln That Runs Itself"
+          ]
+        ],
+        [
+          [
+            "4893F3E660AE22DA",
+            "A Drop Hammer"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "miniature",
+      "before": {
+        "key": "miniature",
+        "title": "Miniaturization",
+        "quests": 15,
+        "local": 18,
+        "visible": 18,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 3,
+        "diagonal": 1,
+        "arbitrary": 14,
+        "within10": 7,
+        "median_angle_deviation": 14.036,
+        "preferred_pct": 22.2,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          13,
+          2
+        ],
+        "component_counts_visible": [
+          13,
+          2
+        ],
+        "components_preserved": true,
+        "width": 12.0,
+        "height": 8.375,
+        "longest": 8.004,
+        "median": 3.092,
+        "total": 61.906,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 30,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "miniature",
+        "title": "Miniaturization",
+        "quests": 15,
+        "local": 18,
+        "visible": 18,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 8,
+        "diagonal": 8,
+        "arbitrary": 2,
+        "within10": 16,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 88.9,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          13,
+          2
+        ],
+        "component_counts_visible": [
+          13,
+          2
+        ],
+        "components_preserved": true,
+        "width": 9.938,
+        "height": 8.312,
+        "longest": 3.933,
+        "median": 2.143,
+        "total": 41.585,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 30,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "008042C53A23E80F",
+            "Logic Core"
+          ],
+          [
+            "03D3BA57B364DFB3",
+            "One Field, Many Products"
+          ],
+          [
+            "0D74A2ED54DA457A",
+            "Machine Cores"
+          ],
+          [
+            "1682F88C6E864AEF",
+            "Automated Miniaturization"
+          ],
+          [
+            "252F0A1CC0101B8D",
+            "Chunk Controller"
+          ],
+          [
+            "2B0B6EFF8B0B9EA1",
+            "Thermal Core"
+          ],
+          [
+            "3B941812265610CB",
+            "Field Projectors"
+          ],
+          [
+            "56CAAC1CF43609E3",
+            "Sixteen Machines"
+          ],
+          [
+            "62B9DBF5A7206C47",
+            "Forge Core"
+          ],
+          [
+            "662B0D0CEC994868",
+            "Shrinking a Coil"
+          ],
+          [
+            "6D274176DE8899D8",
+            "Reaction Core"
+          ],
+          [
+            "6DB9A388B4EFF235",
+            "Miniaturized Frame"
+          ],
+          [
+            "7CEE3C7926847FDA",
+            "Turtle"
+          ]
+        ],
+        [
+          [
+            "34273E600E58D09C",
+            "Kanthal Coils"
+          ],
+          [
+            "77371A35CCF7E4D3",
+            "Kanthal"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "electronics",
+      "before": {
+        "key": "electronics",
+        "title": "Crystals, Light and Chips",
+        "quests": 17,
+        "local": 16,
+        "visible": 16,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 7,
+        "diagonal": 0,
+        "arbitrary": 9,
+        "within10": 8,
+        "median_angle_deviation": 9.72,
+        "preferred_pct": 43.8,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          12,
+          3,
+          2
+        ],
+        "component_counts_visible": [
+          12,
+          3,
+          2
+        ],
+        "components_preserved": true,
+        "width": 4.5,
+        "height": 15.5,
+        "longest": 5.062,
+        "median": 1.629,
+        "total": 34.338,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 20,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "electronics",
+        "title": "Crystals, Light and Chips",
+        "quests": 17,
+        "local": 16,
+        "visible": 16,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 11,
+        "diagonal": 4,
+        "arbitrary": 1,
+        "within10": 15,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 93.8,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          12,
+          3,
+          2
+        ],
+        "component_counts_visible": [
+          12,
+          3,
+          2
+        ],
+        "components_preserved": true,
+        "width": 4.75,
+        "height": 14.75,
+        "longest": 4.25,
+        "median": 1.625,
+        "total": 32.253,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 20,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "0D4640EC0F969BB9",
+            "Two Blocks of Soil"
+          ],
+          [
+            "2B4259BC6FA98434",
+            "Laser Engraver"
+          ],
+          [
+            "38C380486D2C79A1",
+            "Developed Wafers"
+          ],
+          [
+            "3E8496B43588A048",
+            "The Boule"
+          ],
+          [
+            "40443E589CE90B5E",
+            "Silicon Seeds"
+          ],
+          [
+            "43F213C9E5C68FA5",
+            "Photoresist"
+          ],
+          [
+            "5BCC5BAF55E8EB7D",
+            "Dip Them"
+          ],
+          [
+            "5F6A5BF7E9DF8E91",
+            "Pour It On"
+          ],
+          [
+            "6BA1FBF87169CC49",
+            "The Crystal Cave"
+          ],
+          [
+            "73AF8118DCB8E5A4",
+            "Your First Chips"
+          ],
+          [
+            "754850A8A2898560",
+            "Something to Grow On"
+          ],
+          [
+            "7D6CC6AA4B84784F",
+            "Lithography"
+          ]
+        ],
+        [
+          [
+            "17716B4C4DF926BC",
+            "Diodes"
+          ],
+          [
+            "43A2258819332165",
+            "Doped Junctions"
+          ],
+          [
+            "71FB950807C86580",
+            "Mana on Tap"
+          ]
+        ],
+        [
+          [
+            "18F00CE6E53ABC73",
+            "Tubes by the Hundred"
+          ],
+          [
+            "6F0DFA5E2D54B552",
+            "Vacuum Tubes"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "pocket",
+      "before": {
+        "key": "pocket",
+        "title": "Pocket Dimensions",
+        "quests": 10,
+        "local": 12,
+        "visible": 12,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 0,
+        "diagonal": 0,
+        "arbitrary": 12,
+        "within10": 2,
+        "median_angle_deviation": 20.556,
+        "preferred_pct": 0.0,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          10
+        ],
+        "component_counts_visible": [
+          10
+        ],
+        "components_preserved": true,
+        "width": 11.25,
+        "height": 5.5,
+        "longest": 4.25,
+        "median": 2.136,
+        "total": 30.092,
+        "min_gap": 0.0,
+        "pairs_gap_under_quarter": 1,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 9,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "pocket",
+        "title": "Pocket Dimensions",
+        "quests": 10,
+        "local": 12,
+        "visible": 12,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 7,
+        "diagonal": 5,
+        "arbitrary": 0,
+        "within10": 12,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 100.0,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          10
+        ],
+        "component_counts_visible": [
+          10
+        ],
+        "components_preserved": true,
+        "width": 10.75,
+        "height": 5.25,
+        "longest": 4.5,
+        "median": 2.25,
+        "total": 28.935,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 9,
+        "missing_prereqs": [],
+        "max_degree": 5,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "130C98E621572E40",
+            "Facade Covers"
+          ],
+          [
+            "2692CB3536AF1A32",
+            "Tunnels"
+          ],
+          [
+            "29AD0981423B7168",
+            "A Field in a Box in a Field"
+          ],
+          [
+            "2F0E9CEDABF8DA76",
+            "The Night Shift"
+          ],
+          [
+            "2F4A8093F20E1403",
+            "A Room in a Box"
+          ],
+          [
+            "36AC2475FBB38F84",
+            "Keep the Room Awake"
+          ],
+          [
+            "4BDCB56CCC60A9E1",
+            "The Pocket Anchor"
+          ],
+          [
+            "50643481DA8C9E62",
+            "Room for More"
+          ],
+          [
+            "73D682B3BB2FCCEE",
+            "Compact Machine Walls"
+          ],
+          [
+            "7DAB33A04FA2BCE3",
+            "The Shrunken Workshop"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "botania",
+      "before": {
+        "key": "botania",
+        "title": "Botania",
+        "quests": 14,
+        "local": 15,
+        "visible": 15,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 2,
+        "diagonal": 0,
+        "arbitrary": 13,
+        "within10": 5,
+        "median_angle_deviation": 12.995,
+        "preferred_pct": 13.3,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          14
+        ],
+        "component_counts_visible": [
+          14
+        ],
+        "components_preserved": true,
+        "width": 21.0,
+        "height": 4.75,
+        "longest": 4.717,
+        "median": 2.136,
+        "total": 39.96,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 6,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "botania",
+        "title": "Botania",
+        "quests": 14,
+        "local": 15,
+        "visible": 15,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 12,
+        "diagonal": 1,
+        "arbitrary": 2,
+        "within10": 13,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 86.7,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          14
+        ],
+        "component_counts_visible": [
+          14
+        ],
+        "components_preserved": true,
+        "width": 15.0,
+        "height": 4.5,
+        "longest": 3.473,
+        "median": 1.75,
+        "total": 28.964,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 6,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "0396EC8DC606F009",
+            "Ore from Mana"
+          ],
+          [
+            "086B9B6785323501",
+            "Elemental Runes"
+          ],
+          [
+            "094BF50B397569E0",
+            "Endoflame"
+          ],
+          [
+            "0DE3AE4EC3AE29D9",
+            "Floral Fertilizer"
+          ],
+          [
+            "1D8F0FF0D4514BE9",
+            "Petal Apothecary"
+          ],
+          [
+            "21C8E8AE21BE9310",
+            "Brewed Speed"
+          ],
+          [
+            "221C0EA82BB617C3",
+            "Wand of the Forest"
+          ],
+          [
+            "2EEDF4E48BE441BF",
+            "Runic Altar"
+          ],
+          [
+            "31220AADFCF89D59",
+            "Living Stone and Wood"
+          ],
+          [
+            "37FE44D4EED11E54",
+            "Mana Infusion"
+          ],
+          [
+            "6130F0CE0D0BD231",
+            "Automate the Runes"
+          ],
+          [
+            "62A2532A310B1993",
+            "Mana Pool"
+          ],
+          [
+            "6AAC25865FD50C4F",
+            "A Quarry of One Flower"
+          ],
+          [
+            "7C2774BFB92079A6",
+            "Pure Daisy"
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "blood",
+      "before": {
+        "key": "blood",
+        "title": "Blood Magic",
+        "quests": 15,
+        "local": 18,
+        "visible": 18,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 8,
+        "diagonal": 0,
+        "arbitrary": 10,
+        "within10": 14,
+        "median_angle_deviation": 4.399,
+        "preferred_pct": 44.4,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          15
+        ],
+        "component_counts_visible": [
+          15
+        ],
+        "components_preserved": true,
+        "width": 11.25,
+        "height": 4.0,
+        "longest": 3.021,
+        "median": 1.953,
+        "total": 36.114,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 5,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "after": {
+        "key": "blood",
+        "title": "Blood Magic",
+        "quests": 15,
+        "local": 18,
+        "visible": 18,
+        "hidden": 0,
+        "hidden_targets": [],
+        "axis": 11,
+        "diagonal": 6,
+        "arbitrary": 1,
+        "within10": 17,
+        "median_angle_deviation": 0.0,
+        "preferred_pct": 94.4,
+        "full_planar": true,
+        "proved_min_hidden": 0,
+        "proved_min_targets": 0,
+        "proof_states": 1,
+        "minimum_example": [],
+        "component_counts_full": [
+          15
+        ],
+        "component_counts_visible": [
+          15
+        ],
+        "components_preserved": true,
+        "width": 9.25,
+        "height": 3.875,
+        "longest": 3.005,
+        "median": 1.625,
+        "total": 29.892,
+        "min_gap": 0.25,
+        "pairs_gap_under_quarter": 0,
+        "defect_counts": {
+          "overlap": 0,
+          "under": 0,
+          "crossing": 0,
+          "shared_ray": 0
+        },
+        "defects": {
+          "overlap": [],
+          "under": [],
+          "crossing": [],
+          "shared_ray": []
+        },
+        "cross_chapter_prereqs": 5,
+        "missing_prereqs": [],
+        "max_degree": 4,
+        "min_arbitrary_by_degree": 0
+      },
+      "component_memberships": [
+        [
+          [
+            "06392DBEA389D2AA",
+            "Demon Will"
+          ],
+          [
+            "06F60782D3B567BA",
+            "Inscription Tools"
+          ],
+          [
+            "0E67B987D39A1C7C",
+            "Heart Valve"
+          ],
+          [
+            "1210C8D32EFA60DE",
+            "Automate the Slates"
+          ],
+          [
+            "29E2387F2DD13C30",
+            "Blank Slate"
+          ],
+          [
+            "2D38B53B1AB0153C",
+            "Ritual Stones"
+          ],
+          [
+            "2F4BC60C40CE978B",
+            "Activation Crystal"
+          ],
+          [
+            "2F86E15872470748",
+            "A Better Altar"
+          ],
+          [
+            "39F49507F3B2A63D",
+            "Dusk Ritual Diviner"
+          ],
+          [
+            "4AB09AF0704A9802",
+            "Well of Suffering"
+          ],
+          [
+            "4D9D7B1574914D11",
+            "Weak Blood Orb"
+          ],
+          [
+            "4DF03256270DF3B1",
+            "Apprentice Blood Orb"
+          ],
+          [
+            "5727A6A958C79A3C",
+            "Hellfire Forge"
+          ],
+          [
+            "62144FA904A77786",
+            "Tier Three"
+          ],
+          [
+            "653EA47C0524C208",
+            "Blood Altar"
+          ]
+        ]
+      ]
+    }
+  ]
+}

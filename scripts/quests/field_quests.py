@@ -7,7 +7,7 @@ these are hv/field_catalyst, hv/field_core and hv/hv_field_generator.
 from quest_data import gate, item, quest
 
 FIELD_QUESTS = [
-    quest("field_catalyst", "Field Catalyst", 5.0, 4.25, item("odd:field_catalyst", 4),
+    quest("field_catalyst", "Field Catalyst", 6.5, 1.5, item("odd:field_catalyst", 4),
           after=["hv_hull", "botania/infusion", "blood/apprentice_orb"],
           text=["Combination crafting is the first craft that fuses a Botania and a Blood Magic material. Build a "
                 "crafting core, put pedestals around it, and lay a manasteel ingot on the core. A mana pearl and a "
@@ -17,7 +17,7 @@ FIELD_QUESTS = [
                 "To automate it, point a hopper into the core and one into each pedestal, and put a third "
                 "hopper under the core to carry the catalyst away. Each catalyst starts one field, "
                 "so one set of the three items makes four cores."]),
-    gate("field_core", "Field Core", 5.25, 5.5, item("odd:field_core", 4), after=["field_catalyst"],
+    gate("field_core", "Field Core", 9.25, 1.5, item("odd:field_core", 4), after=["field_catalyst"],
          subtitle="A field generator should come from a field",
          text=["Manasteel blocks make the casing of a 3x3x3 field, and its middle holds six HV hulls, four HV "
                "casings and a wiring harness. Throw a field catalyst into the field. It shrinks and drops four "
@@ -27,7 +27,7 @@ FIELD_QUESTS = [
                "A turtle runs this field like the cores of MV. Put the blocks and the catalysts in its chest and "
                "type field field_core. Add a number, as in field field_core 5, to stop after five fields. The "
                "turtle builds the layout itself and picks up the cores, with no player online."]),
-    quest("hv_field_generator", "HV Field Generator", 5.5, 6.75, item("gtceu:hv_field_generator"),
+    quest("hv_field_generator", "HV Field Generator", 9.25, 6.5, item("gtceu:hv_field_generator"),
           after=["field_core", "hv_assembler", "mv/mv_circuit_assembler", "mv/polyethylene", "plastic_board"],
 
           text=["Every field generator from HV up takes one field core, and an assembler makes it. The EV "

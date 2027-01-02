@@ -3,6 +3,7 @@ from quest_data import challenge, check, gate, item, quest, reward
 TITLE = "Pocket Dimensions"
 ICON = "compactmachines:machine_large"
 GROUP = "odd"
+COMPACT_LAYOUT = True
 
 QUESTS = [
     gate("anchor", "The Pocket Anchor", 0, 3, item("odd:pocket_anchor", 4),
