@@ -25,7 +25,7 @@
 			rewards: [{ count: 30, id: "7AE79AC9C55D85EB", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 6, id: "3413A48E2B70E5AE", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 14L, id: "45B301E5989E4FBC", item: "expatternprovider:assembler_matrix_wall", type: "item" } { id: "4964534BAD91EB2F", item: "expatternprovider:assembler_matrix_pattern", type: "item" } { id: "073698B8A3DA21F6", item: "expatternprovider:assembler_matrix_speed", type: "item" } { id: "223F5F52509E5748", item: "expatternprovider:assembler_matrix_crafter", type: "item" } { id: "2CC71136799C782B", type: "checkmark" } { count: 28L, id: "63EC73DF8A6D30C5", item: "expatternprovider:assembler_matrix_frame", type: "item" }]
 			title: "Assembler Matrix"
-			x: 6.0d
+			x: 2.0d
 			y: 0.0d
 		}
 		{
@@ -35,8 +35,8 @@
 			rewards: [{ count: 6, id: "1B395ED815B05F43", item: "odd:bronze_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "576F81DF3EB0AFF4", item: "ae2:condenser", type: "item" }]
 			title: "64k Matter Condenser"
-			x: 3.0d
-			y: 3.0d
+			x: 0.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["6AECC9F818F1B475"]
@@ -45,8 +45,8 @@
 			rewards: [{ count: 15, id: "719F618C325545E8", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "3563DC1822B5EB91", item: "ae2:singularity", type: "item" }]
 			title: "AE2 Singularity"
-			x: 9.0d
-			y: 3.0d
+			x: 2.0d
+			y: 2.0d
 		}
 	]
 	title: "9. EV Storage and Crafting"
