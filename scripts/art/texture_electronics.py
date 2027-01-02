@@ -70,3 +70,18 @@ def anchor():
         draw.line((x, y, 5 if x < 8 else 10, 5 if y < 8 else 10), fill=(130, 170, 230))
     draw.rectangle((7, 7, 8, 8), fill=(240, 230, 255))
     return image
+
+
+def iv_storage_substrate():
+    """A dark IV circuit plate with three luminous Ender storage contacts."""
+    image, draw = canvas()
+    bevel(draw, (2, 2, 13, 13), (66, 45, 93), 34)
+    for x in (4, 7, 10):
+        draw.line((x, 0, x, 2), fill=(206, 166, 87))
+        draw.line((x, 13, x, 15), fill=(206, 166, 87))
+    for x, y in ((7, 5), (4, 9), (10, 9)):
+        draw.rectangle((x, y, x + 2, y + 2), fill=(28, 38, 63), outline=(81, 162, 168))
+        draw.point((x + 1, y + 1), fill=(164, 251, 221))
+    draw.line((8, 8, 8, 10), fill=(170, 113, 211))
+    draw.point((8, 12), fill=(228, 182, 255))
+    return image

@@ -127,7 +127,8 @@ ServerEvents.recipes(event => {
       .duration(400)
       .EUt(EU_PER_TICK[tier])
   }
-  cell('ae2:cell_component_1k', 'mv', ['2x ae2:logic_processor', '#gtceu:circuits/lv', '4x #forge:plates/certus_quartz'])
+  cell('ae2:cell_component_1k', 'mv',
+    ['2x ae2:logic_processor', '#gtceu:circuits/lv', '4x #forge:plates/certus_quartz'])
   let smaller = 'ae2:cell_component_1k'
   const bigger = (item, tier, chip) => {
     cell(item, tier, [`3x ${smaller}`, chip, `#gtceu:circuits/${tier}`])
@@ -136,7 +137,7 @@ ServerEvents.recipes(event => {
   bigger('ae2:cell_component_4k', 'mv', 'ae2:calculation_processor')
   bigger('ae2:cell_component_16k', 'hv', 'ae2:calculation_processor')
   bigger('ae2:cell_component_64k', 'ev', 'ae2:calculation_processor')
-  bigger('ae2:cell_component_256k', 'iv', 'ae2:calculation_processor')
+  smaller = 'ae2:cell_component_256k' // IV is finished in ae2_iv.js.
   bigger('megacells:cell_component_1m', 'luv', 'megacells:accumulation_processor')
   bigger('megacells:cell_component_4m', 'zpm', 'megacells:accumulation_processor')
   bigger('megacells:cell_component_16m', 'uv', 'megacells:accumulation_processor')

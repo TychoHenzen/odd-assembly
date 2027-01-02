@@ -57,6 +57,13 @@ ACTIONS = [
     # Mobs that spawn at night on a dark platform in the Overworld.
     ("zombie drops", [], ["minecraft:rotten_flesh", "minecraft:iron_ingot", "minecraft:carrot", "minecraft:potato"]),
     ("skeleton drops", [], ["minecraft:bone", "minecraft:arrow"]),
+    # Ex Nihilo 5.0.0-build.9 WitchWaterBlock turns a normal skeleton into a
+    # Wither Skeleton. Vanilla player kills have a 2.5% skull drop chance.
+    ("witch water converts skeletons", ["!1000 fluid:exnihilosequentia:witch_water"],
+     ["minecraft:wither_skeleton_skull"]),
+    # Summon the native boss on the island; defeating it drops one star.
+    ("summoning and defeating a Wither", ["3 minecraft:wither_skeleton_skull", "4 minecraft:soul_sand"],
+     ["minecraft:nether_star"]),
     ("spider drops", [], ["minecraft:string", "minecraft:spider_eye"]),
     ("creeper drops", [], ["minecraft:gunpowder"]),
     ("enderman drops", [], ["minecraft:ender_pearl"]),

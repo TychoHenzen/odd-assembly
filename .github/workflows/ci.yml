@@ -43,6 +43,10 @@ jobs:
       - name: Test the Python tools
         run: python scripts/test_checks.py
 
+      - name: Test IV storage CI selection and runner syntax
+        shell: pwsh
+        run: scripts/test-iv-storage-ci-contract.ps1
+
       - name: Check the syntax of the KubeJS scripts
         run: git ls-files -z 'kubejs/*.js' 'scripts/test-kubejs/*.js' | xargs -0 -n1 node --check
 
@@ -54,8 +58,8 @@ jobs:
   server-boot:
     name: Server boot and recipe checks
     runs-on: ubuntu-latest
-    # Leave room for the separately bounded dedicated survival test after the ordinary checks.
-    timeout-minutes: 75
+    # Leave room for the separately bounded dedicated survival test and the conditional IV native test.
+    timeout-minutes: 100
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -208,6 +212,24 @@ jobs:
             .run/client/crash-reports
             .run/client/screenshots
           include-hidden-files: true
+
+
+      - name: Test native IV storage timing and automation
+        if: steps.games.outputs.iv_storage == 'true'
+        timeout-minutes: 25
+        shell: pwsh
+        env:
+          JAVA17_HOME: ${{ steps.java.outputs.path }}
+        run: scripts/test-iv-storage-ci.ps1
+
+      - name: Upload IV native storage evidence
+        if: always() && steps.games.outputs.iv_storage == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iv-storage-evidence-${{ github.sha }}
+          path: .run/iv-storage-evidence
+          include-hidden-files: true
+          if-no-files-found: warn
 
   actionlint:
     name: GitHub Actions lint
