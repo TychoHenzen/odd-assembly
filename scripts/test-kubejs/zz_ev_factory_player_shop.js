@@ -28,6 +28,16 @@ global.oddEvPlayerShop = (() => {
     }
     return total
   }
+  function sample(ctx, label) {
+    var factory = global.oddEvPlayerQuest.measure(ctx.player)
+    console.info('ODD_EV_PLAYER SHOP_STATE ' + label +
+      ' coins=' + invCount(ctx.player, 'odd:titanium_coin') +
+      ' goods=' + invCount(ctx.player, 'gtceu:raw_tungstate') +
+      ' purchase_completed=' + ctx.team.isCompleted(ctx.shop) +
+      ' history=' + ctx.team.getCompletionCount(ctx.shop) +
+      ' factory_eligible=' + factory.eligible + ' factory_progress=' + factory.progress)
+    return factory
+  }
   function prepare(ctx) {
     // The target factory, shop and consuming task are never fixture-written.
     if (!ctx.team.canStartTasks(ctx.shop)) {
@@ -54,6 +64,7 @@ global.oddEvPlayerShop = (() => {
       'Native purchase/debit failed')
     need(invCount(ctx.player, 'gtceu:raw_tungstate') === goods, 'Goods appeared before reward claim')
     console.info('ODD_EV_PLAYER SHOP_PAID coin=1 debit=1 goods_before_claim=0')
+    return sample(ctx, 'paid_unclaimed')
   }
   function claim(ctx) {
     // Same native gate and claim path as ClaimRewardMessage.handle.
@@ -65,13 +76,17 @@ global.oddEvPlayerShop = (() => {
     var eligible = global.oddEvPlayerQuest.measure(ctx.player).eligible
     console.info('ODD_EV_PLAYER SHOP_CLAIM goods=4 history=' + count + ' repeat_completed=' +
       ctx.team.isCompleted(ctx.shop) + ' factory_eligible=' + eligible)
+    sample(ctx, 'claimed_reset')
     need(count === 1 && !ctx.team.isCompleted(ctx.shop), 'Repeatable shop history/reset mismatch')
     need(eligible, 'Actual paid and claimed repeatable shop reset removed factory eligibility')
   }
   function purchase(player) {
     need(global.oddEvPlayerSite.name(player) === 'OddTester', 'Unexpected shop fixture identity')
-    var ctx = objects(player); prepare(ctx); pay(ctx); claim(ctx)
+    var ctx = objects(player); prepare(ctx); sample(ctx, 'before_purchase')
+    var paid = pay(ctx); claim(ctx)
+    need(!paid.eligible && paid.progress === 0, 'Unclaimed purchase unlocked factory')
   }
   function history(player) { var ctx = objects(player); return Number(ctx.team.getCompletionCount(ctx.shop)) }
-  return {purchase: purchase, history: history, inventoryCount: invCount}
+  return {purchase: purchase, history: history, inventoryCount: invCount,
+    observe: (player, label) => sample(objects(player), label)}
 })()

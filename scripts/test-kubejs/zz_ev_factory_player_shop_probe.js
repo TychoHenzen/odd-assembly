@@ -23,7 +23,10 @@ global.oddEvPlayerShopProbe = (() => {
     var measured = quests().measure(player)
     var team = String(player.server.persistentData.getString('odd_ev_test_shop_team'))
     need(global.oddEvPlayerSite.name(player) === 'OddTester' && measured.team === team, 'Wrong persisted shop team')
+    shop().observe(player, 'after_restart')
     need(shop().history(player) === 1 && measured.eligible && measured.progress === 0, 'Shop receipt not persisted')
+    need(shop().inventoryCount(player, 'gtceu:raw_tungstate') === 4 &&
+      shop().inventoryCount(player, 'odd:titanium_coin') === 0, 'Claimed goods/coin state not persisted')
     return {label: 'SHOP_RESTART_PERSISTED'}
   }
   return {owner: owner, visitor: visitor, restart: restart}
