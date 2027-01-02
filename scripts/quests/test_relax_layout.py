@@ -7,7 +7,8 @@ from chapters import blood
 from layout import chapter_problems, same_chapter_lines
 from relax_layout import angle_penalty, propose, shared_rays
 from relax_chapters import cross_chapter_dependencies
-from relax_report import full_graph_planarity, planar_drawing, report_metrics
+from relax_planarity import full_graph_planarity, planar_drawing
+from relax_report import report_metrics
 
 
 class RelaxLayoutTests(unittest.TestCase):

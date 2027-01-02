@@ -24,7 +24,7 @@ import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from layout import layout_problems  # noqa: E402
 from quest_ids import dependency, qid  # noqa: E402,F401
-from quest_serialization import chapter_snbt, groups_snbt  # noqa: E402
+from chapter_serialization import chapter_snbt, groups_snbt  # noqa: E402
 from relax_layout import apply_compact_layouts  # noqa: E402
 from quest_data import SHAPES  # noqa: E402
 

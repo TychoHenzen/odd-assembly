@@ -94,27 +94,3 @@ def quest_snbt(chapter, quest):
     if quest["hidden"]:
         fields["hide_until_deps_complete"] = "true"
     return ["\t\t{"] + [f"\t\t\t{name}: {value}" for name, value in sorted(fields.items())] + ["\t\t}"]
-
-
-def chapter_snbt(index, key, module):
-    lines = [
-        "{",
-        "\tdefault_hide_dependency_lines: false",
-        '\tdefault_quest_shape: ""',
-        f"\tfilename: {text_snbt(key)}",
-        f'\tgroup: "{qid("group", module.GROUP)}"',
-        f"\ticon: {text_snbt(module.ICON)}",
-        f'\tid: "{qid("chapter", key)}"',
-        f"\torder_index: {index}",
-        *(['\tprogression_mode: "linear"'] if getattr(module, "LINEAR", False) else []),
-        "\tquest_links: [ ]",
-        "\tquests: [",
-    ]
-    for quest in module.QUESTS:
-        lines += quest_snbt(key, quest)
-    return "\n".join(lines + ["\t]", f"\ttitle: {text_snbt(module.TITLE)}", "}", ""])
-
-
-def groups_snbt(groups):
-    entries = [f'\t\t{{ id: "{qid("group", key)}", title: {text_snbt(title)} }}\n' for key, title in groups]
-    return "{\n\tchapter_groups: [\n" + "".join(entries) + "\t]\n}\n"

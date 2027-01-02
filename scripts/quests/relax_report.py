@@ -3,37 +3,11 @@ from itertools import combinations
 from math import hypot
 from statistics import median
 
-from geometry import cross, drawn_size, on_line
+from geometry import drawn_size
 from relax_angles import angle_metrics
 from relax_components import components
-from relax_geometry import shared_rays
+from relax_planarity import full_graph_planarity, planar_drawing
 
-
-def planar_drawing(edges):
-    visible = [(first, second) for first, second, is_visible in edges if is_visible]
-    return not any(
-        cross(first, second)
-        for index, first in enumerate(visible)
-        for second in visible[index + 1:]
-    )
-
-
-def vertex_on_another_edge(quests, edges):
-    return any(
-        on_line((first, second), quest)
-        for first, second, _ in edges for quest in quests
-        if quest["key"] not in (first["key"], second["key"])
-    )
-
-
-def full_graph_planarity(quests, edges):
-    """A complete straight-line embedding proves planarity; a bad drawing does not disprove it."""
-    if any(not visible for _, _, visible in edges) or any(q.get("hide_lines", False) for q in quests):
-        return None
-    if not planar_drawing(edges) or any(shared_rays(edges)):
-        return None
-    distinct = len({(q["x"], q["y"]) for q in quests}) == len(quests)
-    return True if distinct and not vertex_on_another_edge(quests, edges) else None
 
 def nearest_neighbor_spacing(quests):
     if len(quests) < 2:
