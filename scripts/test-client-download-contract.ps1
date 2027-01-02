@@ -33,14 +33,32 @@ try {
             @{name='net.minecraftforge:forge:1.20.1-47.4.32:installer'},
             @{name='net.minecraftforge:forge:1.20.1-47.4.32:universal'}
         )}
-    if (@($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:installer').Count -ne 0 -or
+    if (@($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:installer').Count -ne 1 -or
         @($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:universal').Count -ne 1) {
-        throw 'Runtime dependency selection must omit the installer and retain Forge universal'
+        throw 'Runtime dependency selection must retain the Forge installer and universal artifacts'
     }
     $cached = Join-Path $RepoRoot '.run/server/libraries/example/lib.jar'
     New-Item -ItemType Directory -Force (Split-Path -Parent $cached) | Out-Null
     Set-Content -LiteralPath $cached -Value 'verified' -NoNewline
     $artifact = @{url='https://example.invalid/lib.jar';path='example/lib.jar';sha1=(Get-FileHash $cached -Algorithm SHA1).Hash}
+    $installerCache = Join-Path $RepoRoot '.tools/forge-1.20.1-47.4.32-installer.jar'
+    New-Item -ItemType Directory -Force (Split-Path -Parent $installerCache) | Out-Null
+    Set-Content -LiteralPath $installerCache -Value 'verified installer' -NoNewline
+    $installerArtifact = @{
+        path='net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-installer.jar'
+        name='net.minecraftforge:forge:1.20.1-47.4.32:installer'
+        sha1=(Get-FileHash $installerCache -Algorithm SHA1).Hash
+        url='https://maven.minecraftforge.net/installer.jar'
+    }
+    if ((Get-ClientCachePath $installerArtifact) -cne $installerCache) {
+        throw 'Forge installer must reuse the exact server installer cache'
+    }
+    $installerOut = Join-Path $RepoRoot 'client/forge-installer.jar'
+    Save-Download $installerArtifact $installerOut 'cached Forge installer'
+    if ($script:attempts -ne 0 -or
+        (Get-FileHash -LiteralPath $installerOut -Algorithm SHA1).Hash -ne $installerArtifact.sha1) {
+        throw 'Verified Forge installer cache was not reused'
+    }
     $out = Join-Path $RepoRoot 'client/lib.jar'
     Save-Download $artifact $out 'matching cache'
     if ($script:attempts -ne 0 -or (Get-FileHash $out -Algorithm SHA1).Hash -ne $artifact.sha1) { throw 'Verified cache failed' }

@@ -19,12 +19,21 @@ function Get-ClientCachePath($Artifact) {
     if ([IO.Path]::IsPathRooted($Artifact.path) -or -not $candidate.StartsWith($prefix, [StringComparison]::Ordinal)) {
         throw 'Client artifact cache path escapes the server library directory'
     }
+    if ($Artifact.name -match '^net\.minecraftforge:forge:([^:]+):installer$') {
+        $installer = [IO.Path]::GetFullPath((Join-Path $RepoRoot ".tools/forge-$($Matches[1])-installer.jar"))
+        $repoPrefix = [IO.Path]::GetFullPath($RepoRoot).TrimEnd([IO.Path]::DirectorySeparatorChar) +
+            [IO.Path]::DirectorySeparatorChar
+        if (-not $installer.StartsWith($repoPrefix, [StringComparison]::Ordinal)) {
+            throw 'Forge installer cache path escapes the repository'
+        }
+        if (Test-Path -LiteralPath $installer -PathType Leaf) { return $installer }
+    }
     return $candidate
 }
 
 function Get-ClientRuntimeDependencies($Lwjgl, $Minecraft, $Forge) {
     @($Lwjgl.libraries) + @($Minecraft.libraries) + @($Forge.libraries) +
-        @($Forge.mavenFiles | Where-Object { $_.name -notmatch ':installer$' }) +
+        @($Forge.mavenFiles) +
         @($Minecraft.mainJar)
 }
 
