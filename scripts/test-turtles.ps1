@@ -119,18 +119,18 @@ if ($Group -eq 'world') {
     if (-not ($evidence -match 'ODD_EV_CONTROLLERS DONE')) { $failures += 'EV controllers did not both form' }
     $factory = $log | Where-Object { $_ -match 'ODD_EV_FACTORY' }
     $factory | ForEach-Object { Write-Host $_ }
-    foreach ($marker in @('KEYS dust hydrogen hot_titanium hydrofluoric_acid', 'BOUND 27A216D3E970F6C3')) {
+    foreach ($marker in @('KEYS dust oxygen oxide antimony sulfur', 'BOUND 27A216D3E970F6C3')) {
         if (-not ($factory -match [regex]::Escape("ODD_EV_FACTORY $marker"))) {
             $failures += "EV task marker missing: $marker"
         }
     }
-    foreach ($marker in @('FORMED', 'DISCONNECTED_NEGATIVE', 'MANUAL_DEPOSIT_NEGATIVE',
-            'MISSING_HYDROGEN_NEGATIVE', 'STOCK_FROM_ME dust=4 hydrogen=3000',
-            'NATIVE_INPUT_CONSUMED dust=4 hydrogen=3000', 'NATIVE_OUTPUT_PENDING item=1 fluid=3000',
-            'NO_RECEIPT_NEGATIVE', 'BANKED_IN_ACTUAL_CELLS item=1 fluid=3000', 'ONE_BATCH',
-            'ORDINARY_STOCK_FROM_ME dust=4 hydrogen=3000', 'ORDINARY_NATIVE_INPUT_CONSUMED dust=4 hydrogen=3000',
-            'ORDINARY_NATIVE_FINISH tick=', 'ORDINARY_ITEM_RECEIPT delta=1 tick=', 'ORDINARY_FLUID_RECEIPT delta=3000 tick=',
-            'ORDINARY_WITNESS item=1 fluid=3000', 'ORDINARY_ONE_BATCH', 'DONE')) {
+    foreach ($marker in @('FORMED', 'DISCONNECTED_NEGATIVE', 'MANUAL_DEPOSIT_NEGATIVE_ALL3',
+            'MISSING_OXYGEN_NEGATIVE', 'STOCK_FROM_ME dust=1 oxygen=3000',
+            'NATIVE_INPUT_CONSUMED dust=1 oxygen=3000', 'NATIVE_OUTPUT_PENDING oxide=1 antimony=3 sulfur=2000',
+            'NO_RECEIPT_NEGATIVE', 'BANKED_IN_ACTUAL_CELLS oxide=1 antimony=3 sulfur=2000', 'ONE_BATCH',
+            'ORDINARY_STOCK_FROM_ME dust=1 oxygen=3000', 'ORDINARY_NATIVE_INPUT_CONSUMED dust=1 oxygen=3000',
+            'ORDINARY_NATIVE_FINISH tick=', 'ORDINARY_OXIDE_RECEIPT delta=1 tick=', 'ORDINARY_ANTIMONY_RECEIPT delta=3 tick=', 'ORDINARY_SULFUR_RECEIPT delta=2000 tick=',
+            'ORDINARY_WITNESS oxide=1 antimony=3 sulfur=2000', 'ORDINARY_ONE_BATCH', 'DONE')) {
         if (-not ($factory -match [regex]::Escape("ODD_EV_FACTORY_TEST $marker"))) {
             $failures += "EV factory native marker missing: $marker"
         }

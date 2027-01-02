@@ -14,7 +14,7 @@
     tracked.set(found.team, found.machine)
   }
 
-  function key(team) { return "odd_ev_factory_banked_" + team }
+  function key(team) { return global.oddEvFactoryBatch.witnessPrefix + team }
 
   function credit(data) {
     var team = String(data.teamData().getTeamId())
@@ -56,7 +56,7 @@
     if (!attempt || !attempt.completed) return
     banked.putBoolean(key(team), true)
     tracked.delete(team)
-    console.info('ODD_EV_FACTORY BANKED item=1 fluid=3000')
+    console.info('ODD_EV_FACTORY BANKED ' + global.oddEvFactoryBatch.outputMarker)
   }
 
   // Read-only measurements and isolated transition for the disposable World fixture.

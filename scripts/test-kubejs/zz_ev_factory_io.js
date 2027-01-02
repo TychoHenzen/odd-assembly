@@ -6,8 +6,6 @@ global.oddEvFactoryFixtureIO = (() => {
   const Items = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
   const Resource = Java.loadClass('net.minecraft.resources.ResourceLocation')
   const SlotList = Java.loadClass('com.gregtechceu.gtceu.integration.ae2.slot.IConfigurableSlotList')
-  const Energy = Java.loadClass('com.gregtechceu.gtceu.api.capability.IEnergyContainer')
-  const Direction = Java.loadClass('net.minecraft.core.Direction')
   const Mode = Java.loadClass('appeng.api.config.Actionable')
   const Source = Java.loadClass('appeng.api.networking.security.IActionSource')
   function require(ok, message) { global.oddEvFactorySite.require(ok, message) }
@@ -25,12 +23,13 @@ global.oddEvFactoryFixtureIO = (() => {
     return actual
   }
   function keys() {
-    return {
-      dust: key(Items.ITEMS, AEItemKey, 'gtceu:titanium_trifluoride_dust'),
-      hydrogen: key(Items.FLUIDS, AEFluidKey, 'gtceu:hydrogen'),
-      titanium: key(Items.ITEMS, AEItemKey, 'gtceu:hot_titanium_ingot'),
-      acid: key(Items.FLUIDS, AEFluidKey, 'gtceu:hydrofluoric_acid'),
-    }
+    var result = {}, batch = global.oddEvFactoryBatch
+    var entries = Object.assign({}, batch.inputs, batch.outputs)
+    Object.keys(entries).forEach(name => {
+      var spec = entries[name], registry = spec.fluid ? Items.FLUIDS : Items.ITEMS
+      result[name] = key(registry, spec.fluid ? AEFluidKey : AEItemKey, spec.keyId)
+    })
+    return result
   }
   function configure(port, stack) {
     var traits = port.getTraits().iterator()
@@ -48,20 +47,7 @@ global.oddEvFactoryFixtureIO = (() => {
     configure(connection.ports['gtceu:me_input_bus'],
       amounts[0] ? new Stack(keys.dust, amounts[0]) : null)
     configure(connection.ports['gtceu:me_input_hatch'],
-      amounts[1] ? new Stack(keys.hydrogen, amounts[1]) : null)
-  }
-  function supplyPower(server) {
-    var machine = global.oddEvFactorySite.energyHatch(server)
-    require(machine !== null, 'Missing energy hatch')
-    var traits = machine.getTraits().iterator()
-    var container = null
-    while (traits.hasNext()) {
-      var trait = traits.next()
-      if (trait instanceof Energy) container = trait
-    }
-    require(container !== null && container.inputsEnergy(Direction.EAST), 'Native HV energy input absent')
-    // Test-only power source injects one normal HV packet through the hatch.
-    container.acceptEnergyFromNetwork(Direction.EAST, 512, 1)
+      amounts[1] ? new Stack(keys.oxygen, amounts[1]) : null)
   }
   function storage(connection) { return connection.grid.getStorageService().getInventory() }
   function insert(connection, key, amount) {
@@ -94,7 +80,13 @@ global.oddEvFactoryFixtureIO = (() => {
     require(cell !== null, 'Backing cell inventory missing')
     return Number(cell.getAvailableStacks().get(key))
   }
-  return {keys: keys, stockTargets: stockTargets, supplyPower: supplyPower,
+  return {
+    batch: () => global.oddEvFactoryFixtureBatch.batch(),
+    inputAmounts: () => global.oddEvFactoryFixtureBatch.inputAmounts(),
+    outputs: (multiplier, buffers) => global.oddEvFactoryFixtureBatch.outputs(multiplier, buffers),
+    eachOutput: action => global.oddEvFactoryFixtureBatch.eachOutput(action),
+    checkOutputCells: (ctx, multiplier) => global.oddEvFactoryFixtureBatch.checkOutputCells(ctx, multiplier),
+    keys: keys, stockTargets: stockTargets, supplyPower: server => global.oddEvFactoryFixturePower(server),
     insert: insert, extract: extract, install: install, remove: remove, cellCount: cellCount,
     newCells: () => [item('ae2:item_storage_cell_1k'), item('ae2:fluid_storage_cell_1k')]}
 })()

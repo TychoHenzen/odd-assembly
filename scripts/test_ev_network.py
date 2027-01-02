@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from checks.ev_network import ev_network_recipe_problems
+from test_checks_gate_fixtures import tetrahedrite_gate_test_recipe
 sys.path.insert(0, str(Path(__file__).parent / "quests"))
 
 
@@ -15,14 +16,6 @@ def exported_recipe(recipe_id, inputs, outputs):
 
 def item_slot(item):
     return {"content": {"ingredient": {"item": item}}}
-
-
-def item_tag_slot(tag):
-    return {"content": {"ingredient": {"tag": tag}}}
-
-
-def fluid_slot(fluid_or_tag, key="fluid"):
-    return {"content": {"value": [{key: fluid_or_tag}]}}
 
 
 def network_recipes():
@@ -38,12 +31,7 @@ def network_recipes():
                         {"item": [item_slot(f"gtceu:{kind}")]})
         for kind, (port, recipe_name) in ports.items()
     ]
-    recipes.append(exported_recipe(
-        "gtceu:electric_blast_furnace/titanium_trifluoride_separation",
-        {"item": [item_tag_slot("forge:dusts/titanium_trifluoride")],
-         "fluid": [fluid_slot("forge:hydrogen", "tag")]},
-        {"item": [item_slot("gtceu:hot_titanium_ingot")],
-         "fluid": [fluid_slot("gtceu:hydrofluoric_acid")]}))
+    recipes.append(tetrahedrite_gate_test_recipe())
     return recipes
 
 
@@ -91,10 +79,17 @@ class EvNetworkTest(unittest.TestCase):
         self.assertEqual(milestone["tasks"], [{"type": "custom"}])
         self.assertEqual(len(dependencies), 20)
 
-    def test_network_ports_and_titanium_recipe_support_both_item_and_fluid_directions(self):
-        exports = types.SimpleNamespace(recipes=network_recipes())
+    def test_network_ports_and_tetrahedrite_batch_support_exact_item_and_fluid_directions(self):
+        exports = types.SimpleNamespace(recipes=network_recipes(),
+                                        item_tags={"forge:dusts/tetrahedrite": ["gtceu:tetrahedrite_dust"]},
+                                        fluid_tags={"forge:oxygen": ["gtceu:oxygen"]})
         self.assertEqual(ev_network_recipe_problems(exports), [])
-        exports.recipes[-1]["json"]["outputs"]["fluid"] = []
-        self.assertEqual(ev_network_recipe_problems(exports), [
-            "the titanium batch does not return hydrofluoric acid",
-        ])
+        data = exports.recipes[-1]["json"]
+        data["outputs"]["fluid"] = []
+        self.assertEqual(ev_network_recipe_problems(exports), ["the tetrahedrite batch has unexpected outputs"])
+        data["outputs"] = tetrahedrite_gate_test_recipe()["json"]["outputs"]
+        data["outputs"]["item"][1]["chance"] = 0.1
+        self.assertEqual(ev_network_recipe_problems(exports), ["the tetrahedrite batch has unexpected outputs"])
+        data["outputs"] = tetrahedrite_gate_test_recipe()["json"]["outputs"]
+        data["tickInputs"]["eu"][0]["content"] = 30720
+        self.assertEqual(ev_network_recipe_problems(exports), ["the tetrahedrite batch has unexpected tickInputs"])

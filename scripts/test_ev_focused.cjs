@@ -52,28 +52,33 @@ test('native matrix setup uses the registered 1k CPU ID and reports rejected pos
   assert.throws(blocked.setup, /Matrix block rejected: 3 230 11 ae2:1k_crafting_storage/)
 })
 function fixture() {
-  const model = {progress: 0, eligible: true, phase: 'form', held: 0, began: false, purchased: false}
-  const player = {server: {runCommandSilent: command => { model.held = command.startsWith('give') ? 1 : 0 }}}
+  const model = {progress: 0, eligible: true, phase: 'form', held: {}, began: false, purchased: false}
+  const player = {server: {runCommandSilent: command => {
+    const [verb, , id, count] = command.split(' ')
+    model.held[id] = verb === 'give' ? Number(count) : 0
+  }}}
   const globals = {oddEvFactorySite: {require: (ok, message) => {if (!ok) throw Error(message)}},
     oddEvPlayerQuest: {measure: () => ({progress: model.progress, eligible: model.eligible,
       complete: model.progress === 1})},
     oddEvFactoryNativeProbe: {phase: () => model.phase, beginOwned: () => {model.began = true}},
-    oddEvPlayerShop: {inventoryCount: () => model.held,
+    oddEvPlayerShop: {inventoryCount: (player, id) => model.held[id] || 0,
       purchase: () => {model.purchased = true; model.eligible = true}}}
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_contract.js'),
+    'utf8'), {global: globals})
   load('zz_ev_factory_player_proof.js', globals)
   return {model, player, proof: globals.oddEvPlayerProof, globals}
 }
 test('real-player fixture reads held output for 80 ticks before starting native World probe', () => {
   const f = fixture(); f.proof.heldStart(f.player)
-  assert.equal(f.model.held, 1); assert.equal(f.proof.heldTick(f.player, 79), false)
+  assert.deepEqual(Object.values(f.model.held), [1, 3]); assert.equal(f.proof.heldTick(f.player, 79), false)
   assert.equal(f.model.began, false); assert.equal(f.proof.heldTick(f.player, 80), true)
-  assert.equal(f.model.held, 0); assert.equal(f.model.began, true)
+  assert.deepEqual(Object.values(f.model.held), [0, 0]); assert.equal(f.model.began, true)
   const bad = fixture(); bad.proof.heldStart(bad.player); bad.model.progress = 1
   assert.throws(() => bad.proof.heldTick(bad.player, 40), /Mere output possession/)
 })
 test('actual early and locked phases fail closed if native target is prematurely credited', () => {
   const f = fixture(); f.model.progress = 1
-  for (const phase of ['manual','partial','blocked']) {
+  for (const phase of ['manual','manual_hold','partial','blocked']) {
     f.model.phase = phase
     assert.throws(() => f.proof.beforeBank(f.player, 'complete'), /before actual eligible receipt/)
   }

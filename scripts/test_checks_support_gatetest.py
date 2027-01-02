@@ -3,7 +3,7 @@ from test_checks_shared import ENDLESS, HERE, Solver, book, book_entry, check_pa
 from test_checks_shared import io, mock, needs, os, quest, questbook, re, read_quests, rule, server_scripts
 from test_checks_shared import shop, types
 from checks import pack as pack_checks, pack_display
-from test_checks_gate_fixtures import gate_test_pack
+from test_checks_gate_fixtures import gate_test_pack, tetrahedrite_gate_test_rules
 
 
 class GateTestFixture:
@@ -37,6 +37,7 @@ class GateTestFixture:
         """Runs check_pack.check on a book of these quest files, and returns (exit code, printed text).
         forms are the problems that the stations and the forms of crafting would report."""
         rules = [rule("mesh", ["a:log"], "a:mesh"), rule("pieces", ["a:mesh"], "a:pieces")]
+        rules.extend(tetrahedrite_gate_test_rules())
         pack = gate_test_pack()
         reach = types.SimpleNamespace(problems=[], rules=rules, no_adapter=collections.Counter())
         references = mock.Mock(problems=[], unchecked=0, failed_removals=list)

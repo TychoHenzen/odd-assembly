@@ -21,7 +21,9 @@ class EvReceiptTest(unittest.TestCase):
         self.assertIn("claim", " ".join(receipt["text"]))
 
     def test_native_receipt_and_focused_fixture_contracts(self):
-        for name in ("test_ev_factory_binding.cjs", "test_ev_focused.cjs"):
+        for name in ("test_ev_factory_binding.cjs", "test_ev_focused.cjs", "test_ev_factory_provenance.cjs",
+                     "test_ev_factory_keys.cjs", "test_ev_factory_order.cjs", "test_ev_factory_site.cjs",
+                     "test_ev_factory_manual_hold.cjs"):
             subprocess.run(["node", "--test", str(Path(__file__).with_name(name))], check=True)
 
     def test_new_ev_chapters_are_compact_visible_and_aligned(self):

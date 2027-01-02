@@ -8,16 +8,16 @@ PORT_RECIPES = {
     "gtceu:me_input_hatch": ("gtceu:ev_input_hatch", "gtceu:assembler/me_import_hatch"),
     "gtceu:me_output_hatch": ("gtceu:ev_output_hatch", "gtceu:assembler/me_export_hatch"),
 }
-TITANIUM_RECIPE = "gtceu:electric_blast_furnace/titanium_trifluoride_separation"
+BATCH_RECIPE = "gtceu:electric_blast_furnace/tetrahedrite_metallurgy"
 
 
 def ev_network_recipe_problems(exports):
-    """Checks the four ME port crafts and the item/fluid titanium batch taught by the EV book."""
+    """Checks ME ports and the exact deterministic native batch taught by the EV book."""
     problems = port_recipe_problems(exports)
-    recipes = recipes_with_id(exports, TITANIUM_RECIPE)
-    if not recipes:
-        return problems + ["no titanium trifluoride recipe is available for the EV network batch"]
-    return problems + titanium_recipe_problems(recipes[0])
+    recipes = recipes_with_id(exports, BATCH_RECIPE)
+    if len(recipes) != 1:
+        return problems + ["the EV network requires exactly one native tetrahedrite metallurgy recipe"]
+    return problems + tetrahedrite_recipe_problems(recipes[0]) + batch_tag_problems(exports)
 
 
 def port_recipe_problems(exports):
@@ -44,38 +44,44 @@ def port_recipe_mismatches(recipe, output, ev_port):
     return problems
 
 
-def titanium_recipe_problems(recipe):
+def batch_item(key, count, kind="item"):
+    return {"content": {"type": "gtceu:sized", "count": count, "ingredient": {kind: key}}}
+
+
+def batch_fluid(key, amount, kind="fluid"):
+    return {"content": {"amount": amount, "value": [{kind: key}]}}
+
+
+def tetrahedrite_recipe_problems(recipe):
     data = recipe_data(recipe)
-    item_inputs = recipe_item_names(data.get("inputs", {}).get("item", {}))
-    fluid_inputs = recipe_fluid_names(data.get("inputs", {}).get("fluid", {}))
-    item_outputs = recipe_item_names(data.get("outputs", {}).get("item", {}))
-    fluid_outputs = recipe_fluid_names(data.get("outputs", {}).get("fluid", {}))
+    expected = {
+        "type": "gtceu:electric_blast_furnace",
+        "category": "gtceu:electric_blast_furnace",
+        "duration": 120,
+        "data": {"ebf_temp": 1200},
+        "tickInputs": {"eu": [{"content": 120}]},
+        "inputs": {
+            "item": [batch_item("forge:dusts/tetrahedrite", 1, "tag")],
+            "fluid": [batch_fluid("forge:oxygen", 3000, "tag")],
+        },
+        "outputs": {
+            "item": [batch_item("gtceu:cupric_oxide_dust", 1),
+                     batch_item("gtceu:tiny_antimony_trioxide_dust", 3)],
+            "fluid": [batch_fluid("gtceu:sulfur_dioxide", 2000)],
+        },
+    }
+    return [f"the tetrahedrite batch has unexpected {key}" for key in sorted(expected.keys() | data.keys())
+            if key not in expected or key not in data or data[key] != expected[key]]
+
+
+def batch_tag_problems(exports):
     checks = (
-        ("forge:dusts/titanium_trifluoride" in item_inputs,
-         "the titanium batch does not take titanium trifluoride dust"),
-        ("forge:hydrogen" in fluid_inputs, "the titanium batch does not take hydrogen"),
-        ("gtceu:hot_titanium_ingot" in item_outputs,
-         "the titanium batch does not return a hot titanium ingot"),
-        ("gtceu:hydrofluoric_acid" in fluid_outputs,
-         "the titanium batch does not return hydrofluoric acid"),
+        (exports.item_tags, "forge:dusts/tetrahedrite", "gtceu:tetrahedrite_dust"),
+        (exports.fluid_tags, "forge:oxygen", "gtceu:oxygen"),
     )
-    return [message for valid, message in checks if not valid]
+    return [f"the tetrahedrite batch tag {tag} must name only {key}"
+            for tags, tag, key in checks if set(tags.get(tag, ())) != {key}]
 
 
 def recipes_with_id(exports, recipe_id):
     return [recipe for recipe in exports.recipes if recipe["id"] == recipe_id]
-
-
-def recipe_fluid_names(value):
-    """Returns the fluid IDs and tags named in an exported fluid slot."""
-    if isinstance(value, list):
-        return set().union(*(recipe_fluid_names(child) for child in value))
-    if not isinstance(value, dict):
-        return set()
-    names = direct_fluid_names(value)
-    children = value.values()
-    return names.union(*(recipe_fluid_names(child) for child in children))
-
-
-def direct_fluid_names(value):
-    return {value[key] for key in ("fluid", "tag") if isinstance(value.get(key), str)}

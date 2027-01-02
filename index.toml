@@ -50,11 +50,11 @@ hash = "4ff15bafee7382a8ba236a67cf034f7ba5ae7009f7f8c514c9cb725caa0a951e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_factory.snbt"
-hash = "864f4d37e821ceff6f62bd7900b2ca5424a06bd1f65aa343a15d299b14151f5e"
+hash = "8d390aa5eaf14a3f4858ac22c337e99cedac61886d4af2e69b60eb2147842a46"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ev_network.snbt"
-hash = "1d2168db4e3816216674e5a4e6dba21aec9f104209aa888a40c999b9cb977e5c"
+hash = "fa6dda5936e815a2ec962276f7c0f17efadabd6b7735d2aea0dbaacbb8fe3c51"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_create.snbt"
@@ -582,19 +582,27 @@ hash = "9333d2d3953585fe46de7c8a113e492ae4248fb5b58473a70420a6d846971c58"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory.js"
-hash = "be4817f5f20b78c338250d907fe1dba4a6aa6e76c35b3dd75fbcd85e6504d067"
+hash = "6392607a9ff7b7093f029b00e69fa3804e0c85c788c7383573b915ca5eb04250"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_attempt.js"
-hash = "4fab5048a195f75117e2fc8e16996237486c3b08428c254537216ca1be09dec1"
+hash = "3f6c1e7d4c3829ca7f5e206d1bd417ea5f2a3d7715c806f9d092dd0e7a4f99d8"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_binding.js"
 hash = "f9652d7e17b8c18672733db76ffa42bc0f0a58a09aa93d3492bf4c056540cbf9"
 
 [[files]]
+file = "kubejs/server_scripts/ev_factory_contract.js"
+hash = "a2b679ab31d310be2b256e9d7a24b7e54c8a0f813c518dd4478ddff5bd8ce6e6"
+
+[[files]]
 file = "kubejs/server_scripts/ev_factory_measure.js"
-hash = "6324e6ef892cad6179110252a8a98a874b86b62016b3aee80774c365b96b0c00"
+hash = "2cbafd3171be85ce6dcf5a9828c499c14fb560f32b6a95a2a9f9e73389a846c9"
+
+[[files]]
+file = "kubejs/server_scripts/ev_factory_measure_buffer.js"
+hash = "9eda9176c8cefd1e0808d6d3e854b58f3452aa791c99ea49bef9fa780466031b"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_owner.js"
@@ -606,7 +614,7 @@ hash = "da88ca67f816e836fa5d8b66789ee39bb6fe824a41bf2c3074649e7a4b1dd070"
 
 [[files]]
 file = "kubejs/server_scripts/ev_factory_proof.js"
-hash = "50f1a0e795078b161df968bb2970c1d8f128986018a1b128757737e597821e13"
+hash = "d121191b0d9c5339219bc011aa05f1042d86e327d8e4806771e6b7918ff1d7be"
 
 [[files]]
 file = "kubejs/server_scripts/ev_motor.js"

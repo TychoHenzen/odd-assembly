@@ -29,7 +29,7 @@
     var logic = machine.getRecipeLogic()
     var recipe = logic.getLastOriginRecipe()
     var id = recipe ? String(recipe.id) : ''
-    return logic.isWorking() && id === 'gtceu:electric_blast_furnace/titanium_trifluoride_separation'
+    return logic.isWorking() && id === global.oddEvFactoryBatch.recipe
   }
 
   function finish() { state = null; result = "done" }

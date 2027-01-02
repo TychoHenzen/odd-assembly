@@ -1,20 +1,17 @@
 // Attempt is scoped to the same controller and port/grid identities.
 global.oddEvFactoryAttempt = (() => {
-  // check_pack: recipes
-  var RECIPE = 'gtceu:electric_blast_furnace/titanium_trifluoride_separation'
-  // check_pack: end
+  function batch() { return global.oddEvFactoryBatch }
 
   function cleanInputs(values) {
-    return values.dust >= 4 && values.hydrogen >= 3000 &&
-      values.stockDust === 0 && values.stockHydrogen === 0
+    return values.dust >= batch().inputs.dust.amount && values.oxygen >= batch().inputs.oxygen.amount &&
+      values.stockDust === 0 && values.stockOxygen === 0
   }
 
   function newAttempt(controller, connected, values) {
     if (controller.getRecipeLogic().isWorking() || !cleanInputs(values)) return null
-    if (values.bufferTitanium !== 0 || values.bufferAcid !== 0) return null
+    if (!global.oddEvFactoryProof.emptyBuffers(values)) return null
     return {network: connected, controller: controller, baseline: values, inputStocked: false,
-      inputConsumed: false, itemPending: false, fluidPending: false,
-      itemBanked: false, fluidBanked: false, age: 0}
+      inputConsumed: false, receipts: {}, age: 0}
   }
 
   function sameAttempt(attempt, controller, connected) {
@@ -25,7 +22,7 @@ global.oddEvFactoryAttempt = (() => {
   function expectedRecipe(logic) {
     var recipe = logic.getLastOriginRecipe()
     var id = recipe ? String(recipe.id) : ''
-    return logic.isWorking() && id === RECIPE
+    return logic.isWorking() && id === batch().recipe
   }
 
   function expired(attempt, logic, running) {

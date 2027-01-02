@@ -1,65 +1,65 @@
 // Source-correlated transition only. No FTB state, machine, or storage writes.
 global.oddEvFactoryProof = (() => {
+  function batch() { return global.oddEvFactoryBatch }
+  function every(entries, predicate) {
+    return Object.keys(entries).every(name => predicate(name, entries[name]))
+  }
+  function emptyBuffers(values) {
+    return every(batch().outputs, (name, entry) => values[entry.buffer] === 0)
+  }
+  function exactDebit(before, values) {
+    return every(batch().inputs, (name, entry) => before[name] - values[name] === entry.amount)
+  }
   function stockArrived(before, values) {
-    return before.dust - values.dust === 4 && before.hydrogen - values.hydrogen === 3000 &&
-      values.stockDust === 4 && values.stockHydrogen === 3000
+    return exactDebit(before, values) && every(batch().inputs, (name, entry) => values[entry.stock] === entry.amount)
   }
-
   function consumed(values, running) {
-    return running && values.stockDust === 0 && values.stockHydrogen === 0
+    return running && every(batch().inputs, (name, entry) => values[entry.stock] === 0)
   }
-
   function input(attempt, values, running) {
     if (!attempt.inputStocked && stockArrived(attempt.baseline, values)) attempt.inputStocked = true
     if (attempt.inputStocked && consumed(values, running)) attempt.inputConsumed = true
   }
-
-  function itemOutput(attempt, values) {
-    var baseline = attempt.baseline
-    if (values.bufferTitanium === 1 && values.titanium === baseline.titanium) attempt.itemPending = true
-    if (itemDrained(attempt, values)) bankItem(attempt, values.titanium - baseline.titanium)
+  function pending(receipt, sample) {
+    var buffer = sample.buffer, delta = sample.delta, expected = sample.expected
+    if (buffer === 0 && delta === 0) return true
+    if (buffer !== expected || delta !== 0) return false
+    receipt.pending = true
+    return true
   }
-
-  function itemDrained(attempt, values) {
-    return attempt.itemPending && !attempt.itemBanked && values.bufferTitanium === 0
+  function draining(receipt, sample) {
+    var buffer = sample.buffer, delta = sample.delta, expected = sample.expected
+    if (delta < receipt.delta || delta > expected || buffer !== expected - delta) return false
+    receipt.delta = delta
+    receipt.banked = delta === expected
+    return true
   }
-
-  function bankItem(attempt, delta) {
-    attempt.itemBanked = delta === 1
-    if (!attempt.itemBanked) attempt.invalid = true
+  function observeReceipt(attempt, name, values) {
+    var entry = batch().outputs[name]
+    var receipt = attempt.receipts[name] || {pending: false, banked: false, delta: 0}
+    attempt.receipts[name] = receipt
+    var sample = {delta: values[name] - attempt.baseline[name], buffer: values[entry.buffer], expected: entry.amount}
+    return receipt.pending ? draining(receipt, sample) : pending(receipt, sample)
   }
-
-  function fluidOutput(attempt, values) {
-    var baseline = attempt.baseline
-    if (values.bufferAcid === 3000 && values.acid === baseline.acid) attempt.fluidPending = true
-    if (fluidDrained(attempt, values)) bankFluid(attempt, values.acid - baseline.acid)
+  function output(attempt, values) {
+    if (!attempt.receipts) attempt.receipts = {}
+    if (!every(batch().outputs, name => observeReceipt(attempt, name, values))) attempt.invalid = true
   }
-
-  function fluidDrained(attempt, values) {
-    return attempt.fluidPending && !attempt.fluidBanked && values.bufferAcid === 0
+  function quietBeforeConsumption(attempt, values) {
+    if (!emptyBuffers(values) || !every(batch().outputs, name => values[name] === attempt.baseline[name])) {
+      attempt.invalid = true
+    }
   }
-
-  function bankFluid(attempt, delta) {
-    attempt.fluidBanked = delta === 3000
-    if (!attempt.fluidBanked) attempt.invalid = true
-  }
-
-  function finalCounts(baseline, values) {
-    return values.bufferTitanium === 0 && values.bufferAcid === 0 &&
-      values.titanium - baseline.titanium === 1 && values.acid - baseline.acid === 3000
-  }
-
   function advance(attempt, values, running) {
     input(attempt, values, running)
-    if (!attempt.inputConsumed || attempt.invalid) return false
-    itemOutput(attempt, values)
-    fluidOutput(attempt, values)
-    return complete(attempt) && finalCounts(attempt.baseline, values)
+    if (attempt.invalid) return false
+    if (!attempt.inputConsumed) { quietBeforeConsumption(attempt, values); return false }
+    if (!exactDebit(attempt.baseline, values)) { attempt.invalid = true; return false }
+    output(attempt, values)
+    return !running && banked(attempt)
   }
-
-  function complete(attempt) {
-    return !attempt.invalid && attempt.itemBanked && attempt.fluidBanked
+  function banked(attempt) {
+    return !attempt.invalid && every(batch().outputs, name => attempt.receipts[name].banked)
   }
-
-  return {advance: advance}
+  return {advance: advance, emptyBuffers: emptyBuffers}
 })()

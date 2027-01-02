@@ -15,6 +15,6 @@ QUESTS = [
                 "positions of a multiblock.",
                 "For a recipe with item and fluid inputs and outputs, connect the multiblock to the ME network. "
                 "The input bus and input hatch pull the ingredients, while the output bus "
-                "and output hatch return products. The EV titanium route in the milestone "
-                "chapter uses this to return hot titanium and hydrofluoric acid."]),
+                "and output hatch return products. The EV tetrahedrite route in the milestone "
+                "chapter returns cupric oxide, tiny antimony trioxide and sulfur dioxide."]),
 ]

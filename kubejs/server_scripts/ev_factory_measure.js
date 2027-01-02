@@ -1,7 +1,6 @@
 // Read actual ME grid, native configured input stock and persisted output buffers.
 global.oddEvFactoryMeasure = (() => {
   var SlotList = Java.loadClass('com.gregtechceu.gtceu.integration.ae2.slot.IConfigurableSlotList')
-  var KeyStorage = Java.loadClass('com.gregtechceu.gtceu.integration.ae2.utils.KeyStorage')
   var AEItemKey = Java.loadClass('appeng.api.stacks.AEItemKey')
   var AEFluidKey = Java.loadClass('appeng.api.stacks.AEFluidKey')
   var ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
@@ -18,19 +17,20 @@ global.oddEvFactoryMeasure = (() => {
     return key
   }
   function buildKeys() {
-    return {
-      dust: registryKey(ForgeRegistries.ITEMS, AEItemKey, 'gtceu:titanium_trifluoride_dust'),
-      hydrogen: registryKey(ForgeRegistries.FLUIDS, AEFluidKey, 'gtceu:hydrogen'),
-      titanium: registryKey(ForgeRegistries.ITEMS, AEItemKey, 'gtceu:hot_titanium_ingot'),
-      acid: registryKey(ForgeRegistries.FLUIDS, AEFluidKey, 'gtceu:hydrofluoric_acid'),
-    }
+    var result = {}, batch = global.oddEvFactoryBatch
+    var entries = Object.assign({}, batch.inputs, batch.outputs)
+    Object.keys(entries).forEach(name => {
+      var entry = entries[name], registry = entry.fluid ? ForgeRegistries.FLUIDS : ForgeRegistries.ITEMS
+      result[name] = registryKey(registry, entry.fluid ? AEFluidKey : AEItemKey, entry.keyId)
+    })
+    return result
   }
   function initialize() {
     if (keys) return true
     if (initializationFailed) return false
     try {
       keys = buildKeys()
-      console.info('ODD_EV_FACTORY KEYS dust hydrogen hot_titanium hydrofluoric_acid')
+      console.info('ODD_EV_FACTORY KEYS ' + global.oddEvFactoryBatch.keyMarker)
       return true
     } catch (error) {
       initializationFailed = true
@@ -60,38 +60,28 @@ global.oddEvFactoryMeasure = (() => {
     return total
   }
 
-  // Read only via pinned LDLib managed fields. Never mutate the buffer or storage.
-  function bufferRef(port) {
-    var fields = port.getHolder().getRootStorage().getPersistedFields()
-    var result = null
-    var found = false
-    for (var fieldIndex = 0; fieldIndex < fields.length; fieldIndex++) {
-      var field = fields[fieldIndex]
-      if (String(field.getKey().getName()) !== 'internalBuffer') continue
-      if (found) return null
-      found = true
-      result = field.readRaw()
-    }
-    return result
-  }
-  function measureBuffer(port, key) {
-    var buffer = bufferRef(port)
-    return buffer instanceof KeyStorage ? Number(buffer.storage.getLong(key)) : null
-  }
   function measure(connected) {
     var inventory = connected.grid.getStorageService().getInventory().getAvailableStacks()
     var ports = connected.ports
     var values = {
       dust: Number(inventory.get(keys.dust)),
-      hydrogen: Number(inventory.get(keys.hydrogen)),
-      titanium: Number(inventory.get(keys.titanium)),
-      acid: Number(inventory.get(keys.acid)),
+      oxygen: Number(inventory.get(keys.oxygen)),
+      oxide: Number(inventory.get(keys.oxide)),
+      antimony: Number(inventory.get(keys.antimony)),
+      sulfur: Number(inventory.get(keys.sulfur)),
       stockDust: measureStock(ports['gtceu:me_input_bus'], keys.dust),
-      stockHydrogen: measureStock(ports['gtceu:me_input_hatch'], keys.hydrogen),
-      bufferTitanium: measureBuffer(ports['gtceu:me_output_bus'], keys.titanium),
-      bufferAcid: measureBuffer(ports['gtceu:me_output_hatch'], keys.acid),
+      stockOxygen: measureStock(ports['gtceu:me_input_hatch'], keys.oxygen),
+      bufferOxide: global.oddEvFactoryBuffer.measure(ports['gtceu:me_output_bus'], keys.oxide),
+      bufferAntimony: global.oddEvFactoryBuffer.measure(ports['gtceu:me_output_bus'], keys.antimony),
+      bufferSulfur: global.oddEvFactoryBuffer.measure(ports['gtceu:me_output_hatch'], keys.sulfur),
     }
-    return Object.values(values).some(value => value === null || !Number.isSafeInteger(value)) ? null : values
+    if (Object.values(values).some(value => value === null || !Number.isSafeInteger(value) || value < 0)) return null
+    return validBuffers(ports, values) ? values : null
+  }
+  function validBuffers(ports, values) {
+    var itemCount = Number(values.bufferOxide > 0) + Number(values.bufferAntimony > 0)
+    return global.oddEvFactoryBuffer.matching(ports['gtceu:me_output_bus'], itemCount) &&
+      global.oddEvFactoryBuffer.matching(ports['gtceu:me_output_hatch'], Number(values.bufferSulfur > 0))
   }
   return {initialize: initialize, measure: measure}
 })()

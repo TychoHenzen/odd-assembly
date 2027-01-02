@@ -6,6 +6,7 @@ from . import world
 from .coil import coil_problems
 from .ev import epoxy_board_problems, ev_motor_core_problems, ev_terrasteel_problems, plastic_etching_problems
 from .ev_network import ev_network_recipe_problems
+from .ev_network_reach import ev_network_reachability_problems
 from .field_core import field_core_problems
 from .iv import fiber_board_problems
 from .needs import order_problems
@@ -28,6 +29,7 @@ def check(context):
     allowed = context.read_allowlist()
     references, quests, problems, gates = collect_problems(context)
     solver = context.solve(context.reach)
+    problems.extend((text, None) for text in ev_network_reachability_problems(context.reach, context.solve))
     print_check_header(context.exports, references, quests)
     print_reachability_summary(context, ReachabilityDetails(quests, solver, gates))
     problems.extend(quest_reach_problems(quests, solver, context.exports))

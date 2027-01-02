@@ -2,23 +2,34 @@
 global.oddEvPlayerProof = (() => {
   function need(ok, message) { global.oddEvFactorySite.require(ok, message) }
   function measure(player) { return global.oddEvPlayerQuest.measure(player) }
-  function count(player) { return global.oddEvPlayerShop.inventoryCount(player, 'gtceu:hot_titanium_ingot') }
+  function itemOutputs(action) {
+    var specs = global.oddEvFactoryBatch.outputs
+    Object.keys(specs).forEach(name => { if (!specs[name].fluid) action(specs[name]) })
+  }
+  function count(player, spec) { return global.oddEvPlayerShop.inventoryCount(player, spec.keyId) }
   function heldStart(player) {
-    need(count(player) === 0 && measure(player).progress === 0, 'Unexpected pre-batch target or inventory')
-    player.server.runCommandSilent('give OddTester gtceu:hot_titanium_ingot 1')
-    need(count(player) === 1, 'Real held output negative fixture failed')
+    need(measure(player).progress === 0, 'Unexpected pre-batch target progress')
+    itemOutputs(spec => {
+      need(count(player, spec) === 0, 'Unexpected held output ' + spec.keyId)
+      player.server.runCommandSilent('give OddTester ' + spec.keyId + ' ' + spec.amount)
+      need(count(player, spec) === spec.amount, 'Real held output negative fixture failed ' + spec.keyId)
+    })
   }
   function heldTick(player, age) {
-    need(count(player) === 1 && measure(player).progress === 0, 'Mere output possession granted target')
+    need(measure(player).progress === 0, 'Mere output possession granted target')
+    itemOutputs(spec => need(count(player, spec) === spec.amount, 'Held output changed ' + spec.keyId))
     if (age < 80) return false
-    player.server.runCommandSilent('clear OddTester gtceu:hot_titanium_ingot 1')
-    need(count(player) === 0, 'Held output test cleanup failed')
-    console.info('ODD_EV_PLAYER HELD_OUTPUT_NEGATIVE')
+    itemOutputs(spec => {
+      player.server.runCommandSilent('clear OddTester ' + spec.keyId + ' ' + spec.amount)
+      need(count(player, spec) === 0, 'Held output test cleanup failed ' + spec.keyId)
+    })
+    console.info('ODD_EV_PLAYER HELD_OUTPUT_NEGATIVE_BOTH')
     global.oddEvFactoryNativeProbe.beginOwned(); return true
   }
   function beforeBank(player, mode) {
     var probe = global.oddEvFactoryNativeProbe, phase = probe.phase()
-    var early = ['form','disconnected','grid','manual','partial','return_stock','baseline','stock','craft','blocked']
+    var early = ['form','disconnected','grid','manual','manual_hold','partial',
+      'return_stock','baseline','stock','craft','blocked']
     if (mode === 'locked' || mode === 'pending' || early.indexOf(phase) >= 0) {
       need(measure(player).progress === 0, 'Target credited before actual eligible receipt')
     }

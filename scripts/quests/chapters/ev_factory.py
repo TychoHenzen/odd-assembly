@@ -1,7 +1,7 @@
 from quest_data import gate, quest
 
 TITLE = "10. EV Factory"
-ICON = "gtceu:hot_titanium_ingot"
+ICON = "gtceu:electric_blast_furnace"
 GROUP = "milestone2"
 LINEAR = True
 
@@ -20,9 +20,14 @@ QUESTS = [
              "ae2_ev/cell_64k", "ae2_ev/assembler_matrix", "ae2_ev/singularity",
              "titanium_exchange",
          ],
-         text=["Open your formed Electric Blast Furnace before loading the batch. Connect its four GregTech ME ports "
-               "to one active network. Configure the input bus for 4 titanium trifluoride dust and the input hatch "
-               "for 3000 mB hydrogen, then put those ingredients in ME storage.",
-               "Leave space for both outputs. The milestone records the batch when its ports return 1 hot titanium "
-               "ingot and 3000 mB hydrofluoric acid to the same network."]),
+         text=["Sieve compressed crushed granite through an iron mesh for raw tetrahedrite. Crush it, grind the "
+               "crushed ore into impure dust and centrifuge it into tetrahedrite dust. An electrolyzer takes "
+               "water and gives oxygen and hydrogen; collect 3000 mB oxygen for this batch.",
+               "Connect all four GregTech ME ports on your formed Electric Blast Furnace to one active "
+               "network. Disable working and clear its input port targets. Open your furnace, put one "
+               "tetrahedrite dust and 3000 mB oxygen in ME storage, then configure the input bus and hatch "
+               "for those amounts. Wait until the ports have stocked the ingredients, then re-enable working.",
+               "Leave space for all three outputs. The milestone records the native tetrahedrite metallurgy "
+               "batch after 1 cupric oxide dust, 3 tiny antimony trioxide dust and 2000 mB sulfur dioxide "
+               "have returned from the ports into the same network."]),
 ]

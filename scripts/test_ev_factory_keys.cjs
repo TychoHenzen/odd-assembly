@@ -24,10 +24,13 @@ function initialize(bad) {
     'net.minecraft.resources.ResourceLocation': String,
   }
   const globals = {}
-  vm.runInNewContext(source, {
+  const context = vm.createContext({
     Java: {loadClass: name => classes[name] || Object},
     global: globals, console: {info: s => infos.push(s), error: s => errors.push(s)},
   })
+  const contract = fs.readFileSync(path.join(__dirname, '../kubejs/server_scripts/ev_factory_contract.js'), 'utf8')
+  vm.runInContext(contract, context)
+  vm.runInContext(source, context)
   const measure = globals.oddEvFactoryMeasure
   const result = measure.initialize()
   assert.equal(measure.initialize(), result)
@@ -36,18 +39,19 @@ function initialize(bad) {
 const valid = initialize('')
 assert.equal(valid.result, true)
 assert.deepEqual(valid.calls, [
-  {kind: 'item', id: 'gtceu:titanium_trifluoride_dust', tag: null},
-  {kind: 'fluid', id: 'gtceu:hydrogen', tag: null},
-  {kind: 'item', id: 'gtceu:hot_titanium_ingot', tag: null},
-  {kind: 'fluid', id: 'gtceu:hydrofluoric_acid', tag: null},
+  {kind: 'item', id: 'gtceu:tetrahedrite_dust', tag: null},
+  {kind: 'fluid', id: 'gtceu:oxygen', tag: null},
+  {kind: 'item', id: 'gtceu:cupric_oxide_dust', tag: null},
+  {kind: 'item', id: 'gtceu:tiny_antimony_trioxide_dust', tag: null},
+  {kind: 'fluid', id: 'gtceu:sulfur_dioxide', tag: null},
 ])
 assert.equal(valid.errors.length, 0)
-assert.equal(valid.infos.filter(s => s.includes(' KEY_VERIFIED ')).length, 4)
+assert.equal(valid.infos.filter(s => s.includes(' KEY_VERIFIED ')).length, 5)
 assert.equal(valid.infos.filter(s => s.includes(' KEYS ')).length, 1)
-const invalid = initialize('gtceu:hydrogen')
+const invalid = initialize('gtceu:oxygen')
 assert.equal(invalid.result, false)
 assert.equal(invalid.calls.length, 2)
 assert.equal(invalid.errors.length, 1)
-assert.ok(invalid.errors[0].includes('gtceu:hydrogen'))
+assert.ok(invalid.errors[0].includes('gtceu:oxygen'))
 assert.equal(invalid.infos.filter(s => s.includes(' KEYS ')).length, 0)
 console.log('PASS exact-source key mapping, mismatch rejection and single initialization failure (mock)')
