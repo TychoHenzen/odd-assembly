@@ -4,19 +4,12 @@ from checks.world_action_sources import (
     fluid_container_actions as fluid_container_actions,
     ore_rules as ore_rules,
 )
+from checks.world_action_variants import color_actions, tree_actions
 
 ANY_BARREL = "!#check_pack:barrels"
 SHEARS = "!minecraft:shears"
 PICKAXE = "!#minecraft:pickaxes"
 GROWTH = "minecraft:bone_meal"
-
-TREES = {
-    "oak": "oak_sapling", "spruce": "spruce_sapling", "birch": "birch_sapling", "jungle": "jungle_sapling",
-    "acacia": "acacia_sapling", "dark_oak": "dark_oak_sapling", "cherry": "cherry_sapling",
-    "mangrove": "mangrove_propagule",
-}
-COLORS = ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan",
-          "purple", "blue", "brown", "green", "red", "black")
 
 ACTIONS = [
     # Mobs that spawn at night on a dark platform in the Overworld.
@@ -127,15 +120,7 @@ ACTIONS = [
     ("crafting a floppy disk", ["minecraft:paper", "#forge:dusts/redstone"], ["computercraft:disk"]),
 ]
 
-for wood, sapling in TREES.items():
-    ACTIONS += [
-        (f"growing a {wood} tree", [f"minecraft:{sapling}", "!minecraft:dirt"],
-         [f"4 minecraft:{wood}_log", f"2 minecraft:{sapling}", "minecraft:stick"]),
-        (f"shearing {wood} leaves", [f"minecraft:{sapling}", "!minecraft:dirt", SHEARS],
-         [f"16 minecraft:{wood}_leaves"]),
-        (f"stripping {wood} logs", [f"minecraft:{wood}_log", "!#minecraft:axes"],
-         [f"minecraft:stripped_{wood}_log"]),
-    ]
+ACTIONS.extend(tree_actions())
 ACTIONS += [
     # An iron plate and a block in a crafting grid, with no recipe in the data. The craft takes any
     # block, so one stands for all of them. ASSUMPTION: cobblestone, which every skyblock player has.
@@ -146,9 +131,6 @@ ACTIONS += [
 for stem in ("crimson", "warped"):
     ACTIONS.append((f"stripping {stem} stems", [f"minecraft:{stem}_stem", "!#minecraft:axes"],
                     [f"minecraft:stripped_{stem}_stem"]))
-for color in COLORS:
-    ACTIONS.append((f"wetting {color} concrete powder",
-                    [f"minecraft:{color}_concrete_powder", "!1000 fluid:minecraft:water"],
-                    [f"minecraft:{color}_concrete"]))
+ACTIONS.extend(color_actions())
 
 
