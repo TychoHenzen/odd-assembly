@@ -15,7 +15,8 @@ def assert_generated_rewards(test, record, expected_value):
         test.assertIn(reward, actual_rewards[1])
 
 
-def assert_generated_quest_record(test, record, chapter, quest, position):
+def assert_generated_quest_record(test, record, source_record):
+    chapter, quest, position = source_record
     positioned_quest = dict(quest, x=position[0], y=position[1])
     expected_record = quest_snbt(chapter, positioned_quest)
     for expected_line in expected_record[1:-1]:
@@ -35,7 +36,8 @@ def assert_generated_coordinates(test, generated, chapter):
         matching = [block for block in blocks if f'id: "{quest_id}"' in block]
         test.assertEqual(len(matching), 1)
         position = result["positions"][quest["key"]]
-        assert_generated_quest_record(test, matching[0], key, quest, position)
+        source_record = (key, quest, position)
+        assert_generated_quest_record(test, matching[0], source_record)
         for axis, coordinate in zip(("x", "y"), position, strict=True):
             expected = f"{float(coordinate)}d"
             test.assertRegex(matching[0], rf"(?m)^\s*{axis}: {re.escape(expected)}$")
