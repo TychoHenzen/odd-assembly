@@ -5,6 +5,7 @@ import json
 
 from geometry import EPSILON
 from layout import chapter_problems, drawing_problems
+from relax_chapters import cross_chapter_dependencies
 from relax_setup import start as start, verify_embedding as verify_embedding
 from relax_geometry import angle_penalty as angle_penalty, cost as cost, metrics, shared_rays as shared_rays
 from relax_report import report_metrics
@@ -21,8 +22,7 @@ def axis_moves(quests, axis, step):
         yield axis, [quest], step
 
 def moves(quests, step):
-    for axis in ("x", "y"):
-        yield from axis_moves(quests, axis, step)
+    return (move for axis in ("x", "y") for move in axis_moves(quests, axis, step))
 
 def admissible(layout):
     if layout.soft_axis:
@@ -74,20 +74,10 @@ def propose(key, source):
 
 def apply_compact_layouts(modules):
     for key, module in modules.items():
-        if not getattr(module, "COMPACT_LAYOUT", False):
-            continue
-        positions = propose(key, module)["positions"]
-        for quest in module.QUESTS:
-            quest["x"], quest["y"] = positions[quest["key"]]
-
-def cross_chapter_dependencies(key, source):
-    counts = {}
-    for quest in source.QUESTS:
-        for dependency in quest["after"]:
-            chapter, separator, _ = dependency.partition("/")
-            if separator and chapter != key:
-                counts[chapter] = counts.get(chapter, 0) + 1
-    return counts
+        if getattr(module, "COMPACT_LAYOUT", False):
+            positions = propose(key, module)["positions"]
+            for quest in module.QUESTS:
+                quest["x"], quest["y"] = positions[quest["key"]]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
