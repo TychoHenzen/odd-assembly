@@ -55,4 +55,6 @@ Independent generated-geometry audit examined 23 chapters / 423 quests, 345 visi
 
 Independent candidate audit SHA-256 `d6d5247e7e52bb2cb10c1a4e614ab4ba367304104257045f2ed103ac8d8f1f93`; baseline audit SHA-256 `b1709d5eb206cee731854d685f1586a45adbb0cf086acd8103b76d33af0e7a37`.
 
-Exact candidate source checks: `python scripts/test_checks.py --offline` ran 312 tests, 297 successful and 15 intended skips, zero failures/errors. Ruff check, pinned quality gate, and two byte-idempotent Packwiz refreshes passed. Fresh hosted checks remain mandatory on the adopted head.
+Combined review-fix source `4ff92f9e5e02c1cb6a4951cbd4974750119fc1c6` preserves the exact geometry above. `python scripts/test_checks.py --offline` ran 313 tests, 303 successful and 10 intended skips, zero failures/errors with the authentic exports present. Ruff and the pinned quality gate passed. Export-backed `gen_quests.py .` wrote 25 files for 423 quests in 23 chapters; generated files remained byte-identical and Packwiz refresh was idempotent.
+
+The ten recipe/export inputs were copied hash-exact from successful [hosted CI run 53227102010](https://github.com/TychoHenzen/odd-assembly/actions/runs/53227102010), artifact 18437020590, actual synthetic merge `dbe4bb1a61e51624bd44e5847f397bb0a23814e9` (tree equals reviewed `8398f0f`). Recipe/runtime inputs are unchanged; provenance manifest SHA-256 `3dadb9ea9db0930445757bf58eead9f64af4eff0fe05aa404662d44383577a67`. This is a genuine export-backed regeneration, not a fresh hosted boot. Fresh required CI and guarded merge remain mandatory.
