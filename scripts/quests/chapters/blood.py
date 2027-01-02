@@ -3,6 +3,7 @@ from quest_data import check, item, quest
 TITLE = "Blood Magic"
 ICON = "bloodmagic:altar"
 GROUP = "magic"
+COMPACT_LAYOUT = True
 
 QUESTS = [
     quest("altar", "Blood Altar", 0, 1.5, [item("bloodmagic:altar"), item("bloodmagic:sacrificialdagger")],
@@ -13,9 +14,11 @@ QUESTS = [
           text="Put stone into an altar that holds 1000 life essence and wait. One cut with the knife gives 200. Every "
                "circuit board from MV on is pressed from a slate."),
     quest("heart_valve", "Heart Valve", 1.5, -0.25, item("odd:heart_valve", 2), after=["altar", "steam/rubber"],
-          text=["Lay a rubber ring in the altar and it begins to beat. Each valve takes 500 life essence, and every MV pump "
+          text=["Lay a rubber ring in the altar and it begins to beat. Each valve takes 500 life essence, and "
+                "every MV pump "
                 "has two of them.",
-                "Slates and valves want the same altar. It only holds one item at a time, so a pipe that brings stone and "
+                "Slates and valves want the same altar. It only holds one item at a time, so a pipe that brings "
+                "stone and "
                 "rings in turn needs an answer to the question what comes out next. A second altar is the lazy answer, "
                 "and a good one."]),
     quest("slate_line", "Automate the Slates", 4.25, 1.5, check(), after=["slate"],
@@ -44,7 +47,8 @@ QUESTS = [
                "reinforced slates and the apprentice blood orb."),
     quest("apprentice_orb", "Apprentice Blood Orb", 5.75, 0.25,
           [item("bloodmagic:apprenticebloodorb"), item("bloodmagic:reinforcedslate", 4)], after=["second_tier"],
-          text="Reinforced slates come from blank ones in a tier 2 altar. The apprentice orb holds five times as much life "
+          text="Reinforced slates come from blank ones in a tier 2 altar. The apprentice orb holds five times as much "
+               "life "
                "essence as the weak one."),
     quest("third_tier", "Tier Three", 7.25, 0.25, [item("bloodmagic:blankrune", 20), item("minecraft:glowstone", 4)],
           after=["apprentice_orb"],

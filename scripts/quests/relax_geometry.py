@@ -27,11 +27,37 @@ def metrics(quests, edges):
     lengths = [hypot(a["x"] - b["x"], a["y"] - b["y"]) for a, b, _ in edges]
     return (*spans, max(lengths, default=0), sum(lengths))
 
+
 def roomy(quests, edges, forward):
-    if any(b[forward] - a[forward] < 1.5 - EPSILON for a, b, _ in edges):
+    if forward and any(b[forward] - a[forward] < 1.5 - EPSILON for a, b, _ in edges):
         return False
     return all(
         max(abs(a["x"] - b["x"]), abs(a["y"] - b["y"]))
         >= (drawn_size(a) + drawn_size(b)) / 2 + 0.25 - EPSILON
         for a, b in combinations(quests, 2)
     )
+
+def clearance_penalty(quests):
+    return sum(
+        max(0, (drawn_size(a) + drawn_size(b)) / 2 + 0.25
+            - max(abs(a["x"] - b["x"]), abs(a["y"] - b["y"])))
+        for a, b in combinations(quests, 2)
+    )
+
+def angle_penalty(a, b):
+    dx, dy = abs(a["x"] - b["x"]), abs(a["y"] - b["y"])
+    if min(dx, dy) < EPSILON:
+        return 0
+    if abs(dx - dy) < EPSILON:
+        return 1
+    return 2
+
+
+def cost(quests, edges, soft_axis=None):
+    width, height, longest, total = metrics(quests, edges)
+    jog = sum(min(abs(a["x"] - b["x"]), abs(a["y"] - b["y"])) for a, b, _ in edges)
+    if soft_axis:
+        angle = sum(angle_penalty(a, b) for a, b, _ in edges)
+        backward = sum(max(0, a[soft_axis] - b[soft_axis]) for a, b, _ in edges)
+        return 3 * (width + height) + 2 * longest + total + angle + backward / 4
+    return 3 * (width + height) + 2 * longest + total + jog / 2

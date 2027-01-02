@@ -11,9 +11,7 @@ The run checks everything first, against the item and fluid IDs that the test
 server exported. When it finds a problem it writes nothing and exits with 1.
 Usage: python scripts/quests/gen_quests.py <repo root>
 """
-import hashlib
 import importlib
-import json
 import os
 import sys
 
@@ -25,136 +23,10 @@ import prices  # noqa: E402
 import shop  # noqa: E402
 from checks.exports import load_exports  # noqa: E402
 from layout import layout_problems  # noqa: E402
+from quest_ids import dependency, qid  # noqa: E402,F401
+from quest_chapters import chapter_snbt, groups_snbt  # noqa: E402
+from relax_layout import apply_compact_layouts  # noqa: E402
 from quest_data import SHAPES  # noqa: E402
-
-
-def qid(*parts):
-    # Stable 16-hex IDs, so a rerun does not reset the progress players have made.
-    # FTB Quests reads an ID as a signed number. It cannot read one that starts with 8
-    # to F, so it gives that quest a random ID on every load and drops the dependencies
-    # on it. Clearing the top bit keeps every ID in the range that it can read.
-    number = int(hashlib.md5("/".join(parts).encode()).hexdigest()[:16], 16)
-    return f"{number & 0x7FFF_FFFF_FFFF_FFFF:016X}"
-
-
-def part_id(chapter, quest, kind, index):
-    # The first task keeps the ID from when a quest could only have one.
-    number = [str(index)] if index or kind != "task" else []
-    return qid(chapter, quest["key"], kind, *number)
-
-
-def text_snbt(value):
-    return json.dumps(value, ensure_ascii=False)
-
-
-def fields_snbt(fields):
-    return "{ " + ", ".join(f"{name}: {value}" for name, value in sorted(fields.items())) + " }"
-
-
-def dependency(chapter, name):
-    """Turns "key" or "chapter/key" into (chapter, key)."""
-    return tuple(name.split("/", 1)) if "/" in name else (chapter, name)
-
-
-def task_snbt(chapter, quest, index):
-    task = quest["tasks"][index]
-    fields = {"id": text_snbt(part_id(chapter, quest, "task", index)), "type": text_snbt(task["type"])}
-    if task["type"] == "item":
-        fields["item"] = text_snbt(task["item"])
-        if task["count"] > 1:
-            fields["count"] = f"{task['count']}L"
-        if task["consume"]:
-            fields["consume_items"] = "true"
-    elif task["type"] == "fluid":
-        fields.update(fluid=text_snbt(task["fluid"]), amount=f"{task['amount']}L")
-    return fields_snbt(fields)
-
-
-def reward_snbt(chapter, quest, index):
-    given = quest["rewards"][index]
-    fields = {"id": text_snbt(part_id(chapter, quest, "reward", index)), "type": text_snbt(given["type"])}
-    if given["type"] == "item":
-        fields["item"] = text_snbt(given["item"])
-        if given["count"] > 1:
-            fields["count"] = str(given["count"])
-        if given["team"]:
-            fields["team_reward"] = "true"
-    else:
-        # Without elevate_perms the command fails for players who are not operators.
-        fields.update(command=text_snbt(given["command"]), elevate_perms="true")
-    return fields_snbt(fields)
-
-
-def choice_snbt(chapter, quest):
-    """One reward that lets the player pick from a list. Its table lives inside the quest."""
-    entries = " ".join(fields_snbt({"item": text_snbt(given["item"]), "count": str(given["count"]), "type": '"item"'})
-                       for given in quest["choice"])
-    table = fields_snbt({"loot_size": "1", "rewards": f"[{entries}]", "title": text_snbt("Pick one")})
-    return fields_snbt({"id": text_snbt(part_id(chapter, quest, "choice", 0)), "type": '"choice"',
-                        "table_id": "-1L", "table_data": table})
-
-
-def quest_snbt(chapter, quest):
-    fields = {
-        "id": text_snbt(qid(chapter, quest["key"])),
-        "tasks": "[" + " ".join(task_snbt(chapter, quest, i) for i in range(len(quest["tasks"]))) + "]",
-        "title": text_snbt(quest["title"]),
-        "x": f"{float(quest['x'])}d",
-        "y": f"{float(quest['y'])}d",
-    }
-    if quest["after"]:
-        ids = [text_snbt(qid(*dependency(chapter, name))) for name in quest["after"]]
-        fields["dependencies"] = "[" + " ".join(ids) + "]"
-    if quest["text"]:
-        fields["description"] = "[" + ' "" '.join(text_snbt(line) for line in quest["text"]) + "]"
-    rewards = [reward_snbt(chapter, quest, i) for i in range(len(quest["rewards"]))]
-    if quest["choice"]:
-        rewards.append(choice_snbt(chapter, quest))
-    if rewards:
-        fields["rewards"] = "[" + " ".join(rewards) + "]"
-    if quest["icon"]:
-        fields["icon"] = text_snbt(quest["icon"])
-    if quest["repeat"]:
-        fields["can_repeat"] = "true"
-    if quest["cooldown"]:
-        fields["repeat_cooldown"] = str(quest["cooldown"])
-    if quest["any_of"]:
-        fields["dependency_requirement"] = text_snbt("one_completed")
-    if quest["subtitle"]:
-        fields["subtitle"] = text_snbt(quest["subtitle"])
-    if quest["shape"]:
-        fields["shape"] = text_snbt(quest["shape"])
-    if quest["size"]:
-        fields["size"] = f"{float(quest['size'])}d"
-    if quest["hide_lines"]:
-        fields["hide_dependency_lines"] = "true"
-    if quest["optional"]:
-        fields["optional"] = "true"
-    if quest["hidden"]:
-        fields["hide_until_deps_complete"] = "true"
-    return ["\t\t{"] + [f"\t\t\t{name}: {value}" for name, value in sorted(fields.items())] + ["\t\t}"]
-
-
-def chapter_snbt(index, key, module):
-    lines = ["{",
-             "\tdefault_hide_dependency_lines: false",
-             '\tdefault_quest_shape: ""',
-             f"\tfilename: {text_snbt(key)}",
-             f'\tgroup: "{qid("group", module.GROUP)}"',
-             f"\ticon: {text_snbt(module.ICON)}",
-             f'\tid: "{qid("chapter", key)}"',
-             f"\torder_index: {index}",
-             *(['\tprogression_mode: "linear"'] if getattr(module, "LINEAR", False) else []),
-             "\tquest_links: [ ]",
-             "\tquests: ["]
-    for quest in module.QUESTS:
-        lines += quest_snbt(key, quest)
-    return "\n".join(lines + ["\t]", f"\ttitle: {text_snbt(module.TITLE)}", "}", ""])
-
-
-def groups_snbt():
-    entries = [f'\t\t{{ id: "{qid("group", key)}", title: {text_snbt(title)} }}\n' for key, title in book.GROUPS]
-    return "{\n\tchapter_groups: [\n" + "".join(entries) + "\t]\n}\n"
 
 
 def find_cycle(graph):
@@ -237,37 +109,48 @@ def find_problems(modules, exports):
     return problems
 
 
+def generated_files(modules):
+    files = {"data.snbt": book.BOOK, "chapter_groups.snbt": groups_snbt(book.GROUPS)}
+    for index, (key, module) in enumerate(modules.items()):
+        files[f"chapters/{key}.snbt"] = chapter_snbt(index, key, module)
+    return files
+
+
+def write_files(root, files):
+    output = os.path.join(root, "config", "ftbquests", "quests")
+    os.makedirs(os.path.join(output, "chapters"), exist_ok=True)
+    for name in os.listdir(os.path.join(output, "chapters")):
+        if f"chapters/{name}" not in files:
+            print(f"deleting chapters/{name}, which no chapter module generates")
+            os.remove(os.path.join(output, "chapters", name))
+    for name, text in files.items():
+        with open(os.path.join(output, name), "w", encoding="utf-8", newline="\n") as file:
+            file.write(text)
+
+
 def main(root):
     exports = load_exports(root)
     modules = {key: importlib.import_module(f"chapters.{key}") for key in book.CHAPTERS}
+    apply_compact_layouts(modules)
     money = prices.Prices(prices.item_costs(exports), prices.coin_chain(root, "odd:titanium_coin"))
     stalls, problems = shop.build(modules, money)
     problems += shop.unsold_problems(modules)
-    problems += [*money.problems(), *shop.add_rewards(modules, money)]
+    problems += money.problems()
+    problems += shop.add_rewards(modules, money)
     modules.update(stalls)
     problems += find_problems(modules, exports)
-    files = {}
-    if not problems:
-        files = {"data.snbt": book.BOOK, "chapter_groups.snbt": groups_snbt()}
-        for index, (key, module) in enumerate(modules.items()):
-            files[f"chapters/{key}.snbt"] = chapter_snbt(index, key, module)
-        # Other characters get corrupted on the way to the game, so quests stay ASCII.
-        problems = [f"{name}: contains non-ASCII text" for name, text in files.items() if not text.isascii()]
     print("quests:", sum(len(module.QUESTS) for module in modules.values()), "chapters:", len(modules))
     if problems:
         print("\n".join(problems))
         print(f"FAIL: {len(problems)} problems, so no quest file was written")
         return 1
-
-    out = os.path.join(root, "config", "ftbquests", "quests")
-    os.makedirs(os.path.join(out, "chapters"), exist_ok=True)
-    for name in os.listdir(os.path.join(out, "chapters")):
-        if f"chapters/{name}" not in files:
-            print(f"deleting chapters/{name}, which no chapter module generates")
-            os.remove(os.path.join(out, "chapters", name))
-    for name, text in files.items():
-        with open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as file:
-            file.write(text)
+    files = generated_files(modules)
+    problems = [f"{name}: contains non-ASCII text" for name, text in files.items() if not text.isascii()]
+    if problems:
+        print("\n".join(problems))
+        print(f"FAIL: {len(problems)} problems, so no quest file was written")
+        return 1
+    write_files(root, files)
     print(f"PASS: wrote {len(files)} files")
     return 0
 

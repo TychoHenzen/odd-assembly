@@ -17,8 +17,8 @@
 			size: 1.5d
 			tasks: [{ id: "5A21D4686C28934C", item: "gtceu:ev_machine_hull", type: "item" }]
 			title: "EV Machine Hull"
-			x: 0.75d
-			y: 0.75d
+			x: 0.0d
+			y: 2.203125d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "7D93912F8DDBB904"]
@@ -29,8 +29,8 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "166F356569CD5B12", item: "odd:ev_motor_core", type: "item" }]
 			title: "Miniaturized EV Motor Cores"
-			x: 2.0d
-			y: 6.5d
+			x: 1.9375d
+			y: 4.140625d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "0D89839D5E3B5440"]
@@ -39,8 +39,8 @@
 			rewards: [{ id: "360DCD21FE404874", item: "odd:titanium_coin", team_reward: true, type: "item" } { count: 7, id: "343CAE373D0644F5", item: "odd:stainless_steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "2E9E5AD2F60B8BD9", item: "gtceu:ev_electric_motor", type: "item" }]
 			title: "EV Electric Motor"
-			x: 3.25d
-			y: 4.75d
+			x: 1.9375d
+			y: 8.96875d
 		}
 		{
 			dependencies: ["729075698835D43F"]
@@ -51,8 +51,8 @@
 			size: 1.5d
 			tasks: [{ count: 4L, id: "32156EF52A68CA97", item: "odd:ev_mechanism", type: "item" }]
 			title: "EV Mechanism"
-			x: 5.5d
-			y: 10.0d
+			x: 6.53125d
+			y: 6.875d
 		}
 		{
 			dependencies: ["156BEEF18DB127EA" "4C2591E6F904E16D" "12CBFD035B785BA3" "53F9B1F2A490070D" "1C3EEF27B35FBA08" "00823EB9D6991B7F" "3E5AB71FA5DB5760"]
@@ -64,7 +64,7 @@
 			tasks: [{ count: 4L, id: "16308F3BC040C3E4", item: "gtceu:ev_machine_casing", type: "item" }]
 			title: "EV Machine Casing"
 			x: 0.0d
-			y: 4.0d
+			y: 0.453125d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "729075698835D43F"]
@@ -75,8 +75,8 @@
 			size: 1.5d
 			tasks: [{ id: "16688D614966CA10", item: "gtceu:raw_tungstate", type: "item" } { id: "50E70581683DF1D4", item: "gtceu:platinum_group_sludge_dust", type: "item" }]
 			title: "Tier-One Void Miner"
-			x: 4.75d
-			y: 3.75d
+			x: 0.0d
+			y: 8.96875d
 		}
 		{
 			dependencies: ["72838FBE14CE6AC0"]
@@ -85,19 +85,18 @@
 			rewards: [{ id: "14DFFE98B316F728", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 4, id: "0E2D13C74BBDE10B", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "006DD9C0BEEB9F73", item: "gtceu:raw_platinum", type: "item" } { count: 2L, id: "1F1CBE1A757887E9", item: "gtceu:iridium_dust", type: "item" } { count: 2L, id: "7948938EB8C41427", item: "gtceu:osmium_dust", type: "item" }]
 			title: "Platinum-Group Sludge"
-			x: 7.5d
-			y: 4.0d
+			x: 0.0d
+			y: 10.46875d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "2EEDF4E48BE441BF" "6130F0CE0D0BD231"]
 			description: ["The Terrestrial Agglomeration Plate makes Terrasteel with mana. Stage the ingredients shown by the recipe viewer on the plate and drop them with an Open Crate. Keep a buffer pool beside the plate's dedicated spreader, and aim another spreader from the flower line at the pool so it refills while ingredients are staged." "" "A Hopperhock beside the plate collects the finished ingots. The plate's spreader keeps delivering mana while the Hopperhock handles collection."]
-			hide_dependency_lines: true
 			id: "3C1A32E7099CA5A2"
 			rewards: [{ count: 5, id: "14C733C15C76395A", item: "odd:aluminium_coin", team_reward: true, type: "item" } { count: 2, id: "720BC92EEBA0EAE6", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 2L, id: "0C1B2AB35AC6C353", item: "botania:terrasteel_ingot", type: "item" }]
 			title: "Terrasteel for the EV Line"
-			x: 7.25d
-			y: 9.0d
+			x: 8.625d
+			y: 0.0d
 		}
 		{
 			dependencies: ["62144FA904A77786" "4AB09AF0704A9802"]
@@ -107,8 +106,8 @@
 			rewards: [{ count: 3, id: "59344F7F7270A7B5", item: "odd:steel_coin", team_reward: true, type: "item" }]
 			tasks: [{ count: 4L, id: "502499DFEEDBCAF9", item: "bloodmagic:infusedslate", type: "item" }]
 			title: "Supply the Tier-Three Altar"
-			x: 5.75d
-			y: 7.25d
+			x: 8.625d
+			y: 10.46875d
 		}
 		{
 			dependencies: ["3C1A32E7099CA5A2" "5A8E8EF129ECC5D6" "1C3EEF27B35FBA08" "729075698835D43F" "6D2A0AE2964DCF93"]
@@ -119,8 +118,8 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "2CAF8E80847651BC", item: "gtceu:epoxy_circuit_board", type: "item" }]
 			title: "Epoxy Circuit Board"
-			x: 8.25d
-			y: 5.75d
+			x: 8.625d
+			y: 8.96875d
 		}
 		{
 			dependencies: ["206D513E2C9FF645"]
@@ -131,8 +130,8 @@
 			size: 1.5d
 			tasks: [{ count: 2L, id: "04B874BC4C536DB1", item: "gtceu:epoxy_printed_circuit_board", type: "item" }]
 			title: "Print the Epoxy Boards"
-			x: 10.0d
-			y: 7.5d
+			x: 7.125d
+			y: 3.25d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "729075698835D43F" "1894DACF9AE0D9CA" "20CD1240A27C0108"]
@@ -143,8 +142,8 @@
 			size: 1.5d
 			tasks: [{ id: "511DB257E7FB3EA2", item: "extendedcrafting:elite_table", type: "item" }]
 			title: "The Elite 7x7 Table"
-			x: 12.25d
-			y: 4.75d
+			x: 4.65625d
+			y: 3.25d
 		}
 		{
 			dependencies: ["56FD3A5762AF0B17" "6D2A0AE2964DCF93" "20CD1240A27C0108"]
@@ -155,8 +154,8 @@
 			size: 1.5d
 			tasks: [{ id: "3E7A82B9F2AC2391", item: "gtceu:assembly_line", type: "item" }]
 			title: "Assembly Line Controller"
-			x: 15.75d
-			y: 9.0d
+			x: 6.53125d
+			y: 5.125d
 		}
 		{
 			dependencies: ["56FD3A5762AF0B17" "1894DACF9AE0D9CA" "3C1A32E7099CA5A2"]
@@ -167,8 +166,8 @@
 			size: 1.5d
 			tasks: [{ id: "1B9E80F54C54D422", item: "gtceu:cleanroom", type: "item" }]
 			title: "Cleanroom Controller"
-			x: 13.0d
-			y: 8.25d
+			x: 7.125d
+			y: 1.5d
 		}
 		{
 			dependencies: ["516C151CB81E4F57" "729075698835D43F" "3C1A32E7099CA5A2" "1894DACF9AE0D9CA"]
@@ -178,8 +177,8 @@
 			rewards: [{ id: "6522D1AF8038BB32", item: "odd:stainless_steel_coin", team_reward: true, type: "item" } { count: 2, id: "0102499653F56312", item: "odd:aluminium_coin", team_reward: true, type: "item" }]
 			tasks: [{ id: "42536F190CDD8AD2", item: "gtceu:ev_emitter", type: "item" } { id: "47B76438608635C5", item: "gtceu:ev_sensor", type: "item" }]
 			title: "EV Emitters and Sensors"
-			x: 11.5d
-			y: 0.0d
+			x: 4.65625d
+			y: 5.125d
 		}
 	]
 	title: "8. Extreme Voltage"

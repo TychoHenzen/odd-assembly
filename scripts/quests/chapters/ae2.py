@@ -6,4 +6,6 @@ TITLE = "6. ME Network"
 ICON = "ae2:controller"
 GROUP = "milestone1"
 
+COMPACT_LAYOUT = True
+
 QUESTS = EARLY_QUESTS + NETWORK_QUESTS + AUTOMATION_QUESTS

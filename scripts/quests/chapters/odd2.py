@@ -5,5 +5,6 @@ from odd2_quests_lightning_crafting import QUESTS as LIGHTNING_CRAFTING_QUESTS
 TITLE = "Crafting in the World"
 ICON = "minecraft:campfire"
 GROUP = "odd"
+COMPACT_LAYOUT = True
 
 QUESTS = ANVILS_KILN_QUESTS + POOLS_BLASTING_QUESTS + LIGHTNING_CRAFTING_QUESTS

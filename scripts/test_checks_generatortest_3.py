@@ -54,6 +54,27 @@ class GeneratorTestPart3(GeneratorTestFixture, unittest.TestCase):
         self.assertEqual(self.run_generator()[0], 0)
         self.assertFalse(any(q["hide_lines"] for q in crossing))
 
+    def test_soft_layout_generator_accepts_vertical_and_backward_but_not_avoidable_hiding(self):
+        module = self.modules["one"]
+        module.SOFT_DIRECTION = True
+        start, other = module.QUESTS
+        start["x"], other["x"] = 4, 0
+        module.QUESTS = [start,
+                         quest("vertical", "Vertical", 4, 3, check(), after=["start"], text="T"),
+                         quest("backward", "Backward", 1, 3, check(), after=["vertical"], text="T"), other]
+        code, output = self.run_generator()
+        self.assertEqual(code, 0, output)
+        module.QUESTS[2]["hide_lines"] = True
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn("hidden lines disconnect", output)
+        module.QUESTS[2]["hide_lines"] = False
+        module.QUESTS[2]["after"] = ["start"]
+        module.QUESTS[2]["x"], module.QUESTS[2]["y"] = 4, 6
+        code, output = self.run_generator()
+        self.assertEqual(code, 1)
+        self.assertIn("overlapping rays", output)
+
     def test_refuses_hidden_lines_that_would_not_cross(self):
         self.modules["one"].QUESTS.append(
             quest("hidden", "Hidden", 4, 2, check(), after=["start"], hide_lines=True, text="T")

@@ -3,6 +3,7 @@ from quest_data import check, item, quest
 TITLE = "1. The Island"
 ICON = "exnihilosequentia:oak_sieve"
 GROUP = "milestone1"
+COMPACT_LAYOUT = True
 
 QUESTS = [
     quest("welcome", "Welcome to Odd Assembly", 0, 2.25, check(),
