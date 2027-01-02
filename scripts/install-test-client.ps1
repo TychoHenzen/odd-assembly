@@ -19,22 +19,37 @@ function Get-ClientCachePath($Artifact) {
     if ([IO.Path]::IsPathRooted($Artifact.path) -or -not $candidate.StartsWith($prefix, [StringComparison]::Ordinal)) {
         throw 'Client artifact cache path escapes the server library directory'
     }
-    if ($Artifact.name -match '^net\.minecraftforge:forge:([^:]+):installer$') {
-        $installer = [IO.Path]::GetFullPath((Join-Path $RepoRoot ".tools/forge-$($Matches[1])-installer.jar"))
-        $repoPrefix = [IO.Path]::GetFullPath($RepoRoot).TrimEnd([IO.Path]::DirectorySeparatorChar) +
-            [IO.Path]::DirectorySeparatorChar
-        if (-not $installer.StartsWith($repoPrefix, [StringComparison]::Ordinal)) {
-            throw 'Forge installer cache path escapes the repository'
-        }
-        if (Test-Path -LiteralPath $installer -PathType Leaf) { return $installer }
-    }
     return $candidate
 }
 
+# ForgeWrapper needs the installer even though it is not on the runtime classpath.
 function Get-ClientRuntimeDependencies($Lwjgl, $Minecraft, $Forge) {
     @($Lwjgl.libraries) + @($Minecraft.libraries) + @($Forge.libraries) +
-        @($Forge.mavenFiles) +
-        @($Minecraft.mainJar)
+        @($Forge.mavenFiles) + @($Minecraft.mainJar)
+}
+
+# test-server.ps1 already downloads this exact installer into the shared tools dir.
+function Get-ForgeInstallerCachePath($Artifact, [string]$Path, [string]$Name) {
+    $forgeId = "$($versions.Minecraft)-$($versions.Forge)"
+    if ($forgeId -notmatch '^[0-9.]+-[0-9.]+$' -or
+        $Name -cne "net.minecraftforge:forge:${forgeId}:installer") { return }
+    $file = "forge-$forgeId-installer.jar"
+    $relative = "net/minecraftforge/forge/$forgeId/$file"
+    if ($Artifact.url -cne "https://maven.minecraftforge.net/$relative" -or
+        ($Artifact.path -and $Artifact.path -cne $relative)) { return }
+    $expected = [IO.Path]::GetFullPath((Join-Path $libraries $relative))
+    if ([IO.Path]::GetFullPath($Path) -cne $expected) { return }
+    Join-Path $ToolsDir $file
+}
+
+function Get-VerifiedClientCache($Artifact, [string]$Path, [string]$Name) {
+    $candidates = @((Get-ClientCachePath $Artifact), (Get-ForgeInstallerCachePath $Artifact $Path $Name))
+    foreach ($candidate in $candidates) {
+        if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf) -and
+            (Get-FileHash -LiteralPath $candidate -Algorithm SHA1).Hash -eq $Artifact.sha1) {
+            return $candidate
+        }
+    }
 }
 
 function Invoke-ClientArtifactDownload([string]$Url, [string]$Path) {
@@ -61,9 +76,8 @@ function Save-Download($Artifact, [string]$Path, [string]$Name) {
     }
     Write-Host "Client artifact $Name; URL $url; expected SHA-1 $($Artifact.sha1)"
 
-    $cachedPath = Get-ClientCachePath $Artifact
-    if ($cachedPath -and (Test-Path -LiteralPath $cachedPath -PathType Leaf) -and
-        (Get-FileHash -LiteralPath $cachedPath -Algorithm SHA1).Hash -eq $Artifact.sha1) {
+    $cachedPath = Get-VerifiedClientCache $Artifact $Path $Name
+    if ($cachedPath) {
         Copy-Item -LiteralPath $cachedPath -Destination $Path -Force
     } else {
         Invoke-ClientArtifactDownload $url $Path

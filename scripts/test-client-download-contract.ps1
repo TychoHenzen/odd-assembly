@@ -4,7 +4,9 @@ $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile(
     (Join-Path $PSScriptRoot 'install-test-client.ps1'), [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw 'Invalid installer syntax' }
-foreach ($name in 'Get-ClientCachePath','Get-ClientRuntimeDependencies','Invoke-ClientArtifactDownload','Save-Download') {
+$names = 'Get-ClientCachePath','Get-ClientRuntimeDependencies','Get-ForgeInstallerCachePath',
+    'Get-VerifiedClientCache','Invoke-ClientArtifactDownload','Save-Download'
+foreach ($name in $names) {
     $function = $ast.Find({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name}, $true)
     if (-not $function) { throw "Missing downloader function $name" }
     . ([scriptblock]::Create($function.Extent.Text))
@@ -14,6 +16,7 @@ $script:attempts = 0; $script:status = 0; $script:downloadData = 'verified'
 function Invoke-WebRequest {
     [CmdletBinding()]param([string]$Uri,[string]$OutFile)
     $script:attempts++
+    $script:lastUrl = $Uri
     if ($script:status -in @(404,503) -or ($script:status -eq 502 -and $script:attempts -eq 1)) {
         throw [System.Net.Http.HttpRequestException]::new('synthetic status', $null, [System.Net.HttpStatusCode]$script:status)
     }
@@ -35,30 +38,13 @@ try {
         )}
     if (@($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:installer').Count -ne 1 -or
         @($runtimeDependencies | Where-Object name -eq 'net.minecraftforge:forge:1.20.1-47.4.32:universal').Count -ne 1) {
-        throw 'Runtime dependency selection must retain the Forge installer and universal artifacts'
+        throw 'Runtime dependency selection must retain both Forge installer and universal'
     }
+    . (Join-Path $PSScriptRoot 'test-client-forge-cache-cases.ps1')
     $cached = Join-Path $RepoRoot '.run/server/libraries/example/lib.jar'
     New-Item -ItemType Directory -Force (Split-Path -Parent $cached) | Out-Null
     Set-Content -LiteralPath $cached -Value 'verified' -NoNewline
     $artifact = @{url='https://example.invalid/lib.jar';path='example/lib.jar';sha1=(Get-FileHash $cached -Algorithm SHA1).Hash}
-    $installerCache = Join-Path $RepoRoot '.tools/forge-1.20.1-47.4.32-installer.jar'
-    New-Item -ItemType Directory -Force (Split-Path -Parent $installerCache) | Out-Null
-    Set-Content -LiteralPath $installerCache -Value 'verified installer' -NoNewline
-    $installerArtifact = @{
-        path='net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-installer.jar'
-        name='net.minecraftforge:forge:1.20.1-47.4.32:installer'
-        sha1=(Get-FileHash $installerCache -Algorithm SHA1).Hash
-        url='https://maven.minecraftforge.net/installer.jar'
-    }
-    if ((Get-ClientCachePath $installerArtifact) -cne $installerCache) {
-        throw 'Forge installer must reuse the exact server installer cache'
-    }
-    $installerOut = Join-Path $RepoRoot 'client/forge-installer.jar'
-    Save-Download $installerArtifact $installerOut 'cached Forge installer'
-    if ($script:attempts -ne 0 -or
-        (Get-FileHash -LiteralPath $installerOut -Algorithm SHA1).Hash -ne $installerArtifact.sha1) {
-        throw 'Verified Forge installer cache was not reused'
-    }
     $out = Join-Path $RepoRoot 'client/lib.jar'
     Save-Download $artifact $out 'matching cache'
     if ($script:attempts -ne 0 -or (Get-FileHash $out -Algorithm SHA1).Hash -ne $artifact.sha1) { throw 'Verified cache failed' }
