@@ -1,6 +1,7 @@
 """Adapters for Blood Magic. The fact "@altar:N" means a blood altar of the tier that a
 recipe calls upgradeLevel N, with a knife to fill it. "@will" is demon will to spend."""
 from .adapter import entries
+from .blood_magic_dungeon import DUNGEON_ACTIONS
 from .rules import BLOOD_ORBS, Slot, need
 
 # The altar's blocks for each tier, from AltarTier in the mod's jar. Any block can be a
@@ -13,6 +14,7 @@ ACTIONS = [
     ("a tier 5 altar", ["!@altar:3", "!108 bloodmagic:blankrune", "!4 minecraft:beacon"], ["@altar:4"]),
     ("weakening a mob with a soul snare", ["bloodmagic:soulsnare"], ["bloodmagic:basemonstersoul"]),
     ("spending a demon soul", ["bloodmagic:basemonstersoul"], ["@will"]),
+    *DUNGEON_ACTIONS,
 ]
 
 # How much will each gem holds, from BloodMagicItems in the mod's jar. The forge takes its
@@ -46,11 +48,17 @@ def alchemy_table(recipe, context):
     yield slots + [context.read.slot(entry) for entry in recipe["input"]], [context.read.output(recipe["output"])]
 
 
+def reaction_input(recipe):
+    ingredient = recipe["input"]
+    if isinstance(ingredient, dict):
+        return {**ingredient, "count": recipe.get("inputsize", 1)}
+    return ingredient
+
+
 def reaction_chamber(recipe, context):
     read = context.read
     slots = [need("bloodmagic:alchemicalreactionchamber"), read.slot(recipe["tool"], consumed=False),
-             read.slot({**recipe["input"], "count": recipe.get("inputsize", 1)}
-                       if isinstance(recipe["input"], dict) else recipe["input"])]
+             read.slot(reaction_input(recipe))]
     slots += [read.slot(recipe[field]) for field in ("inputFluid",) if field in recipe]
     made = [read.output(recipe["output"])] + [read.output(entry["type"]) for entry in entries(recipe.get("addedoutput"))
                                               if entry["chance"] > 0 or entry["mainchance"] > 0]

@@ -7,6 +7,7 @@ from .coil import coil_problems
 from .ev import epoxy_board_problems, ev_motor_core_problems, ev_terrasteel_problems, plastic_etching_problems
 from .ev_network import ev_network_recipe_problems
 from .field_core import field_core_problems
+from .iv import fiber_board_problems
 from .needs import order_problems
 from .pack_display import ReachabilityDetails, print_check_header, print_reachability_summary
 from .pack_report import report_problems
@@ -61,8 +62,8 @@ def reference_problems(references, quests, exports):
 
 def recipe_problems(exports):
     checks = (plastic_etching_problems, epoxy_board_problems, ev_motor_core_problems,
-              ev_terrasteel_problems, ev_network_recipe_problems)
-    return [(text, None) for check_problems in checks for text in check_problems(exports)]
+              ev_terrasteel_problems, ev_network_recipe_problems, fiber_board_problems)
+    return [(text, None) for check_recipe in checks for text in check_recipe(exports)]
 
 
 def world_recipe_problems(reach):

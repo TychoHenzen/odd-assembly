@@ -2,12 +2,16 @@
 import types
 
 
+def gate_test_slot(item):
+    return {"content": {"type": "gtceu:sized", "count": 1, "ingredient": {"item": item}}}
+
+
 def gate_test_recipe(recipe_id, input_item, output_item):
     return {
         "id": recipe_id,
         "json": {
-            "inputs": {"item": [{"content": {"ingredient": {"item": input_item}}}]},
-            "outputs": {"item": [{"content": {"ingredient": {"item": output_item}}}]}
+            "inputs": {"item": [gate_test_slot(input_item)]},
+            "outputs": {"item": [gate_test_slot(output_item)]}
         }
     }
 
@@ -15,8 +19,10 @@ def gate_test_recipe(recipe_id, input_item, output_item):
 def gate_test_pack():
     recipes = base_gate_test_recipes()
     recipes.extend(ev_port_gate_test_recipes())
+    recipes.extend(iv_board_gate_test_recipes())
     recipes.append(titanium_gate_test_recipe())
-    return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[], recipes=recipes)
+    return types.SimpleNamespace(items={"a:mesh": 1, "a:pieces": 1}, unwritten_recipes=[],
+                                 recipes=recipes, item_tags={})
 
 
 def base_gate_test_recipes():
@@ -60,3 +66,14 @@ def titanium_gate_test_recipe():
             }
         }
     }
+
+def iv_board_gate_test_recipes():
+    recipes = []
+    for machine in ("chemical_reactor", "large_chemical_reactor"):
+        recipes.append(gate_test_recipe(f"gtceu:{machine}/fiber_board", "bloodmagic:demonslate",
+                                        "gtceu:fiber_reinforced_circuit_board"))
+        recipes.extend(gate_test_recipe(f"gtceu:{machine}/extreme_circuit_board_{fluid}",
+                                        "gtceu:fiber_reinforced_circuit_board",
+                                        "gtceu:fiber_reinforced_printed_circuit_board")
+                       for fluid in ("iron3", "persulfate"))
+    return recipes
