@@ -67,7 +67,7 @@
   }
 
   // Test-only client integration calls this after verified actual player ownership.
-  global.oddEvFactoryNativeProbe = {beginOwned: beginState, result: () => result}
+  global.oddEvFactoryNativeProbe = {beginOwned: beginState, result: () => result, phase: () => state && state.phase}
 
   ServerEvents.commandRegistry(event => {
     event.register(event.commands.literal('odd_test_ev_factory')

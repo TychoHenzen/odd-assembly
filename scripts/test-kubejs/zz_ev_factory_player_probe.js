@@ -23,15 +23,11 @@
     state = global.oddEvPlayerStart.start(player, mode())
     if (state.label) return complete(player, state.label)
   }
-
-  function next(stage) {
-    state.stage = stage
-    state.age = 0
-  }
+  function next(stage) { state.stage = stage; state.age = 0 }
   function ownerClicked(player) {
     require(site().verifyOwner(player), 'Owner interaction before formation')
-    global.oddEvFactoryNativeProbe.beginOwned()
-    next('batch')
+    global.oddEvPlayerProof.heldStart(player)
+    next('held')
   }
   function handle(player, stage) {
     if (stage === 'hello') return hello(player)
@@ -54,18 +50,28 @@
     return complete(player, 'PENDING_NATIVE_BANK_NO_CREDIT')
   }
   function batch(player) {
+    global.oddEvPlayerProof.beforeBank(player, state.selected)
     var result = global.oddEvFactoryNativeProbe.result()
     require(result !== 'failed', 'Native infrastructure probe failed')
     if (result !== 'done') return
     var measured = quests().measure(player)
     if (state.selected === 'pending') return pendingResult(player, measured)
+    if (state.selected === 'locked') {
+      global.oddEvPlayerProof.unlockByPurchase(player, measured)
+      return next('locked_credit')
+    }
+    credited(player, measured)
+  }
+  function credited(player, measured) {
     if (measured.progress !== 1) return
     require(measured.complete && measured.eligible, 'Native target completed with wrong prerequisites')
     complete(player, 'ACTUAL_OWNER_CREDIT')
   }
   function visitorWait(player) {
     if (state.age < 80) return
-    require(quests().measure(player).progress === 0, 'Visitor received wrong-team credit')
+    var measured = quests().measure(player)
+    require(measured.eligible && measured.progress === 0 && !measured.complete,
+      'Eligible visitor received wrong-team credit')
     return complete(player, 'VISITOR_ZERO')
   }
   function pendingRestart(player) {
@@ -76,7 +82,9 @@
   function tick(player) {
     var limit = state.stage === 'batch' ? 6000 : 240
     require(++state.age < limit, 'Player probe timed out ' + state.stage)
-    var actions = {formed: formed, batch: batch, visitor_wait: visitorWait, restart_pending: pendingRestart}
+    var actions = {formed: formed, batch: batch, visitor_wait: visitorWait, restart_pending: pendingRestart,
+      held: p => { if (global.oddEvPlayerProof.heldTick(p, state.age)) next('batch') },
+      locked_credit: p => credited(p, quests().measure(p))}
     var action = actions[state.stage]
     if (action) action(player)
   }

@@ -1,6 +1,6 @@
-# Disposable dedicated E2 callback integration, never the no-admin E3 route.
+# Disposable focused EV factory callback or shop integration, not the full manual progression route.
 param(
-    [ValidateSet('complete','pending')][string]$Mode = 'complete',
+    [ValidateSet('complete','pending','locked','shop')][string]$Mode = 'complete',
     [int]$ServerMemoryMB = 3072, [int]$ClientMemoryMB = 4096,
     [int]$Port = 35665,
     [string]$PrismDir = (Join-Path $env:APPDATA 'PrismLauncher')
@@ -48,17 +48,31 @@ function Invoke-EvClient([string]$Phase,[string]$Name,[string]$Expected) {
 $phaseState = @{ok=$false;error=""}
 $initial = {
     try {
-        $expected = if ($Mode -eq 'pending') { 'PENDING_NATIVE_BANK_NO_CREDIT' } else { 'ACTUAL_OWNER_CREDIT' }
+        $expected = switch ($Mode) {
+            'pending' { 'PENDING_NATIVE_BANK_NO_CREDIT' }
+            'shop' { 'SHOP_PAID_AND_FACTORY_ELIGIBLE' }
+            default { 'ACTUAL_OWNER_CREDIT' }
+        }
         Invoke-EvClient $Mode 'OddTester' $expected
-        Invoke-EvClient 'visitor' 'OddVisitor' 'VISITOR_ZERO'
+        if ($Mode -eq 'shop') { Invoke-EvClient 'shop_visitor' 'OddVisitor' 'SHOP_VISITOR_ZERO' }
+        else { Invoke-EvClient 'visitor' 'OddVisitor' 'VISITOR_ZERO' }
         $phaseState.ok = $true
     } catch { $phaseState.error = $_.Exception.Message }
     return $true
 }
 $restart = {
     try {
-        $expected = if ($Mode -eq 'pending') { 'PENDING_EARNED_RESTART_CREDIT' } else { 'RESTART_PERSISTED' }
-        Invoke-EvClient "restart_$Mode" 'OddTester' $expected
+        $phase = switch ($Mode) {
+            'shop' { 'shop_restart' }
+            'pending' { 'restart_pending' }
+            default { 'restart_complete' }
+        }
+        $expected = switch ($Mode) {
+            'shop' { 'SHOP_RESTART_PERSISTED' }
+            'pending' { 'PENDING_EARNED_RESTART_CREDIT' }
+            default { 'RESTART_PERSISTED' }
+        }
+        Invoke-EvClient $phase 'OddTester' $expected
         $phaseState.ok = $true
     } catch { $phaseState.error = $_.Exception.Message }
     return $true

@@ -26,7 +26,9 @@ global.oddEvPlayerQuest = (() => {
   function seedOne(player, id, mode) {
     require(id !== FACTORY && id !== TASK, 'Fixture must never mark factory or target')
     if (mode === 'pending' && id === LAST) return
-    player.server.runCommandSilent('ftbquests change_progress OddTester complete ' + id)
+    var actor = global.oddEvPlayerSite.name(player)
+    require(actor === 'OddTester' || actor === 'OddVisitor', 'Unexpected fixture team identity')
+    player.server.runCommandSilent('ftbquests change_progress ' + actor + ' complete ' + id)
   }
 
   function seedOtherTasks(player, list, mode) {

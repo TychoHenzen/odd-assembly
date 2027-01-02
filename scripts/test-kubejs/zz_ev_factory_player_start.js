@@ -9,7 +9,7 @@ global.oddEvPlayerStart = (() => {
   }
   function ownerStart(player, selected) {
     require(site().name(player) === 'OddTester', 'Wrong owner identity')
-    var initial = quests().stage(player, selected)
+    var initial = quests().stage(player, selected === 'locked' ? 'pending' : selected)
     player.server.persistentData.putString('odd_ev_test_owner_team', initial.team)
     site().setup(player)
     console.info('ODD_EV_PLAYER OWNER_SETUP fixture-only')
@@ -17,8 +17,9 @@ global.oddEvPlayerStart = (() => {
   }
   function visitorStart(player) {
     require(site().name(player) === 'OddVisitor', 'Wrong visitor identity')
-    var measured = quests().measure(player)
-    require(measured.progress === 0 && measured.team !== ownerTeam(player), 'Visitor progress or team mismatch')
+    var measured = quests().stage(player, 'complete')
+    require(measured.eligible && measured.progress === 0 && measured.team !== ownerTeam(player),
+      'Visitor progress or team mismatch')
     site().visitor(player)
     return {player: player, stage: 'visitor_interact', age: 0}
   }
@@ -34,8 +35,10 @@ global.oddEvPlayerStart = (() => {
     return {label: 'RESTART_PERSISTED'}
   }
   function start(player, selected) {
-    var starts = {complete: ownerStart, pending: ownerStart, visitor: visitorStart,
-      restart_complete: restartStart, restart_pending: restartStart}
+    var shop = global.oddEvPlayerShopProbe
+    var starts = {complete: ownerStart, pending: ownerStart, locked: ownerStart, visitor: visitorStart,
+      restart_complete: restartStart, restart_pending: restartStart, shop: shop.owner,
+      shop_visitor: shop.visitor, shop_restart: shop.restart}
     var handler = starts[selected]
     require(handler, 'Unknown fixture mode')
     return handler(player, selected)
